@@ -88,8 +88,15 @@ table.cmp td:first-child{font-weight:700}
  nav.cats{flex-wrap:nowrap;overflow-x:auto;gap:0;-webkit-overflow-scrolling:touch;scrollbar-width:none;justify-content:flex-start}
  nav.cats::-webkit-scrollbar{display:none}
  nav.cats a{white-space:nowrap;padding:0 9px;font-size:.86rem}
-  table.cmp{min-width:520px;font-size:.88rem}
- table.cmp th,table.cmp td{padding:10px 11px}
+  .tw{overflow:visible;border:0;background:transparent}
+ table.cmp{min-width:0;width:100%;font-size:.9rem}
+ table.cmp thead{display:none}
+ table.cmp tbody tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+ table.cmp tbody tr:nth-child(even){background:#fff}
+ table.cmp td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}
+ table.cmp td::before{content:attr(data-label);color:var(--mut);font-weight:600;flex:none}
+ table.cmp td:first-child{display:block;font-size:1.02rem;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+ table.cmp td:first-child::before{content:none}
  .logo .mark{width:28px;height:28px}.logo span{font-size:1.15rem}
  nav.cats a{padding:0 8px}
  body{font-size:16.5px;line-height:1.95}

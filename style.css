@@ -179,3 +179,12 @@ table.cmp td:first-child{font-weight:700}
  .srow{grid-template-columns:64px 1fr 30px}
  .grid3{grid-template-columns:1fr}
 }
+
+/* phase B: unpublished-spec rows + trust pages */
+.srow.na .fill{background:#d9d3c4}
+.srow.na .val{color:#8a8172;font-weight:600}
+.scorenote{font-size:.78rem;color:var(--mut);margin:6px 0 0;line-height:1.7}
+.simple h2{font-size:1.15rem;margin:22px 0 8px}
+.simple ul{padding-inline-start:20px;line-height:1.9}
+.simple li{margin:4px 0}
+.logbox{overflow-x:auto}

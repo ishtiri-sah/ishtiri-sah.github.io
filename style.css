@@ -88,10 +88,10 @@ table.cmp td:first-child{font-weight:700}
  nav.cats{flex-wrap:nowrap;overflow-x:auto;gap:0;-webkit-overflow-scrolling:touch;scrollbar-width:none;justify-content:flex-start}
  nav.cats::-webkit-scrollbar{display:none}
  nav.cats a{white-space:nowrap;padding:0 9px;font-size:.86rem}
- .logo span{display:none}
- table.cmp{min-width:520px;font-size:.88rem}
+  table.cmp{min-width:520px;font-size:.88rem}
  table.cmp th,table.cmp td{padding:10px 11px}
- .logo .mark{width:30px;height:30px}.logo span{font-size:1.32rem}
+ .logo .mark{width:28px;height:28px}.logo span{font-size:1.15rem}
+ nav.cats a{padding:0 8px}
  body{font-size:16.5px;line-height:1.95}
  .post p{margin:0 0 14px}
  .disc{font-size:.85rem}

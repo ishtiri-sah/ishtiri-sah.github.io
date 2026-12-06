@@ -43,9 +43,9 @@ h2.sec,article.post h3[id],[id]{scroll-margin-top:90px}
 .card img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .card .b{padding:14px 16px 14px;display:flex;flex-direction:column;flex:1}
 .card .lab{color:#fff;background:var(--acc);font-weight:700;font-size:.76rem;padding:0 10px;border-radius:12px;align-self:flex-start;line-height:1.7}
-.card h3{margin:8px 0 6px;font-size:1.08rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.2em}
+.card h3{margin:8px 0 6px;font-size:1.08rem;line-height:1.6}
 .card h3 a{color:var(--ink)}
-.card p{margin:0 0 10px;color:var(--mut);font-size:.9rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:5.1em}
+.card p{margin:0 0 10px;color:var(--mut);font-size:.9rem;line-height:1.7}
 .card .meta{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between}
 .meta{color:var(--mut);font-size:.85rem}
 .pagegrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
@@ -188,3 +188,13 @@ table.cmp td:first-child{font-weight:700}
 .simple ul{padding-inline-start:20px;line-height:1.9}
 .simple li{margin:4px 0}
 .logbox{overflow-x:auto}
+/* relative strongest/weakest marks replace invented 1-10 scores */
+.marks{margin:14px 0 6px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.88rem;border-bottom:1px dashed var(--line);padding:7px 0}
+.mrow span:first-child{color:var(--mut)}
+.mk{font-weight:800;font-size:.78rem;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.mk.best{background:#e7f5ee;color:#0b6e4f;border:1px solid #b9dfcb}
+.mk.worst{background:#fdeceb;color:#a3281f;border:1px solid #f3c9c6}
+.mk.na{background:#f2efe7;color:#8a8172;border:1px solid #e2dbcc}
+.mk.mid{background:#f2efe7;color:#7a7264;border:1px solid #e2dbcc}
+.disc-ar{display:block;font-size:.86rem;color:#5b5346;margin-top:4px}

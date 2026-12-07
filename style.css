@@ -200,3 +200,14 @@ table.cmp td:first-child{font-weight:700}
 .mk.na{background:#f2efe7;color:#8a8172;border:1px solid #e2dbcc}
 .mk.mid{background:#f2efe7;color:#7a7264;border:1px solid #e2dbcc}
 .disc-ar{display:block;font-size:.86rem;color:#5b5346;margin-top:4px}
+
+.navtoggle{display:none}
+.navbtn,.navcur{display:none}
+@media(max-width:620px){
+ .navbtn{display:inline-flex;align-items:center;gap:5px;order:-2;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-weight:700;font-size:.85rem;background:var(--card);cursor:pointer;white-space:nowrap}
+ .navbtn::after{content:"\25BE";font-size:.75rem;color:var(--mut)}
+ .navcur{display:inline;order:-1;font-size:.82rem;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+ nav.cats{display:none;width:100%;flex:1 0 100%;flex-wrap:wrap;overflow:visible;gap:8px;margin-top:8px;justify-content:flex-start}
+ .navtoggle:checked ~ nav.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ nav.cats a{white-space:normal;border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center;font-size:.86rem;background:var(--card)}
+}

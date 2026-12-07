@@ -1,6 +1,6 @@
 # Deploy gate
 
-Binding on every push to `main`. Run all four checks before `git push`. If any one
+Binding on every push to `main`. Run all five checks before `git push`. If any one
 fails, fix it before the push rather than shipping and correcting afterwards.
 This file is the record of that rule; it outlives whoever is doing the work.
 

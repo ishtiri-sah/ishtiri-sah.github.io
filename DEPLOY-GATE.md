@@ -18,7 +18,18 @@ This file is the record of that rule; it outlives whoever is doing the work.
 Check: `grep -rl 'amazon.eg' --include=*.html .` then confirm each listed file has
 zero links to `jumia`, `noon`, `carrefour`, `2b`, `btech`, `amazon.eg/s?k=`.
 
-## 2. Image rights
+## 2. One retailer per page
+
+- No page links two retailers, whichever pair it is (Amazon + Jumia, Jumia + Noon,
+  Amazon + Noon). A page is written for one store.
+- A price shown on a card that links a store is that store's price for that exact
+  listing, read on the stated date. A price from one store is never shown next to
+  a link to another.
+
+Check: `grep -rho 'href="https\?://[^"]*"' --include=*.html . | sed 's|.*://||;s|/.*||' | sort -u`
+and confirm no single page carries two retailer domains.
+
+## 3. Image rights
 
 - Every photo has a documented licence, credited on `credits.html`, or is the
   site's own work.
@@ -28,14 +39,14 @@ zero links to `jumia`, `noon`, `carrefour`, `2b`, `btech`, `amazon.eg/s?k=`.
 Check: list every `src=` host across `*.html`; each one is either local `/img/`
 or appears in `credits.html`.
 
-## 3. Prices and dates
+## 4. Prices and dates
 
 - Every price carries its source and the date it was read, in the text.
 - No invented date. No invented spec. If a manufacturer does not publish a figure,
   the page does not claim it.
 - A price older than 30 days at push time is re-read or re-dated, not silently kept.
 
-## 4. Stranger test
+## 5. Stranger test
 
 - Screenshots at 390 px and 1280 px of every changed page, read before the push.
 - Nothing a first-time reader sees reads as missing, broken, placeholder, or

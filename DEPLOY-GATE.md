@@ -1,0 +1,43 @@
+# Deploy gate
+
+Binding on every push to `main`. Run all four checks before `git push`. If any one
+fails, fix it before the push rather than shipping and correcting afterwards.
+This file is the record of that rule; it outlives whoever is doing the work.
+
+## 1. Amazon Associates licence
+
+- No page that carries an Amazon affiliate link (`tag=ishtirisah-21`) may link to
+  another retailer. Text mentions are fine; links are not.
+- No Amazon-hosted image: nothing loaded from `media-amazon`, `ssl-images-amazon`,
+  `m.media-amazon`, and no screenshot of an Amazon page.
+- No altered Program Content: a product title or price taken from Amazon is quoted,
+  never rewritten, and always carries the date it was read.
+- No Amazon search URL used as a product link. The link is a product page
+  (`/dp/<ASIN>`) that was opened and confirmed to be the product the card describes.
+
+Check: `grep -rl 'amazon.eg' --include=*.html .` then confirm each listed file has
+zero links to `jumia`, `noon`, `carrefour`, `2b`, `btech`, `amazon.eg/s?k=`.
+
+## 2. Image rights
+
+- Every photo has a documented licence, credited on `credits.html`, or is the
+  site's own work.
+- No image hotlinked from a retailer or a manufacturer CDN without permission.
+- No empty image frame, no "حقوق الصور" placeholder note standing in for a photo.
+
+Check: list every `src=` host across `*.html`; each one is either local `/img/`
+or appears in `credits.html`.
+
+## 3. Prices and dates
+
+- Every price carries its source and the date it was read, in the text.
+- No invented date. No invented spec. If a manufacturer does not publish a figure,
+  the page does not claim it.
+- A price older than 30 days at push time is re-read or re-dated, not silently kept.
+
+## 4. Stranger test
+
+- Screenshots at 390 px and 1280 px of every changed page, read before the push.
+- Nothing a first-time reader sees reads as missing, broken, placeholder, or
+  contradictory: no dead link, no card linking the same page twice, no title that
+  describes a product the page does not contain.

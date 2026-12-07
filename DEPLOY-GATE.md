@@ -12,8 +12,11 @@ This file is the record of that rule; it outlives whoever is doing the work.
   `m.media-amazon`, and no screenshot of an Amazon page.
 - No altered Program Content: a product title or price taken from Amazon is quoted,
   never rewritten, and always carries the date it was read.
-- No Amazon search URL used as a product link. The link is a product page
-  (`/dp/<ASIN>`) that was opened and confirmed to be the product the card describes.
+- A product link is a product page (`/dp/<ASIN>`) that was opened and confirmed to
+  be the product the card describes. Where no ASIN has been confirmed, the card may
+  link a search URL (`/s?k=<model>`) instead, on two conditions: the anchor text says
+  it is a search ("دوّر عليه على أمازون مصر" or "بحث على أمازون مصر"), and the price
+  beside it is a dated market reading for the model, never a claim about that listing.
 
 Check: `grep -rl 'amazon.eg' --include=*.html .` then confirm each listed file has
 zero links to `jumia`, `noon`, `carrefour`, `2b`, `btech`, `amazon.eg/s?k=`.

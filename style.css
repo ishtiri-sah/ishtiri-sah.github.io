@@ -38,6 +38,7 @@ h2.sec,article.post h3[id],[id]{scroll-margin-top:90px}
 .catgrid a:hover{border-color:var(--acc);text-decoration:none}
 .catgrid i{font-style:normal;font-size:1.5rem;display:block}.catgrid b{display:block;font-size:.9rem}.catgrid small{color:var(--mut);font-size:.78rem}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:30px}
+.grid > .card:only-child{grid-column:1/-1;max-width:680px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.09)}
 .card img{width:100%;aspect-ratio:16/10;object-fit:cover}

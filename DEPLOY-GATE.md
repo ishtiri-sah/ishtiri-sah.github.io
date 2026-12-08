@@ -1,6 +1,6 @@
 # Deploy gate
 
-Binding on every push to `main`. Run all five checks before `git push`. If any one
+Binding on every push to `main`. Run all six checks before `git push`. If any one
 fails, fix it before the push rather than shipping and correcting afterwards.
 This file is the record of that rule; it outlives whoever is doing the work.
 
@@ -79,3 +79,22 @@ is a link, a disclosure, or a sentence saying the price lives on the product pag
 - Nothing a first-time reader sees reads as missing, broken, placeholder, or
   contradictory: no dead link, no card linking the same page twice, no title that
   describes a product the page does not contain.
+
+## 6. The price section (`/prices/`)
+
+- No page under `/prices/` carries an Amazon link, or a link to any retailer other
+  than the one whose price it prints. The section exists so a dated price can live
+  somewhere the Amazon licence rule does not reach, not to smuggle a price onto a
+  page that also carries an Amazon link.
+- Every price carries the store, the date and the time it was read, and the page
+  carries a visible `آخر تحديث` line. A price without a date is not published.
+- A device appears only when its price was read. No estimated, converted or
+  remembered figure, and no row for a model nobody read.
+- The specs come from the maker's own page. A figure the maker does not publish is
+  left out of the table rather than filled with a guess.
+- Refresh cadence: phones weekly, appliances and accessories monthly. A page past
+  its cadence is refreshed before it is promoted, and the page says when it was
+  last reviewed.
+
+Check: `grep -rl 'amazon' prices/ ; grep -rL 'آخر تحديث' prices/ --include=*.html`
+- the first must return nothing, the second must return nothing.

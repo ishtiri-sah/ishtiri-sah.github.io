@@ -23,6 +23,12 @@
 .pstrip{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
 .pstrip a{display:block;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;font-size:.9rem;font-weight:700;color:#0b3d2c}
 table.cmp td.num{white-space:nowrap;font-weight:700}
+.budget-tool{background:#e7f5ee;border:1px solid #b9dfcb;border-radius:16px;padding:clamp(16px,3vw,25px);margin:24px 0;color:#0b3d2c}
+.budget-tool h2{margin:0 0 4px}.budget-tool p{margin:5px 0 14px}.budget-tool #budget-status{margin:10px 0 0;font-weight:700}
+.budget-form{display:flex;flex-wrap:wrap;align-items:end;gap:9px}.budget-form label{display:block;font-weight:700;margin-bottom:3px}
+.budget-form input,.budget-form button{box-sizing:border-box;min-height:44px;border:1px solid #0b6e4f;border-radius:8px;font:inherit;padding:6px 12px}
+.budget-form input{width:min(100%,210px);background:white;color:#12372a}.budget-form button{background:#0b6e4f;color:white;font-weight:700;cursor:pointer}.budget-form .budget-secondary{background:white;color:#0b6e4f}
+.budget-tool [hidden],#budget-results [hidden]{display:none!important}
 </style>
 </head><body>
 <header class="top"><div class="wrap bar"><a class="logo" href="../../index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0b6e4f"/><path d="M22 25v-3a10 10 0 0 1 20 0v3" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><rect x="15" y="25" width="34" height="27" rx="6" fill="#fff"/><path d="M23.5 38.5l6 6 12-13" fill="none" stroke="#f2a900" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>اشتري <b>صح</b></span></a>
@@ -34,6 +40,16 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <p class="updline">آخر مراجعة للأسعار: 8 ديسمبر 2026، 8:24 صباحاً بتوقيت القاهرة.</p>
 <p>دي فهرس قسم الأسعار: كل موديل قرأنا سعره من صفحة المنتج على متجر سامسونج مصر، وجنبه أهم مواصفاته والسعر والتاريخ اللي اتقرأ فيه. اللي مش في القايمة، معناه إننا ما قرأناش سعره لسه، ومش بنحط رقم من غير قراءة.</p>
 <p>العدد الحالي 18 موديل، وكل واحد له صفحة فيها مواصفاته الكاملة وسعره وتاريخه.</p>
+<section id="budget" class="budget-tool" hidden aria-labelledby="budget-title">
+<h2 id="budget-title">إيه اللي يناسب ميزانيتك؟</h2>
+<p>اكتب أقصى مبلغ بالجنيه عشان تشوف الموديلات المناسبة من أسعار سامسونج مصر بتاريخ قراءتها.</p>
+<form id="budget-form" class="budget-form">
+<div><label for="budget-input">الحد الأقصى بالجنيه</label><input id="budget-input" name="budget" inputmode="numeric" type="text" dir="auto" maxlength="12" placeholder="مثال: 25000" aria-describedby="budget-status" autocomplete="off"></div>
+<button type="submit">اعرض الموديلات</button><button type="button" id="budget-reset" class="budget-secondary" hidden>عرض الكل</button>
+</form>
+<p id="budget-status" role="status" aria-live="polite"></p>
+</section>
+<div id="budget-results">
 <div class="sec-h"><h2>تحت 15 ألف جنيه</h2></div>
 <table class="cmp"><thead><tr><th>الموديل</th><th>أهم المواصفات</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
 <tr><td data-label="الموديل"><a href="../mobiles/samsung-galaxy-a07s.html">A07s</a></td><td data-label="أهم المواصفات">شاشة 6.7 بوصة (171.3 مم) · بطارية 5000 مللي · كاميرا 50.0 ميجابكسل + 2.0 ميجابكسل · رام 4 جيجا · 64 جيجا</td><td class="num" data-label="السعر">9,270 جنيه</td><td data-label="مقروء في">8 ديسمبر 2026</td></tr>
@@ -67,11 +83,13 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <tr><td data-label="الموديل"><a href="../mobiles/samsung-galaxy-z-fold8.html">Z Fold8</a></td><td data-label="أهم المواصفات">شاشة 7.6 بوصة (193.2 مم) · بطارية 4800 مللي · كاميرا 50.0 + 50.0 ميجابكسل · رام 12 جيجا · 256 جيجا</td><td class="num" data-label="السعر">128,999 جنيه</td><td data-label="مقروء في">8 ديسمبر 2026</td></tr>
 <tr><td data-label="الموديل"><a href="../mobiles/samsung-galaxy-z-fold8-ultra.html">Z Fold8 Ultra</a></td><td data-label="أهم المواصفات">شاشة 8.0 بوصة (203.1 مم) · بطارية 5000 مللي · كاميرا 200.0 + 50.0 + 10.0 ميجابكسل · رام 12 جيجا · 256 جيجا</td><td class="num" data-label="السعر">144,999 جنيه</td><td data-label="مقروء في">8 ديسمبر 2026</td></tr>
 </tbody></table>
+</div>
 <p class="updline">18 موديل. السعر من متجر سامسونج مصر نفسه، مش أرخص سعر في السوق، والمواصفات من صفحة الشركة.</p>
 <div class="sec-h"><h2>الموديل اللي بتدور عليه مش هنا؟</h2></div>
 <p>يبقى ما قرأناش سعره لسه. بنضيف الموديل لما يتقرأ سعره من صفحة المتجر بتاريخه. ولو محتاج تختار بين اللي فوق، دليل الاختيار بالفئات السعرية بيشرح الفرق الحقيقي بين الفئات، والمقارنات بتديك الفروق بالأرقام.</p>
 <div class="pstrip"><a href="../">قسم الأسعار</a><a href="../mobiles/">أسعار الموبايلات</a><a href="../../comps.html">كل المقارنات</a><a href="../../phones.html">إزاي تختار موبايل في مصر</a></div>
 </div></div>
 <footer class="f"><div class="wrap"><div class="row"><div><b>اشتري صح</b><br>أدلة شراء ومقارنات بالعامية المصرية. بنقولك إيه اللي يفرق قبل ما تدفع.</div><div><a href="../../index.html">الرئيسية</a> | <a href="../../prices/">الأسعار</a> | <a href="../../comps.html">مقارنات</a> | <a href="../../methodology.html">منهجية التقييم</a> | <a href="../../corrections.html">سياسة التصحيح</a> | <a href="../../about.html">عن الموقع</a> | <a href="../../privacy.html">سياسة الخصوصية</a> | <a href="../../credits.html">حقوق الصور</a> | <a href="../../sitemap.xml">خريطة الموقع</a> | <a href="https://www.tiktok.com/@ishtiri_sah" target="_blank" rel="noopener">تابعنا على تيك توك @ishtiri_sah</a> | <a href="https://www.facebook.com/people/%D8%A7%D8%B4%D8%AA%D8%B1%D9%8A-%D8%B5%D8%AD/61596985396547/" target="_blank" rel="noopener">تابعنا على فيسبوك</a></div></div></div></footer>
+<script src="budget.js" defer></script>
 <script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>
 </body></html>

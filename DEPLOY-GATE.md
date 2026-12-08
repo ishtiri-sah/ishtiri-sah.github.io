@@ -12,6 +12,16 @@ This file is the record of that rule; it outlives whoever is doing the work.
   `m.media-amazon`, and no screenshot of an Amazon page.
 - No altered Program Content: a product title or price taken from Amazon is quoted,
   never rewritten, and always carries the date it was read.
+- **A product listed with an Amazon link shows no price from any retailer.** The
+  policy governs "Products that you have listed on your Site", and a product is
+  listed once it carries an Amazon link. So a product card that links Amazon carries
+  no price figure for that product at all, from Amazon or from any other store: not
+  in the tier line, not in the spec card, not in prose, not in a title, OG/Twitter
+  tag, JSON-LD headline or breadcrumb, not in a ranking sentence, and not as a
+  "القيمة" mark. A price may appear only on a product that carries no Amazon link
+  anywhere in its card; where a card needs both, the price goes and the link stays.
+  Reader advice bands that belong to no product and name no retailer (p11's "under
+  10,000", "10 to 15", "15 to 25", "over 25") are not prices and stay.
 - **No Amazon price or availability, anywhere.** Amazon's Associates policy allows a
   site to show price and availability only (a) when Amazon serves the link that
   displays that data, or (b) when the data comes from Creators API or the Product

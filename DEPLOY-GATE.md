@@ -12,6 +12,16 @@ This file is the record of that rule; it outlives whoever is doing the work.
   `m.media-amazon`, and no screenshot of an Amazon page.
 - No altered Program Content: a product title or price taken from Amazon is quoted,
   never rewritten, and always carries the date it was read.
+- **No Amazon price or availability, anywhere.** Amazon's Associates policy allows a
+  site to show price and availability only (a) when Amazon serves the link that
+  displays that data, or (b) when the data comes from Creators API or the Product
+  Advertising API. Hand-reading a price off a product page satisfies neither route,
+  however accurately it is dated. So no Amazon figure may appear in prose, card
+  tiers, `<title>`/OG/Twitter tags, JSON-LD, price bands, ranking copy or an
+  "القيمة" mark. The tagged link and the affiliate disclosure stay exactly as they
+  are. A page that loses its price says so in one sentence and points at the
+  product page for the current price. Any price that stays must be the store's own
+  price, with the store named and the date it was read.
 - A product link is a product page (`/dp/<ASIN>`) that was opened and confirmed to
   be the product the card describes. Where no ASIN has been confirmed, the card may
   link a search URL (`/s?k=<model>`) instead, on two conditions: the anchor text says
@@ -48,6 +58,10 @@ or appears in `credits.html`.
 - No invented date. No invented spec. If a manufacturer does not publish a figure,
   the page does not claim it.
 - A price older than 30 days at push time is re-read or re-dated, not silently kept.
+- No Amazon figure at all, dated or not: see the licence rule in section 1.
+
+Check: `grep -rn 'أمازون' --include=*.html . | grep -E '[0-9]'` and confirm every hit
+is a link, a disclosure, or a sentence saying the price lives on the product page.
 
 ## 5. Stranger test
 

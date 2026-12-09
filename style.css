@@ -253,3 +253,5 @@ table.cmp td:first-child{font-weight:700}
 .tw table.cmp thead th{background:#eef3f0;color:#16241d;font-weight:800;border-bottom:2px solid #d7e3dc}
 .tw table.cmp tbody tr:nth-child(even){background:#fafbfa}
 .tw table.cmp td,.tw table.cmp th{padding:11px 12px}
+
+p.sc-note{font-size:.88rem;color:#6f6f6f;line-height:1.9;margin:-2px 0 16px;max-width:none}

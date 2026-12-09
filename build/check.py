@@ -4,7 +4,7 @@ import glob, json, os, re, sys
 from html.parser import HTMLParser
 
 ROOT = '/tmp/site'
-NEW = ['c43.html', 'p24.html']
+NEW = ['c44.html', 'p25.html']
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 

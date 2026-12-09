@@ -229,11 +229,16 @@ table.cmp td:first-child{font-weight:700}
 .aff-link:hover{text-decoration-thickness:2px}
 .aff-link:hover{text-decoration-thickness:2px}
 .aff-link:hover{text-decoration-thickness:2px}
+.aff-link:hover{text-decoration-thickness:2px}
+.aff-link:hover{text-decoration-thickness:2px}
+.aff-link:hover{text-decoration-thickness:2px}
+.aff-link:hover{text-decoration-thickness:2px}
 .aff-top{margin:8px 0 12px;font-size:.92rem;line-height:1.7}
 .aff-lab{color:#7b8794;font-size:.8rem}
 .aff-link{color:#0b6e4f;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .aff-link:hover{text-decoration-thickness:2px}
 .aff-note{display:block;color:#7b8794;font-size:.78rem;margin-top:1px}
+.aff-disc{color:#7b8794;font-size:.82rem}
 .buy a{background:none;color:#0b6e4f;font-weight:600;padding:0;border-radius:0;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .buy a:hover{filter:none;text-decoration-thickness:2px}
 .buy span{font-size:.78rem;color:#7b8794}

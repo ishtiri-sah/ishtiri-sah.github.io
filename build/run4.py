@@ -21,7 +21,8 @@ for meta, body in PAGES:
     written.append((meta['slug'], len(html)))
 
 # ---- sitemap
-for sm in ('sitemap.xml', 'sitemap-2026.xml'):
+SKIP_SITEMAP = True  # the sitemap is owned by another agent: never touch it
+for sm in (() if SKIP_SITEMAP else ('sitemap.xml', 'sitemap-2026.xml')):
     p = os.path.join(ROOT, sm)
     s = open(p, encoding='utf-8').read()
     for meta, _ in PAGES:

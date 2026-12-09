@@ -243,3 +243,13 @@ table.cmp td:first-child{font-weight:700}
 .buy a:hover{filter:none;text-decoration-thickness:2px}
 .buy span{font-size:.78rem;color:#7b8794}
 .model-h+.buy{border-top:0;padding-top:0;margin-top:4px;justify-content:flex-start;gap:8px}
+.upd{margin:6px 0 0;color:#7b8794;font-size:.86rem}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:14px 0 6px;font-size:.85rem;color:#5b6773}
+.trust a{color:#0b6e4f;text-decoration:underline;text-underline-offset:3px}
+.trust .dot{color:#c9d2da}
+.pick{margin:8px 0 2px;font-size:1rem;line-height:1.6}
+.pick-lab{display:inline-block;margin-inline-end:8px;padding:2px 9px;border-radius:999px;background:#e8f3ee;color:#0b6e4f;font-size:.78rem;font-weight:800}
+.pick b{font-weight:800}
+.tw table.cmp thead th{background:#eef3f0;color:#16241d;font-weight:800;border-bottom:2px solid #d7e3dc}
+.tw table.cmp tbody tr:nth-child(even){background:#fafbfa}
+.tw table.cmp td,.tw table.cmp th{padding:11px 12px}

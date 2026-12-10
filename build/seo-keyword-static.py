@@ -64,7 +64,8 @@ def apply(slug):
         if i > 0:
             j = body.find("<h2", i + 10)
             k = body.find('<div class="related"', i)
-            end = min([x for x in (j, k) if x > 0] or [len(body)])
+            a = body.find('<div class="author">', i)
+            end = min([x for x in (j, k, a) if x > 0] or [len(body)])
             body = body[:end] + "".join('<p><b>%s</b> %s</p>\n' % qa for qa in pairs) + body[end:]
             body = body[:i] + sec + body[i:]
         else:

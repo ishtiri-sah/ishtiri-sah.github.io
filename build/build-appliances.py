@@ -113,6 +113,10 @@ EXPAND = {
     "samsung-front-load-ww5000t-8kg",
     "samsung-top-load-19kg",
     "samsung-85-u8000h",
+    "samsung-55-s85h",
+    "samsung-75-qn80h",
+    "samsung-front-load-quickdrive-11kg",
+    "samsung-bespoke-ai-sbs-659l",
 }
 
 def spec_of(r, *labels):

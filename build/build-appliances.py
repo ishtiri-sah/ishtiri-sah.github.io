@@ -106,7 +106,130 @@ def fit_title(ar):
         cand = f"سعر {head} في مصر | اشتري صح" if head else full
     return cand
 
-def device_page(r, depth):
+# Pages expanded today. Main's rule: at most four existing pages get expanded per day,
+# and new URLs stay capped at one per day. Drop a slug from here once its page is expanded.
+EXPAND = {
+    "samsung-bottom-mount-freezer-344l",
+    "samsung-front-load-ww5000t-8kg",
+    "samsung-top-load-19kg",
+    "samsung-85-u8000h",
+}
+
+def spec_of(r, *labels):
+    for sp in r["specs"]:
+        for lab in labels:
+            if lab in sp["label"]:
+                return sp["value"]
+    return None
+
+def cap_kg(r):
+    v = spec_of(r, "سعة الغسيل")
+    m = re.search(r"([\d.]+)", v or "")
+    return float(m.group(1)) if m else None
+
+def expansion(r, rows):
+    """Two sections and three questions built only from the published specs and the
+    price we read, so a thin price page answers what a buyer actually asks."""
+    cat, ar = r["cat"], r["ar"]
+    t = read_ts(r["ts"])
+    guide = GUIDES[cat][0]
+    out = []
+    faq = []
+    if cat == "washers":
+        kg = cap_kg(r)
+        dims = spec_of(r, "الأبعاد")
+        if kg and kg >= 15:
+            who = "السعة دي أكبر من الغسيل اليومي لأسرة من أربعة، ومكانها البطاطين والملاءات والغسيل اللي بيتجمع أكتر من يوم."
+        elif kg and kg >= 9:
+            who = "السعة دي مناسبة لأسرة من أربعة لخمسة أفراد مع غسيل يومي، ومعاها البطاطين الموسمية."
+        else:
+            who = "السعة دي مناسبة لأسرة صغيرة أو لشخصين، وللغسيل اليومي الخفيف."
+        out.append('<div class="sec-h"><h2>مين يناسبه</h2></div>')
+        out.append("<p>الرقم اللي بيحسم الاختيار هنا هو سعة الغسيل: الشركة منشورة <b>%s كجم</b>. "
+                   "والرقم ده وزن الغسيل الجاف في الدورة الواحدة، مش حجم الحوض. %s" % ("%g" % kg if kg else "—", who)
+                   + ((" وقبل ما تحسم، قيس المكان: الأبعاد المنشورة %s سم (عرض × ارتفاع × عمق)، "
+                       "والفيشة والصرّاف لازم يكونوا في المتناول." % bdi(dims)) if dims else
+                      " وقبل ما تحسم، قيس المكان اللي هتقف فيه والفيشة والصرّاف.") + "</p>")
+        out.append('<p>لو لسه بتقارن بين مقاسات، <a href="../%s">%s</a> فيه اللي يفرق بين مقاس ومقاس.</p>'
+                   % (guide[0].split("/")[-1], guide[1]))
+        faq.append(("الغسالة دي كام كيلو؟",
+                    ("%g كجم، وده الرقم المنشور على صفحة الشركة لسعة الغسيل." % kg) if kg else
+                    "الشركة مش ناشرة الرقم ده على صفحتها."))
+        faq.append(("تغسل بطانية؟", "لو السعة 9 كجم أو أكتر، البطانية المفردة بتدخل في دورة لوحدها. "
+                                    "الأفضل تتأكد من وزن البطانية ومن برنامج الغسيل قبل أول استخدام."))
+    elif cat == "tvs":
+        size = spec_of(r, "حجم الشاشة")
+        res = spec_of(r, "الدقة")
+        panel = spec_of(r, "نوع الشاشة", "تقنية الشاشة")
+        out.append('<div class="sec-h"><h2>مين يناسبه</h2></div>')
+        out.append("<p>المقاس هو أول حاجة تحسمها، وبعده نوع الشاشة. "
+                   + (("الشركة منشورة إن الشاشة %s " % bdi(size)) if size else "")
+                   + (("بدقة %s" % bdi(res)) if res else "")
+                   + ((" ولوحة %s" % bdi(panel)) if panel else "")
+                   + ". "
+                   + "المقاس الكبير بيفرق في المشاهدة لو المسافة مناسبة؛ لو المسافة قصيرة، "
+                     "المقاس الكبير بيتعب العين أكتر من إنه يبهجها. والمسافة لكل مقاس محسوبة في دليل التلفزيون.</p>")
+        out.append('<p><a href="../%s">%s</a> فيه المقاس والمسافة والمنافذ.</p>'
+                   % (guide[0].split("/")[-1], guide[1]))
+        faq.append(("المقاس ده يناسب أوضة قد إيه؟",
+                    "المسافة هي اللي تحدد، مش مساحة الأوضة لوحدها. الدليل فيه جدول المسافة لكل مقاس، "
+                    "وأقصر طريق إنك تقيس من مكان الكنبة للحيطة."))
+        if res:
+            faq.append(("دقة الشاشة إيه؟", "%s، وده المنشور على صفحة الشركة." % res))
+    else:
+        cap = spec_of(r, "السعة الإجمالية", "الصافي", "السعة")
+        if cap and re.match(r"^[\d.,]+$", cap.strip()):
+            cap = cap.strip() + " لتر"
+        dims = spec_of(r, "الأبعاد")
+        out.append('<div class="sec-h"><h2>مين يناسبه</h2></div>')
+        out.append("<p>السعة هي أول رقم يحسم الاختيار، وبعدها الأبعاد. "
+                   + (("الشركة منشورة <b>%s</b>. " % bdi(cap)) if cap else "")
+                   + "السعة الكبيرة بتفيد لو بتشترى مرة في الأسبوع وبتخزّن، "
+                     "وبتاخد مساحة وبتزود الاستهلاك لو البيت صغير والاستخدام خفيف."
+                   + ((" والأبعاد المنشورة %s سم، فقيس مكان الثلاجة قبل ما تحسم." % bdi(dims)) if dims else "")
+                   + "</p>")
+        out.append('<p><a href="../%s">%s</a> فيه السعة والتبريد والأبعاد.</p>'
+                   % (guide[0].split("/")[-1], guide[1]))
+        faq.append(("الثلاجة كام لتر؟",
+                    ("%s، وده المنشور على صفحة الشركة." % cap) if cap else "الشركة مش ناشرة السعة على صفحتها."))
+        faq.append(("نوفروست ولا ديفروست؟",
+                    "النوع مكتوب في جدول المواصفات فوق. الفرق إن النوفروست مش محتاج تفريغ للتلج، "
+                    "والديفروست بيحتاج مرة أو مرتين في السنة."))
+    faq.insert(0, ("سعر %s كام؟" % ar,
+                   "اللي قريناه من متجر سامسونج مصر هو %s جنيه، بتاريخ %s الساعة %s %s. "
+                   "المتجر بيغيّر السعر من غير إشعار، فالسعر اللي بتحسم بيه هو اللي على صفحة المنتج يوم الشراء."
+                   % (egp(r["price"]), t["date"], t["clock"], t["half"])))
+    pool = [x for x in rows.values() if x["cat"] == cat and x["publishable"] and x["slug"] != r["slug"]]
+    if cat == "tvs":
+        def size_in(x):
+            m = re.search(r"([\d.]+)", spec_of(x, "حجم الشاشة") or "")
+            return float(m.group(1)) if m else 0.0
+        mine = size_in(r)
+        pool = sorted(pool, key=lambda x: (abs(size_in(x) - mine), abs(x["price"] - r["price"])))
+        lead = "اللي جنبه في نفس القسم مش نسخة منه: الفرق في المقاس والدقة ولوحة الشاشة هو اللي بيفرق في السعر."
+        head = "الفرق بينه وبين أقرب مقاسين ليه"
+    else:
+        pool = sorted(pool, key=lambda x: abs(x["price"] - r["price"]))
+        lead = "اللي جنبه في نفس القسم مش نسخة منه: الفرق في السعة والمواصفات هو اللي بيفرق في السعر."
+        head = "الفرق بينه وبين أقرب موديلين سعراً"
+    sib = pool[:2]
+    if sib:
+        out.append('<div class="sec-h"><h2>%s</h2></div>' % head)
+        out.append("<p>%s</p>" % lead)
+        tr = ['<table class="cmp"><thead><tr><td>الجهاز</td><td>السعر المقروء</td><td>أهم المواصفات المنشورة</td></tr></thead><tbody>']
+        for x in [r] + sib:
+            tx = read_ts(x["ts"])
+            nm = x["ar"] if x["slug"] == r["slug"] else '<a href="%s.html">%s</a>' % (x["slug"], x["ar"])
+            tr.append("<tr><td>%s</td><td>%s جنيه<br><small>%s</small></td><td>%s</td></tr>"
+                      % (nm, egp(x["price"]), tx["date"], summary(x["specs"])))
+        tr.append("</tbody></table>")
+        out.append("".join(tr))
+    out.append('<div class="sec-h"><h2>أسئلة شائعة</h2></div>')
+    for q, a in faq:
+        out.append("<p><b>%s</b> %s</p>" % (q, a))
+    return out, faq
+
+def device_page(r, depth, rows):
     t = read_ts(r["ts"])
     canon = f"/prices/appliances/{r['cat']}/{r['slug']}.html"
     title = fit_title(r["ar"])
@@ -131,6 +254,13 @@ def device_page(r, depth):
                                         "url": r["url"], "seller": {"@type": "Organization", "name": "سامسونج مصر"}}},
                             ensure_ascii=False)
     ld = bp.ld_blocks(product_ld, bp.ld_breadcrumb([(name, path) for name, _, path in crumbs]))
+    exp_html, exp_faq = expansion(r, rows) if r["slug"] in EXPAND else ([], [])
+    if exp_faq:
+        faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                             "mainEntity": [{"@type": "Question", "name": q,
+                                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in exp_faq]},
+                            ensure_ascii=False)
+        ld = bp.ld_blocks(product_ld, bp.ld_breadcrumb([(name, path) for name, _, path in crumbs]), faq_ld)
     h = [head(title, desc, canon, depth, extra_ld=ld),
          header(depth, "الأسعار"),
          '<div class="wrap"><div class="simple">',
@@ -152,6 +282,7 @@ def device_page(r, depth):
          f'<p>السعر لوحده مش بيقولك تناسبك ولا لأ. اللي بيفرق فعلاً في الاختيار مرتب هنا: '
          + " · ".join(f'<a href="{pre}{href}">{label}</a>' for href, label in GUIDES[r["cat"]])
          + "</p>",
+         *exp_html,
          f'<div class="pstrip"><a href="../">{CATS[r["cat"]][0]}</a><a href="{pre}prices/appliances/">كل الأجهزة المنزلية</a>'
          f'<a href="{pre}prices/">قسم الأسعار</a></div>',
          "</div></div>", footer(depth),
@@ -254,7 +385,7 @@ def main():
         os.makedirs(os.path.join(base, cat), exist_ok=True)
         for r in items:
             p = os.path.join(base, cat, r["slug"] + ".html")
-            open(p, "w", encoding="utf-8").write(device_page(r, 3))
+            open(p, "w", encoding="utf-8").write(device_page(r, 3, rows))
             out.append(os.path.relpath(p, ROOT))
         p = os.path.join(base, cat, "index.html")
         open(p, "w", encoding="utf-8").write(category_page(cat, rows))

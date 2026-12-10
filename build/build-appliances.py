@@ -12,11 +12,12 @@ site AND its specs were read. Anything else waits.
 """
 import importlib.util, json, os, re, sys
 
-spec = importlib.util.spec_from_file_location("bp", "/tmp/site-work/build-prices.py")
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location("bp", os.path.join(HERE, "build-prices.py"))
 bp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bp)
 
-ROOT, WORK, SITE = bp.ROOT, bp.WORK, bp.SITE
+ROOT, WORK, SITE = bp.ROOT, bp.DATA, bp.SITE
 egp, bdi, head, header, footer, read_ts = bp.egp, bp.bdi, bp.head, bp.header, bp.footer, bp.read_ts
 
 AR = {
@@ -101,16 +102,27 @@ def device_page(r, depth):
             "مع المواصفات المنشورة وتاريخ قراءة السعر.")
     desc = desc[:157] + "…" if len(desc) > 160 else desc
     pre = "../" * depth
-    ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": r["ar"],
-                     "brand": {"@type": "Brand", "name": "Samsung"},
-                     "offers": {"@type": "Offer", "price": str(r["price"]), "priceCurrency": "EGP",
-                                "url": r["url"], "seller": {"@type": "Organization", "name": "سامسونج مصر"}}},
-                    ensure_ascii=False)
+    # One trail drives both the visible breadcrumb and the structured data, so the
+    # two can never disagree: home > prices > appliances > category > this model.
+    crumbs = [
+        ("الرئيسية", pre + "index.html", "/"),
+        ("الأسعار", pre + "prices/", "/prices/"),
+        ("أجهزة منزلية", pre + "prices/appliances/", "/prices/appliances/"),
+        (CATS[r["cat"]][0], "../", f"/prices/appliances/{r['cat']}/"),
+        (r["ar"], "", canon),
+    ]
+    trail = " / ".join(
+        (f'<a href="{href}">{name}</a>' if href else name) for name, href, _ in crumbs)
+    product_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": r["ar"],
+                             "brand": {"@type": "Brand", "name": "Samsung"},
+                             "offers": {"@type": "Offer", "price": str(r["price"]), "priceCurrency": "EGP",
+                                        "url": r["url"], "seller": {"@type": "Organization", "name": "سامسونج مصر"}}},
+                            ensure_ascii=False)
+    ld = bp.ld_blocks(product_ld, bp.ld_breadcrumb([(name, path) for name, _, path in crumbs]))
     h = [head(title, desc, canon, depth, extra_ld=ld),
          header(depth, "الأسعار"),
          '<div class="wrap"><div class="simple">',
-         f'<span class="meta"><a href="{pre}index.html">الرئيسية</a> / <a href="{pre}prices/">الأسعار</a> / '
-         f'<a href="{pre}prices/appliances/">أجهزة منزلية</a> / <a href="../">{CATS[r["cat"]][0]}</a> / {r["ar"]}</span>',
+         f'<span class="meta">{trail}</span>',
          f"<h1>سعر {r['ar']} في مصر</h1>",
          f'<div class="meta">بقلم محمود صلاح | آخر تحديث {t["date"]}</div>',
          f'<div class="pbx"><p class="plab">سعر متجر سامسونج مصر</p><p class="pnum">{egp(r["price"])} جنيه</p>'

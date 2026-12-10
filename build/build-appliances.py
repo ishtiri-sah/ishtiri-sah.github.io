@@ -43,6 +43,18 @@ CATS = {
  "tvs": ("تلفزيونات", "أسعار التلفزيونات في مصر بتاريخها"),
 }
 
+# Buying guide and comparisons that answer the question this price page only half-answers.
+# Every price page links to them so the price section is not a silo: a reader lands on a
+# number and can go straight to how the choice is made.
+GUIDES = {
+ "tvs": [("p25.html", "إزاي تختار تلفزيون: الدقة والهرتز والمنافذ"),
+         ("c44.html", "تلفزيون 43 بوصة: توشيبا ولا سامسونج ولا TCL")],
+ "washers": [("p24.html", "إزاي تختار غسالة أوتوماتيك: السعة والبرامج"),
+             ("c43.html", "فريش 8 كيلو انفرتر ولا LG 8 كيلو بخار")],
+ "refrigerators": [("p36.html", "إزاي تختار ثلاجة: السعة والتبريد"),
+                   ("c55.html", "ثلاجة 340-370 لتر: سامسونج ولا توشيبا ولا فريش")],
+}
+
 def load():
     rows = {}
     for line in open(os.path.join(WORK, "prices", "appliances-2026-12-08.tsv"), encoding="utf-8"):
@@ -137,6 +149,9 @@ def device_page(r, depth):
          '<div class="sec-h"><h2>قبل ما تحسم</h2></div>',
          "<p>السعر اللي فوق هو اللي كان على صفحة المتجر وقت القراءة، والمتجر بيغيّر أسعاره من غير إشعار، "
          "فالسعر اللي بتحسم بيه هو اللي هتلاقيه على صفحة المنتج يوم الشراء.</p>",
+         f'<p>السعر لوحده مش بيقولك تناسبك ولا لأ. اللي بيفرق فعلاً في الاختيار مرتب هنا: '
+         + " · ".join(f'<a href="{pre}{href}">{label}</a>' for href, label in GUIDES[r["cat"]])
+         + "</p>",
          f'<div class="pstrip"><a href="../">{CATS[r["cat"]][0]}</a><a href="{pre}prices/appliances/">كل الأجهزة المنزلية</a>'
          f'<a href="{pre}prices/">قسم الأسعار</a></div>',
          "</div></div>", footer(depth),

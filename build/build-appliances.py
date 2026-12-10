@@ -160,7 +160,7 @@ def expansion(r, rows):
     elif cat == "tvs":
         size = spec_of(r, "حجم الشاشة")
         res = spec_of(r, "الدقة")
-        panel = spec_of(r, "نوع الشاشة", "تقنية الشاشة")
+        panel = spec_of(r, "نوع الشاشة", "تقنية الشاشة", "نوع المنتج")
         out.append('<div class="sec-h"><h2>مين يناسبه</h2></div>')
         out.append("<p>المقاس هو أول حاجة تحسمها، وبعده نوع الشاشة. "
                    + (("الشركة منشورة إن الشاشة %s " % bdi(size)) if size else "")

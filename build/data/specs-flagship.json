@@ -1,0 +1,333 @@
+[
+ {
+  "name": "S26",
+  "file": "r-galaxy-s26.html",
+  "cpu_speed": "3.8GHz, 3.26GHz, 2.76GHz",
+  "cores": "Deca-Core",
+  "screen": "159.3 مم (\"6.3)",
+  "res": "2340 x 1080 (FHD+)",
+  "tech": "Dynamic AMOLED 2X",
+  "hz": "120 Hz",
+  "rear": "50.0 MP + 10.0 MP + 12.0 MP",
+  "rear_ap": "F1.8 , F2.4 , F2.2",
+  "zoom": "تقريب الصورة بصرياً Optical Zoom بمعدل 3 مرات، تكبير الجودة البصرية بمعدل مرتين (معزز بمستشعر البكسل التكيفي)، تكبير الصورة رقمياً حتى 30 مرة",
+  "ois": "نعم",
+  "front": "12.0 MP",
+  "front_ap": "F2.2",
+  "vidspec": "UHD 8K (7680 x 4320) @30fps",
+  "slow": "240fps @FHD, 120fps @FHD, 120fps @UHD",
+  "ram": "12",
+  "storage": "256",
+  "storage_free": "225.5",
+  "net": "2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+  "sim": "ثنائي الشريحة",
+  "usb": "USB 3.2 Gen 1",
+  "wifi": "802.11a/b/g/n/ac/ax/be 2.4GHz+5GHz+6GHz, EHT320, MIMO, 4096-QAM",
+  "bt": "Bluetooth v5.4",
+  "nfc": "نعم",
+  "dims": "149.6 x 71.7 x 7.2",
+  "weight": "167",
+  "video_play": "لغاية 30",
+  "battery": "4300",
+  "battery_removable": "لا",
+  "support": "28 فبراير 2033",
+  "dex": "نعم",
+  "tabs": [
+   [
+    "SM-S942BZVOMEA",
+    "Galaxy S26"
+   ],
+   [
+    "SM-S947BZVIMEA",
+    "Galaxy S26+‎"
+   ],
+   [
+    "SM-S948BZVIMEA",
+    "Galaxy S26 Ultra"
+   ],
+   [
+    "SM-S942BZVOMEA",
+    "Galaxy S26 (256GB)"
+   ],
+   [
+    "SM-S947BZVIMEA",
+    "Galaxy S26+‎ (256GB)"
+   ],
+   [
+    "SM-S948BZVIMEA",
+    "Galaxy S26 Ultra (256GB)"
+   ],
+   [
+    "SM-S948BZVOMEA",
+    "Galaxy S26 Ultra (512GB)"
+   ],
+   [
+    "SM-S948BZVPMEA",
+    "Galaxy S26 Ultra (1TB)"
+   ]
+  ]
+ },
+ {
+  "name": "S26 Ultra",
+  "file": "r-s26u.html",
+  "cpu_speed": "4.74GHz, 3.6GHz",
+  "cores": "ثماني النواة",
+  "screen": "174.9mm (6.9\")",
+  "res": "3120 x 1440 (Quad HD+)",
+  "tech": "Dynamic AMOLED 2X",
+  "hz": "120 Hz",
+  "rear": "200.0 ميجابيكسل + 50.0 ميجابيكسل + 50.0 ميجابيكسل + 10.0 ميجابيكسل",
+  "rear_ap": "F1.4 , F2.9 , F1.9 , F2.4",
+  "zoom": "تقريب الصورة بصرياً Optical Zoom بمعدل 3 مرات و5 مرات، تكبير الجودة البصرية بمعدل مرتين و 10 مرات (معزز بمستشعر البكسل التكيفي)، تكبير الصورة رقمياً حتى 100 مرة",
+  "ois": "نعم",
+  "front": "12.0 MP",
+  "front_ap": "F2.2",
+  "vidspec": "UHD 8K (7680 x 4320) @30fps",
+  "slow": "240fps @FHD, 120fps @FHD, 120fps @UHD",
+  "ram": "12",
+  "storage": "256",
+  "storage_free": "223.8",
+  "net": "2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+  "sim": "ثنائي الشريحة",
+  "usb": "USB 3.2 Gen 1",
+  "wifi": "802.11a/b/g/n/ac/ax/be 2.4GHz+5GHz+6GHz, EHT320, MIMO, 4096-QAM",
+  "bt": "Bluetooth v6.0",
+  "nfc": "نعم",
+  "dims": "7.9 x 78.1 x 163.6",
+  "weight": "214",
+  "video_play": "حتى 31",
+  "battery": "5000",
+  "battery_removable": "لا",
+  "support": "28 فبراير 2033",
+  "dex": "نعم",
+  "tabs": [
+   [
+    "SM-S948BZVIMEA",
+    "Galaxy S26 Ultra"
+   ],
+   [
+    "SM-S947BZVIMEA",
+    "Galaxy S26+‎"
+   ],
+   [
+    "SM-S942BZVOMEA",
+    "Galaxy S26"
+   ],
+   [
+    "SM-S948BZVIMEA",
+    "Galaxy S26 Ultra (256GB)"
+   ],
+   [
+    "SM-S948BZVOMEA",
+    "Galaxy S26 Ultra (512GB)"
+   ],
+   [
+    "SM-S948BZVPMEA",
+    "Galaxy S26 Ultra (1TB)"
+   ],
+   [
+    "SM-S947BZVIMEA",
+    "Galaxy S26+‎ (256GB)"
+   ],
+   [
+    "SM-S942BZVOMEA",
+    "Galaxy S26 (256GB)"
+   ]
+  ]
+ },
+ {
+  "name": "S25 Ultra",
+  "file": "r-galaxy-s25-ultra.html",
+  "cpu_speed": "4.47GHz, 3.5GHz",
+  "cores": "ثماني النواة",
+  "screen": "174.2مم (6.9\")",
+  "res": "3120 x 1440 (Quad HD+)",
+  "tech": "Dynamic AMOLED 2X",
+  "hz": "120 Hz",
+  "rear": "200.0 MP + 50.0 MP + 50.0 MP + 10.0 MP",
+  "rear_ap": "F1.7 , F3.4 , F1.9 , F2.4",
+  "zoom": "تقريب الصورة بصرياً Optical Zoom بمعدل 3 مرات و5 مرات، تكبير الجودة البصرية بمعدل مرتين و 10 مرات (معزز بمستشعر البكسل التكيفي)، تكبير الصورة رقمياً حتى 100 مرة",
+  "ois": "نعم",
+  "front": "12.0 MP",
+  "front_ap": "F2.2",
+  "vidspec": "UHD 8K (7680 x 4320) @30fps",
+  "slow": "240fps @FHD, 120fps @FHD, 120fps @UHD",
+  "ram": "12",
+  "storage": "256",
+  "storage_free": "222.7",
+  "net": "2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+  "sim": "ثنائي الشريحة",
+  "usb": "USB 3.2 Gen 1",
+  "wifi": "802.11a/b/g/n/ac/ax/be 2.4GHz+5GHz+6GHz, EHT320, MIMO, 4096-QAM",
+  "bt": "Bluetooth v5.4",
+  "nfc": "نعم",
+  "dims": "162.8 x 77.6 x 8.2",
+  "weight": "218",
+  "video_play": "لغاية 31",
+  "battery": "5000",
+  "battery_removable": "لا",
+  "support": "31 يناير 2032",
+  "dex": "نعم",
+  "tabs": [
+   [
+    "SM-S938BZBIMEA",
+    "Galaxy S25 Ultra"
+   ],
+   [
+    "SM-S936BDBIMEA",
+    "Galaxy S25+‎"
+   ],
+   [
+    "SM-S931BLBOMEA",
+    "Galaxy S25"
+   ],
+   [
+    "SM-S938BZBIMEA",
+    "Galaxy S25 Ultra (256GB)"
+   ],
+   [
+    "SM-S938BZBOMEA",
+    "Galaxy S25 Ultra (512GB)"
+   ],
+   [
+    "SM-S936BDBIMEA",
+    "Galaxy S25+ (256GB)"
+   ],
+   [
+    "SM-S931BLBOMEA",
+    "Galaxy S25 (256GB)"
+   ]
+  ]
+ },
+ {
+  "name": "Z Fold8",
+  "file": "r-galaxy-z-fold8.html",
+  "cpu_speed": "4.74GHz, 3.6GHz",
+  "cores": "ثماني النواة",
+  "screen": "193.2 مم (7.6 بوصة)",
+  "res": "1848 x 2448 (QXGA+)",
+  "tech": "Dynamic AMOLED 2X",
+  "hz": "120 Hz",
+  "rear": "50.0 MP + 50.0 MP",
+  "rear_ap": "F1.8 , F1.9",
+  "zoom": "تكبير الجودة البصرية بمعدل مرتين (معزز بمستشعر البكسل التكيفي)، تكبير الصورة رقمياً حتى 10 مرات",
+  "ois": "نعم",
+  "front": "10.0 ميجابيكسل",
+  "front_ap": "F2.2",
+  "vidspec": "تقنية UHD 8K (7680×4320) بسرعة 30 إطار في الثانية",
+  "slow": "240fps @FHD, 120fps @FHD, 120fps @UHD",
+  "ram": "12",
+  "storage": "256",
+  "storage_free": "218.6",
+  "net": "2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD, 5G Sub6 SDL",
+  "sim": "Dual-SIM",
+  "usb": "USB 3.2 Gen 1",
+  "wifi": "802.11a/b/g/n/ac/ax/be 2.4GHz+5GHz+6GHz, EHT320, MIMO, 4096-QAM",
+  "bt": "Bluetooth v6.0",
+  "nfc": "نعم",
+  "dims": "4.5 x 161.4 x 123.9",
+  "weight": "201",
+  "video_play": null,
+  "battery": "4800",
+  "battery_removable": "لا",
+  "support": "31 يوليو 2033",
+  "dex": "نعم",
+  "tabs": [
+   [
+    "SM-F971BLVOMEA",
+    "Galaxy Z Fold8"
+   ],
+   [
+    "SM-F971BLVBEGY",
+    "Galaxy Z Fold8 (256GB)"
+   ],
+   [
+    "SM-F971BLVCEGY",
+    "Galaxy Z Fold8 (512GB)"
+   ],
+   [
+    "SM-F971BLVNEGY",
+    "Galaxy Z Fold8 (1TB)"
+   ]
+  ]
+ },
+ {
+  "name": "Z Fold8 Ultra",
+  "file": "r-galaxy-z-fold8-ultra.html",
+  "cpu_speed": "4.74GHz, 3.6GHz",
+  "cores": "ثماني النواة",
+  "screen": "203.1mm (8.0\")",
+  "res": "2504 x 2256 (QXGA+)",
+  "tech": "Dynamic AMOLED 2X",
+  "hz": "120 Hz",
+  "rear": "200.0 MP + 50.0 MP + 10.0 MP",
+  "rear_ap": "F1.7 , F1.9 , F2.4",
+  "zoom": "تقريب الصورة بصرياً Optical Zoom بمعدل 3 مرات، تكبير الجودة البصرية بمعدل مرتين (معزز بمستشعر البكسل التكيفي)، تكبير الصورة رقمياً حتى 30 مرة",
+  "ois": "نعم",
+  "front": "10.0 ميجابيكسل",
+  "front_ap": "F2.2",
+  "vidspec": "UHD 8K (7680 x 4320) @30fps",
+  "slow": "240fps @FHD, 120fps @FHD, 120fps @UHD",
+  "ram": "12",
+  "storage": "256",
+  "storage_free": "218.5",
+  "net": "2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD, 5G Sub6 SDL",
+  "sim": "ثنائي الشريحة",
+  "usb": "USB 3.2 Gen 1",
+  "wifi": "802.11a/b/g/n/ac/ax/be 2.4GHz+5GHz+6GHz, EHT320, MIMO, 4096-QAM",
+  "bt": "Bluetooth v6.0",
+  "nfc": "نعم",
+  "dims": "4.1 x 143.2 x 158.4",
+  "weight": "215",
+  "video_play": null,
+  "battery": "5000",
+  "battery_removable": "لا",
+  "support": "31 يوليو 2033",
+  "dex": "نعم",
+  "tabs": [
+   [
+    "SM-F976BZVOMEA",
+    "Galaxy Z Fold8 Ultra"
+   ],
+   [
+    "SM-F976BZKBEGY",
+    "Galaxy Z Fold8 Ultra (256GB)"
+   ],
+   [
+    "SM-F976BZKCEGY",
+    "Galaxy Z Fold8 Ultra (512GB)"
+   ],
+   [
+    "SM-F976BZKNEGY",
+    "Galaxy Z Fold8 Ultra (1TB)"
+   ]
+  ]
+ },
+ {
+  "name": "S26+",
+  "file": "r-galaxy-s26-plus.html",
+  "screen": "169.1 مم (\"6.7)",
+  "tech": "Dynamic AMOLED 2X",
+  "res": "3120 x 1440 (Quad HD+)",
+  "hz": "120 Hz",
+  "cpu_speed": "3.8GHz, 3.26GHz, 2.76GHz",
+  "cores": "Deca-Core",
+  "ram": "12",
+  "storage": "256",
+  "rear": "50.0 MP + 10.0 MP + 12.0 MP",
+  "front": "12.0 MP",
+  "vidspec": "UHD 8K (7680 x 4320) @30fps",
+  "slow": "240fps @FHD, 120fps @FHD, 120fps @UHD",
+  "battery": "4900",
+  "weight": "190",
+  "dims": "158.4 x 75.8 x 7.3",
+  "net": "2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+  "sim": "ثنائي الشريحة",
+  "nfc": "نعم",
+  "usb": "USB 3.2 Gen 1",
+  "bt": "Bluetooth v6.0",
+  "wifi": "802.11a/b/g/n/ac/ax/be 2.4GHz+5GHz+6GHz, EHT320, MIMO, 4096-QAM",
+  "support": "28 فبراير 2033",
+  "video_play": "لغاية 31"
+ }
+]

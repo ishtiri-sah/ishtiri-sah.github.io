@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Build the appliance part of the price section: /prices/appliances/ hub,
+three category pages (refrigerators, washers, TVs) and one page per device.
+
+Data: /tmp/site-work/prices/appliances-2026-12-08.tsv (price rows, read 2026-12-08T10:08)
+      /tmp/site-work/specs-appliances.json (spec rows read off the maker's own page)
+      /tmp/site-work/appliance-verified.json (which product URLs resolved to samsung.com/eg)
+
+A device publishes only when its price is dated AND its own page resolved to the Egypt
+site AND its specs were read. Anything else waits.
+"""
+import importlib.util, json, os, re, sys
+
+spec = importlib.util.spec_from_file_location("bp", "/tmp/site-work/build-prices.py")
+bp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bp)
+
+ROOT, WORK, SITE = bp.ROOT, bp.WORK, bp.SITE
+egp, bdi, head, header, footer, read_ts = bp.egp, bp.bdi, bp.head, bp.header, bp.footer, bp.read_ts
+
+AR = {
+ "Bespoke AI Side-by-side refrigerator SpaceMax 641L": ("refrigerators", "samsung-bespoke-ai-sbs-641l", "سامسونج بيسپوك AI سايد باي سايد SpaceMax، 641 لتر"),
+ "Bottom Mounted Freezer SpaceMax 340L": ("refrigerators", "samsung-bottom-mount-freezer-340l", "سامسونج ثلاجة بفريزر سفلي SpaceMax، 340 لتر"),
+ "Bottom Mounted Freezer SpaceMax 344L": ("refrigerators", "samsung-bottom-mount-freezer-344l", "سامسونج ثلاجة بفريزر سفلي SpaceMax، 344 لتر"),
+ "Bespoke AI Side-by-side refrigerator On-device Bixby 659L": ("refrigerators", "samsung-bespoke-ai-sbs-659l", "سامسونج بيسپوك AI سايد باي سايد On-device Bixby، 659 لتر"),
+ "Bespoke AI Laundry (Combo) with AI Home": ("washers", "samsung-bespoke-ai-combo-22kg", "سامسونج غسالة ومجفف بيسپوك AI، 22 كجم"),
+ "Bespoke AI Laundry Combo AI Home 25kg + 15kg": ("washers", "samsung-bespoke-ai-combo-25-15kg", "سامسونج غسالة ونشافة بيسپوك AI، 25 + 15 كجم"),
+ "Front-load Washer QuickDrive AI Wash 11kg": ("washers", "samsung-front-load-quickdrive-11kg", "سامسونج غسالة أمامية QuickDrive AI Wash، 11 كجم"),
+ "Front-load Washer Bubble Soak 8kg": ("washers", "samsung-front-load-ww5000t-8kg", "سامسونج غسالة أمامية WW5000T، 8 كجم"),
+ "Bespoke AI Top-load Washer AI Wash 19kg": ("washers", "samsung-top-load-19kg", "سامسونج غسالة تحميل علوي Bespoke AI، 19 كجم"),
+ '43" Mini LED M60H Full HD Smart TV (2026)': ("tvs", "samsung-43-m60h", "سامسونج تلفزيون 43 بوصة Mini LED M60H Full HD (2026)"),
+ '98" Crystal UHD U9000H 4K Samsung Vision AI Smart TV (2026)': ("tvs", "samsung-98-u9000h", "سامسونج تلفزيون 98 بوصة Crystal UHD U9000H 4K (2026)"),
+ '55" Neo QLED QN70H 4K Samsung Vision AI Smart TV (2026)': ("tvs", "samsung-55-qn70h", "سامسونج تلفزيون 55 بوصة Neo QLED QN70H 4K (2026)"),
+ '85" Crystal UHD U8000H 4K Samsung Vision AI Smart TV (2026)': ("tvs", "samsung-85-u8000h", "سامسونج تلفزيون 85 بوصة Crystal UHD U8000H 4K (2026)"),
+ '55" OLED S85H 4k Samsung Vision AI Smart TV (2026)': ("tvs", "samsung-55-s85h", "سامسونج تلفزيون 55 بوصة OLED S85H 4K (2026)"),
+ '75" Neo QLED QN80H 4K Samsung Vision AI Smart TV (2026)': ("tvs", "samsung-75-qn80h", "سامسونج تلفزيون 75 بوصة Neo QLED QN80H 4K (2026)"),
+}
+CATS = {
+ "refrigerators": ("ثلاجات", "أسعار الثلاجات في مصر بتاريخها"),
+ "washers": ("غسالات", "أسعار الغسالات في مصر بتاريخها"),
+ "tvs": ("تلفزيونات", "أسعار التلفزيونات في مصر بتاريخها"),
+}
+
+def load():
+    rows = {}
+    for line in open(os.path.join(WORK, "prices", "appliances-2026-12-08.tsv"), encoding="utf-8"):
+        p = line.rstrip("\n").split("\t")
+        if len(p) < 6:
+            continue
+        cat, name, store, price, ts, url = p[:6]
+        if name not in AR:
+            continue
+        c, slug, ar = AR[name]
+        pv = float(price)
+        pv = int(pv) if pv == int(pv) else round(pv, 2)
+        rows[slug] = dict(cat=c, slug=slug, ar=ar, raw=name, price=pv, ts=ts.strip(), url=url.strip())
+    specs = {r["name"]: r["specs"] for r in json.load(open(os.path.join(WORK, "specs-appliances.json"), encoding="utf-8"))}
+    ver = set(json.load(open(os.path.join(WORK, "appliance-verified.json"), encoding="utf-8")))
+    for slug, r in rows.items():
+        r["specs"] = specs.get(r["raw"], [])
+        r["verified"] = r["raw"] in ver
+        r["publishable"] = bool(r["verified"] and r["specs"] and r["price"])
+    return rows
+
+def spec_table(specs, limit=None):
+    rows = [(s["label"], bdi(s["value"])) for s in specs[:limit] if s.get("label") and s.get("value")]
+    return ('<table class="cmp"><tbody>' + "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in rows)
+            + "</tbody></table>")
+
+def summary(specs):
+    keep = []
+    for s in specs:
+        lab = s["label"]
+        if any(x in lab for x in ("السعة", "الصافي", "سعة الغسيل", "حجم الشاشة", "الدقة", "نوع الشاشة", "الطاقة", "القدرة", "الاستهلاك")):
+            keep.append(f"{lab} {bdi(s['value'])}")
+        if len(keep) == 3:
+            break
+    return " · ".join(keep)
+
+def fit_title(ar):
+    """Keep the title inside 60 chars without ever cutting the part that tells two models apart."""
+    full = f"سعر {ar} في مصر | اشتري صح"
+    if len(full) <= 60:
+        return full
+    tail = ar.split("، ")[-1] if "، " in ar else ""
+    head = ar
+    while " " in head and len(f"سعر {head}، {tail} في مصر | اشتري صح") > 60:
+        head = head.rsplit(" ", 1)[0]
+    if tail and tail not in head:
+        cand = f"سعر {head}، {tail} في مصر | اشتري صح" if head else f"سعر {tail} في مصر | اشتري صح"
+    else:
+        cand = f"سعر {head} في مصر | اشتري صح" if head else full
+    return cand
+
+def device_page(r, depth):
+    t = read_ts(r["ts"])
+    canon = f"/prices/appliances/{r['cat']}/{r['slug']}.html"
+    title = fit_title(r["ar"])
+    desc = (f"سعر {r['ar']} على متجر سامسونج مصر {egp(r['price'])} جنيه، مقروء {t['date']}، "
+            "مع المواصفات المنشورة وتاريخ قراءة السعر.")
+    desc = desc[:157] + "…" if len(desc) > 160 else desc
+    pre = "../" * depth
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": r["ar"],
+                     "brand": {"@type": "Brand", "name": "Samsung"},
+                     "offers": {"@type": "Offer", "price": str(r["price"]), "priceCurrency": "EGP",
+                                "url": r["url"], "seller": {"@type": "Organization", "name": "سامسونج مصر"}}},
+                    ensure_ascii=False)
+    h = [head(title, desc, canon, depth, extra_ld=ld),
+         header(depth, "الأسعار"),
+         '<div class="wrap"><div class="simple">',
+         f'<span class="meta"><a href="{pre}index.html">الرئيسية</a> / <a href="{pre}prices/">الأسعار</a> / '
+         f'<a href="{pre}prices/appliances/">أجهزة منزلية</a> / <a href="../">{CATS[r["cat"]][0]}</a> / {r["ar"]}</span>',
+         f"<h1>سعر {r['ar']} في مصر</h1>",
+         f'<div class="meta">بقلم محمود صلاح | آخر تحديث {t["date"]}</div>',
+         f'<div class="pbx"><p class="plab">سعر متجر سامسونج مصر</p><p class="pnum">{egp(r["price"])} جنيه</p>'
+         f'<p class="psrc">مقروء {t["date"]} الساعة {t["clock"]} {t["half"]} بتوقيت القاهرة، من صفحة المنتج على samsung.com/eg. '
+         'ده سعر المتجر نفسه، مش أقل سعر في السوق.</p>'
+         f'<a class="pbtn" href="{r["url"]}" target="_blank" rel="noopener">شوف المنتج على سامسونج مصر</a></div>',
+         f'<p class="updline">آخر تحديث للصفحة: {t["date"]}، {t["clock"]} {t["half"]} بتوقيت القاهرة. الأجهزة المنزلية بتتراجع كل شهر.</p>',
+         f"<p>{r['ar']} سعره {egp(r['price'])} جنيه على متجر سامسونج مصر، والسعر ده مقروء {t['date']}. "
+         "والمواصفات تحت منقولة من صفحة الشركة نفسها، والرقم اللي الشركة مش ناشرة له مش مكتوب هنا.</p>",
+         '<div class="sec-h"><h2>المواصفات المنشورة</h2></div>',
+         spec_table(r["specs"]),
+         '<div class="sec-h"><h2>قبل ما تحسم</h2></div>',
+         "<p>السعر اللي فوق هو اللي كان على صفحة المتجر وقت القراءة، والمتجر بيغيّر أسعاره من غير إشعار، "
+         "فالسعر اللي بتحسم بيه هو اللي هتلاقيه على صفحة المنتج يوم الشراء.</p>",
+         f'<div class="pstrip"><a href="../">{CATS[r["cat"]][0]}</a><a href="{pre}prices/appliances/">كل الأجهزة المنزلية</a>'
+         f'<a href="{pre}prices/">قسم الأسعار</a></div>',
+         "</div></div>", footer(depth),
+         '<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>',
+         "</body></html>"]
+    return "\n".join(h)
+
+def category_page(cat, rows, depth=3):
+    lab, h1 = CATS[cat]
+    items = sorted([r for r in rows.values() if r["cat"] == cat and r["publishable"]], key=lambda r: r["price"])
+    if not items:
+        return None
+    latest = read_ts(max(r["ts"] for r in items))
+    pre = "../" * depth
+    canon = f"/prices/appliances/{cat}/"
+    title = f"{h1} | اشتري صح"
+    desc = (f"أسعار {lab} سامسونج في مصر: {len(items)} {'جهاز' if len(items) == 1 else 'أجهزة'} "
+            f"بسعرها المقروء من متجر سامسونج مصر في {latest['date']}، مع المواصفات وتاريخ كل قراءة.")[:160]
+    h = [head(title, desc, canon, depth, extra_ld=bp.ld_breadcrumb(
+        [("الرئيسية", "/"), ("الأسعار", "/prices/"), ("أجهزة منزلية", "/prices/appliances/"), (lab, canon)])),
+         header(depth, "الأسعار"),
+         '<div class="wrap"><div class="simple">',
+         f'<span class="meta"><a href="{pre}index.html">الرئيسية</a> / <a href="{pre}prices/">الأسعار</a> / '
+         f'<a href="{pre}prices/appliances/">أجهزة منزلية</a> / {lab}</span>',
+         f"<h1>{h1}</h1>",
+         f'<div class="meta">بقلم محمود صلاح | آخر تحديث {latest["date"]}</div>',
+         f'<p class="updline">آخر مراجعة للأسعار: {latest["date"]}، {latest["clock"]} {latest["half"]} بتوقيت القاهرة. '
+         'الأجهزة المنزلية بتتراجع كل شهر.</p>',
+         "<p>القايمة دي أسعار مش مقال: كل جهاز بسعره المقروء من صفحة المنتج على متجر سامسونج مصر، "
+         "وجنبه المواصفات المنشورة والتاريخ والوقت اللي اتقرأ فيه السعر. مفيش سعر هنا من غير تاريخ.</p>",
+         '<table class="cmp"><thead><tr><th>الجهاز</th><th>أهم المواصفات</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>']
+    for r in items:
+        t = read_ts(r["ts"])
+        h.append(f'<tr><td><a href="{r["slug"]}.html">{r["ar"]}</a></td><td>{summary(r["specs"])}</td>'
+                 f'<td class="num">{egp(r["price"])} جنيه</td><td>{t["date"]}</td></tr>')
+    h.append("</tbody></table>")
+    h.append(f'<p class="updline">{len(items)} {"جهاز" if len(items) == 1 else "أجهزة"} في القايمة. السعر من متجر سامسونج مصر نفسه، والمواصفات من صفحة الشركة.</p>')
+    h.append('<div class="sec-h"><h2>الجهاز اللي بتدور عليه مش هنا؟</h2></div>')
+    h.append("<p>يبقى ما قرأناش سعره ومواصفاته من صفحة المتجر لسه. بنضيف الجهاز لما يتقرأ سعره بتاريخه وتتقرأ مواصفاته، "
+             "ومش بنحط رقم من غير قراءة.</p>")
+    h.append(f'<div class="pstrip"><a href="{pre}prices/appliances/">كل الأجهزة المنزلية</a>'
+             f'<a href="{pre}prices/models/">فهرس كل الموديلات</a><a href="{pre}prices/">قسم الأسعار</a></div>')
+    h.append("</div></div>")
+    h.append(footer(depth))
+    h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
+    h.append("</body></html>")
+    return "\n".join(h)
+
+def hub(rows, depth=2):
+    items = [r for r in rows.values() if r["publishable"]]
+    latest = read_ts(max(r["ts"] for r in items))
+    pre = "../" * depth
+    canon = "/prices/appliances/"
+    title = "أسعار الأجهزة المنزلية في مصر بتاريخها | اشتري صح"
+    cats_ar = [CATS[c][0] for c in CATS if any(r["cat"] == c for r in items)]
+    joined = (" و".join(cats_ar) if len(cats_ar) <= 2
+              else "، ".join(cats_ar[:-1]) + " و" + cats_ar[-1])
+    desc = (f"{joined} سامسونج بسعرها المقروء من متجر سامسونج مصر، "
+            f"آخر مراجعة {latest['date']}، وكل سعر جنبه تاريخه.")[:160]
+    h = [head(title, desc, canon, depth, extra_ld=bp.ld_breadcrumb(
+        [("الرئيسية", "/"), ("الأسعار", "/prices/"), ("أجهزة منزلية", canon)])),
+         header(depth, "الأسعار"),
+         '<div class="wrap"><div class="simple">',
+         f'<span class="meta"><a href="{pre}index.html">الرئيسية</a> / <a href="{pre}prices/">الأسعار</a> / أجهزة منزلية</span>',
+         "<h1>أسعار الأجهزة المنزلية</h1>",
+         f'<div class="meta">بقلم محمود صلاح | آخر تحديث {latest["date"]}</div>',
+         f'<p class="updline">آخر مراجعة للأسعار: {latest["date"]}، {latest["clock"]} {latest["half"]} بتوقيت القاهرة.</p>',
+         "<p>نفس قاعدة قسم الأسعار: كل سعر متقرؤ من صفحة المنتج على متجر سامسونج مصر نفسه، ومكتوب جنبه التاريخ "
+         "والوقت اللي اتقرأ فيه، والمواصفات من صفحة الشركة. الأجهزة المنزلية بتتراجع كل شهر.</p>",
+         '<div class="sec-h"><h2>الأقسام</h2></div>', '<div class="grid">']
+    for cat, (lab, h1) in CATS.items():
+        n = len([r for r in items if r["cat"] == cat])
+        if not n:
+            continue
+        h.append(f'<article class="card"><div class="b"><span class="lab">{lab}</span>'
+                 f'<h3><a href="{cat}/">{h1}</a></h3>'
+                 f'<p>{n} {"جهاز" if n == 1 else "أجهزة"} من متجر سامسونج مصر، كل واحد بسعره ومواصفاته وتاريخ قراءته.</p>'
+                 f'<div class="tier">آخر مراجعة: {latest["date"]} — بتتراجع كل شهر</div></div></article>')
+    h.append("</div>")
+    h.append('<div class="sec-h"><h2>إزاي بنقرأ السعر</h2></div>')
+    h.append("<p>بنفتح صفحة المنتج على متجر الشركة، بنقرأ السعر المعروض على الجهاز نفسه، وبنكتب التاريخ والوقت مع القراءة. "
+             "ولو الصفحة مش عارضة سعر، الجهاز مش بيدخل القايمة. والمواصفات بتتقرأ من نفس الصفحة، "
+             "والرقم اللي الشركة مش ناشرة له مش بنكتبه.</p>")
+    h.append(f'<div class="pstrip"><a href="{pre}prices/">قسم الأسعار</a>'
+             f'<a href="{pre}prices/models/">فهرس كل الموديلات</a><a href="{pre}methodology.html">منهجية التقييم</a></div>')
+    h.append("</div></div>")
+    h.append(footer(depth))
+    h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
+    h.append("</body></html>")
+    return "\n".join(h)
+
+def main():
+    rows = load()
+    out = []
+    base = os.path.join(ROOT, "prices", "appliances")
+    for cat in CATS:
+        items = [r for r in rows.values() if r["cat"] == cat and r["publishable"]]
+        if not items:
+            continue
+        os.makedirs(os.path.join(base, cat), exist_ok=True)
+        for r in items:
+            p = os.path.join(base, cat, r["slug"] + ".html")
+            open(p, "w", encoding="utf-8").write(device_page(r, 3))
+            out.append(os.path.relpath(p, ROOT))
+        p = os.path.join(base, cat, "index.html")
+        open(p, "w", encoding="utf-8").write(category_page(cat, rows))
+        out.append(os.path.relpath(p, ROOT))
+    if any(r["publishable"] for r in rows.values()):
+        os.makedirs(base, exist_ok=True)
+        p = os.path.join(base, "index.html")
+        open(p, "w", encoding="utf-8").write(hub(rows))
+        out.append(os.path.relpath(p, ROOT))
+    print("wrote", len(out), "appliance pages")
+    for o in out:
+        print("  ", o)
+    held = [r for r in rows.values() if not r["publishable"]]
+    if held:
+        print("held back (not published):")
+        for r in held:
+            why = []
+            if not r["verified"]:
+                why.append("page URL not confirmed on samsung.com/eg")
+            if not r["specs"]:
+                why.append("no specs read")
+            print("  ", r["ar"], "—", ", ".join(why))
+
+main()

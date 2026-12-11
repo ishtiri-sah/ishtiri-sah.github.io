@@ -115,10 +115,12 @@ def expansion(r, rows):
         for x in [r] + pool:
             xt = ts_parts(x["ts"])
             nm = x["ar"] if x["slug"] == r["slug"] else '<a href="../%s/%s.html">%s</a>' % (x["cat"], x["slug"], x["ar"])
-            kk = spec_val(x, "النوع") or "—"
+            kk = re.sub(r"\s*\([A-Za-z ]+\)", "", spec_val(x, "النوع") or "—")
             cc = spec_val(x, "السعة") or "—"
             pp = spec_val(x, "القدرة") or "—"
             ww = spec_val(x, "الضمان") or "—"
+            if "Without Warranty" in ww:
+                ww = "من غير ضمان"
             tr.append("<tr><td>%s</td><td>%s جنيه<br><small>%s</small></td><td>%s</td><td>%s</td></tr>"
                       % (nm, egp(x["price"]), xt["date"], bdi(" · ".join([kk, cc, pp])), bdi(ww)))
         tr.append("</tbody></table>")

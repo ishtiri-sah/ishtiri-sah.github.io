@@ -244,32 +244,27 @@ def inject_prices_index(rows):
 
 
 def inject_appliances_block(n):
+    """Put the heaters card inside the same category grid as fridges/washers/TVs,
+    in the same shape, and drop any earlier standalone section."""
     p = os.path.join(ROOT, "prices", "appliances", "index.html")
     s = open(p, encoding="utf-8").read()
-    if "heaters/" in s:
-        old_card = ('<article class="card"><div class="b"><span class="lab">أسعار</span>'
-                    '<h3><a href="heaters/">سخانات المياه في مصر</a></h3>'
-                    f'<p>{n} سخان كهربائي وغاز وفوري، كل سعر بتاريخ قراءته.</p>'
-                    '<div class="tier">سعر بتاريخ قراءته</div></div></article>')
-        if old_card in s:
-            new_card = ('<article class="card"><div class="b"><span class="lab">سخانات</span>'
-                        '<h3><a href="heaters/">أسعار السخانات في مصر بتاريخها</a></h3>'
-                        f'<p>{n} سخانات كهربائي وغاز وفوري، كل واحد بسعره ومواصفاته وتاريخ قراءته.</p>'
-                        f'<div class="tier">آخر مراجعة: {LAST_DATE} — بيتابع أسعاره أول بأول</div></div></article>')
-            open(p, "w", encoding="utf-8").write(s.replace(old_card, new_card))
-            print("appliances index: heaters card restyled")
-        else:
-            print("appliances index already links heaters")
+    card = ('<article class="card"><div class="b"><span class="lab">سخانات</span>'
+            '<h3><a href="heaters/">أسعار السخانات في مصر بتاريخها</a></h3>'
+            f'<p>{n} سخانات كهربائي وغاز وفوري، كل واحد بسعره ومواصفاته وتاريخ قراءته.</p>'
+            f'<div class="tier">آخر مراجعة: {LAST_DATE} — بيتابع أسعاره أول بأول</div></div></article>')
+    # drop an earlier standalone block if present
+    s = re.sub(r'<div class="sec-h"><h2>سخانات المياه</h2></div><div class="grid">.*?</article></div>', '', s, flags=re.S)
+    if card in s:
+        open(p, "w", encoding="utf-8").write(s)
+        print("appliances index: heaters card already in grid")
         return
-    blk = ('<div class="sec-h"><h2>سخانات المياه</h2></div>'
-           '<div class="grid"><article class="card"><div class="b"><span class="lab">سخانات</span>'
-           '<h3><a href="heaters/">أسعار السخانات في مصر بتاريخها</a></h3>'
-           f'<p>{n} سخانات كهربائي وغاز وفوري، كل واحد بسعره ومواصفاته وتاريخ قراءته.</p>'
-           f'<div class="tier">آخر مراجعة: {LAST_DATE} — بيتابع أسعاره أول بأول</div></div></article></div>')
-    m = re.search(r'<div class="pstrip">', s) or re.search(r'</div></div>', s)
-    i = m.start()
-    open(p, "w", encoding="utf-8").write(s[:i] + blk + s[i:])
-    print("appliances index: heaters block added")
+    m = re.search(r'(<article class="card"><div class="b"><span class="lab">تلفزيونات</span>.*?</article>)', s, re.S)
+    if not m:
+        print("appliances index: TV card not found, skipped")
+        return
+    s = s[:m.end(1)] + card + s[m.end(1):]
+    open(p, "w", encoding="utf-8").write(s)
+    print("appliances index: heaters card placed in the category grid")
 
 
 def main():

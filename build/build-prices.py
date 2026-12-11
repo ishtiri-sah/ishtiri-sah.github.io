@@ -313,7 +313,7 @@ def footer(depth):
         f'<a href="{pre}corrections.html">سياسة التصحيح</a>', f'<a href="{pre}about.html">عن الموقع</a>',
         f'<a href="{pre}privacy.html">سياسة الخصوصية</a>', f'<a href="{pre}credits.html">حقوق الصور</a>',
         f'<a href="{pre}sitemap.xml">خريطة الموقع</a>',
-        '<a href="https://www.tiktok.com/@ishtiri_sah" target="_blank" rel="noopener">تابعنا على تيك توك @ishtiri_sah</a> | <a href="https://www.facebook.com/people/%D8%A7%D8%B4%D8%AA%D8%B1%D9%8A-%D8%B5%D8%AD/61596985396547/" target="_blank" rel="noopener">تابعنا على فيسبوك</a>'])
+        '<a href="https://www.tiktok.com/@ishtiri_sah" target="_blank" rel="noopener">تابعنا على تيك توك @ishtiri_sah</a> | <a href="https://www.facebook.com/people/%D8%A7%D8%B4%D8%AA%D8%B1%D9%8A-%D8%B5%D8%AD/61596985396547/" target="_blank" rel="noopener">تابعنا على فيسبوك</a> | <a href="https://www.youtube.com/@ishtirisah" target="_blank" rel="noopener">تابعنا على يوتيوب @ishtirisah</a>'])
     return ('<footer class="f"><div class="wrap"><div class="row"><div><b>اشتري صح</b><br>'
             'أدلة شراء ومقارنات بالعامية المصرية. بنقولك إيه اللي يفرق قبل ما تدفع.</div>'
             f'<div>{links}</div></div></div></footer>')

@@ -17,7 +17,15 @@ ROOT = os.path.dirname(HERE)
 CHANNEL = "https://www.youtube.com/@ishtirisah"
 FB_ANCHOR = ('<a href="https://www.facebook.com/people/%D8%A7%D8%B4%D8%AA%D8%B1%D9%8A-%D8%B5%D8%AD/'
              '61596985396547/" target="_blank" rel="noopener">تابعنا على فيسبوك</a>')
-YT_ANCHOR = f'<a href="{CHANNEL}" target="_blank" rel="noopener">تابعنا على يوتيوب @ishtirisah</a>'
+HANDLE = ('<span class="yt-handle" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">'
+          '@ishtirisah</span>')
+YT_ANCHOR = f'<a href="{CHANNEL}" target="_blank" rel="noopener">تابعنا على يوتيوب {HANDLE}</a>'
+OLD_ANCHOR = f'<a href="{CHANNEL}" target="_blank" rel="noopener">تابعنا على يوتيوب @ishtirisah</a>'
+TT_OLD = ('<a href="https://www.tiktok.com/@ishtiri_sah" target="_blank" rel="noopener">'
+          'تابعنا على تيك توك @ishtiri_sah</a>')
+TT_NEW = ('<a href="https://www.tiktok.com/@ishtiri_sah" target="_blank" rel="noopener">'
+          'تابعنا على تيك توك <span class="tt-handle" dir="ltr" '
+          'style="unicode-bidi:isolate;white-space:nowrap">@ishtiri_sah</span></a>')
 ABOUT_ANCHOR = "بعض اللينكات في الموقع ممكن تكون لينكات أفلييت"
 ABOUT_PARA = ('<p>وعندنا قناة يوتيوب بنفس الاسم، بننزل عليها شرح ومقارنات للأجهزة اللي بنكتب عنها هنا: '
               f'<a href="{CHANNEL}" target="_blank" rel="noopener">قناة «اشتري صح» على يوتيوب</a>.</p>\n')
@@ -26,6 +34,13 @@ ABOUT_PARA = ('<p>وعندنا قناة يوتيوب بنفس الاسم، بن�
 def patch_generator():
     p = os.path.join(HERE, "build-prices.py")
     s = open(p, encoding="utf-8").read()
+    if TT_OLD in s:
+        s = s.replace(TT_OLD, TT_NEW)
+    if OLD_ANCHOR in s:
+        s = s.replace(OLD_ANCHOR, YT_ANCHOR, 1)
+        open(p, "w", encoding="utf-8").write(s)
+        print("build-prices.py footer: handle isolated")
+        return
     if "youtube.com/@ishtirisah" in s:
         print("build-prices.py already carries the channel link")
         return
@@ -44,6 +59,10 @@ def main():
         orig = s
         if FB_ANCHOR in s and CHANNEL not in s:
             s = s.replace(FB_ANCHOR, FB_ANCHOR + " | " + YT_ANCHOR)
+        elif OLD_ANCHOR in s:
+            s = s.replace(OLD_ANCHOR, YT_ANCHOR)
+        if TT_OLD in s:
+            s = s.replace(TT_OLD, TT_NEW)
         if os.path.basename(f) == "about.html" and "قناة «اشتري صح» على يوتيوب" not in s and ABOUT_ANCHOR in s:
             i = s.index(ABOUT_ANCHOR)
             start = s.rfind("<p", 0, i)

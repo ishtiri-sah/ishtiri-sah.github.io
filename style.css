@@ -255,5 +255,3 @@ table.cmp td:first-child{font-weight:700}
 .tw table.cmp td,.tw table.cmp th{padding:11px 12px}
 
 p.sc-note{font-size:.88rem;color:#6f6f6f;line-height:1.9;margin:-2px 0 16px;max-width:none}
-
-.ltr{direction:ltr;unicode-bidi:isolate}

@@ -43,7 +43,14 @@
           "5 سنين"
         ]
       ],
-      "avail": "الصفحة كانت مكتوب عليها «Out of stock» وقت القراءة، والسعر اللي فوق هو اللي كان معروض عليها في نفس اللحظة."
+      "avail": "الصفحة كانت مكتوب عليها «Out of stock» وقت القراءة، والسعر اللي فوق هو اللي كان معروض عليها في نفس اللحظة.",
+      "img": {
+        "src": "img/heaters/unionaire-iheat-ewh50c100vpr3.png",
+        "w": 450,
+        "h": 450,
+        "source": "https://unionaire.com/product/i-heat-electric-water-heater-50-liter-from-unionaire-ewh50c100vp3/",
+        "credit": "الصورة من صفحة الموديل على موقع يونيون إير (450×450)، أصغر من 1500 بكسل"
+      }
     },
     {
       "slug": "ariston-rubis50veg",
@@ -242,7 +249,14 @@
           "3 سنين"
         ]
       ],
-      "avail": "على نفس صفحة المنتج 4 بائعين بنفس الموديل، وأرخصهم اللي فوق؛ التانيين بأسعار أعلى على نفس الصفحة."
+      "avail": "على نفس صفحة المنتج 4 بائعين بنفس الموديل، وأرخصهم اللي فوق؛ التانيين بأسعار أعلى على نفس الصفحة.",
+      "img": {
+        "src": "img/heaters/ariston-speed-evo-10-ng.jpg",
+        "w": 800,
+        "h": 800,
+        "source": "https://www.raneen.com/en/el1136647wit-2",
+        "credit": "الصورة من صفحة المنتج عند رانين (800×800)، مش صورة الشركة عالية الدقة"
+      }
     },
     {
       "slug": "zanussi-zyg10113wl",
@@ -279,7 +293,14 @@
           "الصفحة مكتوب عليها «Without Warranty»، يعني من غير ضمان"
         ]
       ],
-      "avail": null
+      "avail": null,
+      "img": {
+        "src": "img/heaters/zanussi-zyg10113wl.jpg",
+        "w": 720,
+        "h": 1168,
+        "source": "https://www.raneen.com/en/el1092902wit-1",
+        "credit": "الصورة من صفحة المنتج عند رانين (720×1168)، مش صورة الشركة عالية الدقة"
+      }
     },
     {
       "slug": "fresh-fast-13-5",
@@ -353,7 +374,14 @@
           "سنتين"
         ]
       ],
-      "avail": null
+      "avail": null,
+      "img": {
+        "src": "img/heaters/fresh-instant-9kw.jpg",
+        "w": 592,
+        "h": 1168,
+        "source": "https://www.raneen.com/en/fresh-instant-water-heater-9-kw-white-el1079888wit-2",
+        "credit": "الصورة من صفحة المنتج عند رانين (592×1168)، مش صورة الشركة عالية الدقة"
+      }
     },
     {
       "slug": "fresh-instant-11kw",
@@ -390,7 +418,14 @@
           "5 سنين"
         ]
       ],
-      "avail": null
+      "avail": null,
+      "img": {
+        "src": "img/heaters/fresh-instant-11kw.jpg",
+        "w": 592,
+        "h": 1168,
+        "source": "https://www.raneen.com/en/fresh-instant-water-heater-11-kw-whiteel1079889wit-conf",
+        "credit": "الصورة من صفحة المنتج عند رانين (592×1168)، مش صورة الشركة عالية الدقة"
+      }
     }
   ]
 }

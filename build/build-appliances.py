@@ -121,6 +121,8 @@ EXPAND = {
     "samsung-43-m60h",
     "samsung-bottom-mount-freezer-340l",
     "samsung-bespoke-ai-combo-25-15kg",
+    "samsung-bespoke-ai-combo-22kg",
+    "samsung-bespoke-ai-sbs-641l",
 }
 
 def spec_of(r, *labels):

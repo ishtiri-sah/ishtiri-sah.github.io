@@ -34,6 +34,10 @@ GUIDES = [("p21.html", "سخان مياه كهربائي: كام لتر تحتا
           ("p23.html", "سخان غاز ولا سخان كهربائي"),
           ("p69.html", "سخان غاز 6 لتر: الضغط والإشعال")]
 
+# Pages expanded today. Main's rule: at most four existing price pages get expanded per
+# day, so this set stays small and grows on the next day's pass.
+EXPAND = {"ariston-rubis30veg", "ariston-rubis15veg"}
+
 MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
           7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
 
@@ -57,7 +61,108 @@ def spec_table(specs):
     return f'<table class="cmp"><tbody>{rows}</tbody></table>'
 
 
-def device_page(r, cats):
+def spec_val(r, *labels):
+    for k, v in r["specs"]:
+        for lab in labels:
+            if lab in k:
+                return v
+    return None
+
+
+def is_blank(v):
+    return (not v) or ("مش منشورة" in v)
+
+
+def expansion(r, rows):
+    """Three sections and four questions built only from the merchant page's own
+    published fields and the price we read. Nothing here is a spec we did not read:
+    a field the page does not publish is named as not published."""
+    t = ts_parts(r["ts"])
+    kind = spec_val(r, "النوع") or "مش منشورة"
+    cap = spec_val(r, "السعة")
+    power = spec_val(r, "القدرة")
+    war = spec_val(r, "الضمان")
+    tankless = ("فوري" in kind) and ("بدون" in kind)
+    out, faq = [], []
+
+    out.append('<div class="sec-h"><h2>مين يناسبه</h2></div>')
+    if tankless:
+        out.append("<p>ده سخان فوري بدون خزان: بيسخّن المية وهي مارة، فمفيش كمية مخزّنة تخلص في نص الحمام. "
+                   "اللي يحسم الاختيار هنا القدرة الكهربائية، مش السعة: القدرة المنشورة على صفحة المنتج "
+                   + (bdi(power) if not is_blank(power) else "مش منشورة") +
+                   "، وهي اللي تحدد كام نقطة استخدام تشتغل مع بعض. وقبل التركيب، كهربائي البيت هو اللي "
+                   "يقولك السلك والفيشة يستحملوا الرقم ده ولا لأ.</p>")
+    else:
+        out.append("<p>ده سخان بخزان: بيسخّن كمية محدودة من المية ويحتفظ بيها سخنة لحد ما تستخدمها. "
+                   "السعة المنشورة على صفحة المنتج " + (bdi(cap) if not is_blank(cap) else "مش منشورة") +
+                   "، وهي اللي تحدد كام استخدام ورا بعض قبل ما الخزان يبرد، مش حجم البيت. "
+                   "حساب السعة اللي تكفي بيتك بالحمامات والحنفيات مشروح في دليل السعة، "
+                   "والفرق بين الخزان والفوري في الدليل التاني.</p>")
+    tail = []
+    if not is_blank(power):
+        tail.append("القدرة المنشورة " + bdi(power))
+    if not is_blank(war):
+        tail.append("والضمان المنشور " + bdi(war))
+    if tail:
+        out.append("<p>" + "، ".join(tail) + ". الضمان هو اللي بيتكتب على الفاتورة، فخده مكتوب قبل ما تدفع.</p>")
+    out.append('<p>اللي بيفرق بعد السعر: ' + " · ".join(f'<a href="../../../../{h}">{l}</a>' for h, l in GUIDES) + "</p>")
+
+    pool = sorted([x for x in rows if x["slug"] != r["slug"]], key=lambda x: abs(x["price"] - r["price"]))[:2]
+    if pool:
+        out.append('<div class="sec-h"><h2>الفرق بينه وبين أقرب موديلين سعراً</h2></div>')
+        out.append("<p>الموديلات دي مش نسخ من بعضها: الفرق في النوع والسعة والقدرة هو اللي بيفرق في السعر.</p>")
+        tr = ['<table class="cmp"><thead><tr><td>السخان</td><td>السعر المقروء</td><td>النوع والسعة والقدرة</td><td>الضمان</td></tr></thead><tbody>']
+        for x in [r] + pool:
+            xt = ts_parts(x["ts"])
+            nm = x["ar"] if x["slug"] == r["slug"] else '<a href="../%s/%s.html">%s</a>' % (x["cat"], x["slug"], x["ar"])
+            kk = spec_val(x, "النوع") or "—"
+            cc = spec_val(x, "السعة") or "—"
+            pp = spec_val(x, "القدرة") or "—"
+            ww = spec_val(x, "الضمان") or "—"
+            tr.append("<tr><td>%s</td><td>%s جنيه<br><small>%s</small></td><td>%s</td><td>%s</td></tr>"
+                      % (nm, egp(x["price"]), xt["date"], bdi(" · ".join([kk, cc, pp])), bdi(ww)))
+        tr.append("</tbody></table>")
+        out.append("".join(tr))
+
+    blanks = [k for k, v in r["specs"] if is_blank(v)]
+    out.append('<div class="sec-h"><h2>اللي مش منشور على صفحة المنتج</h2></div>')
+    if blanks:
+        out.append("<p>صفحة المنتج اللي قرينا منها السعر مش ناشرة: " + bdi("، ".join(blanks)) +
+                   ". ده مش معناه إن الرقم مش موجود في الجهاز، معناه إننا مش هنكتبه من عندنا. "
+                   "لو الرقم ده فارق معاك، اسأل التاجر عنه قبل الطلب، وخلي أي رقم يقولهولك يتكتب على الفاتورة.</p>")
+    else:
+        out.append("<p>الخانات اللي على صفحة المنتج كلها منشورة ومكتوبة في الجدول فوق. "
+                   "وأي حاجة مش في الجدول (زي الأبعاد وطول المواسير) اسأل التاجر عنها قبل الطلب.</p>")
+
+    faq.append(("سعر %s كام؟" % r["ar"],
+                "اللي قريناه من صفحة المنتج على رنين هو %s جنيه، بتاريخ %s الساعة %s %s بتوقيت القاهرة. "
+                "الصفحة بتتغيّر من غير إشعار، فالسعر اللي بتحسم بيه هو اللي هتلاقيه يوم الشراء."
+                % (egp(r["price"]), t["date"], t["clock"], t["half"])))
+    if tankless:
+        faq.append(("السخان ده محتاج خزان؟",
+                    "لأ، هو فوري بدون خزان. المية بتتسخّن وهي مارة، والقدرة المنشورة %s هي اللي تحدد "
+                    "كام نقطة استخدام تشتغل مع بعض." % (bdi(power) if not is_blank(power) else "مش منشورة على صفحة المنتج")))
+    else:
+        faq.append(("السعة كام لتر؟",
+                    ("%s، وده المنشور على صفحة المنتج." % bdi(cap)) if not is_blank(cap)
+                    else "السعة مش منشورة على صفحة المنتج اللي قرينا منها السعر، فمش هنكتب رقم من عندنا."))
+    faq.append(("الضمان كام؟",
+                ("%s، وده المكتوب على صفحة المنتج. الضمان بيتكتب على الفاتورة، فخده مكتوب." % bdi(war))
+                if not is_blank(war) else "صفحة المنتج مش ناشرة مدة الضمان، فاسأل التاجر عنها قبل الطلب."))
+    if pool:
+        d = pool[0]["price"] - r["price"]
+        faq.append(("إيه الفرق بينه وبين %s؟" % pool[0]["ar"],
+                    "الفرق في السعر المقروء %s جنيه (%s جنيه للسخان ده مقابل %s جنيه للتاني)، "
+                    "والفرق في النوع والسعة والقدرة مكتوب في الجدول فوق. السعرين مقروءين من رنين في نفس اليوم."
+                    % (egp(abs(d)), egp(r["price"]), egp(pool[0]["price"]))))
+
+    out.append('<div class="sec-h"><h2>أسئلة شائعة</h2></div>')
+    for q, a in faq:
+        out.append("<p><b>%s</b> %s</p>" % (q, a))
+    return out, faq
+
+
+def device_page(r, cats, rows):
     t = ts_parts(r["ts"])
     cat_label = cats[r["cat"]]
     canon = f"/prices/appliances/heaters/{r['cat']}/{r['slug']}.html"
@@ -80,7 +185,13 @@ def device_page(r, cats):
                              "offers": {"@type": "Offer", "price": str(r["price"]), "priceCurrency": "EGP",
                                         "url": r["url"], "seller": {"@type": "Organization", "name": "رنين"}}},
                             ensure_ascii=False)
-    ld = bp.ld_blocks(product_ld, bp.ld_breadcrumb([(n, p) for n, _, p in crumbs]))
+    exp_html, exp_faq = expansion(r, rows) if r["slug"] in EXPAND else ([], [])
+    faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                         "mainEntity": [{"@type": "Question", "name": q,
+                                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in exp_faq]},
+                        ensure_ascii=False) if exp_faq else None
+    ld = bp.ld_blocks(product_ld, bp.ld_breadcrumb([(n, p) for n, _, p in crumbs]),
+                      *([faq_ld] if faq_ld else []))
     was = (f' <span class="pold">قبل الخصم {egp(r["was"])} جنيه</span>' if r.get("was") else "")
     h = [head(title, desc, canon, depth, extra_ld=ld),
          header(depth, "الأسعار"),
@@ -105,8 +216,9 @@ def device_page(r, cats):
     if r.get("avail"):
         h.append(f'<p><b>ملاحظة على التوفر:</b> {r["avail"]}</p>')
     h += ['<div class="sec-h"><h2>المواصفات المنشورة</h2></div>',
-          spec_table(r["specs"]),
-          '<div class="sec-h"><h2>قبل ما تحسم</h2></div>',
+          spec_table(r["specs"])]
+    h += exp_html
+    h += ['<div class="sec-h"><h2>قبل ما تحسم</h2></div>',
           "<p>السعر اللي فوق هو اللي كان على صفحة المنتج وقت القراءة، والمتجر بيغيّر أسعاره من غير إشعار، "
           "فالسعر اللي بتحسم بيه هو اللي هتلاقيه على الصفحة يوم الشراء. والصفحة دي مش عرض بيع، "
           "هي سجل لسعر مقروء بتاريخه.</p>",
@@ -274,7 +386,7 @@ def main():
     for r in rows:
         d = os.path.join(BASE, r["cat"])
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, r["slug"] + ".html"), "w", encoding="utf-8").write(device_page(r, cats))
+        open(os.path.join(d, r["slug"] + ".html"), "w", encoding="utf-8").write(device_page(r, cats, rows))
         print("wrote", f"prices/appliances/heaters/{r['cat']}/{r['slug']}.html")
     for cat, label in cats.items():
         items = [r for r in rows if r["cat"] == cat]

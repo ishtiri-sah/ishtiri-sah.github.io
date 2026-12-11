@@ -1,45 +1,396 @@
 {
  "read_note": "الأسعار مقروءة من صفحة المنتج على 2b.com.eg بتوقيت القاهرة، يوم 11 ديسمبر 2026، والوقت بالثانية مع كل صف.",
  "rows": [
-  {"slug":"asus-vivobook-x1504ma-2b","brand":"أسوس","ar":"أسوس فيفوبوك X1504MA، كور 3، 8 جيجا رام، 512 جيجا SSD",
-   "price":32999,"was":44999,"ts":"2026-12-11T18:46:29+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/asus-vivobook-x1504ma-bq853w-intelr-coretm-3-304-8gb-512gb-ssd-intelr-graphics-15-6-fhd-60hz-win11-silver.html",
-   "specs":[["المعالج","Intel Core 3 304، خمس أنوية، حتى 4.3 جيجاهرتز"],["الرام","8 جيجا DDR5"],
-            ["التخزين","512 جيجا M.2 NVMe PCIe 4.0"],["الشاشة","15.6 بوصة FHD، 60 هرتز"],
-            ["كرت الشاشة","Intel Graphics مدمج"],["نظام التشغيل","ويندوز 11"],
-            ["الاتصال","Wi-Fi 6 وبلوتوث 5.3"],["الضمان","سنة"]],
-   "img":{"src":"img/laptops/asus-vivobook-x1504ma.jpg","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/z/u/zu600.jpg","credit":"صورة المنتج من صفحة المنتج على 2B"}},
-  {"slug":"lenovo-ideapad-slim-3-14iwc11-2b","brand":"لينوفو","ar":"لينوفو آيديا باد سليم 3 14IWC11، كور 5، 8 جيجا رام، 512 جيجا SSD",
-   "price":37699,"was":52799,"ts":"2026-12-11T18:46:33+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/lenovo-ideapad-slim-3-14iwc11-laptop-intelr-coretm-5-315-8gb-512gb-ssd-intelr-graphics-14-wuxga-win11-luna-grey.html",
-   "specs":[["المعالج","Intel Core 5 315، ستة أنوية، حتى 4.4 جيجاهرتز"],["الرام","8 جيجا DDR5-5600"],
-            ["التخزين","512 جيجا SSD M.2 PCIe 4.0"],["الشاشة","14 بوصة WUXGA بدقة 1920×1200"],
-            ["كرت الشاشة","Intel Graphics مدمج"],["نظام التشغيل","ويندوز 11"],
-            ["الاتصال","Wi-Fi 6 وبلوتوث 5.3"],["الضمان","3 سنين"]],
-   "img":{"src":"img/laptops/lenovo-ideapad-slim-3.png","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/n/e/new_project_-_2026-12-08t112717.218.png","credit":"صورة المنتج من صفحة المنتج على 2B"}},
-  {"slug":"hp-15fd2023-2b","brand":"إتش بي","ar":"إتش بي 15fd2023، كور ألترا 5، 8 جيجا رام، 512 جيجا SSD",
-   "price":39199,"was":54399,"ts":"2026-12-11T18:46:36+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/hp-15fd2023-laptop-intelr-coretm-ultra-5-225u-8gb-512gb-ssd-intelr-graphics-15-6-fhd-60hz-silver.html",
-   "specs":[["المعالج","Intel Core Ultra 5 225U، حتى 4.8 جيجاهرتز"],["الرام","8 جيجا"],
-            ["التخزين","512 جيجا SSD"],["الشاشة","15.6 بوصة FHD، 60 هرتز"],
-            ["كرت الشاشة","Intel Graphics مدمج"],["نظام التشغيل","FreeDOS من غير ويندوز"],
-            ["الاتصال","مش منشورة على صفحة المنتج"],["الضمان","3 سنين"]],
-   "img":{"src":"img/laptops/hp-15fd2023.png","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/n/e/new_project_-_2026-12-08t112350.832.png","credit":"صورة المنتج من صفحة المنتج على 2B"}},
-  {"slug":"hp-15-fd1062ne-2b","brand":"إتش بي","ar":"إتش بي 15-fd1062ne، كور ألترا 7، 8 جيجا رام، 512 جيجا SSD",
-   "price":42199,"was":58999,"ts":"2026-12-11T18:46:44+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/hp-15-fd1062ne-laptop-intelr-coretm-ultra-7-155h-16gb-512gb-ssd-intelr-arctm-graphics-15-6-fhd-silver.html",
-   "specs":[["المعالج","Intel Core Ultra 7 155H"],["الرام","8 جيجا"],
-            ["التخزين","512 جيجا PCIe NVMe M.2"],["الشاشة","15.6 بوصة FHD بدقة 1920×1080"],
-            ["كرت الشاشة","Intel Arc مدمج"],["نظام التشغيل","FreeDOS من غير ويندوز"],
-            ["الاتصال","Wi-Fi 6 وبلوتوث 5.4"],["الضمان","3 سنين"]],
-   "img":{"src":"img/laptops/hp-15-fd1062ne.jpg","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/z/h/zh660.jpg","credit":"صورة المنتج من صفحة المنتج على 2B"}},
-  {"slug":"dell-latitude-5450-2b","brand":"ديل","ar":"ديل لاتيتيود 5450، كور ألترا 5، 8 جيجا رام، 512 جيجا SSD",
-   "price":43199,"was":59899,"ts":"2026-12-11T18:46:48+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/dell-latitude-5450-laptop-intelr-coretm-ultra-5-125u-8gb-512gb-ssd-intel-hd-graphics-14-0-fhd-win11-gray.html",
-   "specs":[["المعالج","Intel Core Ultra 5 125U"],["الرام","8 جيجا"],
-            ["التخزين","512 جيجا SSD"],["الشاشة","14 بوصة FHD"],
-            ["كرت الشاشة","Intel HD Graphics مدمج"],["نظام التشغيل","Ubuntu"],
-            ["الاتصال","مش منشورة على صفحة المنتج"],["الضمان","3 سنين"]],
-   "img":{"src":"img/laptops/dell-latitude-5450.jpg","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/z/d/zd168_1_1.jpg","credit":"صورة المنتج من صفحة المنتج على 2B"}}
+  {
+   "slug": "asus-vivobook-x1504ma-2b",
+   "brand": "أسوس",
+   "ar": "أسوس فيفوبوك X1504MA، كور 3، 8 جيجا رام، 512 جيجا SSD",
+   "price": 32999,
+   "was": 44999,
+   "ts": "2026-12-11T18:46:29+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/asus-vivobook-x1504ma-bq853w-intelr-coretm-3-304-8gb-512gb-ssd-intelr-graphics-15-6-fhd-60hz-win11-silver.html",
+   "specs": [
+    [
+     "المعالج",
+     "Intel Core 3 304، خمس أنوية، حتى 4.3 جيجاهرتز"
+    ],
+    [
+     "الرام",
+     "8 جيجا DDR5"
+    ],
+    [
+     "التخزين",
+     "512 جيجا M.2 NVMe PCIe 4.0"
+    ],
+    [
+     "الشاشة",
+     "15.6 بوصة FHD، 60 هرتز"
+    ],
+    [
+     "كرت الشاشة",
+     "Intel Graphics مدمج"
+    ],
+    [
+     "نظام التشغيل",
+     "ويندوز 11"
+    ],
+    [
+     "الاتصال",
+     "Wi-Fi 6 وبلوتوث 5.3"
+    ],
+    [
+     "الضمان",
+     "سنة"
+    ]
+   ],
+   "img": {
+    "src": "img/laptops/asus-vivobook-x1504ma.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/z/u/zu600.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "lenovo-ideapad-slim-3-14iwc11-2b",
+   "brand": "لينوفو",
+   "ar": "لينوفو آيديا باد سليم 3 14IWC11، كور 5، 8 جيجا رام، 512 جيجا SSD",
+   "price": 37699,
+   "was": 52799,
+   "ts": "2026-12-11T18:46:33+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/lenovo-ideapad-slim-3-14iwc11-laptop-intelr-coretm-5-315-8gb-512gb-ssd-intelr-graphics-14-wuxga-win11-luna-grey.html",
+   "specs": [
+    [
+     "المعالج",
+     "Intel Core 5 315، ستة أنوية، حتى 4.4 جيجاهرتز"
+    ],
+    [
+     "الرام",
+     "8 جيجا DDR5-5600"
+    ],
+    [
+     "التخزين",
+     "512 جيجا SSD M.2 PCIe 4.0"
+    ],
+    [
+     "الشاشة",
+     "14 بوصة WUXGA بدقة 1920×1200"
+    ],
+    [
+     "كرت الشاشة",
+     "Intel Graphics مدمج"
+    ],
+    [
+     "نظام التشغيل",
+     "ويندوز 11"
+    ],
+    [
+     "الاتصال",
+     "Wi-Fi 6 وبلوتوث 5.3"
+    ],
+    [
+     "الضمان",
+     "3 سنين"
+    ]
+   ],
+   "img": {
+    "src": "img/laptops/lenovo-ideapad-slim-3.png",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/n/e/new_project_-_2026-12-08t112717.218.png",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "hp-15fd2023-2b",
+   "brand": "إتش بي",
+   "ar": "إتش بي 15fd2023، كور ألترا 5، 8 جيجا رام، 512 جيجا SSD",
+   "price": 39199,
+   "was": 54399,
+   "ts": "2026-12-11T18:46:36+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/hp-15fd2023-laptop-intelr-coretm-ultra-5-225u-8gb-512gb-ssd-intelr-graphics-15-6-fhd-60hz-silver.html",
+   "specs": [
+    [
+     "المعالج",
+     "Intel Core Ultra 5 225U، حتى 4.8 جيجاهرتز"
+    ],
+    [
+     "الرام",
+     "8 جيجا"
+    ],
+    [
+     "التخزين",
+     "512 جيجا SSD"
+    ],
+    [
+     "الشاشة",
+     "15.6 بوصة FHD، 60 هرتز"
+    ],
+    [
+     "كرت الشاشة",
+     "Intel Graphics مدمج"
+    ],
+    [
+     "نظام التشغيل",
+     "FreeDOS من غير ويندوز"
+    ],
+    [
+     "الاتصال",
+     "مش منشورة على صفحة المنتج"
+    ],
+    [
+     "الضمان",
+     "3 سنين"
+    ]
+   ],
+   "img": {
+    "src": "img/laptops/hp-15fd2023.png",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/n/e/new_project_-_2026-12-08t112350.832.png",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "hp-15-fd1062ne-2b",
+   "brand": "إتش بي",
+   "ar": "إتش بي 15-fd1062ne، كور ألترا 7، 8 جيجا رام، 512 جيجا SSD",
+   "price": 42199,
+   "was": 58999,
+   "ts": "2026-12-11T18:46:44+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/hp-15-fd1062ne-laptop-intelr-coretm-ultra-7-155h-16gb-512gb-ssd-intelr-arctm-graphics-15-6-fhd-silver.html",
+   "specs": [
+    [
+     "المعالج",
+     "Intel Core Ultra 7 155H"
+    ],
+    [
+     "الرام",
+     "8 جيجا"
+    ],
+    [
+     "التخزين",
+     "512 جيجا PCIe NVMe M.2"
+    ],
+    [
+     "الشاشة",
+     "15.6 بوصة FHD بدقة 1920×1080"
+    ],
+    [
+     "كرت الشاشة",
+     "Intel Arc مدمج"
+    ],
+    [
+     "نظام التشغيل",
+     "FreeDOS من غير ويندوز"
+    ],
+    [
+     "الاتصال",
+     "Wi-Fi 6 وبلوتوث 5.4"
+    ],
+    [
+     "الضمان",
+     "3 سنين"
+    ]
+   ],
+   "img": {
+    "src": "img/laptops/hp-15-fd1062ne.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/z/h/zh660.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "dell-latitude-5450-2b",
+   "brand": "ديل",
+   "ar": "ديل لاتيتيود 5450، كور ألترا 5، 8 جيجا رام، 512 جيجا SSD",
+   "price": 43199,
+   "was": 59899,
+   "ts": "2026-12-11T18:46:48+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/dell-latitude-5450-laptop-intelr-coretm-ultra-5-125u-8gb-512gb-ssd-intel-hd-graphics-14-0-fhd-win11-gray.html",
+   "specs": [
+    [
+     "المعالج",
+     "Intel Core Ultra 5 125U"
+    ],
+    [
+     "الرام",
+     "8 جيجا"
+    ],
+    [
+     "التخزين",
+     "512 جيجا SSD"
+    ],
+    [
+     "الشاشة",
+     "14 بوصة FHD"
+    ],
+    [
+     "كرت الشاشة",
+     "Intel HD Graphics مدمج"
+    ],
+    [
+     "نظام التشغيل",
+     "Ubuntu"
+    ],
+    [
+     "الاتصال",
+     "مش منشورة على صفحة المنتج"
+    ],
+    [
+     "الضمان",
+     "3 سنين"
+    ]
+   ],
+   "img": {
+    "src": "img/laptops/dell-latitude-5450.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/z/d/zd168_1_1.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "lenovo-loq-15iax9e-raneen",
+   "brand": "لينوفو",
+   "ar": "لينوفو LOQ 15IAX9E، كور i5-12450HX، رام 16 جيجا، 512 جيجا SSD، RTX 2050، شاشة 15.6 بوصة — رمادي",
+   "price": 52102,
+   "was": null,
+   "ts": "2026-12-12T00:48:45+02:00",
+   "store": "raneen",
+   "url": "https://www.raneen.com/ar/lenovo-loq-15iax9e-laptop-intelr-coretm-i5-12450hx-16gb-512gb-ssd-nvidiar-geforcetm-rtx-2050-4gb-15-6-fhd-gray-2",
+   "specs": [
+    [
+     "المعالج",
+     "Intel Core i5 · الجيل الثاني عشر · 4.4 جيجاهرتز"
+    ],
+    [
+     "الرام",
+     "16 جيجابايت · DDR5"
+    ],
+    [
+     "التخزين",
+     "512 جيجابايت"
+    ],
+    [
+     "الشاشة",
+     "15.6 بوصة"
+    ],
+    [
+     "كرت الشاشة",
+     "NVIDIA · 4 جيجابايت"
+    ],
+    [
+     "نظام التشغيل",
+     "دوس"
+    ],
+    [
+     "الاتصال",
+     "USB 3.2"
+    ],
+    [
+     "نوع الاستخدام",
+     "العاب"
+    ],
+    [
+     "الموديل",
+     "83LK0062ED"
+    ],
+    [
+     "الضمان",
+     "سنة"
+    ],
+    [
+     "البائع على رنين",
+     "winnerbrands"
+    ],
+    [
+     "مدة التوصيل المنشورة",
+     "4 أيام عمل"
+    ]
+   ],
+   "img": {
+    "src": "img/laptops/lenovo-loq-15iax9e-raneen.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://www.raneen.com/media/catalog/product/z/l/zl-50-01_zzgauniceoptdzku_4.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على رنين"
+   },
+   "page_title": "لاب توب لينوفو LOQ 15IAX9E، انتل® كور™ i5-12450HX، رامات 16 جيجا بايت، هارد ديسك 512 جيجا بايت SSD، جرافيك NVIDIA® GeForce™ RTX 2050 4GB، شاشه 15.6&quot; FHD - رمادي"
+  },
+  {
+   "slug": "hp-omnibook-5-flip-14-raneen",
+   "brand": "إتش بي",
+   "ar": "إتش بي أومني بوك 5 فليب 14-FP0023DX، كور 7 150U، رام 16 جيجا، 512 جيجا SSD، شاشة 14 بوصة 2K لمس — فضي",
+   "price": 60724,
+   "was": null,
+   "ts": "2026-12-12T00:48:46+02:00",
+   "store": "raneen",
+   "url": "https://www.raneen.com/ar/hp-b86q7ua-omnibook-5-flip-14-fp0023dx-2-in-1-intel-core-7-150u-laptop-512gb-ssd-16gb-ram-intel-graphics-14-inch-2k-touch-win-11-glacier-silver",
+   "specs": [
+    [
+     "المعالج",
+     "Intel Core 7 · 5.4 جيجاهرتز"
+    ],
+    [
+     "الرام",
+     "16 جيجابايت · LPDDR5"
+    ],
+    [
+     "التخزين",
+     "512 جيجابايت"
+    ],
+    [
+     "الشاشة",
+     "14 بوصة"
+    ],
+    [
+     "كرت الشاشة",
+     "Intel · مشترك - داخلي"
+    ],
+    [
+     "نظام التشغيل",
+     "ويندوز"
+    ],
+    [
+     "الاتصال",
+     "USB 3.2"
+    ],
+    [
+     "نوع الاستخدام",
+     "اعمال"
+    ],
+    [
+     "الموديل",
+     "B86Q7UA"
+    ],
+    [
+     "الضمان",
+     "سنة"
+    ],
+    [
+     "البائع على رنين",
+     "egyptlaptop"
+    ],
+    [
+     "مدة التوصيل المنشورة",
+     "4 أيام عمل"
+    ]
+   ],
+   "img": {
+    "src": "img/laptops/hp-omnibook-5-flip-14-raneen.jpg",
+    "w": 600,
+    "h": 600,
+    "source": "https://www.raneen.com/media/catalog/product/b/8/b86q7ua203_eropta00htfg92ab.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على رنين"
+   },
+   "page_title": "اتش بي اومني بوك 5 فليب 14-FP0023DX لابتوب 2 في 1 ،انتل كور 7 150U، هارد 512 جيجابايت اس اس دي، 16 جيجابايت رام، انتل جرافيكس، 14 بوصه، ويندوز 11 - فضي"
+  }
  ]
 }

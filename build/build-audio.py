@@ -50,7 +50,7 @@ def device_page(r):
     pre = "../" * depth
     canon = f"/prices/audio/{r['slug']}.html"
     title = f"سعر {r['ar']} في مصر | اشتري صح"
-    title = title if len(title) <= 62 else title[:61].rstrip() + "…"
+    title = bp.fit_title(title)
     desc = (f"سعر {r['ar']} على {sname} {egp(r['price'])} جنيه، مقروء {t['date']} "
             "مع المواصفات المنشورة وتاريخ قراءة السعر.")[:158]
     crumbs = [("الرئيسية", pre + "index.html", "/"), ("الأسعار", pre + "prices/", "/prices/"),
@@ -140,7 +140,7 @@ def hub_page(rows):
         for r in items:
             tt = ts_parts(r["ts"])
             vals = dict(r["specs"])
-            summ = " · ".join(bdi(vals[k]) for k in ("النوع", "البطارية", "القدرة") if vals.get(k))
+            summ = " · ".join(bdi(vals[k]) for k in ("النوع", "البطارية", "الموديل") if vals.get(k))
             h.append(f'<tr><td><a href="{r["slug"]}.html">{bdi(r["ar"])}</a></td>'
                      f'<td>{STORES[r["store"]][0]}</td><td>{summ}</td>'
                      f'<td class="num">{egp(r["price"])} جنيه</td><td>{tt["date"]}، {tt["clock"]} {tt["half"]}</td></tr>')

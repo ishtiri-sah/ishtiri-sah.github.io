@@ -52,8 +52,6 @@ def ts_parts(ts):
                 half="صباحاً" if hh < 12 else "مساءً")
 
 
-def fit_title(t, limit=62):
-    return t if len(t) <= limit else t[:limit - 1].rstrip() + "…"
 
 
 def spec_table(specs):
@@ -170,7 +168,7 @@ def device_page(r, cats, rows):
     canon = f"/prices/appliances/heaters/{r['cat']}/{r['slug']}.html"
     depth = 4
     pre = "../" * depth
-    title = fit_title(f"سعر {r['ar']} في مصر | اشتري صح")
+    title = bp.fit_title(f"سعر {r['ar']} في مصر | اشتري صح")
     desc = (f"سعر {r['ar']} على رنين {egp(r['price'])} جنيه، مقروء {t['date']} "
             "مع المواصفات المنشورة وتاريخ قراءة السعر.")[:158]
     crumbs = [
@@ -243,7 +241,7 @@ def category_page(cat, label, rows):
     items = sorted(rows, key=lambda r: r["price"])
     latest = max(items, key=lambda r: r["ts"])
     t = ts_parts(latest["ts"])
-    title = fit_title(f"{label} في مصر: أسعار بتاريخها | اشتري صح")
+    title = bp.fit_title(f"{label} في مصر: أسعار بتاريخها | اشتري صح")
     desc = (f"أسعار {label} في مصر: {len(items)} {'جهاز' if len(items) == 1 else 'أجهزة'} بسعرها المقروء من رنين "
             f"في {t['date']}، مع المواصفات وتاريخ كل قراءة.")[:158]
     h = [head(title, desc, canon, depth, extra_ld=bp.ld_breadcrumb(
@@ -287,7 +285,7 @@ def hub_page(cats, rows):
     canon = "/prices/appliances/heaters/"
     latest = max(rows, key=lambda r: r["ts"])
     t = ts_parts(latest["ts"])
-    title = fit_title("أسعار سخانات المياه في مصر بتاريخها | اشتري صح")
+    title = bp.fit_title("أسعار سخانات المياه في مصر بتاريخها | اشتري صح")
     desc = (f"أسعار سخانات المياه في مصر: {len(rows)} سخان كهربائي وغاز وفوري، كل سعر مقروء من رنين "
             f"بتاريخه ووقته، مع المواصفات المنشورة.")[:158]
     h = [head(title, desc, canon, depth, extra_ld=bp.ld_breadcrumb(

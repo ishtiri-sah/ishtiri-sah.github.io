@@ -50,7 +50,7 @@ def device_page(r):
     pre = "../" * depth
     canon = f"/prices/laptops/{r['slug']}.html"
     title = f"سعر {r['ar']} في مصر | اشتري صح"
-    title = title if len(title) <= 62 else title[:61].rstrip() + "…"
+    title = bp.fit_title(title)
     desc = (f"سعر {r['ar']} على {sname} {egp(r['price'])} جنيه، مقروء {t['date']} "
             "مع المواصفات المنشورة وتاريخ قراءة السعر.")[:158]
     crumbs = [("الرئيسية", pre + "index.html", "/"), ("الأسعار", pre + "prices/", "/prices/"),

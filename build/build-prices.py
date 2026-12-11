@@ -122,6 +122,31 @@ def band_entries(prices_all, merchant):
     rows.sort(key=lambda r: r["price"])
     return rows
 
+def fit_title(t, limit=62):
+    """عنوان صفحة من غير قطع في نص كلمة.
+
+    العنوان الكامل لو دخل في الحد بيتاخد زي ما هو. لو طويل، بنجرب أول جزء (قبل الفاصلة
+    العربية) وأول جزئين، وبعدها بنشيل كلمات من الآخر لحد ما يدخل. عشان صفحتين في نفس
+    القسم ما ياخدوش نفس العنوان، اللي بيتكرر بياخد الجزء التاني.
+    """
+    if len(t) <= limit:
+        return t
+    core = t.replace(" | اشتري صح", "").replace(" في مصر", "").strip()
+    suffix = " في مصر | اشتري صح"
+    if core.startswith("سعر "):
+        body = core[len("سعر "):]
+        for n in (2, 1):
+            head = "، ".join(seg.strip() for seg in body.split("،")[:n]).strip()
+            cand = f"سعر {head}" + suffix
+            if len(cand) <= limit:
+                return cand
+    words = core.split(" ")
+    while words and len(" ".join(words) + suffix) > limit:
+        words.pop()
+    out = " ".join(words).rstrip("، :|") + suffix
+    return out if len(out) <= limit else " ".join(words).rstrip("، :|") + "…"
+
+
 def egp(p):
     return f"{p:,}"
 

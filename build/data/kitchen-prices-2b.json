@@ -1,36 +1,348 @@
 {
  "read_note": "الأسعار مقروءة من صفحة المنتج على 2b.com.eg بتوقيت القاهرة، يوم 11 ديسمبر 2026، والوقت بالثانية مع كل صف.",
  "rows": [
-  {"slug":"toshiba-4b-60cm-2b","brand":"توشيبا","ar":"توشيبا بوتاجاز 4 شعلات، 60 سم، أمان كامل، RT260MG4GE",
-   "price":13249,"was":17649,"ts":"2026-12-11T19:05:33+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/toshiba-gas-cooker-4-burner-60cm-with-full-safety-gray-rt260mg4ge-mg.html",
-   "specs":[["عدد الشعلات","4 شعلات"],["العرض","60 سم"],["نوع الوقود","غاز"],["الأمان","أمان كامل"],
-            ["بلد الصناعة","مصر"],["الضمان","5 سنين"]],
-   "img":{"src":"img/kitchen/toshiba-60-4b.jpg","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/h/m/hm075--77.jpg","credit":"صورة المنتج من صفحة المنتج على 2B"}},
-  {"slug":"beko-5b-90cm-digital-2b","brand":"بيكو","ar":"بيكو بوتاجاز 5 شعلات، 90 سم، ديجيتال، أمان كامل، BGGR 11225 GX2",
-   "price":19669,"was":27799,"ts":"2026-12-11T19:05:52+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/beko-gas-cooker-5-burner-90cm-digital-full-safety-silver-bggr-11225-gx2.html",
-   "specs":[["عدد الشعلات","5 شعلات"],["العرض","90 سم"],["نوع الوقود","غاز"],["الأمان","أمان كامل"],
-            ["بلد الصناعة","مصر"],["الضمان","مش منشورة على صفحة المنتج"]],
-   "img":{"src":"img/kitchen/beko-90-5b-digital.jpg","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/h/n/hn259_1.jpg","credit":"صورة المنتج من صفحة المنتج على 2B"}},
-  {"slug":"toshiba-5b-90cm-2b","brand":"توشيبا","ar":"توشيبا بوتاجاز 5 شعلات، 90 سم، أمان كامل، RLA2-90MG5GE",
-   "price":24349,"was":32499,"ts":"2026-12-11T19:05:38+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/toshiba-gas-cooker-5-burner-90-cm-full-safety-gray-rla2-90mg5ge-mg-eg.html",
-   "specs":[["عدد الشعلات","5 شعلات"],["العرض","90 سم"],["نوع الوقود","غاز"],["الأمان","أمان كامل"],
-            ["بلد الصناعة","مصر"],["الضمان","مش منشورة على صفحة المنتج"]],
-   "img":{"src":"img/kitchen/toshiba-90-5b.jpg","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/h/m/hm054.jpg","credit":"صورة المنتج من صفحة المنتج على 2B"}},
-  {"slug":"ariston-5b-90cm-cast-iron-2b","brand":"أريستون","ar":"أريستون بوتاجاز 5 شعلات، 90 سم، شبكة حديد، أمان كامل، ARR9GGF43129XEG",
-   "price":24849,"was":33149,"ts":"2026-12-11T19:05:42+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/ariston-gas-cooker-90-cm-5-burners-cast-iron-full-safety-silver-arr9ggf43129xeg.html",
-   "specs":[["عدد الشعلات","5 شعلات"],["العرض","90 سم"],["نوع الوقود","غاز"],["الأمان","أمان كامل"],
-            ["الشبكة","حديد زهر"],["إضافات منشورة","مروحة توزيع حرارة، شواية، لمبة فرن، شاشة"],
-            ["بلد الصناعة","مصر"],["الضمان","مش منشورة على صفحة المنتج"]],
-   "img":{"src":"img/kitchen/ariston-90-5b.jpg","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/h/n/hn181.jpg","credit":"صورة المنتج من صفحة المنتج على 2B"}},
-  {"slug":"zanussi-5b-90cm-airfry-2b","brand":"زانوسي","ar":"زانوسي تيست ماكس بوتاجاز 5 شعلات، 90 سم، إير فراير، ZCG7326XA",
-   "price":31989,"was":46599,"ts":"2026-12-11T19:05:56+02:00","store":"2B",
-   "url":"https://2b.com.eg/en/zanussi-tastemax-air-fry-gas-cooker-90-cm-brushed-stainless-steel-zcg7326xa-6528.html",
-   "specs":[["عدد الشعلات","5 شعلات"],["العرض","60 × 90 سم"],["نوع الوقود","غاز"],["الميزة المنشورة","إير فراير"],
-            ["اللون","ستانلس ستيل"],["بلد الصناعة","مصر"],["الضمان","5 سنين"]],
-   "img":{"src":"img/kitchen/zanussi-90-airfry.jpg","w":1000,"h":1000,"source":"https://2b.com.eg/media/catalog/product/h/t/ht254.jpg","credit":"صورة المنتج من صفحة المنتج على 2B"}}
+  {
+   "slug": "toshiba-4b-60cm-2b",
+   "brand": "توشيبا",
+   "ar": "توشيبا بوتاجاز 4 شعلات، 60 سم، أمان كامل، RT260MG4GE",
+   "price": 13249,
+   "was": 17649,
+   "ts": "2026-12-11T19:05:33+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/toshiba-gas-cooker-4-burner-60cm-with-full-safety-gray-rt260mg4ge-mg.html",
+   "specs": [
+    [
+     "عدد الشعلات",
+     "4 شعلات"
+    ],
+    [
+     "العرض",
+     "60 سم"
+    ],
+    [
+     "نوع الوقود",
+     "غاز"
+    ],
+    [
+     "الأمان",
+     "أمان كامل"
+    ],
+    [
+     "بلد الصناعة",
+     "مصر"
+    ],
+    [
+     "الضمان",
+     "5 سنين"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/toshiba-60-4b.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/h/m/hm075--77.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "beko-5b-90cm-digital-2b",
+   "brand": "بيكو",
+   "ar": "بيكو بوتاجاز 5 شعلات، 90 سم، ديجيتال، أمان كامل، BGGR 11225 GX2",
+   "price": 19669,
+   "was": 27799,
+   "ts": "2026-12-11T19:05:52+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/beko-gas-cooker-5-burner-90cm-digital-full-safety-silver-bggr-11225-gx2.html",
+   "specs": [
+    [
+     "عدد الشعلات",
+     "5 شعلات"
+    ],
+    [
+     "العرض",
+     "90 سم"
+    ],
+    [
+     "نوع الوقود",
+     "غاز"
+    ],
+    [
+     "الأمان",
+     "أمان كامل"
+    ],
+    [
+     "بلد الصناعة",
+     "مصر"
+    ],
+    [
+     "الضمان",
+     "مش منشورة على صفحة المنتج"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/beko-90-5b-digital.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/h/n/hn259_1.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "toshiba-5b-90cm-2b",
+   "brand": "توشيبا",
+   "ar": "توشيبا بوتاجاز 5 شعلات، 90 سم، أمان كامل، RLA2-90MG5GE",
+   "price": 24349,
+   "was": 32499,
+   "ts": "2026-12-11T19:05:38+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/toshiba-gas-cooker-5-burner-90-cm-full-safety-gray-rla2-90mg5ge-mg-eg.html",
+   "specs": [
+    [
+     "عدد الشعلات",
+     "5 شعلات"
+    ],
+    [
+     "العرض",
+     "90 سم"
+    ],
+    [
+     "نوع الوقود",
+     "غاز"
+    ],
+    [
+     "الأمان",
+     "أمان كامل"
+    ],
+    [
+     "بلد الصناعة",
+     "مصر"
+    ],
+    [
+     "الضمان",
+     "مش منشورة على صفحة المنتج"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/toshiba-90-5b.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/h/m/hm054.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "ariston-5b-90cm-cast-iron-2b",
+   "brand": "أريستون",
+   "ar": "أريستون بوتاجاز 5 شعلات، 90 سم، شبكة حديد، أمان كامل، ARR9GGF43129XEG",
+   "price": 24849,
+   "was": 33149,
+   "ts": "2026-12-11T19:05:42+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/ariston-gas-cooker-90-cm-5-burners-cast-iron-full-safety-silver-arr9ggf43129xeg.html",
+   "specs": [
+    [
+     "عدد الشعلات",
+     "5 شعلات"
+    ],
+    [
+     "العرض",
+     "90 سم"
+    ],
+    [
+     "نوع الوقود",
+     "غاز"
+    ],
+    [
+     "الأمان",
+     "أمان كامل"
+    ],
+    [
+     "الشبكة",
+     "حديد زهر"
+    ],
+    [
+     "إضافات منشورة",
+     "مروحة توزيع حرارة، شواية، لمبة فرن، شاشة"
+    ],
+    [
+     "بلد الصناعة",
+     "مصر"
+    ],
+    [
+     "الضمان",
+     "مش منشورة على صفحة المنتج"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/ariston-90-5b.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/h/n/hn181.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "zanussi-5b-90cm-airfry-2b",
+   "brand": "زانوسي",
+   "ar": "زانوسي تيست ماكس بوتاجاز 5 شعلات، 90 سم، إير فراير، ZCG7326XA",
+   "price": 31989,
+   "was": 46599,
+   "ts": "2026-12-11T19:05:56+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/zanussi-tastemax-air-fry-gas-cooker-90-cm-brushed-stainless-steel-zcg7326xa-6528.html",
+   "specs": [
+    [
+     "عدد الشعلات",
+     "5 شعلات"
+    ],
+    [
+     "العرض",
+     "60 × 90 سم"
+    ],
+    [
+     "نوع الوقود",
+     "غاز"
+    ],
+    [
+     "الميزة المنشورة",
+     "إير فراير"
+    ],
+    [
+     "اللون",
+     "ستانلس ستيل"
+    ],
+    [
+     "بلد الصناعة",
+     "مصر"
+    ],
+    [
+     "الضمان",
+     "5 سنين"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/zanussi-90-airfry.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://2b.com.eg/media/catalog/product/h/t/ht254.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
+  },
+  {
+   "slug": "fresh-jampo-5b-90cm-raneen",
+   "brand": "فريش",
+   "ar": "فريش جامبو بوتاجاز غاز، 5 شعلات، 90×60 سم، بفرن — فضي",
+   "price": 13040,
+   "was": null,
+   "ts": "2026-12-11T21:48:08+02:00",
+   "store": "raneen",
+   "url": "https://www.raneen.com/ar/fresh-jampo-gas-cooker-5-burners-90-60-cm-silver500003117slv-conf",
+   "specs": [
+    [
+     "النوع",
+     "بوتاجاز بفرن"
+    ],
+    [
+     "عدد الشعلات",
+     "5 شعلات"
+    ],
+    [
+     "نوع الوقود",
+     "غاز"
+    ],
+    [
+     "نوع التركيب",
+     "قائم بذاته"
+    ],
+    [
+     "الأبعاد",
+     "90×60 سم"
+    ],
+    [
+     "اللون",
+     "فضي"
+    ],
+    [
+     "الضمان",
+     "5 سنوات"
+    ],
+    [
+     "البائع على رنين",
+     "attallah"
+    ],
+    [
+     "مدة التوصيل المنشورة",
+     "4 أيام عمل"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/fresh-jampo-5b-90cm-raneen.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://www.raneen.com/media/catalog/product/5/0/500003117slv-conf_6fz56sshjcvwwaqc.jpeg",
+    "credit": "صورة المنتج من صفحة المنتج على رنين"
+   },
+   "page_title": "بوتاجاز غاز جامبو فريش، 5 شعلة، 90×60 سم - فضي"
+  },
+  {
+   "slug": "zanussi-zgh65414xa-raneen",
+   "brand": "زانوسي",
+   "ar": "زانوسي بوتاجاز بلت إن غاز، 4 شعلات، 60×60 سم، ZGH65414XA — فضي",
+   "price": 11890,
+   "was": null,
+   "ts": "2026-12-11T21:48:09+02:00",
+   "store": "raneen",
+   "url": "https://www.raneen.com/ar/zanussi-zgh65414xa-stainless-steel-gas-cooker-built-in-4-burner-60-60-cm-silver-1",
+   "specs": [
+    [
+     "النوع",
+     "بوتاجاز"
+    ],
+    [
+     "عدد الشعلات",
+     "4 شعلات"
+    ],
+    [
+     "نوع الوقود",
+     "غاز"
+    ],
+    [
+     "الأبعاد",
+     "60×60 cm"
+    ],
+    [
+     "الخامة",
+     "Stainless Steel"
+    ],
+    [
+     "اللون",
+     "فضي"
+    ],
+    [
+     "الموديل",
+     "ZGH65414XA"
+    ],
+    [
+     "الضمان",
+     "ضمان الوكيل"
+    ],
+    [
+     "البائع على رنين",
+     "elamira"
+    ],
+    [
+     "مدة التوصيل المنشورة",
+     "4 أيام عمل"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/zanussi-zgh65414xa-raneen.jpg",
+    "w": 976,
+    "h": 554,
+    "source": "https://www.raneen.com/media/catalog/product/9/4/949640826-conf_gtpgrihmynzcicib.jpg",
+    "credit": "صورة المنتج من صفحة المنتج على رنين"
+   },
+   "page_title": "بوتاجاز بلت ان ستانلس ستيل زانوسي، 4 شعلة، 60×60 سم، ZGH65414XA - فضي"
+  }
  ]
 }

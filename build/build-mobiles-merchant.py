@@ -143,7 +143,9 @@ def main():
     for r in rows:
         open(os.path.join(OUT, r["slug"] + ".html"), "w", encoding="utf-8").write(device_page(r))
         print("wrote prices/mobiles/%s.html" % r["slug"])
-    inject_mobiles_index(rows)
+    # The mobiles and models indexes now render these rows inside their price bands
+    # (build-prices.py reads build/data/mobile-prices-2b.json), so no separate block
+    # is injected here: one row, one place.
     inject_prices_index(rows)
 
 

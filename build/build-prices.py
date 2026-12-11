@@ -91,6 +91,37 @@ def band_of(p):
             return lab
     return BANDS[-1][2]
 
+STORES = {"2B": "2B", "raneen": "رنين"}
+SAMSUNG = "سامسونج مصر"
+
+
+def load_merchant_mobiles():
+    """Mobiles priced from a store other than the Samsung shop (2B today), each with
+    the store it was read from and the exact read time. The Samsung rows keep coming
+    from the Samsung tsv, so no row loses its own source."""
+    path = os.path.join(HERE, "data", "mobile-prices-2b.json")
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for r in json.load(open(path, encoding="utf-8"))["rows"]:
+        out[r["ar"]] = dict(price=r["price"], ts=r["ts"], store=STORES.get(r["store"], r["store"]),
+                            slug=r["slug"], specs=r.get("specs") or [])
+    return out
+
+
+def band_entries(prices_all, merchant):
+    """Every model we hold a dated price for, with the store it came from, grouped by
+    price band and cheapest first inside each band."""
+    rows = []
+    for k, p in prices_all.items():
+        rows.append(dict(name=k, price=p["price"], ts=p["ts"], store=SAMSUNG,
+                         slug=DEV[k]["slug"] if k in DEV else None))
+    for name, m in merchant.items():
+        rows.append(dict(name=name, price=m["price"], ts=m["ts"], store=m["store"], slug=m["slug"],
+                         specs=m.get("specs")))
+    rows.sort(key=lambda r: r["price"])
+    return rows
+
 def egp(p):
     return f"{p:,}"
 
@@ -380,9 +411,12 @@ def category_page(prices_all, specs, cmp_titles):
     latest = read_ts(max(prices_all[k]["ts"] for k in prices_all))
     n = len(prices_all)
     canon = "/prices/mobiles/"
-    title = "أسعار موبايلات سامسونج في مصر بتاريخها | اشتري صح"
-    desc = (f"أسعار {n} موبايل سامسونج من متجر سامسونج مصر نفسه، مقروءة {latest['date']}: "
-            "كل جهاز بسعره وتاريخ قراءته ومواصفاته.")
+    merchant = load_merchant_mobiles()
+    rows = band_entries(prices_all, merchant)
+    n = len(rows)
+    title = "أسعار الموبايلات في مصر بتاريخها | اشتري صح"
+    desc = (f"أسعار {n} موبايل في مصر: سامسونج من متجرها، وريدمي وفيفو وريلمي من 2B، "
+            "كل سعر بتاريخ قراءته ومتجره.")
     assert len(title) <= 60, (len(title), title)
     assert len(desc) <= 160, (len(desc), desc)
 
@@ -391,35 +425,36 @@ def category_page(prices_all, specs, cmp_titles):
          header(2, "الأسعار"),
          '<div class="wrap"><div class="simple">',
          '<span class="meta"><a href="../../index.html">الرئيسية</a> / <a href="../">الأسعار</a> / موبايلات</span>',
-         "<h1>أسعار موبايلات سامسونج في مصر</h1>",
+         "<h1>أسعار الموبايلات في مصر</h1>",
          f'<div class="meta">بقلم محمود صلاح | آخر تحديث {latest["date"]}</div>',
          f'<p class="updline">آخر مراجعة للأسعار: {latest["date"]}، {latest["clock"]} {latest["half"]} بتوقيت القاهرة. '
          f'الموبايلات بتتراجع كل أسبوع.</p>',
-         "<p>الصفحة دي مش مقال، دي قايمة أسعار: كل موبايل سامسونج في القايمة بسعره المقروء من صفحة المنتج على متجر سامسونج مصر، "
-         "وجنبه التاريخ والوقت اللي اتقرأ فيه السعر. مفيش سعر هنا من غير تاريخ.</p>",
-         "<p>السعر المنشور هو سعر متجر سامسونج مصر نفسه، مش أرخص سعر في السوق. المحلات والتجار بيبيعوا أرخص وأغلى، "
-         "وده مش حاجة نقدر نضمنها بتاريخ. ولو السعر اللي على الصفحة قديم، يبقى لسه ما راجعناهوش، وسطر آخر تحديث فوق بيقولك إمتى راجعناه.</p>",
+         "<p>الصفحة دي مش مقال، دي قايمة أسعار: كل موبايل في القايمة بسعره المقروء من صفحة المنتج عند التاجر، "
+         "وجنبه المتجر والتاريخ اللي اتقرأ فيه السعر. مفيش سعر هنا من غير تاريخ.</p>",
+         "<p>صفوف سامسونج سعرها من متجر سامسونج مصر نفسه، وصفوف 2B من صفحة المنتج على 2b.com.eg، وكل صف مكتوب "
+         "جنبه المتجر اللي اتقرأ منه. وده سعر الصفحة في لحظة القراءة، مش أرخص سعر في السوق، ولو السعر قديم يبقى لسه "
+         "ما راجعناهوش، وسطر آخر تحديث فوق بيقولك إمتى راجعناه.</p>",
          ]
     for lo, hi, lab in BANDS:
-        keys = sorted([k for k in prices_all if band_of(prices_all[k]["price"]) == lab], key=lambda k: prices_all[k]["price"])
+        keys = [r for r in rows if band_of(r["price"]) == lab]
         if not keys:
             continue
         h.append(f'<div class="sec-h"><h2>{lab}</h2></div>')
-        h.append('<table class="cmp"><thead><tr><th>الجهاز</th><th>السعر</th><th>مقروء في</th><th>الصفحة</th></tr></thead><tbody>')
-        for k in keys:
-            p = prices_all[k]
-            tt = read_ts(p["ts"])
-            if k in DEV:
-                name = f'<a href="{DEV[k]["slug"]}.html">{bdi(k)}</a>'
-                link = f'<a href="{DEV[k]["slug"]}.html">السعر والمواصفات</a>'
+        h.append('<table class="cmp"><thead><tr><th>الجهاز</th><th>المتجر</th><th>السعر</th><th>مقروء في</th><th>الصفحة</th></tr></thead><tbody>')
+        for r in keys:
+            tt = read_ts(r["ts"])
+            if r["slug"]:
+                name = f'<a href="{r["slug"]}.html">{bdi(r["name"])}</a>'
+                link = f'<a href="{r["slug"]}.html">السعر والمواصفات</a>'
             else:
-                name = k
+                name = bdi(r["name"])
                 link = " — "
-            h.append(f'<tr><td>{name}</td><td class="num">{egp(p["price"])} جنيه</td><td>{tt["date"]}</td><td>{link}</td></tr>')
+            h.append(f'<tr><td>{name}</td><td>{r["store"]}</td><td class="num">{egp(r["price"])} جنيه</td>'
+                     f'<td>{tt["date"]}</td><td>{link}</td></tr>')
         h.append("</tbody></table>")
-    h.append(f'<p class="updline">{n} جهاز في القايمة. السعر من متجر سامسونج مصر، والمواصفات من صفحة الشركة.</p>')
+    h.append(f'<p class="updline">{n} جهاز في القايمة. كل سعر من صفحة المنتج عند التاجر المكتوب جنبه، والمواصفات من نفس الصفحة.</p>')
     h.append('<div class="sec-h"><h2>مش لاقي الموديل اللي بتدور عليه؟</h2></div>')
-    h.append("<p>يبقى إحنا ما قرأناش سعره لسه. بنضيف الجهاز لما يتقرأ سعره من صفحة المتجر بتاريخه، "
+    h.append("<p>يبقى إحنا ما قرأناش سعره لسه من أي تاجر. بنضيف الجهاز لما يتقرأ سعره من صفحة المتجر بتاريخه، "
              "ومش بنحط سعر من غير قراءة. ولو عايز تعرف إزاي تختار بين الأجهزة اللي فوق، دليل الاختيار بالفئات السعرية بيشرح الفرق الحقيقي بين الفئات.</p>")
     h.append('<div class="pstrip"><a href="../">قسم الأسعار</a><a href="../models/">فهرس كل الموديلات</a><a href="../../phones.html">إزاي تختار موبايل في مصر</a><a href="../../comps.html">كل المقارنات</a></div>')
     h.append("</div></div>")
@@ -551,12 +586,14 @@ def hub_page(prices_all):
 def models_index_page(prices_all, specs):
     """One index of every model we hold a dated price for: the page a visitor lands on
     when they know the model name and nothing else."""
-    latest = read_ts(max(prices_all[k]["ts"] for k in prices_all))
-    n = len(prices_all)
+    merchant = load_merchant_mobiles()
+    rows = band_entries(prices_all, merchant)
+    latest = read_ts(max(r["ts"] for r in rows))
+    n = len(rows)
     canon = "/prices/models/"
     title = "كل موديل بسعره وتاريخ قراءته: فهرس الأسعار | اشتري صح"
-    desc = (f"فهرس {n} موديل في قسم الأسعار: أهم مواصفات كل واحد، وسعره المقروء من متجر سامسونج مصر، "
-            "وتاريخ قراءة السعر.")
+    desc = (f"فهرس {n} موبايل في قسم الأسعار: أهم مواصفات كل واحد، وسعره المقروء من صفحة المنتج عند تاجره، "
+            "وتاريخ القراءة.")
     assert len(title) <= 60, (len(title), title)
     assert len(desc) <= 160, (len(desc), desc)
 
@@ -589,13 +626,13 @@ def models_index_page(prices_all, specs):
          "<h1>كل موديل بسعره وتاريخ قراءته</h1>",
          f'<div class="meta">بقلم محمود صلاح | آخر تحديث {latest["date"]}</div>',
          f'<p class="updline">آخر مراجعة للأسعار: {latest["date"]}، {latest["clock"]} {latest["half"]} بتوقيت القاهرة.</p>',
-         "<p>دي فهرس قسم الأسعار: كل موديل قرأنا سعره من صفحة المنتج على متجر سامسونج مصر، "
-         "وجنبه أهم مواصفاته والسعر والتاريخ اللي اتقرأ فيه. اللي مش في القايمة، معناه إننا ما قرأناش سعره لسه، "
-         "ومش بنحط رقم من غير قراءة.</p>",
-         f'<p>العدد الحالي {n} موديل، وكل واحد له صفحة فيها مواصفاته الكاملة وسعره وتاريخه.</p>',
+         "<p>دي فهرس قسم الأسعار: كل موبايل قرأنا سعره من صفحة المنتج عند تاجر، ومكتوب جنب كل صف المتجر اللي "
+         "اتقرأ منه (سامسونج مصر أو 2B)، مع أهم مواصفاته والسعر والتاريخ اللي اتقرأ فيه. اللي مش في القايمة معناه "
+         "إننا ما قرأناش سعره لسه من أي تاجر، ومش بنحط رقم من غير قراءة.</p>",
+         f'<p>العدد الحالي {n} موبايل، وكل واحد له صفحة فيها مواصفاته الكاملة وسعره وتاريخه.</p>',
          '<section id="budget" class="budget-tool" hidden aria-labelledby="budget-title">',
          '<h2 id="budget-title">إيه اللي يناسب ميزانيتك؟</h2>',
-         '<p>اكتب أقصى مبلغ بالجنيه عشان تشوف الموديلات المناسبة من أسعار سامسونج مصر بتاريخ قراءتها.</p>',
+         '<p>اكتب أقصى مبلغ بالجنيه عشان تشوف الموديلات المناسبة من الأسعار المقروءة بتاريخها، من أي متجر.</p>',
          '<form id="budget-form" class="budget-form">',
          '<div><label for="budget-input">الحد الأقصى بالجنيه</label><input id="budget-input" name="budget" inputmode="numeric" type="text" dir="auto" maxlength="12" placeholder="مثال: 25000" aria-describedby="budget-status" autocomplete="off"></div>',
          '<button type="submit">اعرض الموديلات</button><button type="button" id="budget-reset" class="budget-secondary" hidden>عرض الكل</button>',
@@ -604,23 +641,39 @@ def models_index_page(prices_all, specs):
          '</section>',
          '<div id="budget-results">',
          ]
+    def short_merchant(r):
+        vals = dict((k, v) for k, v in (r.get("specs") or []))
+        bits = []
+        if vals.get("الشاشة"):
+            bits.append("شاشة " + vals["الشاشة"].split("،")[0])
+        if vals.get("الرام"):
+            bits.append("رام " + vals["الرام"])
+        if vals.get("التخزين"):
+            bits.append(vals["التخزين"])
+        return " · ".join(bdi(b) for b in bits) if bits else "—"
+
     for lo, hi, lab in BANDS:
-        keys = sorted([k for k in prices_all if band_of(prices_all[k]["price"]) == lab], key=lambda k: prices_all[k]["price"])
+        keys = [r for r in rows if band_of(r["price"]) == lab]
         if not keys:
             continue
         h.append(f'<div class="sec-h"><h2>{lab}</h2></div>')
-        h.append('<table class="cmp"><thead><tr><th>الموديل</th><th>أهم المواصفات</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>')
-        for k in keys:
-            p_ = prices_all[k]
-            tt = read_ts(p_["ts"])
-            if k in DEV:
-                name = f'<a href="../mobiles/{DEV[k]["slug"]}.html">{bdi(k)}</a>'
+        h.append('<table class="cmp"><thead><tr><th>الموديل</th><th>المتجر</th><th>أهم المواصفات</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>')
+        for r in keys:
+            tt = read_ts(r["ts"])
+            if r["slug"] and r["store"] == SAMSUNG:
+                name = f'<a href="../mobiles/{r["slug"]}.html">{bdi(r["name"])}</a>'
+                summ = short(r["name"])
+            elif r["slug"]:
+                name = f'<a href="../mobiles/{r["slug"]}.html">{bdi(r["name"])}</a>'
+                summ = short_merchant(r)
             else:
-                name = k
-            h.append(f'<tr><td>{name}</td><td>{short(k)}</td><td class="num">{egp(p_["price"])} جنيه</td><td>{tt["date"]}</td></tr>')
+                name = bdi(r["name"])
+                summ = short(r["name"])
+            h.append(f'<tr><td>{name}</td><td>{r["store"]}</td><td>{summ}</td>'
+                     f'<td class="num">{egp(r["price"])} جنيه</td><td>{tt["date"]}</td></tr>')
         h.append("</tbody></table>")
     h.append("</div>")
-    h.append(f'<p class="updline">{n} موديل. السعر من متجر سامسونج مصر نفسه، مش أرخص سعر في السوق، والمواصفات من صفحة الشركة.</p>')
+    h.append(f'<p class="updline">{n} موبايل. كل سعر من صفحة المنتج عند التاجر المكتوب جنبه، مش أرخص سعر في السوق، والمواصفات من نفس الصفحة.</p>')
     h.append('<div class="sec-h"><h2>الموديل اللي بتدور عليه مش هنا؟</h2></div>')
     h.append("<p>يبقى ما قرأناش سعره لسه. بنضيف الموديل لما يتقرأ سعره من صفحة المتجر بتاريخه. "
              "ولو محتاج تختار بين اللي فوق، دليل الاختيار بالفئات السعرية بيشرح الفرق الحقيقي بين الفئات، "

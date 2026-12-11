@@ -33,6 +33,13 @@ GUIDES = [("p10.html", "فلاشة وهارد SSD: السرعة الحقيقية
           ("p84.html", "بطاقة ذاكرة microSD: السرعة والسعة"),
           ("c13.html", "فلاشات USB في مصر: سرعة ومتانة وسعر")]
 
+STORES = {"raneen": ("رنين", "raneen.com"), "2B": ("2B", "2b.com.eg")}
+
+
+def store_of(r):
+    return STORES.get(r.get("store") or "raneen", STORES["raneen"])
+
+
 MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
           7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
 
@@ -63,7 +70,8 @@ def device_page(r, cats):
     depth = 3
     pre = "../" * depth
     title = fit_title(f"سعر {r['ar']} في مصر | اشتري صح")
-    desc = (f"سعر {r['ar']} على رنين {egp(r['price'])} جنيه، مقروء {t['date']} "
+    sname, sdom = store_of(r)
+    desc = (f"سعر {r['ar']} على {sname} {egp(r['price'])} جنيه، مقروء {t['date']} "
             "مع المواصفات المنشورة وتاريخ قراءة السعر.")[:158]
     crumbs = [
         ("الرئيسية", pre + "index.html", "/"),
@@ -76,7 +84,7 @@ def device_page(r, cats):
     product_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": r["ar"],
                              "brand": {"@type": "Brand", "name": r["brand"]},
                              "offers": {"@type": "Offer", "price": str(r["price"]), "priceCurrency": "EGP",
-                                        "url": r["url"], "seller": {"@type": "Organization", "name": "رنين"}}},
+                                        "url": r["url"], "seller": {"@type": "Organization", "name": sname}}},
                             ensure_ascii=False)
     ld = bp.ld_blocks(product_ld, bp.ld_breadcrumb([(n, p) for n, _, p in crumbs]))
     was = (f' <span class="pold">قبل الخصم {egp(r["was"])} جنيه</span>' if r.get("was") else "")
@@ -86,12 +94,12 @@ def device_page(r, cats):
          f'<span class="meta">{trail}</span>',
          f"<h1>سعر {r['ar']} في مصر</h1>",
          f'<div class="meta">بقلم محمود صلاح | آخر تحديث {t["date"]}</div>',
-         f'<div class="pbx"><p class="plab">السعر على رنين</p><p class="pnum">{egp(r["price"])} جنيه{was}</p>'
-         f'<p class="psrc">مقروء {t["date"]} الساعة {t["clock"]} {t["half"]} بتوقيت القاهرة، من صفحة المنتج على raneen.com. '
+         f'<div class="pbx"><p class="plab">السعر على {sname}</p><p class="pnum">{egp(r["price"])} جنيه{was}</p>'
+         f'<p class="psrc">مقروء {t["date"]} الساعة {t["clock"]} {t["half"]} بتوقيت القاهرة، من صفحة المنتج على {sdom}. '
          'ده السعر المعروض على الصفحة في اللحظة دي، وممكن يتغيّر بعدها بدقايق.</p>'
-         f'<a class="pbtn" href="{r["url"]}" target="_blank" rel="noopener">شوف المنتج على رنين</a></div>',
+         f'<a class="pbtn" href="{r["url"]}" target="_blank" rel="noopener">شوف المنتج على {sname}</a></div>',
          f'<p class="updline">آخر تحديث للصفحة: {t["date"]}، {t["clock"]} {t["half"]} بتوقيت القاهرة.</p>',
-         f"<p>{r['ar']} سعره {egp(r['price'])} جنيه على رنين، والسعر ده مقروء {t['date']} الساعة {t['clock']} {t['half']}. "
+         f"<p>{r['ar']} سعره {egp(r['price'])} جنيه على {sname}، والسعر ده مقروء {t['date']} الساعة {t['clock']} {t['half']}. "
          "والمواصفات تحت منقولة من صفحة المنتج نفسها، وأي خانة مش منشورة مكتوب جنبها إنها مش منشورة.</p>"]
     img = r.get("img")
     if img:
@@ -102,7 +110,7 @@ def device_page(r, cats):
                  f'<a href="{img["source"]}" target="_blank" rel="noopener">مصدر الصورة</a></figcaption></figure>')
     if r.get("avail"):
         h.append('<p class="updline"><b>موقوف حالياً:</b> ' + r["avail"] +
-                 ' السعر اللي فوق هو آخر سعر مقروء، والمنتج مش متاح للطلب من رنين دلوقتي. '
+                 ' السعر اللي فوق هو آخر سعر مقروء، والمنتج مش متاح للطلب من ' + store_of(r)[0] + ' دلوقتي. '
                  'سايبينه على الصفحة عشان السعر بتاريخه يفضل مسجّل.</p>')
     h += ['<div class="sec-h"><h2>المواصفات المنشورة</h2></div>',
           spec_table(r["specs"]),
@@ -129,7 +137,7 @@ def category_page(cat, label, rows):
     latest = max(items, key=lambda r: r["ts"])
     t = ts_parts(latest["ts"])
     title = fit_title(f"{label} في مصر: أسعار بتاريخها | اشتري صح")
-    desc = (f"أسعار {label} في مصر: {len(items)} {'جهاز' if len(items) == 1 else 'أجهزة'} بسعرها المقروء من رنين "
+    desc = (f"أسعار {label} في مصر: {len(items)} {'منتج' if len(items) == 1 else 'منتجات'} بسعرها المقروء من صفحة المنتج "
             f"في {t['date']}، مع المواصفات وتاريخ كل قراءة.")[:158]
     h = [head(title, desc, canon, depth, extra_ld=bp.ld_breadcrumb(
         [("الرئيسية", "/"), ("الأسعار", "/prices/"), ("تخزين وملفات", "/prices/storage/"), (label, canon)])),
@@ -139,20 +147,21 @@ def category_page(cat, label, rows):
          f'<a href="../">تخزين وملفات</a> / {label}</span>',
          f"<h1>{label} في مصر: أسعار بتاريخها</h1>",
          f'<div class="meta">بقلم محمود صلاح | آخر تحديث {t["date"]}</div>',
-         "<p>القايمة دي أسعار مش مقال: كل وحدة تخزين بسعرها المقروء من صفحة المنتج على رنين، وجنبها المواصفات المنشورة "
+         "<p>القايمة دي أسعار مش مقال: كل وحدة تخزين بسعرها المقروء من صفحة المنتج عند التاجر، ومكتوب جنب كل واحد "
+         "المتجر اللي اتقرأ منه (رنين أو 2B)، وجنبها المواصفات المنشورة "
          "والتاريخ والوقت اللي اتقرأ فيه السعر. مفيش سعر هنا من غير تاريخ.</p>",
-         '<table class="cmp"><thead><tr><th>المنتج</th><th>أهم المواصفات</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>']
+         '<table class="cmp"><thead><tr><th>المنتج</th><th>المتجر</th><th>أهم المواصفات</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>']
     for r in items:
         rt = ts_parts(r["ts"])
         summ = " · ".join(v for k, v in r["specs"] if k in ("النوع", "السعة", "القدرة", "الضمان"))
         off = ' <b>(موقوف)</b>' if r.get("avail") else ''
-        h.append(f'<tr><td><a href="{r["slug"]}.html">{r["ar"]}</a>{off}</td><td>{bdi(summ)}</td>'
+        h.append(f'<tr><td><a href="{r["slug"]}.html">{r["ar"]}</a>{off}</td><td>{store_of(r)[0]}</td><td>{bdi(summ)}</td>'
                  f'<td class="num">{egp(r["price"])} جنيه</td><td>{rt["date"]}، {rt["clock"]} {rt["half"]}</td></tr>')
     h.append("</tbody></table>")
     off = [r for r in items if r.get("avail")]
     h.append(f'<p class="updline">{len(items)} {"منتج" if len(items) == 1 else "منتجات"} في القايمة، '
              f'منهم {len(off)} موقوف (مكتوب عليه «موقوف» وكانت صفحته بتقول Out of stock وقت القراءة). '
-             'السعر من صفحة المنتج على رنين، والمواصفات من نفس الصفحة.</p>')
+             'السعر والمواصفات من صفحة المنتج نفسها عند التاجر المكتوب جنبه.</p>')
     h.append('<div class="sec-h"><h2>قبل ما تشتري وحدة تخزين</h2></div>')
     h.append("<p>السعر مش أول حاجة تحسمها. السعة، والواجهة (USB-A ولا USB-C)، وسرعة القراءة والكتابة المنشورة، "
              "والضمان المكتوب على الصفحة، هم اللي بيفرقوا بعد كده. الأدلة دي بتشرح كل واحدة: "
@@ -173,7 +182,7 @@ def hub_page(cats, rows):
     latest = max(rows, key=lambda r: r["ts"])
     t = ts_parts(latest["ts"])
     title = fit_title("أسعار التخزين والفلاشات في مصر بتاريخها | اشتري صح")
-    desc = (f"أسعار التخزين والفلاشات في مصر: {len(rows)} وحدة تخزين، كل سعر مقروء من رنين "
+    desc = (f"أسعار التخزين والفلاشات في مصر: {len(rows)} وحدة تخزين، كل سعر مقروء من صفحة المنتج "
             f"بتاريخه ووقته، مع المواصفات المنشورة.")[:158]
     h = [head(title, desc, canon, depth, extra_ld=bp.ld_breadcrumb(
         [("الرئيسية", "/"), ("الأسعار", "/prices/"), ("تخزين وملفات", canon)])),
@@ -184,7 +193,7 @@ def hub_page(cats, rows):
          "<h1>أسعار التخزين والفلاشات في مصر بتاريخها</h1>",
          f'<div class="meta">بقلم محمود صلاح | آخر تحديث {t["date"]}</div>',
          "<p>التخزين هنا مقسوم زي ما الناس بتدور عليه: فلاشات USB، وكروت microSD، وSSD وهارد خارجي. "
-         "كل سعر مكتوب جنبه اليوم والساعة اللي اتقرأ فيهم من صفحة المنتج على رنين، "
+         "كل سعر مكتوب جنبه المتجر واليوم والساعة اللي اتقرأ فيهم من صفحة المنتج (رنين أو 2B)، "
          "والمواصفات من نفس الصفحة، وأي خانة مش منشورة مكتوب إنها مش منشورة.</p>"]
     h.append('<div class="sec-h"><h2>الأقسام</h2></div>')
     h.append('<div class="grid">')

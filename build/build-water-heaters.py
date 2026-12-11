@@ -95,6 +95,13 @@ def device_page(r, cats):
          f'<p class="updline">آخر تحديث للصفحة: {t["date"]}، {t["clock"]} {t["half"]} بتوقيت القاهرة.</p>',
          f"<p>{r['ar']} سعره {egp(r['price'])} جنيه على رنين، والسعر ده مقروء {t['date']} الساعة {t['clock']} {t['half']}. "
          "والمواصفات تحت منقولة من صفحة المنتج نفسها، وأي خانة مش منشورة مكتوب جنبها إنها مش منشورة.</p>"]
+    img = r.get("img")
+    if img:
+        h.append('<figure style="margin:18px 0;text-align:center">'
+                 f'<img src="{pre}{img["src"]}" width="{img["w"]}" height="{img["h"]}" alt="صورة {r["ar"]}" loading="lazy" '
+                 'style="max-width:100%;height:auto;max-height:420px;background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:10px">'
+                 f'<figcaption style="font-size:.85rem;color:#6b6b6b;margin-top:6px">{img["credit"]}. '
+                 f'<a href="{img["source"]}" target="_blank" rel="noopener">مصدر الصورة</a></figcaption></figure>')
     if r.get("avail"):
         h.append(f'<p><b>ملاحظة على التوفر:</b> {r["avail"]}</p>')
     h += ['<div class="sec-h"><h2>المواصفات المنشورة</h2></div>',

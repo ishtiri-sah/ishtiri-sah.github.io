@@ -216,17 +216,56 @@ def hub_page(cats, rows):
     return "\n".join(h)
 
 
+LAST_DATE = "11 ديسمبر 2026"
+
+
+def inject_prices_index(rows):
+    """The main /prices/ page lists every appliance section and every appliance price
+    page. Add the heaters section and its model pages there too, idempotently."""
+    p = os.path.join(ROOT, "prices", "index.html")
+    s = open(p, encoding="utf-8").read()
+    changed = False
+    if 'appliances/heaters/"' not in s:
+        m = re.search(r'(<h2>أقسام الأجهزة المنزلية</h2></div>\s*<div class="pstrip">)(.*?)(</div>)', s, re.S)
+        if m:
+            s = s[:m.start(3)] + '<a href="appliances/heaters/">سخانات المياه بأسعارها</a>' + s[m.start(3):]
+            changed = True
+    if 'appliances/heaters/electric-50l/ariston-rubis50veg.html' not in s:
+        links = "".join(f'<a href="appliances/heaters/{r["cat"]}/{r["slug"]}.html">{r["ar"]}</a>' for r in rows)
+        m = re.search(r'(<h2>كل جهاز منزلي بسعره</h2></div>\s*<div class="pstrip">)(.*?)(</div>)', s, re.S)
+        if m:
+            s = s[:m.start(3)] + links + s[m.start(3):]
+            changed = True
+    if changed:
+        open(p, "w", encoding="utf-8").write(s)
+        print("prices/index.html: heaters section + model links added")
+    else:
+        print("prices/index.html already lists heaters")
+
+
 def inject_appliances_block(n):
     p = os.path.join(ROOT, "prices", "appliances", "index.html")
     s = open(p, encoding="utf-8").read()
     if "heaters/" in s:
-        print("appliances index already links heaters")
+        old_card = ('<article class="card"><div class="b"><span class="lab">أسعار</span>'
+                    '<h3><a href="heaters/">سخانات المياه في مصر</a></h3>'
+                    f'<p>{n} سخان كهربائي وغاز وفوري، كل سعر بتاريخ قراءته.</p>'
+                    '<div class="tier">سعر بتاريخ قراءته</div></div></article>')
+        if old_card in s:
+            new_card = ('<article class="card"><div class="b"><span class="lab">سخانات</span>'
+                        '<h3><a href="heaters/">أسعار السخانات في مصر بتاريخها</a></h3>'
+                        f'<p>{n} سخانات كهربائي وغاز وفوري، كل واحد بسعره ومواصفاته وتاريخ قراءته.</p>'
+                        f'<div class="tier">آخر مراجعة: {LAST_DATE} — بيتابع أسعاره أول بأول</div></div></article>')
+            open(p, "w", encoding="utf-8").write(s.replace(old_card, new_card))
+            print("appliances index: heaters card restyled")
+        else:
+            print("appliances index already links heaters")
         return
     blk = ('<div class="sec-h"><h2>سخانات المياه</h2></div>'
-           '<div class="grid"><article class="card"><div class="b"><span class="lab">أسعار</span>'
-           '<h3><a href="heaters/">سخانات المياه في مصر</a></h3>'
-           f'<p>{n} سخان كهربائي وغاز وفوري، كل سعر بتاريخ قراءته.</p>'
-           '<div class="tier">سعر بتاريخ قراءته</div></div></article></div>')
+           '<div class="grid"><article class="card"><div class="b"><span class="lab">سخانات</span>'
+           '<h3><a href="heaters/">أسعار السخانات في مصر بتاريخها</a></h3>'
+           f'<p>{n} سخانات كهربائي وغاز وفوري، كل واحد بسعره ومواصفاته وتاريخ قراءته.</p>'
+           f'<div class="tier">آخر مراجعة: {LAST_DATE} — بيتابع أسعاره أول بأول</div></div></article></div>')
     m = re.search(r'<div class="pstrip">', s) or re.search(r'</div></div>', s)
     i = m.start()
     open(p, "w", encoding="utf-8").write(s[:i] + blk + s[i:])
@@ -253,6 +292,7 @@ def main():
     open(os.path.join(BASE, "index.html"), "w", encoding="utf-8").write(hub_page(cats, rows))
     print("wrote prices/appliances/heaters/index.html")
     inject_appliances_block(len(rows))
+    inject_prices_index(rows)
 
 
 if __name__ == "__main__":

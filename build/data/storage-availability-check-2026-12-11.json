@@ -1,0 +1,11 @@
+{
+  "note": "فحص توفر لمرشحين بدلاء في فئات التخزين. كل سعر وحالة مقروءين من صفحة المنتج على raneen.com يوم 11 ديسمبر 2026 بين 16:12 و16:12 بتوقيت القاهرة.",
+  "checked_at": "2026-12-11T16:12:22+02:00",
+  "candidates": [
+    {"slug": "kingston-dtxs-64gb", "url": "https://www.raneen.com/en/kingston-64gb-usb-3-2-gen-1-flash-drive-lightweight-black-dtxs-64gb", "name": "Kingston 64GB USB 3.2 Gen 1 Flash Drive - DTXS/64GB", "cat": "usb", "price": 809, "stock": "out_of_stock"},
+    {"slug": "kingston-sdcs2-64g-clss10", "url": "https://www.raneen.com/en/kingston-sdcs2-64g-clss10-memory-card-64-gb-black-2", "name": "Kingston SDCS2/64G CLSS10 Memory Card, 64 GB", "cat": "microsd", "price": 1159, "stock": "out_of_stock"},
+    {"slug": "kingston-sdcs2-256gb-class10", "url": "https://www.raneen.com/en/256gb-class-10-select-plus-sd-sdcs2-256gb-2", "name": "كينجستون 256GB بطاقة ذاكرة مايكرو اس دي Class 10 كانفاس Select Plus", "cat": "microsd", "price": 2950, "stock": "out_of_stock"},
+    {"slug": "lexar-ns100-2tb", "url": "https://www.raneen.com/en/lexar-ns100-internal-hard-drive-ssd-2-tb-black", "name": "Lexar NS100 Internal SSD, 2 TB", "cat": "ssd", "price": 16159, "stock": "out_of_stock"}
+  ],
+  "catalogue_finding": "قسم التخزين عند رنين (electronics/computers/storage-accessories) فيه 11 منتج في الصفحة الوحيدة، ومفيش صفحة تانية ولا أقسام فرعية للمنتجات. كل المرشحين الأربعة اللي فحصتهم موقوفين. الفئات: 8 فلاشات، 12 كارت ذاكرة في الفهرس، 4 مدخلات SSD/هارد معظمها أكسسوارات."
+}

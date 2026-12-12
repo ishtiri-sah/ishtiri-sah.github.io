@@ -298,7 +298,7 @@ def device_page(r, depth, rows):
          "</div></div>", footer(depth),
          '<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>',
          "</body></html>"]
-    return "\n".join(h)
+    return bp.iso_html("\n".join(h))
 
 def category_page(cat, rows, depth=3):
     lab, h1 = CATS[cat]
@@ -339,7 +339,7 @@ def category_page(cat, rows, depth=3):
     h.append(footer(depth))
     h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
     h.append("</body></html>")
-    return "\n".join(h)
+    return bp.iso_html("\n".join(h))
 
 def hub(rows, depth=2):
     items = [r for r in rows.values() if r["publishable"]]
@@ -382,7 +382,7 @@ def hub(rows, depth=2):
     h.append(footer(depth))
     h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
     h.append("</body></html>")
-    return "\n".join(h)
+    return bp.iso_html("\n".join(h))
 
 def main():
     rows = load()

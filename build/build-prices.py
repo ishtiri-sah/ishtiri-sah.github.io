@@ -152,9 +152,48 @@ def egp(p):
 
 AR = re.compile(r"[\u0600-\u06FF]")
 
+MODEL_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/\-]*[A-Za-z0-9]|[A-Za-z0-9]")
+SEP = re.compile(r"[-.:/]")
+
+
+def iso_models(text):
+    """عزل أسماء الموديلات اللاتينية اللي فيها فاصل (- . : /) كوحدة واحدة.
+
+    التوكن زي 14-FP0023DX أو 15-fd1062ne بيتقسم لجزئين (أرقام + لاتيني) والشرطة بينهم
+    بتاخد اتجاه الجملة العربي، فالترتيب بيقلب. العزل بيتم على التوكن نفسه بس:
+    dir=ltr + unicode-bidi:isolate + nowrap. الأرقام والأوقات والتواريخ ما بتلمسش
+    (التوكن لازم يكون فيه حرف لاتيني وفاصل).
+    """
+    def rep(m):
+        tok = m.group(0)
+        if not re.search(r"[A-Za-z]", tok) or not SEP.search(tok):
+            return tok
+        return f'<span class="mdl" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">{tok}</span>'
+    return MODEL_TOKEN.sub(rep, text)
+
+
+def iso_html(html):
+    """نفس العزل على نص الصفحة كله، مع سيب <script> و<style> و<title> و<meta> زي ما هم."""
+    out = []
+    skip = 0
+    for part in re.split(r"(<[^>]+>)", html):
+        if part.startswith("<"):
+            low = part.lower()
+            if low.startswith(("<script", "<style", "<title")):
+                skip += 1
+            elif low.startswith(("</script", "</style", "</title")):
+                skip = max(0, skip - 1)
+            out.append(part)
+            continue
+        out.append(part if skip else iso_models(part))
+    return "".join(out)
+
+
 def bdi(v):
     """Keep a Latin/numeric value in logical order inside RTL text."""
-    return v if AR.search(v) else f'<span dir="ltr" style="unicode-bidi:isolate">{v}</span>'
+    if not AR.search(v):
+        return f'<span dir="ltr" style="unicode-bidi:isolate">{v}</span>'
+    return iso_models(v)
 
 # ---------------------------------------------------------------- spec helpers
 def screen_fmt(r):
@@ -429,7 +468,7 @@ def device_page(key, price, spec, order, prices_all, cmp_titles):
     h.append(footer(2))
     h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
     h.append("</body></html>")
-    return "\n".join(h)
+    return iso_html("\n".join(h))
 
 
 def category_page(prices_all, specs, cmp_titles):
@@ -486,7 +525,7 @@ def category_page(prices_all, specs, cmp_titles):
     h.append(footer(2))
     h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
     h.append("</body></html>")
-    return "\n".join(h)
+    return iso_html("\n".join(h))
 
 
 def appliance_links():
@@ -604,7 +643,7 @@ def hub_page(prices_all):
          footer(1),
          '<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>',
          "</body></html>"]
-    return "\n".join(h)
+    return iso_html("\n".join(h))
 
 
 
@@ -714,7 +753,7 @@ def models_index_page(prices_all, specs):
     h.append('<script src="budget.js" defer></script>')
     h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
     h.append("</body></html>")
-    return "\n".join(h)
+    return iso_html("\n".join(h))
 
 
 def main():

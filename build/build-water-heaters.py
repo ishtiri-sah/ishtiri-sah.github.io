@@ -231,7 +231,7 @@ def device_page(r, cats, rows):
           "</div></div>", footer(depth),
           '<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>',
           "</body></html>"]
-    return "\n".join(h)
+    return bp.iso_html("\n".join(h))
 
 
 def category_page(cat, label, rows):
@@ -276,7 +276,7 @@ def category_page(cat, label, rows):
     h.append(footer(depth))
     h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
     h.append("</body></html>")
-    return "\n".join(h)
+    return bp.iso_html("\n".join(h))
 
 
 def hub_page(cats, rows):
@@ -325,7 +325,7 @@ def hub_page(cats, rows):
     h.append(footer(depth))
     h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
     h.append("</body></html>")
-    return "\n".join(h)
+    return bp.iso_html("\n".join(h))
 
 
 LAST_DATE = "11 ديسمبر 2026"

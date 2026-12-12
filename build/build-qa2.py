@@ -75,7 +75,7 @@ def page(canon, title, desc, h1, crumb, intro, rows, cols, sections, latest, rel
     h.append(f'<p class="src">الأسعار والمواصفات: صفحات المنتج على سامسونج مصر (samsung.com/eg)، مقروءة {latest["date"]} '
              f'الساعة {latest["clock"]} {latest["half"]} بتوقيت القاهرة. السعر بيتبدل من غير إشعار، فاتأكد من صفحة المنتج يوم الشراء.</p>')
     h += ["</div></div>", bp.footer(1), "</body></html>"]
-    return "\n".join(h)
+    return bp.iso_html("\n".join(h))
 
 import rel as _rel
 

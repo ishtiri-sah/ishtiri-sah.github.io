@@ -11,6 +11,7 @@ always complete. It is idempotent and runs after the section builders.
 Run from the repo root:  python3 build/refresh-index-blocks.py
 """
 import html
+import importlib.util
 import json
 import os
 import re
@@ -18,6 +19,10 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 INDEX = os.path.join(ROOT, "prices", "index.html")
+
+_spec = importlib.util.spec_from_file_location("bp", os.path.join(HERE, "build-prices.py"))
+bp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bp)
 
 # models heading on /prices/ -> (link prefix, data file)
 SECTIONS = [
@@ -41,7 +46,7 @@ def main():
     for heading, prefix, data_file in SECTIONS:
         rows = json.load(open(os.path.join(HERE, "data", data_file), encoding="utf-8"))["rows"]
         links = "".join(
-            f'<a href="{prefix}{r["slug"]}.html">{html.escape(short_name(r))}</a>' for r in rows)
+            f'<a href="{prefix}{r["slug"]}.html">{bp.iso_models(html.escape(short_name(r)))}</a>' for r in rows)
         block = f'<div class="sec-h"><h2>{heading}</h2></div><div class="pstrip">{links}</div>'
         marker = f'<div class="sec-h"><h2>{heading}</h2></div>'
         i = s.find(marker)

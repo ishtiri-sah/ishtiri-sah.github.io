@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://ishtiri-sah.github.io/sitemap.xml
+Sitemap: https://ishtiri-sah.github.io/sitemap-main.xml

@@ -351,7 +351,7 @@ def footer(depth):
         f'<a href="{pre}comps.html">مقارنات</a>', f'<a href="{pre}methodology.html">منهجية التقييم</a>',
         f'<a href="{pre}corrections.html">سياسة التصحيح</a>', f'<a href="{pre}about.html">عن الموقع</a>',
         f'<a href="{pre}privacy.html">سياسة الخصوصية</a>', f'<a href="{pre}credits.html">حقوق الصور</a>',
-        f'<a href="{pre}sitemap.xml">خريطة الموقع</a>',
+        f'<a href="{pre}sitemap.html">خريطة الموقع</a>',
         '<a href="https://www.tiktok.com/@ishtiri_sah" target="_blank" rel="noopener">تابعنا على تيك توك <span class="tt-handle" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">@ishtiri_sah</span></a> | <a href="https://www.facebook.com/people/%D8%A7%D8%B4%D8%AA%D8%B1%D9%8A-%D8%B5%D8%AD/61596985396547/" target="_blank" rel="noopener">تابعنا على فيسبوك</a> | <a href="https://www.youtube.com/@ishtirisah" target="_blank" rel="noopener">تابعنا على يوتيوب <span class="yt-handle" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">@ishtirisah</span></a>'])
     return ('<footer class="f"><div class="wrap"><div class="row"><div><b>اشتري صح</b><br>'
             'أدلة شراء ومقارنات بالعامية المصرية. بنقولك إيه اللي يفرق قبل ما تدفع.</div>'

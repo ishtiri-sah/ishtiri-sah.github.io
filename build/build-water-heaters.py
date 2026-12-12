@@ -235,7 +235,7 @@ def device_page(r, cats, rows):
 
 
 def category_page(cat, label, rows):
-    depth = 3
+    depth = 4  # الصفحة في /prices/appliances/heaters/<cat>/ فمحتاجة 4 مستويات لفوق
     pre = "../" * depth
     canon = f"/prices/appliances/heaters/{cat}/"
     items = sorted(rows, key=lambda r: r["price"])

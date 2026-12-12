@@ -44,10 +44,10 @@ for url, rel in sorted(urls, key=lambda u: (u[0] != '', u[0])):
 
 xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(rows) + '</urlset>\n')
-# Two identical files, same bytes: /sitemap.xml and /sitemap-main.xml.
+# Three identical files, same bytes: /sitemap.xml, /sitemap-main.xml, /sitemap-2026.xml.
 # Google failed to read /sitemap.xml, so Search Console is given /sitemap-main.xml instead.
 # They must never diverge: always written together, from the same string.
-for name in ('sitemap.xml', 'sitemap-main.xml'):
+for name in ('sitemap.xml', 'sitemap-main.xml', 'sitemap-2026.xml'):
     path = os.path.join(ROOT, name)
     old = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
     if old.strip() == xml.strip():

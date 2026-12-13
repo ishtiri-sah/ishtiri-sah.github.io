@@ -35,7 +35,9 @@ for hub, c in HUBS:
     if 'href="%s"' % c[1] in s:
         print('already in', hub, c[1])
         continue
-    s = s.replace('<div class="grid">', '<div class="grid">' + card(*c), 1)
+    anchor = '<div class="grid3" id="cmpgrid">' if '<div class="grid3" id="cmpgrid">' in s else '<div class="grid">'
+    assert anchor in s, 'no card anchor in %s' % hub
+    s = s.replace(anchor, anchor + card(*c), 1)
     open(p, 'w', encoding='utf-8').write(s)
     print('card ->', hub, c[1])
 

@@ -91,3 +91,54 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def sync_itemlist(path):
+    """Rebuild the page's ItemList JSON-LD from the cards that are actually on it.
+
+    Why: moving a card left the structured data still naming the old page, so Google
+    was told a page lists an article it no longer shows.
+    """
+    import json
+    html = open(path, encoding="utf-8").read()
+    cards = CARD.findall(html)
+    items = []
+    for card in cards:
+        m = re.search(r'<h3[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
+        if not m:
+            continue
+        href, title = m.group(1), re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        items.append({"@type": "ListItem", "position": len(items) + 1,
+                      "url": "https://ishtiri-sah.github.io/" + href, "name": title})
+    if not items:
+        return 0
+
+    def repl(m):
+        try:
+            d = json.loads(m.group(1))
+        except Exception:
+            return m.group(0)
+        if not isinstance(d, dict) or d.get("@type") != "ItemList":
+            return m.group(0)
+        d["itemListElement"] = items
+        return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
+
+    new = re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl, html, flags=re.S)
+    if new != html:
+        open(path, "w", encoding="utf-8").write(new)
+        return 1
+    return 0
+
+
+def sync_all():
+    changed = 0
+    for page in ("cat-kitchen.html", "cat-home.html", "cat-audio.html", "cat-computer.html",
+                 "cat-watches.html", "cat-storage.html", "cat-care.html", "cat-accessories.html",
+                 "phones.html"):
+        p = os.path.join(ROOT, page)
+        if os.path.exists(p):
+            changed += sync_itemlist(p)
+    print("itemList synced on", changed, "pages")
+
+
+if __name__ == "__main__":
+    sync_all()

@@ -50,6 +50,15 @@
 "home-bosch-vacuum-6": [
 "bosch"
 ],
+"home-fresh-blender-turbo": [
+"fresh"
+],
+"home-fresh-kettle-glass": [
+"fresh"
+],
+"home-fresh-kettle-stainless": [
+"fresh"
+],
 "home-fridge-1": [
 "hisense"
 ],
@@ -86,6 +95,27 @@
 "home-hyundai-vacuum": [
 "hyundai"
 ],
+"home-logitech-g502-hero": [
+"logitech"
+],
+"home-philips-airfryer-na332": [
+"philips"
+],
+"home-philips-avent-4in1": [
+"philips"
+],
+"home-philips-hairdryer-3000": [
+"philips"
+],
+"home-philips-lumea-9000": [
+"philips"
+],
+"home-philips-sonicare-5100": [
+"philips"
+],
+"home-philips-trimmer-3000": [
+"philips"
+],
 "home-security-camera-1": [
 "xiaomi"
 ],
@@ -94,6 +124,12 @@
 ],
 "home-steam-iron-2": [
 "ultra"
+],
+"home-tplink-archer-ax12": [
+"tplink"
+],
+"home-tplink-archer-ax23": [
+"tplink"
 ],
 "home-tv-1": [
 "lg"

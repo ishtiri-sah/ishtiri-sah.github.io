@@ -50,12 +50,20 @@ def mad(a, b):
 
 def main():
     os.makedirs(REJECT, exist_ok=True)
+    keepfile = os.path.join(HERE, "keep-photos.txt")
+    KEEP = set()
+    if os.path.exists(keepfile):
+        KEEP = {l.strip() for l in open(keepfile, encoding="utf-8") if l.strip()}
     moved_flat, moved_dup = [], []
     for folder in ("img/card", "img/thumb"):
         files = sorted(glob.glob(os.path.join(ROOT, folder, "*.jpg")))
         kept = []
         for f in files:
+            stem = os.path.splitext(os.path.basename(f))[0]
             try:
+                if stem in KEEP:
+                    kept.append((f, grey(f)))
+                    continue
                 if stddev(f) < FLAT_STDDEV:
                     moved_flat.append(f)
                     continue

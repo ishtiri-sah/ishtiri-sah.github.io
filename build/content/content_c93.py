@@ -34,7 +34,7 @@ def model(slug, name, label, verdict, why, specs, pros, cons, yes, no, marks, im
 <div><h3>{name}</h3></div></div>
 <p class="pick"><span class="pick-lab">{label}</span><b>{verdict}</b></p>
 <div class="buy"><a href="prices/kitchen/{slug}.html">السعر المقروء وتاريخه على صفحة المنتج</a><span>من غير لينك شراء، الصفحة دي سجل سعر</span></div>
-<figure style="margin:14px 0;text-align:center"><img src="img/kitchen/{img}" width="800" height="500" alt="{alt}" loading="lazy" style="max-width:100%;height:auto;max-height:320px;background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:8px"></figure>
+<figure style="margin:14px 0;text-align:center"><img src="img/kitchen/{img}?v=2" width="800" height="500" alt="{alt}" loading="lazy" style="max-width:100%;height:auto;max-height:320px;background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:8px"></figure>
 <p class="why">{why}</p><div class="specstrip">{sp}</div>
 <div class="pc">
 <div class="pros"><h4>مميزات</h4><ul>{pr}</ul></div>

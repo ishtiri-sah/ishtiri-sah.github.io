@@ -22,13 +22,20 @@ W, H = 800, 500
 
 os.makedirs(OUT, exist_ok=True)
 
+BLOCK = set()
+_blockfile = os.path.join(HERE, "rejected-photos.txt")
+if os.path.exists(_blockfile):
+    BLOCK = {l.strip() for l in open(_blockfile, encoding="utf-8") if l.strip()}
+
 made = 0
 for src in sorted(glob.glob(os.path.join(ROOT, "img", "*", "*.jpg")) +
                   glob.glob(os.path.join(ROOT, "img", "*", "*.png"))):
     subject = os.path.basename(os.path.dirname(src))
-    if subject in ("thumb", "card"):
+    if subject in ("thumb", "card", "_rejected", "tile"):
         continue
     stem = subject + "-" + os.path.splitext(os.path.basename(src))[0]
+    if stem in BLOCK:
+        continue
     dst = os.path.join(OUT, stem + ".jpg")
     im = Image.open(src).convert("RGB")
     scale = min((W - 96) / im.width, (H - 80) / im.height)

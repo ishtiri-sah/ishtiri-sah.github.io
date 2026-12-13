@@ -68,10 +68,20 @@ def main():
                 moved_dup.append((f, twin))
             else:
                 kept.append((f, sig))
-    for f in moved_flat:
+    blocked = set()
+    for f in moved_flat + [x for x, _ in moved_dup]:
+        if os.path.basename(os.path.dirname(f)) == "card":
+            blocked.add(os.path.splitext(os.path.basename(f))[0])
         shutil.move(f, os.path.join(REJECT, os.path.basename(f)))
-    for f, twin in moved_dup:
-        shutil.move(f, os.path.join(REJECT, os.path.basename(f)))
+    # remember them, so the generator does not recreate a rejected photo from its source
+    listfile = os.path.join(HERE, "rejected-photos.txt")
+    old = set()
+    if os.path.exists(listfile):
+        old = {l.strip() for l in open(listfile, encoding="utf-8") if l.strip()}
+    with open(listfile, "w", encoding="utf-8") as fh:
+        for name in sorted(old | blocked):
+            fh.write(name + "\n")
+    print("blocked stems:", len(old | blocked))
 
     print("flat/blank moved:", len(moved_flat))
     for f in moved_flat:

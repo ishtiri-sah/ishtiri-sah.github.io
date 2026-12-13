@@ -339,6 +339,138 @@
     "credit": "صورة المنتج من صفحة المنتج على رنين"
    },
    "page_title": "بوتاجاز بلت ان ستانلس ستيل زانوسي، 4 شعلة، 60×60 سم، ZGH65414XA - فضي"
+  },
+  {
+   "kind": "airfryer",
+   "slug": "airfryer-fresh-faf-m1800-2b",
+   "brand": "فريش",
+   "ar": "فريش قلاية هوائية 7 لتر، 1800 وات، ميكانيكية، FAF-M1800",
+   "price": 4549,
+   "was": 6049,
+   "ts": "2026-12-13T20:23:00+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/fresh-air-fryer-mechanical-1800-watt-7-liter-with-hand-silver-faf-m1800-18916.html",
+   "specs": [
+    [
+     "السعة",
+     "7 لتر"
+    ],
+    [
+     "القدرة",
+     "1800 وات"
+    ],
+    [
+     "التحكم",
+     "ميكانيكي بقرص مؤقت 90 دقيقة"
+    ],
+    [
+     "برامج الطهي",
+     "8 برامج"
+    ],
+    [
+     "بلد الصناعة",
+     "مصر"
+    ],
+    [
+     "الضمان",
+     "سنة"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/fresh-faf-m1800.jpg",
+    "w": 1000,
+    "h": 1000,
+    "source": "https://fresh.com.eg/en/products/air-fryer-fresh-x-large-faf-m1800b",
+    "credit": "صورة المنتج من صفحة فريش"
+   }
+  },
+  {
+   "kind": "airfryer",
+   "slug": "airfryer-tefal-ey2458e2-2b",
+   "brand": "تيفال",
+   "ar": "تيفال قلاية هوائية رقمية 5 لتر، 1600 وات، EY2458E2",
+   "price": 6899,
+   "was": 9199,
+   "ts": "2026-12-13T20:23:00+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/tefal-digital-air-fryer-5-liters-1600-watt-ey2458e2-black.html",
+   "specs": [
+    [
+     "السعة",
+     "5 لتر"
+    ],
+    [
+     "القدرة",
+     "1600 وات"
+    ],
+    [
+     "التحكم",
+     "شاشة لمس رقمية"
+    ],
+    [
+     "برامج الطهي",
+     "10 برامج أوتوماتيك"
+    ],
+    [
+     "الوعاء",
+     "قابل للغسل في غسالة الأطباق"
+    ],
+    [
+     "الضمان",
+     "سنة"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/tefal-ey2458e2.jpg",
+    "w": 756,
+    "h": 756,
+    "source": "https://www.tefal.com.sg/products/tefal-easy-fry-max-digital-air-fryer-5l-ey2458-10-programs-non-stick-dishwasher-safe-basket-70-energy-saving-2blt9",
+    "credit": "صورة المنتج من صفحة تيفال"
+   }
+  },
+  {
+   "kind": "airfryer",
+   "slug": "airfryer-kieslect-af800b-2b",
+   "brand": "كيسليكت",
+   "ar": "كيسليكت قلاية هوائية رقمية 8 لتر، 2000 وات، بشباك مشاهدة، AF800B_KS",
+   "price": 7349,
+   "was": 9799,
+   "ts": "2026-12-13T20:23:00+02:00",
+   "store": "2B",
+   "url": "https://2b.com.eg/en/kieslect-digital-air-fryer-with-viewing-window-8-liter-2000-watt-black-af800b-ks.html",
+   "specs": [
+    [
+     "السعة",
+     "8 لتر"
+    ],
+    [
+     "القدرة",
+     "2000 وات"
+    ],
+    [
+     "التحكم",
+     "لوحة رقمية، درجة حرارة ووقت قابلين للتعديل"
+    ],
+    [
+     "ميزة",
+     "شباك مشاهدة أثناء الطهي"
+    ],
+    [
+     "بلد الصناعة",
+     "الصين"
+    ],
+    [
+     "الضمان",
+     "سنة"
+    ]
+   ],
+   "img": {
+    "src": "img/kitchen/kieslect-af800b.jpg",
+    "w": 800,
+    "h": 500,
+    "source": "https://2b.com.eg/en/kieslect-digital-air-fryer-with-viewing-window-8-liter-2000-watt-black-af800b-ks.html",
+    "credit": "صورة المنتج من صفحة المنتج على 2B"
+   }
   }
  ]
 }

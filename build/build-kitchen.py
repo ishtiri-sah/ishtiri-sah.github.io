@@ -26,6 +26,10 @@ STORES = {"2B": ("2B", "2b.com.eg"), "raneen": ("رنين", "raneen.com")}
 MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
           7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
 
+AIRFRYER_GUIDES = [("/p01.html", "إزاي تختار قلاية هوائية"),
+                   ("/c01.html", "قلايات هوائية في مصر: تلات موديلات"),
+                   ("/c59.html", "قلاية هوائية: فيليبس ولا فريش")]
+
 GUIDES = [("/cat-kitchen.html", "إزاي تختار بوتاجاز"),
           ("/prices/appliances/", "أسعار الأجهزة المنزلية"),
           ("/prices/air-conditioners/", "أسعار التكييفات")]
@@ -48,6 +52,8 @@ def device_page(r):
     sname, sdom = STORES[r["store"]]
     depth = 2
     pre = "../" * depth
+    air = r.get("kind") == "airfryer"
+    guides = AIRFRYER_GUIDES if air else GUIDES
     canon = f"/prices/kitchen/{r['slug']}.html"
     title = f"سعر {r['ar']} في مصر | اشتري صح"
     title = bp.fit_title(title)
@@ -88,8 +94,8 @@ def device_page(r):
          "فالسعر اللي بتحسم بيه هو اللي هتلاقيه على الصفحة يوم الشراء. والصفحة دي مش عرض بيع، "
          "هي سجل لسعر مقروء بتاريخه.</p>",
          "<p>والسعر لوحده مش بيقولك يناسبك ولا لأ. اللي بيفرق فعلاً: " +
-         " · ".join(f'<a href="{pre}{p.lstrip("/")}">{l}</a>' for p, l in GUIDES) + "</p>",
-         f'<div class="pstrip"><a href="./">كل بوتاجازات المطبخ بأسعارها</a>'
+         " · ".join(f'<a href="{pre}{p.lstrip("/")}">{l}</a>' for p, l in guides) + "</p>",
+         f'<div class="pstrip"><a href="./">' + ("كل قلايات المطبخ بأسعارها" if air else "كل بوتاجازات المطبخ بأسعارها") + '</a>'
          f'<a href="{pre}prices/">قسم الأسعار</a></div>',
          "</div></div>", footer(depth),
          '<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>',
@@ -109,7 +115,7 @@ def band_of(p):
     return BANDS[-1][2]
 
 
-def hub_page(rows):
+def hub_page(rows, air=()):
     """The section hub: every laptop we hold a dated price for, grouped by what it
     costs, with the store and the read date on every row."""
     depth = 2
@@ -145,7 +151,19 @@ def hub_page(rows):
                      f'<td>{STORES[r["store"]][0]}</td><td>{summ}</td>'
                      f'<td class="num">{egp(r["price"])} جنيه</td><td>{tt["date"]}، {tt["clock"]} {tt["half"]}</td></tr>')
         h.append("</tbody></table>")
-    h.append(f'<p class="updline">{len(rows)} منتج في القايمة. السعر والمواصفات من صفحة المنتج نفسها عند التاجر المكتوب جنبه.</p>')
+    if air:
+        h.append('<div class="sec-h"><h2>قلايات هوائية بأسعارها</h2></div>')
+        h.append('<table class="cmp"><thead><tr><th>القلاية</th><th>المتجر</th><th>السعة والقدرة والضمان</th>'
+                 '<th>السعر</th><th>مقروء في</th></tr></thead><tbody>')
+        for r in sorted(air, key=lambda x: x["price"]):
+            tt = ts_parts(r["ts"])
+            vals = dict(r["specs"])
+            summ = " · ".join(bdi(vals[k]) for k in ("السعة", "القدرة", "الضمان") if vals.get(k))
+            h.append(f'<tr><td><a href="{r["slug"]}.html">{bdi(r["ar"])}</a></td>'
+                     f'<td>{STORES[r["store"]][0]}</td><td>{summ}</td>'
+                     f'<td class="num">{egp(r["price"])} جنيه</td><td>{tt["date"]}، {tt["clock"]} {tt["half"]}</td></tr>')
+        h.append("</tbody></table>")
+    h.append(f'<p class="updline">{len(rows) + len(air)} منتج في القايمة. السعر والمواصفات من صفحة المنتج نفسها عند التاجر المكتوب جنبه.</p>')
     h.append('<div class="sec-h"><h2>قبل ما تشتري بوتاجاز</h2></div>')
     h.append("<p>السعر مش أول حاجة تحسمها. عرض البوتاجاز على مقاس مطبخك (60 ولا 90 سم)، وعدد الشعلات، "
              "ووجود الأمان الكامل، وخامة الشبكة، والضمان المنشور، هم اللي بيفرقوا بعد كده. الأدلة دي بتشرح الفرق: "
@@ -183,12 +201,14 @@ def inject_prices_index(rows):
 
 
 def main():
-    rows = json.load(open(DATA, encoding="utf-8"))["rows"]
+    allrows = json.load(open(DATA, encoding="utf-8"))["rows"]
+    rows = [r for r in allrows if r.get("kind") != "airfryer"]
+    air = [r for r in allrows if r.get("kind") == "airfryer"]
     os.makedirs(OUT, exist_ok=True)
-    for r in rows:
+    for r in rows + air:
         open(os.path.join(OUT, r["slug"] + ".html"), "w", encoding="utf-8").write(device_page(r))
         print("wrote prices/kitchen/%s.html" % r["slug"])
-    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(hub_page(rows))
+    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(hub_page(rows, air))
     print("wrote prices/kitchen/index.html")
     inject_prices_index(rows)
 

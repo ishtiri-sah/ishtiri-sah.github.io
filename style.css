@@ -255,3 +255,14 @@ table.cmp td:first-child{font-weight:700}
 .tw table.cmp td,.tw table.cmp th{padding:11px 12px}
 
 p.sc-note{font-size:.88rem;color:#6f6f6f;line-height:1.9;margin:-2px 0 16px;max-width:none}
+
+
+/* ---- section tiles above the fold: the first screen shows products, not a paragraph ---- */
+.catstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}
+.catstrip a{text-decoration:none;color:inherit;text-align:center;font-size:.78rem;font-weight:700;line-height:1.5}
+.catstrip img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;display:block;margin:0 0 5px}
+.facts{font-size:.8rem;color:#7b8794;margin:10px 0 0}
+.hero2 .facts{color:rgba(255,255,255,.8)}
+.hero2 .sub-note{color:rgba(255,255,255,.68)}
+.sub-note{font-size:.8rem;color:#8a949e;line-height:1.85;margin:8px 0 0}
+@media (min-width:760px){.catstrip{grid-template-columns:repeat(8,1fr);gap:12px}}

@@ -8,6 +8,7 @@
   if (!btn || !panel) return;
   var input = panel.querySelector('#hsq');
   var out = panel.querySelector('#hsr');
+  var veil = document.querySelector('.hs-veil');
   var idx = null;
   var loading = false;
 
@@ -55,12 +56,14 @@
 
   function open() {
     panel.hidden = false;
+    if (veil) veil.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
     input.focus();
     run();
   }
   function close() {
     panel.hidden = true;
+    if (veil) veil.hidden = true;
     btn.setAttribute('aria-expanded', 'false');
   }
 
@@ -70,6 +73,7 @@
   });
   input.addEventListener('input', run);
   input.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  if (veil) veil.addEventListener('click', close);
   document.addEventListener('click', function (e) {
     if (panel.hidden) return;
     if (e.target.closest('.hs') || e.target.closest('.hs-btn')) return;

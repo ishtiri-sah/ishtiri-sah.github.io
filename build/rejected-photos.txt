@@ -5,6 +5,8 @@ care-hair-dryer-2
 heaters-ariston-rubis50veg
 heaters-fresh-instant-9kw
 home-blanket-2
+home-blanket-3
+home-desk-lamp-1
 home-robot-vacuum-3
 kitchen-built-in-oven-3
 laptops-router-1

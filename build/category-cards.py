@@ -19,6 +19,7 @@ The rule here:
 Run from the repo root:  python3 build/make-card-thumbs.py && python3 build/category-cards.py
 """
 import glob
+import json
 import os
 import re
 
@@ -38,6 +39,8 @@ STORAGE_SSD = ["storage-ssd-crucial-x9-1tb", "storage-ssd-kingston-xs1000-1tb",
 # title keyword -> the exact photos that are that product. First match wins, so the
 # narrower classes come first.
 CLASSES = [
+    (["جراب", "حماية شاشة"], ["mobiles-phone-case-%d" % i for i in (1, 2, 3, 4, 5)]),
+    (["باور بانك"], ["mobiles-powerbank-%d" % i for i in (1, 2, 3, 4, 5)]),
     (["فرن بلت إن", "فرن بلت"], ["kitchen-built-in-oven-%d" % i for i in (1, 2, 3, 4, 5)]),
     (["شاشة كمبيوتر", "شاشة 24", "مونيتور"], ["laptops-monitor-%d" % i for i in range(1, 8)]),
     (["إضاءة مكتب", "لمبة", "لمبات"], ["home-desk-lamp-1"]),
@@ -81,13 +84,14 @@ CLASSES = [
     (["إبيلاتور"], ["care-epilator-1", "care-epilator-2"]),
     (["مكواة بخار", "مكاوي"], ["home-ultra-steam-iron", "home-steam-iron-2", "home-steam-iron-3"]),
     (["مكواة"], ["home-ultra-steam-iron"]),
+    (["سخان غاز", "سخانات غاز"], ["heaters-ariston-speed-evo-10-ng", "heaters-zanussi-zyg10113wl"]),
     (["بوتاجاز", "بوتجاز"], ["kitchen-ariston-90-5b", "kitchen-beko-90-5b-digital",
                              "kitchen-fresh-jampo-5b-90cm-raneen", "kitchen-toshiba-60-4b",
                              "kitchen-toshiba-90-5b", "kitchen-zanussi-90-airfry"]),
     (["تكييف"], ["ac-haier-12-inverter", "ac-hisense-12-cooling-only", "ac-hisense-12-heat-cool",
                  "ac-lg-dualcool-18", "ac-lg-s4nw36r43ea-5hp-raneen", "ac-midea-mission-30",
                  "ac-sharp-ay-xp24uhe-3hp-raneen"]),
-    (["سخان غاز", "سخانات غاز"], ["heaters-ariston-speed-evo-10-ng", "heaters-zanussi-zyg10113wl"]),
+
     (["سخان مياه فوري", "سخان فوري", "سخانات مياه فورية"],
      ["heaters-fresh-instant-9kw", "heaters-fresh-instant-11kw"]),
     (["سخان"], ["heaters-ariston-rubis50veg", "heaters-olympic-hero-plus-50l",
@@ -113,9 +117,7 @@ CLASSES = [
     (["كنبة"], ["furniture-kneba-maqadin-zan-200"]),
     (["دولاب"], ["furniture-dolab-shib-board-176"]),
     (["ترابيزة", "سفرة"], ["furniture-tarabeeza-sufra-4-karasi"]),
-    (["باور بانك"], ["mobiles-powerbank-%d" % i for i in (1, 2, 3, 4, 5)]),
     (["شاحن", "شواحن"], ["mobiles-charger-%d" % i for i in (1, 2, 3, 4, 5)]),
-    (["جراب", "حماية شاشة"], ["mobiles-phone-case-%d" % i for i in (1, 2, 3, 4, 5)]),
     (["معقم", "رضّاعات"], ["care-sterilizer-1"]),
     (["بيبي مونيتور", "مراقبة الطفل"], ["home-baby-monitor-1", "home-baby-monitor-2"]),
     (["تشذيب"], ["care-trimmer-1"]),
@@ -152,6 +154,20 @@ MAKERS = {
 }
 
 
+MAKERS_EXTRA = {
+    "samsung": ["سامسونج", "جالاكسي", "جالكسي"], "apple": ["آيفون", "أيفون", "ايفون", "ايباد"],
+    "sony": ["سوني"], "tcl": ["تي سي إل"], "philips": ["فيليبس", "فيليب"],
+    "braun": ["براون"], "kenwood": ["كينوود"], "tefal": ["تيفال"],
+    "delonghi": ["ديلونجي", "ديلونجى"], "infinix": ["إنفينيكس", "انفينيكس"],
+    "oppo": ["أوبو", "اوبو"], "tecno": ["تكنو"], "honor": ["هونر"], "nokia": ["نوكيا"],
+    "acer": ["إيسر", "ايسر"], "microsoft": ["مايكروسوفت"], "imou": ["آيمو", "ايمو"],
+    "hikvision": ["هيكفيجن"], "tplink": ["تابو", "تي بي لينك"], "mienta": ["مينتا"],
+    "beurer": ["بيورر", "بيورر"], "jbl": ["جي بي إل"], "canon": ["كانون"],
+    "candy": ["كاندي"], "whitewhale": ["وايت ويل"], "indesit": ["إنديسيت"],
+}
+MAKERS = {**MAKERS, **{k: list(dict.fromkeys(MAKERS.get(k, []) + v)) for k, v in MAKERS_EXTRA.items()}}
+
+
 def titles_of(article):
     out = []
     for m in re.finditer(r"<h3[^>]*>(.*?)</h3>", article, re.S):
@@ -169,20 +185,65 @@ def classify(title):
     return None, []
 
 
+# What each photo actually shows, read off the product itself (build/photo-identity.json,
+# built from the maker in the file name plus the maker written on the product in the
+# picture). A card that names a maker may only use a photo whose own maker matches: an
+# iPhone on a Samsung card is worse than a card with no picture at all.
+_IDENTITY_PATH = os.path.join(HERE, "photo-identity.json")
+try:
+    PHOTO_IDENTITY = json.load(open(_IDENTITY_PATH, encoding="utf-8"))
+except Exception:
+    PHOTO_IDENTITY = {}
+
+# latin spellings that count as naming a maker in a title
+LATIN_MAKERS = {
+    "samsung": ["samsung", "galaxy"], "apple": ["apple", "iphone", "ipad"],
+    "lg": ["lg"], "toshiba": ["toshiba"], "fresh": ["fresh"], "tornado": ["tornado"],
+    "ariston": ["ariston"], "zanussi": ["zanussi"], "beko": ["beko"], "bosch": ["bosch"],
+    "philips": ["philips"], "braun": ["braun"], "kenwood": ["kenwood"], "tefal": ["tefal"],
+    "xiaomi": ["xiaomi", "redmi"], "redmi": ["redmi"], "realme": ["realme"],
+    "lenovo": ["lenovo", "ideapad"], "asus": ["asus", "vivobook"], "hp": ["hp"],
+    "dell": ["dell"], "anker": ["anker"], "huawei": ["huawei"], "honor": ["honor"],
+    "infinix": ["infinix"], "oppo": ["oppo"], "vivo": ["vivo"], "tecno": ["tecno"],
+    "hisense": ["hisense"], "haier": ["haier"], "midea": ["midea"], "sharp": ["sharp"],
+    "olympic": ["olympic"], "unionaire": ["unionaire"], "hyundai": ["hyundai"],
+    "tcl": ["tcl"], "sony": ["sony"], "jbl": ["jbl"], "delonghi": ["delonghi"],
+    "sandisk": ["sandisk"], "kingston": ["kingston"], "crucial": ["crucial"],
+    "transcend": ["transcend"], "amazfit": ["amazfit"], "itel": ["itel"], "vgr": ["vgr"],
+    "ultra": ["ultra"],
+}
+
+
+def makers_in_title(title):
+    """The makers a card title names, as canonical keys."""
+    t = title.lower()
+    out = set()
+    for maker, aliases in MAKERS.items():
+        for a in aliases:
+            if a in t:
+                out.add(maker)
+    for maker, words in LATIN_MAKERS.items():
+        for w in words:
+            if re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t):
+                out.add(maker)
+    return out
+
+
 def pick(title, taken):
     key, files = classify(title)
     if key is None:
         return None
-    t = title.lower()
     free = [f for f in files if f not in taken
             and os.path.exists(os.path.join(ROOT, "img", "card", f + ".jpg"))]
     if not free:
         return None
-    for f in free:
-        for tok in f.split("-")[1:]:
-            for arabic in MAKERS.get(tok, []):
-                if arabic in t:
-                    return f
+    wanted = makers_in_title(title)
+    if wanted:
+        for f in free:
+            own = set(PHOTO_IDENTITY.get(f, []))
+            if own & wanted:
+                return f
+        return None          # names a maker we hold no photo of: stay text only
     return free[0]
 
 

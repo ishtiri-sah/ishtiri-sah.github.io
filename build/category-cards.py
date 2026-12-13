@@ -231,7 +231,14 @@ def makers_in_title(title):
     return out
 
 
+# cards whose subject is a class of machine the pool has no true photo of: a semi-automatic
+# espresso machine is not an automatic bean-to-cup machine, so these stay text only
+NO_PHOTO_TITLES = ["ماكينة قهوة أوتوماتيك"]
+
+
 def pick(title, taken):
+    if any(k in title for k in NO_PHOTO_TITLES):
+        return None
     key, files = classify(title)
     if key is None:
         return None

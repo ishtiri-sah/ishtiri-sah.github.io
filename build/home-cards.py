@@ -16,6 +16,7 @@ Rules this follows:
 Run from the repo root:  python3 build/home-cards.py
 """
 import glob
+import importlib.util
 import os
 import re
 import sys
@@ -93,6 +94,20 @@ def photos_for(title):
     return []
 
 
+
+
+def _card_picker():
+    """The product-photo picker used on the category pages, so a card here can show the
+    same real product photo instead of having none."""
+    path = os.path.join(HERE, "category-cards.py")
+    spec = importlib.util.spec_from_file_location("category_cards", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.pick
+
+
+CARD_PICK = None
+
 def photo_path(stem):
     p = os.path.join(ROOT, "img", "thumb", stem + ".jpg")
     return p if os.path.exists(p) else None
@@ -137,6 +152,15 @@ def main():
                 if rel not in taken:
                     src = rel
                     break
+        if not src:
+            global CARD_PICK
+            if CARD_PICK is None:
+                CARD_PICK = _card_picker()
+            stem = CARD_PICK(title, taken)
+            if stem:
+                cand = "img/card/%s.jpg" % stem
+                if os.path.exists(os.path.join(ROOT, cand)):
+                    src = cand
         if src:
             taken.add(src)
             body = (f'<img class="mthumb" src="{src}" alt="" width="104" height="78" '

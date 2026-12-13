@@ -159,7 +159,9 @@ def main():
             key, _ = cc.classify(title)
             src = None
             if key in allowed:
-                stem = cc.pick(title, taken)
+                d = re.search(r"<p[^>]*>(.*?)</p>", body, re.S)
+                desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", d.group(1))).strip() if d else ""
+                stem = cc.pick(title, taken, desc)
                 if stem:
                     cand = "img/card/%s.jpg" % stem
                     if os.path.exists(os.path.join(ROOT, cand)):

@@ -236,8 +236,14 @@ def makers_in_title(title):
 NO_PHOTO_TITLES = ["ماكينة قهوة أوتوماتيك"]
 
 
-def pick(title, taken):
-    if any(k in title for k in NO_PHOTO_TITLES):
+def note_num(text):
+    m = re.search(r"note\s*-?\s*(\d{1,2})", text.lower())
+    return m.group(1) if m else None
+
+
+def pick(title, taken, desc=""):
+    text = title + " " + desc
+    if any(k in text for k in NO_PHOTO_TITLES):
         return None
     key, files = classify(title)
     if key is None:
@@ -246,14 +252,24 @@ def pick(title, taken):
             and os.path.exists(os.path.join(ROOT, "img", "card", f + ".jpg"))]
     if not free:
         return None
-    wanted = makers_in_title(title)
+    wanted = makers_in_title(text)
+    tn = note_num(text)
     if wanted:
         for f in free:
             own = set(PHOTO_IDENTITY.get(f, []))
-            if own & wanted:
-                return f
+            if not (own & wanted):
+                continue
+            pn = note_num(f)
+            if tn and pn and tn != pn:
+                continue          # same brand, different model number
+            return f
         return None          # names a maker we hold no photo of: stay text only
-    return free[0]
+    for f in free:
+        pn = note_num(f)
+        if tn and pn and tn != pn:
+            continue
+        return f
+    return None
 
 
 def main():
@@ -290,7 +306,9 @@ def main():
             art = m.group(0)
             titles = titles_of(art)
             key, _ = classify(titles[0]) if len(titles) == 1 else (None, [])
-            stem = pick(titles[0], taken) if key in allowed else None
+            d = re.search(r"<p[^>]*>(.*?)</p>", art, re.S)
+            desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", d.group(1))).strip() if d else ""
+            stem = pick(titles[0], taken, desc) if key in allowed else None
             if stem:
                 taken.add(stem)
                 placed += 1

@@ -22,4 +22,5 @@ mobiles-phone-4
 mobiles-phone-5
 mobiles-phone-case-3
 mobiles-redmi-a7-3-64
+mobiles-redmi-note-15-pro-plus-5g-12-256
 mobiles-tablet-1

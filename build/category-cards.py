@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Put a real product photo at the top of a card on the listing pages, only where the
+photo really is the thing the article is about.
+
+Why: the user opened the kitchen page on his phone and every card showed the same gas
+cooker, including the microwave, toaster, dishwasher, washing-machine and TV guides.
+A card is worse than text-only when its picture is the wrong product.
+
+The rule here:
+  - a card gets a photo only from the product class its own title names
+    (a "مكنسة روبوت" card never borrows a "منقي هواء" photo, a "فرن بلت إن" card never
+    borrows a freestanding cooker),
+  - inside that class the photo of the maker the title names is used when we hold one,
+  - no class match, or no photo left in that class: the card stays text only,
+  - never the same photo twice on one page,
+  - idempotent: card images are stripped and rebuilt on every run.
+
+Run from the repo root:  python3 build/make-card-thumbs.py && python3 build/category-cards.py
+"""
+import glob
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("SITE_ROOT") or os.path.dirname(HERE)
+
+PAGES = ["cat-kitchen.html", "cat-home.html", "cat-audio.html", "cat-computer.html",
+         "cat-watches.html", "cat-storage.html", "cat-care.html", "cat-accessories.html",
+         "phones.html", "comps.html"]
+
+AUDIO_BUDS = ["audio-anker-liberty-4-pro", "audio-anker-r50i-nc", "audio-anker-r50i-vi",
+              "audio-huawei-freebuds-6i-raneen", "audio-huawei-freebuds-7i",
+              "audio-redmi-buds-5-pro-raneen"]
+STORAGE_SSD = ["storage-ssd-crucial-x9-1tb", "storage-ssd-kingston-xs1000-1tb",
+               "storage-hdd-transcend-storejet-1tb"]
+
+# title keyword -> the exact photos that are that product. First match wins, so the
+# narrower classes come first.
+CLASSES = [
+    # products we hold no photo of: these stay text only rather than borrow a neighbour's picture
+    (["تلفزيون", "شاشة"], []),
+    (["غسالة"], []),
+    (["ميكروويف", "ميكرويف"], []),
+    (["توستر"], []),
+    (["غلاية", "كاتيل"], []),
+    (["ثلاجة", "فريزر"], []),
+    (["شاحن", "شواحن", "باور بانك", "كابل", "جراب", "حماية شاشة",
+      "بطارية الموبايل", "بطارية لابتوب"], []),
+    (["تدفئة"], []),
+    (["مكنسة روبوت", "روبوت"], []),
+    (["مكنسة"], ["home-bosch-vacuum-6", "home-hyundai-vacuum"]),
+    (["منقي هواء", "فلتر هواء"], []),
+    (["فلتر مياه"], []),
+    (["كولر", "مبرد مياه"], ["home-koldair-dispenser"]),
+    (["مروحة", "مراوح"], ["home-ultra-ceiling-fan"]),
+    (["مكواة شعر", "مجفف شعر", "إزالة الشعر"], []),
+    (["مكواة"], ["home-ultra-steam-iron"]),
+    (["شفاط"], []),
+    (["سخان غاز", "سخانات غاز"], ["heaters-ariston-speed-evo-10-ng"]),
+    (["سخان مياه فوري", "سخان فوري", "سخانات مياه فورية"],
+     ["heaters-fresh-instant-9kw", "heaters-fresh-instant-11kw"]),
+    (["فرن بلت إن", "فرن بلت"], []),
+    (["بوتاجاز", "بوتجاز"], ["kitchen-ariston-90-5b", "kitchen-beko-90-5b-digital",
+                             "kitchen-fresh-jampo-5b-90cm-raneen", "kitchen-toshiba-60-4b",
+                             "kitchen-toshiba-90-5b", "kitchen-zanussi-90-airfry"]),
+    (["تكييف"], ["ac-haier-12-inverter", "ac-hisense-12-cooling-only", "ac-hisense-12-heat-cool",
+                 "ac-lg-dualcool-18", "ac-lg-s4nw36r43ea-5hp-raneen", "ac-midea-mission-30",
+                 "ac-sharp-ay-xp24uhe-3hp-raneen"]),
+    (["سخان"], ["heaters-ariston-rubis50veg", "heaters-olympic-hero-plus-50l",
+                "heaters-unionaire-iheat-ewh50c100vpr3", "heaters-zanussi-zyg10113wl",
+                "heaters-ariston-speed-evo-10-ng", "heaters-fresh-instant-11kw",
+                "heaters-fresh-instant-9kw"]),
+    (["لابتوب", "لاب توب"], ["laptops-asus-vivobook-x1504ma", "laptops-lenovo-ideapad-slim-3",
+                             "laptops-dell-latitude-5450", "laptops-hp-15-fd1062ne",
+                             "laptops-hp-15fd2023", "laptops-hp-omnibook-5-flip-14-raneen",
+                             "laptops-lenovo-loq-15iax9e-raneen"]),
+    (["هيدست"], []),
+    (["سبيكر", "ساوندبار"], []),
+    (["سماعة", "سماعات", "إيربودز", "ايربودز", "buds"], AUDIO_BUDS),
+    (["ساعة", "ساعات", "سوار"], ["watches-amazfit-active-max", "watches-apple-watch-s11",
+                                 "watches-huawei-gt5-41", "watches-itel-isw-o20b",
+                                 "watches-redmi-watch-6"]),
+    (["فلاشة", "فلاشات"], ["storage-usb-kingston-dtxs-128gb"]),
+    (["كارت ذاكرة", "microsd", "ميموري", "ذاكرة"], ["storage-microsd-sandisk-ultra-32gb"]),
+    (["ssd", "هارد"], STORAGE_SSD),
+    (["سرير", "مرتبة"], ["furniture-serir-king-musky-120"]),
+    (["كنبة"], ["furniture-kneba-maqadin-zan-200"]),
+    (["دولاب"], ["furniture-dolab-shib-board-176"]),
+    (["ترابيزة", "سفرة"], ["furniture-tarabeeza-sufra-4-karasi"]),
+    (["موبايل", "موبايلات", "هاتف", "جالاكسي", "ريلمي", "ريدمي", "آيفون", "ايفون", "شاومي",
+      "أوبو", "اوبو", "إنفينكس", "هونر", "a07", "a17", "a26", "a36", "a37", "a56", "a57",
+      "a18", "a08", "s25", "s26", "c61", "c75", "note 14", "note 60", "note 15"],
+     ["mobiles-realme-16-5g-8-256", "mobiles-realme-16-pro-12-256", "mobiles-redmi-a7-3-64",
+      "mobiles-redmi-note-15-pro-plus-5g-12-256", "mobiles-vivo-y05e-4-64"]),
+]
+
+# maker as written in the file name -> how the article writes it
+MAKERS = {
+    "sharp": ["شارب"], "lg": ["إل جي", "ال جي", " lg"], "haier": ["هاير"],
+    "hisense": ["هايسنس"], "midea": ["ميديا"], "tornado": ["تورنيدو"],
+    "fresh": ["فريش"], "ariston": ["أريستون", "اريستون"], "zanussi": ["زانوسي"],
+    "olympic": ["أوليمبيك", "اوليمبيك"], "unionaire": ["يونيون"], "bosch": ["بوش"],
+    "hyundai": ["هيونداي", "هيونداى"], "koldair": ["كولدير"], "ultra": ["ألترا", "الترا"],
+    "toshiba": ["توشيبا"], "beko": ["بيكو"], "asus": ["أسوس", "اسوس"], "dell": ["ديل"],
+    "hp": ["إتش بي", "اتش بي", " hp"], "lenovo": ["لينوفو"], "anker": ["أنكر", "انكر"],
+    "huawei": ["هواوي"], "redmi": ["ريد"], "realme": ["ريلمي"], "vivo": ["فيفو"],
+    "xiaomi": ["شاومي"], "apple": ["أبل", "ابل", "آبل"], "amazfit": ["أمازفيت", "امازفيت"],
+    "itel": ["إيتل", "ايتل"], "transcend": ["ترانسند"], "sandisk": ["سانديسك"],
+    "crucial": ["كروشال"], "kingston": ["كينجستون"],
+}
+
+
+def titles_of(article):
+    out = []
+    for m in re.finditer(r"<h3[^>]*>(.*?)</h3>", article, re.S):
+        out.append(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip())
+    return out
+
+
+def pick(title, taken):
+    t = title.lower()
+    for words, files in CLASSES:
+        for w in words:
+            if w in t:
+                free = [f for f in files if f not in taken]
+                if not free:
+                    return None
+                for f in free:
+                    for tok in f.split("-")[1:]:
+                        for arabic in MAKERS.get(tok, []):
+                            if arabic in t:
+                                return f
+                return free[0]
+    return None
+
+
+def main():
+    total = 0
+    for page in PAGES:
+        path = os.path.join(ROOT, page)
+        if not os.path.exists(path):
+            print("missing", page)
+            continue
+        html = open(path, encoding="utf-8").read()
+        html = re.sub(r'<img class="ccard"[^>]*>', "", html)
+        taken = set()
+        placed = 0
+        cards = list(re.finditer(r'<article class="card">.*?</article>', html, re.S))
+        out, last = [], 0
+        for m in cards:
+            art = m.group(0)
+            titles = titles_of(art)
+            stem = pick(titles[0], taken) if len(titles) == 1 else None
+            if stem:
+                taken.add(stem)
+                placed += 1
+                art = art.replace('<article class="card">',
+                                  '<article class="card"><img class="ccard" src="img/card/%s.jpg" '
+                                  'alt="" width="800" height="500" loading="lazy" decoding="async">' % stem, 1)
+            out.append(html[last:m.start()])
+            out.append(art)
+            last = m.end()
+        out.append(html[last:])
+        open(path, "w", encoding="utf-8").write("".join(out))
+        total += placed
+        print("%-24s cards %3d  with photo %2d  text only %2d" % (page, len(cards), placed, len(cards) - placed))
+    print("total photos placed", total)
+
+
+if __name__ == "__main__":
+    main()

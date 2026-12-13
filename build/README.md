@@ -32,6 +32,11 @@ python3 build/label-tables.py     # يحط data-label في خلايا جداول
 | `build-prices.py` | `/prices/` كله: الهَب، `/prices/mobiles/`، و18 صفحة جهاز | `data/prices/*.tsv` + `data/specs-*.json` | أيوه، صفر فرق |
 | `label-tables.py` | كل صفحات الموقع: `data-label` لخلايا جداول المقارنة | الجداول نفسها | أيوه، صفر فرق |
 | `home-cards.py` | صورة مصغّرة + تاريخ آخر تحديث على كل كارت في الرئيسية | صور `img/thumb/` + تاريخ الصفحة نفسها | أيوه، idempotent |
+| `home-cards.py` (محدّث) | صورة + تاريخ على كروت الرئيسية، صورة واحدة لكل كارت ومش مشتركة | `img/thumb/` + عنوان الكارت | أيوه، idempotent |
+| `make-card-thumbs.py` | `img/card/*.jpg`: صورة المنتج 800×500 على خلفية بيضا لكروت الأقسام | `img/<القسم>/*.jpg|png` | أيوه، بيبني من الأول |
+| `category-cards.py` | صورة منتج في أول كارت في صفحات الأقسام + phones + comps | `img/card/` + عنوان الكارت | أيوه، idempotent |
+| `fix-categories.py` | نقل/شيل كروت بين صفحات الأقسام (تصنيف غلط) | صفحات الأقسام | أيوه، تاني تشغيل 0 تغيير |
+| `audit-site.py` | تقرير تدقيق لكل الصفحات (عنوان/وصف/h1/لينكات/أسعار من غير تاريخ/صور مكررة/تصنيف) — قراءة فقط | — | أيوه، قراءة فقط |
 | `header-search.py` | زرار البحث في الهيدر + بانل البحث + `<script src="search.js" defer>` في كل الصفحات (310) | `search.js` + `search-index.json` | أيوه، idempotent (تاني تشغيل: 0 صفحة) |
 | `search-index.py` | `search-index.json` في جذر الريبو | قايمة `var idx=[…]` المدفونة في `index.html` | أيوه، صفر فرق |
 | `add-site-meta.py` | `<head>` في كل الصفحات: أيقونات، `application-name`، `og:site_name` | الصفحات نفسها | أيوه، صفر فرق |

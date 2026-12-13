@@ -23,23 +23,53 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("SITE_ROOT") or os.path.dirname(HERE)
 
-# title keyword -> category image in img/thumb/. Order matters: first match wins.
-CATS = [
-    # Only categories we hold a photo OF THAT THING for. A card about a camera or a
-    # monitor gets no image, because we have no camera or monitor photo and a vacuum
-    # next to a security-camera comparison is worse than no picture.
-    ("mobiles",  ["موبايل", "هاتف", "جالاكسي", "ريلمي", "ريدمي", "آيفون", "ايفون", "شاومي", "أوبو", "اوبو", "إنفينكس", "هونر", "5g"]),
-    ("ac",       ["تكييف", "حصان"]),
-    ("heaters",  ["سخان", "سخانات"]),
-    ("laptops",  ["لابتوب", "لاب توب", "كمبيوتر"]),
-    ("audio",    ["سماعة", "سماعات", "سبيكر", "هيدست", "إيربودز", "ايربودز", "ساوندبار"]),
-    ("watches",  ["ساعة", "ساعات"]),
-    ("storage",  ["ذاكرة", "هارد", "فلاشة", "ssd", "كارت ميموري"]),
-    ("furniture", ["أثاث", "اثاث", "سرير", "دولاب", "كنبة", "ترابيزة", "غرفة نوم", "مرتبة"]),
-    ("kitchen",  ["ثلاجة", "غسالة", "تلفزيون", "بوتاجاز", "فرن", "ميكروويف", "غلاية", "توستر",
-                  "خلاط", "عجان", "قلاية", "شفاط", "أطباق", "اطباق", "مطبخ", "مضرب"]),
-    ("home",     ["مكنسة", "مروحة", "كولر", "مكواة"]),
+# A card gets a photo only when the article is about the thing in the photo. These are
+# the photos we actually hold, and each one is used at most once on the page: two cards
+# showing the same picture, or a cooker next to a microwave article, is worse than a
+# card with no picture at all.
+# (keywords, the photos that ARE that thing, in the order to hand them out)
+RULES = [
+    (["تكييف", "سبليت"],                    ["ac-0", "ac-1", "ac-2", "ac-3", "ac-4", "ac-5"]),
+    (["سخان", "سخانات"],                    ["heaters-0", "heaters-1", "heaters-2", "heaters-3",
+                                             "heaters-4", "heaters-5", "heaters-6"]),
+    (["لابتوب", "لاب توب", "فيفوبوك", "ايديا باد", "ideapad", "vivobook"],
+                                            ["laptops-0", "laptops-1", "laptops-2", "laptops-3",
+                                             "laptops-4", "laptops-5", "laptops-6"]),
+    (["سماعة ذكية", "سبيكر ذكي"],           ["audio-6"]),
+    (["سماعة", "سماعات", "إيربودز", "ايربودز", "buds"],
+                                            ["audio-0", "audio-1", "audio-2", "audio-3",
+                                             "audio-4", "audio-5"]),
+    (["ساعة ذكية", "ساعات ذكية", "سمارت ووتش", "ساعة رياضية"],
+                                            ["watches-0", "watches-1", "watches-3", "watches-4"]),
+    (["فلاشة", "فلاشات"],                   ["storage-4", "storage-1"]),
+    (["هارد", "ssd", "أس أس دي"],           ["storage-0", "storage-2", "storage-3"]),
+    (["ذاكرة", "ميموري", "كارت ميموري"],     ["storage-1", "storage-3"]),
+    (["بوتاجاز", "بوتاجازات", "فرن", "شواية"],
+                                            ["kitchen-0", "kitchen-1", "kitchen-2", "kitchen-3",
+                                             "kitchen-4", "kitchen-5", "kitchen-6"]),
+    (["مكنسة", "مكنسات"],                   ["home-0"]),
+    (["كولر", "كولرات", "مبرد مياه"],        ["home-2"]),
+    (["منقي هواء", "فلتر هواء", "منقيات"],    ["home-1"]),
+    (["مروحة", "مراوح"],                    ["home-3"]),
+    (["مكواة بخار", "مكواة كهربائية", "مكواة"], ["home-4"]),
+    (["سرير", "مرتبة"],                     ["furniture-3"]),
+    (["كنبة"],                              ["furniture-2"]),
+    (["دولاب"],                             ["furniture-0"]),
+    (["ترابيزة", "سفرة"],                   ["furniture-4"]),
+    (["موبايل", "موبايلات", "هاتف", "جالاكسي", "ريلمي", "ريدمي", "آيفون", "ايفون", "شاومي",
+      "أوبو", "اوبو", "إنفينكس", "هونر", "5g", "a07", "a17", "a26", "a36", "a37", "a56",
+      "a57", "a18", "a08", "s25", "s26", "z fold"],
+                                            ["mobiles-0", "mobiles-1", "mobiles-2",
+                                             "mobiles-3", "mobiles-4"]),
 ]
+
+# a card about choosing, or about a whole category, is not a card about a product
+NOT_A_PRODUCT = ["إزاي تختار", "ازاي تختار", "إزاي ", "أفضل ", "افضل ", "أنواع", "انواع",
+                 "دليل", "الفرق بين الأنواع", "مقارنة أنواع", "إيه اللي", "قبل ما تشتري"]
+
+# things that look like a keyword but are a different product
+NOT_THAT_THING = ["مكواة شعر", "مكواة سيراميك للشعر", "فرن ميكروويف"]
+
 
 DATE_UPD = re.compile(r'آخر تحديث[:：]?\s*([^<\n]{3,40}?)\s*<')
 DATE_PUB = re.compile(r'نُشر\s*([^<\n]{3,40}?)\s*<')
@@ -47,22 +77,25 @@ CARD = re.compile(r'(<article class="mcard"[^>]*>)(.*?)(</article>)', re.S)
 HREF = re.compile(r'<a href="([^"#?]+)"')
 
 
-def image_for(cat, key):
-    """One photo from this category, chosen by the card's own link so it is stable
-    and two neighbouring cards do not show the same picture."""
-    files = sorted(glob.glob(os.path.join(ROOT, "img", "thumb", cat + "-*.jpg")))
-    if not files:
-        return None
-    return os.path.relpath(files[hash(key) % len(files)], ROOT).replace(os.sep, "/")
-
-
-def category_of(title):
-    t = title.lower()
-    for cat, words in CATS:
+def photos_for(title):
+    """The photos that really are the thing this card is about, or [] when none is."""
+    t = title.strip().lower()
+    for bad in NOT_A_PRODUCT:
+        if bad in t:
+            return []
+    for bad in NOT_THAT_THING:
+        if bad in t:
+            return []
+    for words, files in RULES:
         for w in words:
             if w in t:
-                return cat
-    return None
+                return files
+    return []
+
+
+def photo_path(stem):
+    p = os.path.join(ROOT, "img", "thumb", stem + ".jpg")
+    return p if os.path.exists(p) else None
 
 
 def date_of(path):
@@ -78,6 +111,7 @@ def main():
     home = os.path.join(ROOT, "index.html")
     s = open(home, encoding="utf-8").read()
     added_img = added_date = 0
+    taken = set()
 
     def fix(m):
         nonlocal added_img, added_date
@@ -91,14 +125,23 @@ def main():
         title_m = re.search(r"<h3>(.*?)</h3>", body, re.S)
         title = re.sub(r"<[^>]+>", "", title_m.group(1)) if title_m else ""
 
-        if 'class="mthumb"' not in body:
-            cat = category_of(title)
-            if cat:
-                src = image_for(cat, target)
-                img = (f'<img class="mthumb" src="{src}" alt="" width="104" height="78" '
-                       f'loading="lazy" decoding="async">')
-                body = img + body
-                added_img += 1
+        # rebuild the thumbnail from scratch every run: the old one may be a photo of
+        # the wrong thing, and two cards must never share a picture
+        body = re.sub(r'<img class="mthumb"[^>]*>', '', body)
+        stems = photos_for(title)
+        src = None
+        for stem in stems:
+            p = photo_path(stem)
+            if p:
+                rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
+                if rel not in taken:
+                    src = rel
+                    break
+        if src:
+            taken.add(src)
+            body = (f'<img class="mthumb" src="{src}" alt="" width="104" height="78" '
+                    f'loading="lazy" decoding="async">') + body
+            added_img += 1
 
         if 'class="mdate"' not in body:
             d = date_of(os.path.join(ROOT, target.split("#")[0]))
@@ -111,7 +154,7 @@ def main():
     s2 = CARD.sub(fix, s)
     if s2 != s:
         open(home, "w", encoding="utf-8").write(s2)
-    print(f"home-cards: thumbnails {added_img}, dates {added_date}")
+    print(f"home-cards: thumbnails {added_img}, dates {added_date}, distinct photos {len(taken)}")
 
 
 if __name__ == "__main__":

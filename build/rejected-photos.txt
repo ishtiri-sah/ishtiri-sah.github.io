@@ -16,6 +16,7 @@ laptops-router-7
 laptops-webcam-1
 laptops-webcam-2
 mobiles-phone-10
+mobiles-phone-11
 mobiles-phone-2
 mobiles-phone-3
 mobiles-phone-4

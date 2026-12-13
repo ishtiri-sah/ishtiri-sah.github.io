@@ -7,6 +7,11 @@ home-blanket-2
 home-robot-vacuum-3
 kitchen-built-in-oven-3
 laptops-router-1
+laptops-router-5
+laptops-router-6
+laptops-router-7
+laptops-webcam-1
+laptops-webcam-2
 mobiles-phone-10
 mobiles-phone-2
 mobiles-phone-3
@@ -14,3 +19,4 @@ mobiles-phone-4
 mobiles-phone-5
 mobiles-phone-case-3
 mobiles-redmi-a7-3-64
+mobiles-tablet-1

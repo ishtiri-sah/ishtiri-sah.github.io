@@ -48,7 +48,7 @@ CLASSES = [
     (["دفاية", "دفايات", "رادياتير", "زيت"], ["heaters-radiator-%d" % i for i in (1, 2, 3, 4)]),
     (["كاميرا مراقبة"], ["home-security-camera-%d" % i for i in (1, 2)]),
     (["محول USB-C", "USB-C"], ["laptops-usb-c-hub-1"]),
-    (["راوتر", "مقوي واي فاي", "mesh"], ["laptops-router-%d" % i for i in range(1, 7)]),
+    (["راوتر", "مقوي واي فاي", "mesh"], ["laptops-router-%d" % i for i in range(1, 9)]),
     # narrow products first: "غسالة أطباق" must not fall into "غسالة"
     (["غسالة أطباق", "غسالات أطباق", "أطباق"],
      ["kitchen-dishwasher-%d" % i for i in (1, 2, 3, 4, 5)]),

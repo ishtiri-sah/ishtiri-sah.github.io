@@ -37,7 +37,16 @@ for src in sorted(glob.glob(os.path.join(ROOT, "img", "*", "*.jpg")) +
     if stem in BLOCK:
         continue
     dst = os.path.join(OUT, stem + ".jpg")
-    im = Image.open(src).convert("RGB")
+    im = Image.open(src)
+    if im.mode in ("RGBA", "LA", "P"):
+        # a transparent PNG composited straight to RGB turns its background black, which
+        # reads on the site as a broken image next to the white-background photos
+        im = im.convert("RGBA")
+        flat = Image.new("RGB", im.size, (255, 255, 255))
+        flat.paste(im, mask=im.split()[-1])
+        im = flat
+    else:
+        im = im.convert("RGB")
     scale = min((W - 96) / im.width, (H - 80) / im.height)
     im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.LANCZOS)
     canvas = Image.new("RGB", (W, H), (255, 255, 255))

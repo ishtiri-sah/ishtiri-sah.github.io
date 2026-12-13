@@ -164,8 +164,8 @@ def main():
                     cand = "img/card/%s.jpg" % stem
                     if os.path.exists(os.path.join(ROOT, cand)):
                         src = cand
+                        taken.add(stem)
             if src:
-                taken.add(src)
                 body = (f'<img class="mthumb" src="{src}" alt="" width="104" height="78" '
                         f'loading="lazy" decoding="async">') + body
                 added_img += 1

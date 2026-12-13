@@ -39,7 +39,7 @@ STORAGE_SSD = ["storage-ssd-crucial-x9-1tb", "storage-ssd-kingston-xs1000-1tb",
 # narrower classes come first.
 CLASSES = [
     (["فرن بلت إن", "فرن بلت"], ["kitchen-built-in-oven-%d" % i for i in (1, 2, 3, 4, 5)]),
-    (["شاشة كمبيوتر", "شاشة 24", "مونيتور"], ["laptops-monitor-%d" % i for i in (1, 2, 3, 4)]),
+    (["شاشة كمبيوتر", "شاشة 24", "مونيتور"], ["laptops-monitor-%d" % i for i in range(1, 8)]),
     (["إضاءة مكتب", "لمبة", "لمبات"], ["home-desk-lamp-1"]),
     (["كيبورد", "كيبوردات"], ["laptops-keyboard-1"]),
     (["ماوس", "ماوسات", "ماوس جيمنج"], ["laptops-mouse-1"]),
@@ -55,7 +55,7 @@ CLASSES = [
     (["غسالة"], ["home-washer-%d" % i for i in (1, 2, 3, 4, 5)]),
     (["ديب فريزر", "فريزر"], ["home-chest-freezer-%d" % i for i in (1, 2, 3, 4)]),
     (["ثلاجة", "تلاجة"], ["home-fridge-%d" % i for i in (1, 2, 3, 4)]),
-    (["تلفزيون", "شاشة"], ["home-tv-%d" % i for i in (1, 2, 3, 4, 5)]),
+    (["تلفزيون", "شاشة"], ["home-tv-%d" % i for i in range(1, 10)]),
     (["ميكروويف", "ميكرويف"], ["kitchen-microwave-%d" % i for i in (1, 2, 3, 4)]),
     (["توستر"], ["kitchen-toaster-1"]),
     (["غلاية", "كاتيل", "غلايات"], ["kitchen-kettle-%d" % i for i in (1, 2, 3, 4)]),
@@ -129,7 +129,8 @@ CLASSES = [
      ["mobiles-realme-16-5g-8-256", "mobiles-realme-16-pro-12-256", "mobiles-redmi-a7-3-64",
       "mobiles-redmi-note-15-pro-plus-5g-12-256", "mobiles-vivo-y05e-4-64",
       "mobiles-phone-1", "mobiles-phone-2", "mobiles-phone-3", "mobiles-phone-4",
-      "mobiles-phone-5"]),
+      "mobiles-phone-5", "mobiles-phone-6", "mobiles-phone-7", "mobiles-phone-8",
+      "mobiles-phone-9"]),
 ]
 
 # maker as written in the file name -> how the article writes it

@@ -125,57 +125,60 @@ def date_of(path):
 def main():
     home = os.path.join(ROOT, "index.html")
     s = open(home, encoding="utf-8").read()
-    added_img = added_date = 0
+    added_date = 0
     taken = set()
 
-    def fix(m):
-        nonlocal added_img, added_date
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("category_cards", os.path.join(HERE, "category-cards.py"))
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+
+    # strip every old thumbnail first, then decide the whole page in one pass
+    s = re.sub(r'<img class="mthumb"[^>]*>', '', s)
+
+    cards = list(CARD.finditer(s))
+    titles = []
+    for m in cards:
+        t = re.search(r"<h3>(.*?)</h3>", m.group(2), re.S)
+        titles.append(re.sub(r"<[^>]+>", "", t.group(1)).strip() if t else "")
+
+    want, have = {}, {}
+    for title in titles:
+        key, files = cc.classify(title)
+        if key is None:
+            continue
+        want[key] = want.get(key, 0) + 1
+        have[key] = len(files)
+    allowed = {k for k in want if have.get(k, 0) >= want[k] or want[k] > 4}
+
+    out, last, added_img = [], 0, 0
+    for m, title in zip(cards, titles):
         open_tag, body, close_tag = m.group(1), m.group(2), m.group(3)
         href = HREF.search(body)
-        if not href:
-            return m.group(0)
-        target = href.group(1)
-        if target.startswith("http"):
-            return m.group(0)
-        title_m = re.search(r"<h3>(.*?)</h3>", body, re.S)
-        title = re.sub(r"<[^>]+>", "", title_m.group(1)) if title_m else ""
-
-        # rebuild the thumbnail from scratch every run: the old one may be a photo of
-        # the wrong thing, and two cards must never share a picture
-        body = re.sub(r'<img class="mthumb"[^>]*>', '', body)
-        stems = photos_for(title)
-        src = None
-        for stem in stems:
-            p = photo_path(stem)
-            if p:
-                rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
-                if rel not in taken:
-                    src = rel
-                    break
-        if not src:
-            global CARD_PICK
-            if CARD_PICK is None:
-                CARD_PICK = _card_picker()
-            stem = CARD_PICK(title, taken)
-            if stem:
-                cand = "img/card/%s.jpg" % stem
-                if os.path.exists(os.path.join(ROOT, cand)):
-                    src = cand
-        if src:
-            taken.add(src)
-            body = (f'<img class="mthumb" src="{src}" alt="" width="104" height="78" '
-                    f'loading="lazy" decoding="async">') + body
-            added_img += 1
-
-        if 'class="mdate"' not in body:
-            d = date_of(os.path.join(ROOT, target.split("#")[0]))
-            if d:
-                body = body + f'<span class="mdate">آخر تحديث {d}</span>'
-                added_date += 1
-
-        return open_tag + body + close_tag
-
-    s2 = CARD.sub(fix, s)
+        if href and not href.group(1).startswith("http"):
+            key, _ = cc.classify(title)
+            src = None
+            if key in allowed:
+                stem = cc.pick(title, taken)
+                if stem:
+                    cand = "img/card/%s.jpg" % stem
+                    if os.path.exists(os.path.join(ROOT, cand)):
+                        src = cand
+            if src:
+                taken.add(src)
+                body = (f'<img class="mthumb" src="{src}" alt="" width="104" height="78" '
+                        f'loading="lazy" decoding="async">') + body
+                added_img += 1
+            if 'class="mdate"' not in body:
+                d = date_of(os.path.join(ROOT, href.group(1).split("#")[0]))
+                if d:
+                    body = body + f'<span class="mdate">آخر تحديث {d}</span>'
+                    added_date += 1
+        out.append(s[last:m.start()])
+        out.append(open_tag + body + close_tag)
+        last = m.end()
+    out.append(s[last:])
+    s2 = "".join(out)
     if s2 != s:
         open(home, "w", encoding="utf-8").write(s2)
     print(f"home-cards: thumbnails {added_img}, dates {added_date}, distinct photos {len(taken)}")

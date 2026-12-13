@@ -156,21 +156,31 @@ def titles_of(article):
     return out
 
 
-def pick(title, taken):
+def classify(title):
+    """(class key, the photos that are that class) for a card title, or (None, [])."""
     t = title.lower()
-    for words, files in CLASSES:
+    for key, (words, files) in enumerate(CLASSES):
         for w in words:
             if w in t:
-                free = [f for f in files if f not in taken]
-                if not free:
-                    return None
-                for f in free:
-                    for tok in f.split("-")[1:]:
-                        for arabic in MAKERS.get(tok, []):
-                            if arabic in t:
-                                return f
-                return free[0]
-    return None
+                return key, files
+    return None, []
+
+
+def pick(title, taken):
+    key, files = classify(title)
+    if key is None:
+        return None
+    t = title.lower()
+    free = [f for f in files if f not in taken
+            and os.path.exists(os.path.join(ROOT, "img", "card", f + ".jpg"))]
+    if not free:
+        return None
+    for f in free:
+        for tok in f.split("-")[1:]:
+            for arabic in MAKERS.get(tok, []):
+                if arabic in t:
+                    return f
+    return free[0]
 
 
 def main():
@@ -185,11 +195,29 @@ def main():
         taken = set()
         placed = 0
         cards = list(re.finditer(r'<article class="card">.*?</article>', html, re.S))
+        # first pass: how many cards want each class, and how many photos does it have
+        want, have = {}, {}
+        for m in cards:
+            titles = titles_of(m.group(0))
+            if len(titles) != 1:
+                continue
+            key, files = classify(titles[0])
+            if key is None:
+                continue
+            want[key] = want.get(key, 0) + 1
+            have[key] = len([f for f in files
+                             if os.path.exists(os.path.join(ROOT, "img", "card", f + ".jpg"))])
+        # In a small group (a comparison and its guide, say) either every card shows a
+        # photo or none does: one card with a picture next to its twin without one reads
+        # as broken. A big group (19 phone cards, 13 phone photos) can only be partial,
+        # so there the photos are spread and the rest stay text.
+        allowed = {k for k in want if have.get(k, 0) >= want[k] or want[k] > 4}
         out, last = [], 0
         for m in cards:
             art = m.group(0)
             titles = titles_of(art)
-            stem = pick(titles[0], taken) if len(titles) == 1 else None
+            key, _ = classify(titles[0]) if len(titles) == 1 else (None, [])
+            stem = pick(titles[0], taken) if key in allowed else None
             if stem:
                 taken.add(stem)
                 placed += 1

@@ -32,6 +32,8 @@ python3 build/label-tables.py     # يحط data-label في خلايا جداول
 | `build-prices.py` | `/prices/` كله: الهَب، `/prices/mobiles/`، و18 صفحة جهاز | `data/prices/*.tsv` + `data/specs-*.json` | أيوه، صفر فرق |
 | `label-tables.py` | كل صفحات الموقع: `data-label` لخلايا جداول المقارنة | الجداول نفسها | أيوه، صفر فرق |
 | `home-cards.py` | صورة مصغّرة + تاريخ آخر تحديث على كل كارت في الرئيسية | صور `img/thumb/` + تاريخ الصفحة نفسها | أيوه، idempotent |
+| `header-search.py` | زرار البحث في الهيدر + بانل البحث + `<script src="search.js" defer>` في كل الصفحات (310) | `search.js` + `search-index.json` | أيوه، idempotent (تاني تشغيل: 0 صفحة) |
+| `search-index.py` | `search-index.json` في جذر الريبو | قايمة `var idx=[…]` المدفونة في `index.html` | أيوه، صفر فرق |
 | `add-site-meta.py` | `<head>` في كل الصفحات: أيقونات، `application-name`، `og:site_name` | الصفحات نفسها | أيوه، صفر فرق |
 | `ga-tag.py` | وسم GA4 (`G-M606MSYYZJ`) في كل صفحة | — | أيوه، صفر فرق |
 | `rel.py` | لينك كل صفحة في مجموعة أسئلة الشراء للباقي | — | أيوه، صفر فرق |
@@ -105,6 +107,19 @@ python3 build/label-tables.py     # يحط data-label في خلايا جداول
 الإصلاح المسموح لما نيجي له: white-space: nowrap على span الموديل نفسه بس (مش على الخلية كلها)،
 ولو الموديل أطول من العمود، تصغير خط العمود بدل التقسيم. متأجل زي بند الفاصلة، وبنفس الشرط:
 مقارنة رندر قبل/بعد تثبت إن صفر رقم أو وقت أو تاريخ اتغير.
+
+## البحث في الهيدر (search.js + search-index.json)
+
+`build/header-search.py` بيحط زرار البحث في هيدر كل صفحة وبانل بيتفتح تحته، وبيحمّل `search.js` من جذر الموقع.
+`search.js` بيقرا `search-index.json` أول ما حد يفتح البانل (مش قبل كده)، وبيوحّد العربي (أ/إ/آ ← ا، ى ← ي، ة ← ه،
+وبيشيل التشكيل) قبل المطابقة، وبيعرض 6 نتايج. الإدخال الوحيد للفهرس هو قايمة `var idx=[…]` اللي في `index.html`:
+
+```
+python3 build/search-index.py     # بعد أي تعديل في قايمة الرئيسية
+python3 build/header-search.py    # لو اتضافت صفحة جديدة أو الهيدر اتغيّر
+```
+
+لو ضفت قسم جديد: ضيفه للقايمة في `index.html`، شغّل `search-index.py`، وشغّل `header-search.py` للصفحات الجديدة.
 
 ## قبل أي push: فحص اللينكات
 

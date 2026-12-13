@@ -210,7 +210,9 @@ LATIN_MAKERS = {
     "tcl": ["tcl"], "sony": ["sony"], "jbl": ["jbl"], "delonghi": ["delonghi"],
     "sandisk": ["sandisk"], "kingston": ["kingston"], "crucial": ["crucial"],
     "transcend": ["transcend"], "amazfit": ["amazfit"], "itel": ["itel"], "vgr": ["vgr"],
-    "ultra": ["ultra"],
+    "ultra": ["ultra"], "philips": ["philips", "lumea"], "delonghi": ["delonghi", "dedica"],
+    "tplink": ["tapo", "tapо"], "lg": ["lg", "vivace"], "samsung": ["samsung", "galaxy", "a07", "a17", "a26", "a37", "a57", "s25", "s26", "z fold"],
+    "xiaomi": ["xiaomi", "redmi", "poco"], "fresh": ["fresh", "jampo"], "ariston": ["ariston", "speed evo"],
 }
 
 

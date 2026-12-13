@@ -31,6 +31,7 @@ python3 build/label-tables.py     # يحط data-label في خلايا جداول
 | --- | --- | --- | --- |
 | `build-prices.py` | `/prices/` كله: الهَب، `/prices/mobiles/`، و18 صفحة جهاز | `data/prices/*.tsv` + `data/specs-*.json` | أيوه، صفر فرق |
 | `label-tables.py` | كل صفحات الموقع: `data-label` لخلايا جداول المقارنة | الجداول نفسها | أيوه، صفر فرق |
+| `home-cards.py` | صورة مصغّرة + تاريخ آخر تحديث على كل كارت في الرئيسية | صور `img/thumb/` + تاريخ الصفحة نفسها | أيوه، idempotent |
 | `add-site-meta.py` | `<head>` في كل الصفحات: أيقونات، `application-name`، `og:site_name` | الصفحات نفسها | أيوه، صفر فرق |
 | `ga-tag.py` | وسم GA4 (`G-M606MSYYZJ`) في كل صفحة | — | أيوه، صفر فرق |
 | `rel.py` | لينك كل صفحة في مجموعة أسئلة الشراء للباقي | — | أيوه، صفر فرق |

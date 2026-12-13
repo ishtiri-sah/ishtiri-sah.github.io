@@ -154,6 +154,8 @@ MAKERS = {
 }
 
 
+NEEDS_BOUNDARY = {"ديل", "سوني"}
+
 MAKERS_EXTRA = {
     "samsung": ["سامسونج", "جالاكسي", "جالكسي"], "apple": ["آيفون", "أيفون", "ايفون", "ايباد"],
     "sony": ["سوني"], "tcl": ["تي سي إل"], "philips": ["فيليبس", "فيليب"],
@@ -222,9 +224,14 @@ def makers_in_title(title):
     out = set()
     for maker, aliases in MAKERS.items():
         for a in aliases:
-            # a short Arabic alias must not match inside a longer word: "ديل" sits inside
-            # "موديلات" and "سوني" inside "سونيكير", which would name a maker the card never meant
-            if re.search(r"(?<![\u0621-\u064A])" + re.escape(a.strip()) + r"(?![\u0621-\u064A])", t):
+            a = a.strip()
+            # two short aliases also sit inside ordinary Arabic words ("ديل" in "موديلات",
+            # "سوني" in "سونيكير"), so those two need a real word boundary; the rest match
+            # as substrings because Arabic glues the conjunction onto the word ("وفريش")
+            if a in NEEDS_BOUNDARY:
+                if re.search(r"(?<![\u0621-\u064A])" + re.escape(a) + r"(?![\u0621-\u064A])", t):
+                    out.add(maker)
+            elif a in t:
                 out.add(maker)
     for maker, words in LATIN_MAKERS.items():
         for w in words:

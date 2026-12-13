@@ -57,6 +57,7 @@
   function open() {
     panel.hidden = false;
     if (veil) veil.hidden = false;
+    document.body.classList.add('hs-open');
     btn.setAttribute('aria-expanded', 'true');
     input.focus();
     run();
@@ -64,6 +65,7 @@
   function close() {
     panel.hidden = true;
     if (veil) veil.hidden = true;
+    document.body.classList.remove('hs-open');
     btn.setAttribute('aria-expanded', 'false');
   }
 

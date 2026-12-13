@@ -222,7 +222,9 @@ def makers_in_title(title):
     out = set()
     for maker, aliases in MAKERS.items():
         for a in aliases:
-            if a in t:
+            # a short Arabic alias must not match inside a longer word: "ديل" sits inside
+            # "موديلات" and "سوني" inside "سونيكير", which would name a maker the card never meant
+            if re.search(r"(?<![\u0621-\u064A])" + re.escape(a.strip()) + r"(?![\u0621-\u064A])", t):
                 out.add(maker)
     for maker, words in LATIN_MAKERS.items():
         for w in words:
@@ -264,7 +266,6 @@ CARD_PHOTO = {
     "غلايات كهربائية 1.7 لتر": "home-fresh-kettle-stainless",
     "غلاية كهربائية: تورنيدو TKS": "home-fresh-kettle-stainless",
     "خلاط ولا هاند بلندر: تورنيدو ولا فريش": "home-fresh-blender-turbo",
-    "محضرات طعام في مصر": "home-fresh-blender-turbo",
     "راوتر واي فاي للبيت": "home-tplink-archer-ax12",
     "إزاي تختار راوتر للبيت": "home-tplink-archer-ax12",
     "مقوي واي فاي ولا شبكة mesh": "home-tplink-archer-ax23",

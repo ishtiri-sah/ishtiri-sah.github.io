@@ -28,6 +28,11 @@ CARD = re.compile(r'<article class="card">.*?</article>', re.S)
 
 # href -> (page it must leave, page it must live on)
 MOVES = [
+    # a laptop guide is not a home appliance, and a blender is not a home appliance either
+    ("c52.html", "cat-home.html", "cat-computer.html"),
+    ("p33.html", "cat-home.html", "cat-computer.html"),
+    ("c47.html", "cat-home.html", "cat-kitchen.html"),
+    ("p28.html", "cat-home.html", "cat-kitchen.html"),
     # kettles, toasters and microwaves are kitchen appliances, not home appliances
     ("c49.html", "cat-home.html", "cat-kitchen.html"),
     ("p32.html", "cat-home.html", "cat-kitchen.html"),

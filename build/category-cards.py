@@ -241,7 +241,25 @@ def note_num(text):
     return m.group(1) if m else None
 
 
+# photo chosen by hand for a specific card, after checking the maker's own page: the card
+# title names this exact model, so the photo is that model and nothing else
+CARD_PHOTO = {
+    "سامسونج A17 ولا A17 5G": "home-galaxy-a17-5g",
+    "سامسونج A17 5G وA36 5G": "home-galaxy-a17-5g",
+    "سامسونج فئة A: A17": "home-galaxy-a37-5g",
+    "سامسونج بـ48 ألف": "home-galaxy-a57-5g",
+    "موبايل سامسونج في حدود 15 ألف": "home-galaxy-a18",
+    "تلات موبايلات: A26": "home-galaxy-a26-5g",
+    "جالكسي S25 FE وأوبو رينو 16": "home-galaxy-s25-fe",
+}
+
+
 def pick(title, taken, desc=""):
+    for k, v in CARD_PHOTO.items():
+        if k in title:
+            if v in taken:
+                return None
+            return v if os.path.exists(os.path.join(ROOT, "img", "card", v + ".jpg")) else None
     text = title + " " + desc
     if any(k in text for k in NO_PHOTO_TITLES):
         return None
@@ -308,7 +326,8 @@ def main():
             key, _ = classify(titles[0]) if len(titles) == 1 else (None, [])
             d = re.search(r"<p[^>]*>(.*?)</p>", art, re.S)
             desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", d.group(1))).strip() if d else ""
-            stem = pick(titles[0], taken, desc) if key in allowed else None
+            handpicked = any(k in titles[0] for k in CARD_PHOTO)
+            stem = pick(titles[0], taken, desc) if (key in allowed or handpicked) else None
             if stem:
                 taken.add(stem)
                 placed += 1

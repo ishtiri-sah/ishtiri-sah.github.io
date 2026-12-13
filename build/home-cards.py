@@ -158,7 +158,7 @@ def main():
         if href and not href.group(1).startswith("http"):
             key, _ = cc.classify(title)
             src = None
-            if key in allowed:
+            if key in allowed or any(k in title for k in cc.CARD_PHOTO):
                 d = re.search(r"<p[^>]*>(.*?)</p>", body, re.S)
                 desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", d.group(1))).strip() if d else ""
                 stem = cc.pick(title, taken, desc)

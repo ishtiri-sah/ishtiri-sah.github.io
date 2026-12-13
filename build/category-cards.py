@@ -48,7 +48,7 @@ CLASSES = [
     (["دفاية", "دفايات", "رادياتير", "زيت"], ["heaters-radiator-%d" % i for i in (1, 2, 3, 4)]),
     (["كاميرا مراقبة"], ["home-security-camera-%d" % i for i in (1, 2)]),
     (["محول USB-C", "USB-C"], ["laptops-usb-c-hub-1"]),
-    (["راوتر", "مقوي واي فاي", "mesh"], ["laptops-router-%d" % i for i in (1, 2, 3, 4)]),
+    (["راوتر", "مقوي واي فاي", "mesh"], ["laptops-router-%d" % i for i in range(1, 7)]),
     # narrow products first: "غسالة أطباق" must not fall into "غسالة"
     (["غسالة أطباق", "غسالات أطباق", "أطباق"],
      ["kitchen-dishwasher-%d" % i for i in (1, 2, 3, 4, 5)]),
@@ -77,9 +77,9 @@ CLASSES = [
     (["كولر", "مبرد مياه"], ["home-koldair-dispenser"]),
     (["مروحة", "مراوح"], ["home-ultra-ceiling-fan"]),
     (["مجفف شعر", "سيشوار", "مجففات شعر"], ["care-hair-dryer-1", "care-hair-dryer-2"]),
-    (["بطانية", "تدفئة"], ["home-blanket-1"]),
+    (["بطانية", "تدفئة"], ["home-blanket-1", "home-blanket-2", "home-blanket-3"]),
     (["إبيلاتور"], ["care-epilator-1", "care-epilator-2"]),
-    (["مكواة بخار", "مكاوي"], ["home-ultra-steam-iron", "home-steam-iron-2"]),
+    (["مكواة بخار", "مكاوي"], ["home-ultra-steam-iron", "home-steam-iron-2", "home-steam-iron-3"]),
     (["مكواة"], ["home-ultra-steam-iron"]),
     (["بوتاجاز", "بوتجاز"], ["kitchen-ariston-90-5b", "kitchen-beko-90-5b-digital",
                              "kitchen-fresh-jampo-5b-90cm-raneen", "kitchen-toshiba-60-4b",
@@ -101,7 +101,7 @@ CLASSES = [
     (["كاميرا ويب", "ويب كام"], ["laptops-webcam-1", "laptops-webcam-2"]),
     (["تابلت", "تابليت"], ["mobiles-tablet-1", "mobiles-tablet-2", "mobiles-tablet-3"]),
     (["سبيكر", "ساوندبار", "سماعة بلوتوث"], ["audio-bluetooth-speaker-%d" % i for i in (1, 2, 3)]),
-    (["هيدست"], ["audio-headset-1"]),
+    (["هيدست"], ["audio-headset-1", "audio-headset-2", "audio-headset-3"]),
     (["سماعة", "سماعات", "إيربودز", "ايربودز", "buds"], AUDIO_BUDS),
     (["ساعة", "ساعات", "سوار"], ["watches-amazfit-active-max", "watches-apple-watch-s11",
                                  "watches-huawei-gt5-41", "watches-itel-isw-o20b",
@@ -132,7 +132,8 @@ CLASSES = [
       "mobiles-redmi-note-15-pro-plus-5g-12-256", "mobiles-vivo-y05e-4-64",
       "mobiles-phone-1", "mobiles-phone-2", "mobiles-phone-3", "mobiles-phone-4",
       "mobiles-phone-5", "mobiles-phone-6", "mobiles-phone-7", "mobiles-phone-8",
-      "mobiles-phone-9"]),
+      "mobiles-phone-9", "mobiles-phone-10", "mobiles-phone-11", "mobiles-phone-12",
+      "mobiles-phone-13", "mobiles-phone-14", "mobiles-phone-15"]),
 ]
 
 # maker as written in the file name -> how the article writes it

@@ -280,6 +280,8 @@ CARD_PHOTO = {
     "ماوس جيمنج": "home-logitech-g502-hero",
     "إزاي تختار ماوس جيمنج": "home-logitech-g502-hero",
     "أفضل ماوس لاسلكي للشغل": "home-logitech-g502-hero",
+    "غسالة أطباق 14 فرد": "home-bosch-dishwasher-sms6eci83t",
+    "طابعة ليزر للبيت": "home-hp-laserjet-m141w",
 }
 
 

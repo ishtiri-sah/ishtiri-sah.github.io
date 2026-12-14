@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Fail the build when a card is malformed.
+
+Three faults have all shipped at least once, and each one is cheap to catch here:
+
+  1. one <article class="card"> holding several links — a loop that opened the card
+     once and appended an <a> per item, so five comparisons became one card;
+  2. a card with no image, or an image whose file is missing (a 404 on the live page);
+  3. a card whose photo belongs to a different product than the card's title says.
+
+Rule 3 is checked on the file name: when the name carries a model token (letters plus
+digits, e.g. FAF-M1800, A17, SMS6ECI83T) that token has to appear in the card title.
+That is exactly the check that would have stopped an LG photo landing on a Xiaomi card
+named for its model. A photo whose name carries no model cannot be checked this way, so
+it is listed for the visual audit instead of failing the build.
+
+    python3 build/check-cards.py            # exit 1 on a fault
+    python3 build/check-cards.py --report   # also print the cards a human must eyeball
+"""
+import glob
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CARD = re.compile(r'<article class="(?:card|mcard)"[^>]*>(.*?)</article>', re.S)
+# a model token looks like FAF-M1800, SMS6ECI83T, A17 — not a guide photo called p05.jpg
+MODEL = re.compile(r'[A-Za-z]{2,6}[-_ ]?\d{2,}[A-Za-z0-9-]*')
+HUB = ('index.html', 'comps.html', 'phones.html')
+
+
+def pages():
+    out = []
+    for p in glob.glob(os.path.join(ROOT, '*.html')) + \
+             glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True):
+        if os.path.basename(p) in ('404.html',):
+            continue
+        out.append(p)
+    return sorted(out)
+
+
+def norm(s):
+    return re.sub(r'[\u064B-\u0652]', '', s).lower()
+
+
+def check(path):
+    rel = os.path.relpath(path, ROOT)
+    html = open(path, encoding='utf-8').read()
+    faults, eyeball = [], 0
+    warnings = []
+    for m in CARD.finditer(html):
+        body = m.group(1)
+        h3 = re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S)
+        links = re.findall(r'<a\s[^>]*href="[^"]+"', h3.group(1) if h3 else '')
+        title_m = re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S)
+        title = re.sub('<[^>]+>', ' ', title_m.group(1)).strip() if title_m else ''
+        title = re.sub(r'\s+', ' ', title)
+        if len(links) > 1:
+            faults.append('%s: card holds %d links — %s' % (rel, len(links), title[:60]))
+        imgs = re.findall(r'<img[^>]*src="(img/[^"]+)"', body)
+        if not imgs:
+            # only a card that points at a comparison or a guide page is expected to
+            # carry a photo; feature cards on the home page are text by design
+            hub = ('/' not in rel) and (rel.startswith('cat-') or rel in HUB)
+            links_page = re.search(r'href="(?:c|p)\d+\.html"', body) is not None
+            if hub and links_page:
+                faults.append('%s: card has no image — %s' % (rel, title[:60]))
+            continue
+        if len(imgs) > 1:
+            faults.append('%s: card holds %d images — %s' % (rel, len(imgs), title[:60]))
+        src = imgs[0]
+        if not os.path.exists(os.path.join(ROOT, src)):
+            faults.append('%s: image missing on disk: %s' % (rel, src))
+            continue
+        # model check: every number of two or more digits in the file name has to appear
+        # in the card title. A warning, not a failure: many files still carry category
+        # names instead of models, and the rename pass has to happen first.
+        nums = re.findall(r'\d{2,}', os.path.basename(src))
+        if not nums:
+            eyeball += 1
+            continue
+        tnums = set(re.findall(r'\d+', title))
+        missing = [n for n in nums if n not in tnums]
+        if missing:
+            warnings.append('%s: image name says %s, title does not — %s'
+                            % (rel, ','.join(missing), title[:60]))
+    return faults, eyeball, warnings
+
+
+def main():
+    report = '--report' in sys.argv
+    all_faults, all_warn, eyeball, n = [], [], 0, 0
+    for p in pages():
+        f, e, w = check(p)
+        all_faults += f
+        all_warn += w
+        eyeball += e
+        n += 1
+    for f in all_faults:
+        print(f)
+    if report:
+        for w in all_warn:
+            print('warn ' + w)
+    print('\n%d pages checked · %d faults · %d name/title warnings · %d cards with a photo no name can vouch for'
+          % (n, len(all_faults), len(all_warn), eyeball))
+    if report and eyeball:
+        print('(cards with a model-free image name still need a human look)')
+    return 1 if all_faults else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

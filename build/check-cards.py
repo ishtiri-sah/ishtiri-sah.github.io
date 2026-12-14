@@ -7,7 +7,9 @@ Three faults have all shipped at least once, and each one is cheap to catch here
   1. one <article class="card"> holding several links — a loop that opened the card
      once and appended an <a> per item, so five comparisons became one card;
   2. a card with no image, or an image whose file is missing (a 404 on the live page);
-  3. a card whose photo belongs to a different product than the card's title says.
+  3. two different cards showing the same photo file — the reader then reads one card's
+     picture as the other card's product;
+  4. a card whose photo belongs to a different product than the card's title says.
 
 Rule 3 is checked on the file name: when the name carries a model token (letters plus
 digits, e.g. FAF-M1800, A17, SMS6ECI83T) that token has to appear in the card title.
@@ -49,6 +51,7 @@ def check(path):
     html = open(path, encoding='utf-8').read()
     faults, eyeball = [], 0
     warnings = []
+    seen = {}
     for m in CARD.finditer(html):
         body = m.group(1)
         h3 = re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S)
@@ -56,6 +59,13 @@ def check(path):
         title_m = re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S)
         title = re.sub('<[^>]+>', ' ', title_m.group(1)).strip() if title_m else ''
         title = re.sub(r'\s+', ' ', title)
+        src_m = re.search(r'<img[^>]+src="(img/[^"]+)"', body)
+        if src_m:
+            src = src_m.group(1)
+            if src in seen and seen[src] != title:
+                faults.append('%s: one photo on two cards — %s / %s'
+                              % (rel, seen[src][:40], title[:40]))
+            seen.setdefault(src, title)
         if len(links) > 1:
             faults.append('%s: card holds %d links — %s' % (rel, len(links), title[:60]))
         imgs = re.findall(r'<img[^>]*src="(img/[^"]+)"', body)

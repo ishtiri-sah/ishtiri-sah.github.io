@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Build a new price section (printers, monitors, routers) from live merchant reads.
+
+Two outputs, both cloned from published pages because the generators are frozen:
+  prices/<section>/<slug>.html   one page per model, from prices/mobiles/vivo-y05e-2b.html
+  prices/<section>/index.html    the section index, from the shell of prices/audio/index.html
+                                 (header/footer/search stay exactly as published) with a body
+                                 written here from the same records.
+
+Data: build/data/section-<section>-<date>.json — one record per model with the exact Cairo
+read time, the merchant's own price, and the spec table read off the product page.
+
+    python3 build/build-price-section.py --section printers [--apply]
+"""
+import html
+import importlib.util
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+APPLY = '--apply' in sys.argv
+
+spec = importlib.util.spec_from_file_location('bpb', os.path.join(HERE, 'build-phones-brands.py'))
+bpb = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bpb)
+
+SECTIONS = {
+    'printers': dict(
+        title='أسعار الطابعات في مصر',
+        heading='أسعار الطابعات في مصر',
+        desc='أسعار طابعات ليزر وحبر في مصر، كل سعر مقروء من صفحة المنتج عند التاجر بتاريخه.',
+        intro=('كل طابعة هنا بسعرها المقروء من صفحة المنتج عند التاجر، وجنبه المتجر والتاريخ اللي '
+               'اتقرأ فيه. السعر من غير تاريخ مش معلومة، لأن المتجر بيغيّره من غير إشعار.'),
+        note=('الفرق اللي بيفرق فعلاً في الطابعة: نوع الطباعة (ليزر أو حبر) وتكلفة الصفحة، '
+              'والواي فاي وطباعة الموبايل، وهل فيها سكانر وماكينة تصوير ولا لأ.'),
+        col='النوع'),
+    'monitors': dict(
+        title='أسعار الشاشات في مصر',
+        heading='أسعار الشاشات في مصر',
+        desc='أسعار شاشات الكمبيوتر في مصر، كل سعر مقروء من صفحة المنتج عند التاجر بتاريخه.',
+        intro=('كل شاشة هنا بسعرها المقروء من صفحة المنتج عند التاجر، وجنبه المتجر والتاريخ اللي '
+               'اتقرأ فيه.'),
+        note=('اللي بيفرق في الشاشة: المقاس والدقة، ومعدل التحديث، ونوع اللوحة، والمنافذ.'),
+        col='المقاس'),
+    'routers': dict(
+        title='أسعار الراوترات في مصر',
+        heading='أسعار الراوترات في مصر',
+        desc='أسعار راوترات الواي فاي في مصر، كل سعر مقروء من صفحة المنتج عند التاجر بتاريخه.',
+        intro=('كل راوتر هنا بسعره المقروء من صفحة المنتج عند التاجر، وجنبه المتجر والتاريخ اللي '
+               'اتقرأ فيه.'),
+        note='اللي بيفرق في الراوتر: سرعة الواي فاي ومعياره، وعدد المنافذ، وتغطية الترددات.',
+        col='السرعة'),
+}
+
+
+def section_arg():
+    for i, a in enumerate(sys.argv):
+        if a == '--section' and i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    sys.exit('usage: build-price-section.py --section printers [--apply]')
+
+
+def load_records(section):
+    p = os.path.join(ROOT, 'build', 'data', f'section-{section}.json')
+    if not os.path.exists(p):
+        sys.exit('missing ' + p)
+    return json.load(open(p, encoding='utf-8'))
+
+
+def row_html(rec, cfg):
+    spec_bits = ' · '.join(v for _, v in bpb.spec_rows(rec['specs'])[:2])
+    return (f'<tr><td><a href="{rec["slug"]}.html">{html.escape(rec["name"])}</a></td>'
+            f'<td>{rec["store"]}</td><td>{html.escape(spec_bits)}</td>'
+            f'<td class="num">{bpb.egp(rec["price"])} جنيه</td>'
+            f'<td>{rec["date"]}، {rec["clock"]} {rec["half"]}</td></tr>')
+
+
+def build_index(section, cfg, recs, shell):
+    body_rows = '\n'.join(row_html(r, cfg) for r in sorted(recs, key=lambda x: x['price']))
+    body = (
+        '<div class="wrap"><div class="simple">\n'
+        f'<span class="meta"><a href="../../index.html">الرئيسية</a> / <a href="../">الأسعار</a> / '
+        f'{cfg["heading"]}</span>\n'
+        f'<h1>{cfg["heading"]}</h1>\n'
+        f'<div class="meta">بقلم محمود صلاح | آخر تحديث {recs[0]["date"]}</div>\n'
+        f'<p>{cfg["intro"]}</p>\n'
+        '<div class="sec-h"><h2>الطابعات بسعرها</h2></div>\n'
+        '<table class="cmp"><thead><tr><th>المنتج</th><th>المتجر</th><th>أهم المواصفات</th>'
+        '<th>السعر</th><th>مقروء في</th></tr></thead><tbody>\n'
+        + body_rows +
+        '\n</tbody></table>\n'
+        f'<div class="sec-h"><h2>إيه اللي بيفرق</h2></div>\n<p>{cfg["note"]}</p>\n'
+        f'<p>لو بتدور على جهاز تاني، <a href="../">قسم الأسعار</a> فيه كل الأقسام، و'
+        f'<a href="../models/">فهرس كل موديل بسعره</a> فيه الموبايلات والأجهزة بسعرها وتاريخها.</p>\n'
+        '<div class="pstrip"><a href="../">قسم الأسعار</a><a href="../models/">كل موديل بسعره</a></div>\n'
+        '</div></div>\n')
+    h = shell
+    i, j = h.find('</header>') + len('</header>'), h.find('<footer')
+    if i <= 0 or j <= 0:
+        sys.exit('shell has no header/footer')
+    h = h[:i] + body + h[j:]
+    h = re.sub(r'<title>.*?</title>', f'<title>{cfg["title"]} | اشتري صح</title>', h, count=1)
+    h = re.sub(r'(<meta name="description" content=")[^"]*(")',
+               lambda m: m.group(1) + html.escape(cfg['desc'], quote=True) + m.group(2), h, count=1)
+    h = re.sub(r'(<link rel="canonical" href=")[^"]*(")',
+               lambda m: m.group(1) + f'https://ishtiri-sah.github.io/prices/{section}/' + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+               lambda m: m.group(1) + cfg['title'] + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
+               lambda m: m.group(1) + f'https://ishtiri-sah.github.io/prices/{section}/' + m.group(2), h, count=1)
+    return h
+
+
+def main():
+    section = section_arg()
+    cfg = SECTIONS[section]
+    recs = load_records(section)
+    out_dir = os.path.join(ROOT, 'prices', section)
+    os.makedirs(out_dir, exist_ok=True)
+    tpl = open(os.path.join(ROOT, 'prices', 'mobiles', 'vivo-y05e-2b.html'), encoding='utf-8').read()
+    shell = open(os.path.join(ROOT, 'prices', 'audio', 'index.html'), encoding='utf-8').read()
+    for rec in recs:
+        page = bpb.build_page(rec, tpl)
+        page = page.replace('https://ishtiri-sah.github.io/prices/mobiles/', f'https://ishtiri-sah.github.io/prices/{section}/')
+        page = page.replace('../mobiles/', '../' + section + '/')
+        page = page.replace('الأسعار</a> / موبايلات /', 'الأسعار</a> / ' + cfg['heading'] + ' /')
+        page = page.replace('href="./">كل الموبايلات بأسعارها</a>', f'href="./">{cfg["heading"]}</a>')
+        p = os.path.join(out_dir, rec['slug'] + '.html')
+        print(('wrote ' if APPLY else 'would write ') + os.path.relpath(p, ROOT))
+        if APPLY:
+            open(p, 'w', encoding='utf-8').write(page)
+    idx = build_index(section, cfg, recs, shell)
+    ip = os.path.join(out_dir, 'index.html')
+    print(('wrote ' if APPLY else 'would write ') + os.path.relpath(ip, ROOT))
+    if APPLY:
+        open(ip, 'w', encoding='utf-8').write(idx)
+
+
+if __name__ == '__main__':
+    main()

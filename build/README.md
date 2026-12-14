@@ -134,3 +134,7 @@ python3 build/header-search.py    # لو اتضافت صفحة جديدة أو �
 اتبنى البند ده بعد عيب حقيقي: هب فئات التخزين (ssd/usb/microsd) وهب فئات السخانات الخمسة كانوا
 بيستخدموا عمق نسبي أقل بواحد، فكان الـCSS بيرجع 404 والصفحات بتظهر من غير تنسيق وكل لينكات
 الناف بار ميتة — 147 لينك. اتصلح في d1fd619.
+
+## sitemap.xml — one writer
+
+`build/build-sitemaps.py` is the only script allowed to write `sitemap.xml`, `sitemap-main.xml` or `sitemap-2026.xml`. It writes the index and the two children from the pages on disk. Nothing else writes them: the batch runners `build/content/run*.py` were deleted on 14 Dec 2026 for exactly that reason.

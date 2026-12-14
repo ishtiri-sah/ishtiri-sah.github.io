@@ -320,7 +320,7 @@ def head(title, desc, canon, depth, extra_ld="", noindex=False):
         f'<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{canon}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="اشتري صح">',
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{og}">',
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-        f'<link rel="stylesheet" href="{pre}style.css?v=11">',
+        f'<link rel="stylesheet" href="{pre}style.css?v=12">',
     ]
     if extra_ld:
         # A caller may hand over complete <script> blocks (the safe form) or a

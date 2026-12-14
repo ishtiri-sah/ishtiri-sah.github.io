@@ -65,6 +65,13 @@ def check(path):
     faults, eyeball = [], 0
     warnings = []
     seen = {}
+    if os.path.basename(path) == 'index.html':
+        for m in re.finditer(r'<div class="sec-h">.*?(?=<div class="sec-h">|</main>|$)', html, re.S):
+            seg = m.group(0)
+            n = len(re.findall(r'<article\b', seg))
+            if n > 9:
+                warnings.append('index.html: a home section holds %d cards — the home page is '
+                                'a shop window, not an index' % n)
     for m in re.finditer(r'<div class="grid3">', html):
         end = div_close(html, m.start())
         if end < 0:
@@ -72,6 +79,8 @@ def check(path):
         n = len(re.findall(r'<article\b', html[m.end():end]))
         if n < 2:
             faults.append('%s: a grid3 row holds %d card(s)' % (rel, n))
+        elif n > 12:
+            warnings.append('%s: one grid holds %d cards — split it' % (rel, n))
     for m in CARD.finditer(html):
         body = m.group(1)
         h3 = re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S)

@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """One buying-question page: Samsung phones under 15,000 EGP, prices dated."""
+
+# FROZEN 2026-12-14: the published HTML is the source of truth. Running this builder
+# rewrites live pages with a newer template (it drops the search script and the
+# hub-depth/pstrip blocks), so it refuses to run unless ALLOW_REBUILD=1 is set on purpose.
+import os as _os
+if _os.environ.get('ALLOW_REBUILD') != '1':
+    raise SystemExit('%s is frozen: the published HTML is the source. Set ALLOW_REBUILD=1 to rebuild on purpose.'
+                     % _os.path.basename(__file__))
 import importlib.util, os, sys
 spec = importlib.util.spec_from_file_location("bp", "/tmp/site-work/build-prices.py")
 bp = importlib.util.module_from_spec(spec); spec.loader.exec_module(bp)

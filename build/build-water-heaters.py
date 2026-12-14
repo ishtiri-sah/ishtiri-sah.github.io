@@ -17,6 +17,14 @@ not publish is written as not published, never guessed.
 Also injects the heaters block into /prices/appliances/index.html (idempotent), because
 that file is rewritten by build-appliances.py.
 """
+
+# FROZEN 2026-12-14: the published HTML is the source of truth. Running this builder
+# rewrites live pages with a newer template (it drops the search script and the
+# hub-depth/pstrip blocks), so it refuses to run unless ALLOW_REBUILD=1 is set on purpose.
+import os as _os
+if _os.environ.get('ALLOW_REBUILD') != '1':
+    raise SystemExit('%s is frozen: the published HTML is the source. Set ALLOW_REBUILD=1 to rebuild on purpose.'
+                     % _os.path.basename(__file__))
 import importlib.util, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))

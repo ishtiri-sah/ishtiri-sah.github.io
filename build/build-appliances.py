@@ -10,6 +10,14 @@ Data: /tmp/site-work/prices/appliances-2026-12-08.tsv (price rows, read 2026-12-
 A device publishes only when its price is dated AND its own page resolved to the Egypt
 site AND its specs were read. Anything else waits.
 """
+
+# FROZEN 2026-12-14: the published HTML is the source of truth. Running this builder
+# rewrites live pages with a newer template (it drops the search script and the
+# hub-depth/pstrip blocks), so it refuses to run unless ALLOW_REBUILD=1 is set on purpose.
+import os as _os
+if _os.environ.get('ALLOW_REBUILD') != '1':
+    raise SystemExit('%s is frozen: the published HTML is the source. Set ALLOW_REBUILD=1 to rebuild on purpose.'
+                     % _os.path.basename(__file__))
 import importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

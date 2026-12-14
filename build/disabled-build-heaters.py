@@ -1,3 +1,9 @@
+
+# DISABLED 2026-12-14: this builder writes c30.html with an air-fryer comparison
+# (wrong page, copy-paste). Kept only for reference; it refuses to run at all.
+import os as _os
+raise SystemExit('disabled-build-heaters.py is disabled: it writes c30.html with air-fryer '
+                 'content. See build/GENERATORS-FROZEN.md.')
 # -*- coding: utf-8 -*-
 import re
 from urllib.parse import quote_plus

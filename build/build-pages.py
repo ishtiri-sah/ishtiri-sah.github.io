@@ -4,6 +4,7 @@ import json
 
 DATE_AR = '7 ديسمبر 2026'
 PUBLISH_DATE = DATE_AR            # the day the page went up; builders may override it
+META_SEP = '|'                     # separator in the byline; the older pages use '·'
 TIME_AR = '9:26 مساءً'
 READ = '7 ديسمبر 2026'
 STORE = 'سامسونج مصر'
@@ -310,7 +311,7 @@ def build(page):
     body.append('<span class="meta"><a href="index.html">الرئيسية</a> / <a href="comps.html">مقارنات</a></span>')
     body.append(f'<h1>{page["h1"]}</h1>')
     body.append(f'<p class="sub">{page["sub"]}</p>')
-    body.append(f'<div class="meta">بقلم محمود صلاح | نُشر {PUBLISH_DATE} | آخر تحديث {DATE_AR}</div>')
+    body.append(f'<div class="meta">بقلم محمود صلاح {META_SEP} نُشر {PUBLISH_DATE} {META_SEP} آخر تحديث {DATE_AR}</div>')
     body.append(spec_card(keys, page['scnote']))
     body.append(verdict(page['verdict']))
     body.append(''.join(f'<p>{p}</p>' for p in page['intro']))

@@ -5,7 +5,16 @@ import sys, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from read_stamp import price_stamp, specs_stamp
 import importlib.util
-spec = importlib.util.spec_from_file_location('bp', '/tmp/site-work/build-pages.py')
+# c27-c29 were published on 8 Dec from a template that has since moved on (favicons,
+# title suffix, byline). A re-run would rewrite them, so refuse to start unless the
+# original helpers are present: a rebuild must never change a page by accident.
+_helpers = '/tmp/site-work/build-pages.py'
+_missing = [p for p in (_helpers, '/tmp/site-work/add-buylinks.py') if not os.path.exists(p)]
+if _missing:
+    raise SystemExit('build-flagships: refusing to run, missing %s. c27-c29 are already '
+                     'published; re-running would rebuild them with a newer template.'
+                     % ', '.join(_missing))
+spec = importlib.util.spec_from_file_location('bp', _helpers)
 bp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bp)          # module-level only; main() is guarded
 
@@ -17,6 +26,7 @@ bp.DATE_AR = D
 bp.TIME_AR = T
 bp.READ = P['date']
 bp.PUBLISH_DATE = '8 ديسمبر 2026'     # the day these three pages went up
+bp.META_SEP = '·'                     # the byline style these pages were published with
 bp.aff_block = lambda keys: ''       # pages carry Samsung prices: no Amazon link anywhere on them
 
 bp.M.update({

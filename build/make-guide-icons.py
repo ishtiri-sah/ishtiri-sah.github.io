@@ -14,7 +14,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'img', 'guide')
 INK, MUT, BG, ACC, LINE = '#16202b', '#5b6773', '#f4f2ec', '#0b6e4f', '#e4e0d6'
-LABELS = {'tv': 'تلفزيون', 'phone': 'موبايل', 'laptop': 'لابتوب', 'kettle': 'غلاية', 'microwave': 'ميكروويف', 'airfryer': 'قلاية هوائية', 'fan': 'مروحة', 'heater': 'دفاية', 'water-filter': 'فلتر مياه', 'hood': 'شفاط مطبخ', 'camera': 'كاميرا مراقبة', 'powerbank': 'باور بانك', 'charger': 'شاحن', 'memory': 'كارت ذاكرة', 'mouse': 'ماوس', 'headset': 'هيدست', 'watch': 'ساعة ذكية', 'shaver': 'ماكينة حلاقة', 'trimmer': 'ماكينة تشذيب', 'hairdryer': 'مجفف شعر', 'epilator': 'جهاز إزالة الشعر', 'sterilizer': 'معقم رضّاعات', 'blanket': 'بطانية كهربائية', 'baby-monitor': 'جهاز مراقبة الطفل', 'speaker': 'سماعة'}
+LABELS = {'toaster': 'توستر', 'fridge': 'ثلاجة', 'router': 'راوتر', 'keyboard': 'كيبورد', 'coffee': 'ماكينة قهوة', 'vacuum': 'مكنسة', 'air-purifier': 'منقي هواء', 'ups': 'يو بي إس', 'tablet': 'تابلت', 'adapter': 'محول USB-C', 'lamp': 'إضاءة مكتب', 'iron': 'مكواة', 'tv': 'تلفزيون', 'phone': 'موبايل', 'laptop': 'لابتوب', 'kettle': 'غلاية', 'microwave': 'ميكروويف', 'airfryer': 'قلاية هوائية', 'fan': 'مروحة', 'heater': 'دفاية', 'water-filter': 'فلتر مياه', 'hood': 'شفاط مطبخ', 'camera': 'كاميرا مراقبة', 'powerbank': 'باور بانك', 'charger': 'شاحن', 'memory': 'كارت ذاكرة', 'mouse': 'ماوس', 'headset': 'هيدست', 'watch': 'ساعة ذكية', 'shaver': 'ماكينة حلاقة', 'trimmer': 'ماكينة تشذيب', 'hairdryer': 'مجفف شعر', 'epilator': 'جهاز إزالة الشعر', 'sterilizer': 'معقم رضّاعات', 'blanket': 'بطانية كهربائية', 'baby-monitor': 'جهاز مراقبة الطفل', 'speaker': 'سماعة'}
 
 # each shape is drawn in a 200x200 box, stroked in ink with an accent detail
 SHAPES = {
@@ -42,6 +42,18 @@ SHAPES = {
     'sterilizer': '<path d="M55 85h90v60a15 15 0 0 1-15 15H70a15 15 0 0 1-15-15z"/><path d="M55 85l10-25h70l10 25" /><circle cx="100" cy="120" r="14" stroke="%s"/>' % ACC,
     'blanket': '<rect x="40" y="60" width="120" height="80" rx="10"/><path d="M40 100h120M80 60v80M120 60v80" stroke="%s"/>' % ACC,
     'baby-monitor': '<rect x="45" y="55" width="70" height="90" rx="8"/><circle cx="80" cy="100" r="18"/><path d="M145 80a30 30 0 0 1 0 40M158 65a50 50 0 0 1 0 70" stroke="%s"/>' % ACC,
+    'toaster': '<path d="M40 90h120v45a15 15 0 0 1-15 15H55a15 15 0 0 1-15-15z"/><path d="M65 90V70h20v20M115 90V70h20v20" stroke="%s"/><path d="M70 150v15M130 150v15"/>' % ACC,
+    'fridge': '<rect x="60" y="35" width="80" height="135" rx="10"/><path d="M60 95h80" stroke="%s"/><path d="M130 60v20M130 115v25"/>' % ACC,
+    'router': '<rect x="45" y="105" width="110" height="40" rx="8"/><path d="M75 105V60M125 105V60" stroke="%s"/><circle cx="70" cy="125" r="5" fill="%s" stroke="none"/><circle cx="90" cy="125" r="5" fill="%s" stroke="none"/>' % (ACC, ACC, ACC),
+    'keyboard': '<rect x="30" y="80" width="140" height="55" rx="8"/><path d="M50 100h10M75 100h10M100 100h10M125 100h10M60 118h80" stroke="%s"/>' % ACC,
+    'coffee': '<path d="M60 70h70v55a25 25 0 0 1-25 25H85a25 25 0 0 1-25-25z"/><path d="M130 85h20a15 15 0 0 1 0 30h-20"/><path d="M75 55c0-12 20-12 20 0M105 55c0-12 20-12 20 0" stroke="%s"/><path d="M55 165h90"/>' % ACC,
+    'vacuum': '<circle cx="105" cy="130" r="35"/><path d="M78 108L120 45M120 45h30" stroke="%s"/><path d="M135 45v20h20"/>' % ACC,
+    'air-purifier': '<rect x="70" y="40" width="60" height="120" rx="14"/><path d="M85 70h30M85 90h30M85 110h30" stroke="%s"/><path d="M100 130a12 12 0 1 0 0 24 12 12 0 0 0 0-24z"/>' % ACC,
+    'ups': '<rect x="55" y="55" width="90" height="90" rx="10"/><path d="M95 75l-18 34h22l-10 28 26-40H93z" stroke="%s"/><path d="M70 145v15M130 145v15"/>' % ACC,
+    'tablet': '<rect x="50" y="45" width="100" height="110" rx="10"/><path d="M85 165h30"/><path d="M60 60h80" stroke="%s"/>' % ACC,
+    'adapter': '<path d="M80 45h40v30H80z"/><path d="M85 75v35h30V75" stroke="%s"/><rect x="70" y="110" width="60" height="50" rx="8"/><path d="M100 125v20"/>' % ACC,
+    'lamp': '<path d="M70 60h60l25 55H45z"/><path d="M100 115v45M70 165h60" stroke="%s"/>' % ACC,
+    'iron': '<path d="M50 120h100a20 20 0 0 1-20 20H70a20 20 0 0 1-20-20z"/><path d="M55 120c0-35 20-55 55-55h25v30H85" stroke="%s"/><path d="M40 155h120"/>' % ACC,
     'speaker': '<rect x="60" y="45" width="80" height="115" rx="16"/><circle cx="100" cy="80" r="14"/><circle cx="100" cy="125" r="20" stroke="%s"/>' % ACC,
 }
 

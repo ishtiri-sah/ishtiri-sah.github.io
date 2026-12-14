@@ -67,6 +67,18 @@ def check(path):
     seen = {}
     # the published page is not a data source: a copy of the search index inside the
     # HTML is dead weight on every visitor and drifts from search-index.json
+    # every image must resolve from the page's own folder: a page inside /prices/ that
+    # asks for img/guide/x.svg gets /prices/img/guide/x.svg and a 404
+    page_dir = os.path.dirname(path)
+    for m in re.finditer(r'<img[^>]+src="([^"]+)"', html):
+        src = m.group(1)
+        if src.startswith(('http://', 'https://', 'data:')):
+            continue
+        if not os.path.exists(os.path.normpath(os.path.join(page_dir, src))):
+            faults.append('%s: image does not resolve from this page — %s' % (rel, src))
+        if src.endswith('.svg') and not re.fullmatch(r'[a-z0-9./-]+', src):
+            faults.append('%s: icon name has characters that are not [a-z0-9-] — %s'
+                          % (rel, src))
     if 'var idx=[' in html:
         faults.append('%s: carries a var idx array — search-index.json is the only source'
                       % rel)

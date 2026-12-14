@@ -619,6 +619,33 @@ def hub_page(prices_all):
                  '<h3><a href="appliances/">أسعار الأجهزة المنزلية</a></h3>'
                  '<p>أجهزة منزلية بسعرها المقروء من متجر سامسونج مصر، كل جهاز بمواصفاته وتاريخ قراءته.</p>'
                  '<div class="tier">بتتراجع كل شهر</div></div></article>')
+    # Section cards are generated from what is on disk: every section that has its own
+    # index gets a card, with the number of device pages inside it. Written as data, so a
+    # price rebuild can never quietly drop the links to the other sections again.
+    SECTIONS = [
+        ('laptops', 'لابتوبات', 'أسعار اللابتوبات', 'لابتوبات بسعرها المقروء من صفحة المنتج، ومواصفاتها الأساسية.', 'بتتراجع كل شهر'),
+        ('kitchen', 'مطبخ', 'أسعار أجهزة المطبخ', 'قلايات وبوتاجازات وأجهزة مطبخ بسعرها وتاريخ قراءته.', 'بتتراجع كل شهر'),
+        ('air-conditioners', 'تكييفات', 'أسعار التكييفات', 'تكييفات سبليت بالقدرة والسعر وتاريخ القراءة.', 'بتتراجع كل شهر'),
+        ('home', 'أجهزة منزلية صغيرة', 'أسعار الأجهزة المنزلية الصغيرة', 'مكانس وأجهزة صغيرة بسعرها وتاريخ قراءته.', 'بتتراجع كل شهر'),
+        ('audio', 'سماعات', 'أسعار السماعات', 'سماعات بلوتوث بسعرها المقروء ومواصفاتها.', 'بتتراجع كل شهر'),
+        ('watches', 'ساعات', 'أسعار الساعات الذكية', 'ساعات ذكية وسوارات بسعرها وتاريخ قراءته.', 'بتتراجع كل شهر'),
+        ('storage', 'تخزين', 'أسعار التخزين', 'فلاشات وكروت ذاكرة وأقراص بسعرها وتاريخ قراءته.', 'بتتراجع كل شهر'),
+        ('furniture', 'أثاث', 'أسعار الأثاث', 'أثاث بسعره المقروء من صفحة المنتج.', 'بتتراجع كل شهر'),
+    ]
+    # mobiles and appliances already have their own cards above
+    for slug, lab, title_s, blurb, cadence in SECTIONS:
+        idx = os.path.join(ROOT, "prices", slug, "index.html")
+        if not os.path.exists(idx):
+            continue
+        pages = [x for x in glob.glob(os.path.join(ROOT, "prices", slug, "**", "*.html"), recursive=True)
+                 if os.path.basename(x) != "index.html"]
+        if not pages:
+            continue
+        h.append('<article class="card"><div class="b"><span class="lab">%s</span>'
+                 '<h3><a href="%s/">%s</a></h3>'
+                 '<p>%s</p>'
+                 '<div class="tier">%d صفحة سعر — %s</div></div></article>'
+                 % (lab, slug, title_s, blurb, len(pages), cadence))
     h += [
          '</div>',
          '<div class="sec-h"><h2>إزاي بنقرأ السعر</h2></div>',
@@ -626,10 +653,9 @@ def hub_page(prices_all):
          "لو الصفحة مش عارضة سعر، الجهاز مش بيدخل القايمة، ومفيش رقم بيتحسب بالتقدير. "
          "والمواصفات بتتقرأ من نفس الصفحة، والرقم اللي الشركة مش ناشرة له مش بنكتبه.</p>",
          '<p>التفاصيل الكاملة في <a href="../methodology.html">منهجية التقييم</a>.</p>',
-         '<div class="sec-h"><h2>أقسام لسه مش هنا</h2></div>',
-         "<p>اللابتوبات وأجهزة المطبخ الصغيرة لسه من غير قايمة أسعار، لأن قراءتها بنفس الطريقة لسه ما بدأتش. "
-         "بنضيف القسم لما يكون فيه أسعار مقروءة بتاريخها، مش قبل كده. لحد ما يحصل، "
-         "أدلة الشراء والمقارنات في باقي الموقع شغالة زي ما هي.</p>",
+         '<div class="sec-h"><h2>كل قسم وفيه كام صفحة سعر</h2></div>',
+         "<p>كل قسم تحت فيه صفحة لكل جهاز بسعره وتاريخ قراءته، والفهارس فوق بتوديك على القسم كله. "
+         "الأقسام كلها موجودة، ومفيش قسم مستني.</p>",
          '<div class="sec-h"><h2>أقسام الأجهزة المنزلية</h2></div>',
          '<div class="pstrip">'
          '<a href="appliances/refrigerators/">ثلاجات سامسونج بأسعارها</a>'

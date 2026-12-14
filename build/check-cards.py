@@ -65,7 +65,16 @@ def check(path):
     faults, eyeball = [], 0
     warnings = []
     seen = {}
+    # the published page is not a data source: a copy of the search index inside the
+    # HTML is dead weight on every visitor and drifts from search-index.json
+    if 'var idx=[' in html:
+        faults.append('%s: carries a var idx array — search-index.json is the only source'
+                      % rel)
     if os.path.basename(path) == 'index.html':
+        size = os.path.getsize(path)
+        if size > 100_000:
+            warnings.append('index.html is %d KB — the home page should stay under 100 KB'
+                            % (size // 1024))
         for m in re.finditer(r'<div class="sec-h">.*?(?=<div class="sec-h">|</main>|$)', html, re.S):
             seg = m.group(0)
             n = len(re.findall(r'<article\b', seg))

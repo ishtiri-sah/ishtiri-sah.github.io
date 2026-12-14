@@ -18,7 +18,8 @@ does not take the site's build system with it.
 - `content_live_dates.py` — the visible publish/update dates per slug.
 - `runNN.py` — one runner per batch: renders its pages, inserts hub cards into
   the category pages, and adds the search-index entries in `index.html`.
-- `sitemap-build.py` — writes `sitemap.xml` and `sitemap-main.xml` from the
+- (removed 14 Dec 2026) the old sitemap writer — `build/build-sitemaps.py` now owns
+  `sitemap.xml` as a real index over two child sitemaps. Any other writer is forbidden:
   files on disk. Always the last build step.
 - `link_blocks.py` — re-applies the price-page link blocks on p11, p24, p25,
   p36, p38, p65, c55, c58 and phones.html. Idempotent: a page that already
@@ -35,7 +36,8 @@ does not take the site's build system with it.
 3. Run the batch runner (`runNN.py`).
 4. `python3 build/content/link_blocks.py` if the batch touched a page whose
    price-page blocks matter.
-5. `python3 build/content/sitemap-build.py` — last, always.
+5. `python3 build/build-sitemaps.py` — last, always. It is the only script allowed to
+   write `sitemap.xml`.
 6. Delete the retired-page artifacts, then commit and push.
 
 `ROOT` in these scripts resolves from the script's own path to the repo root,

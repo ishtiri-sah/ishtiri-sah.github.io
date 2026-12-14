@@ -48,12 +48,10 @@ SHAPES = {
 TEMPLATE = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" '
             'role="img" aria-label="{label}">'
             '<rect width="800" height="500" fill="{bg}"/>'
-            '<circle cx="400" cy="215" r="160" fill="#ffffff"/>'
-            '<circle cx="400" cy="215" r="160" fill="none" stroke="{line}" stroke-width="2"/>'
-            '<g transform="translate(400 215) scale(1.25) translate(-100 -100)" fill="none" '
-            'stroke="{ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{shape}</g>'
-            '<text x="400" y="440" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" '
-            'font-size="34" fill="{mut}">{label}</text>'
+            '<circle cx="400" cy="250" r="215" fill="#ffffff"/>'
+            '<circle cx="400" cy="250" r="215" fill="none" stroke="{line}" stroke-width="3"/>'
+            '<g transform="translate(400 250) scale(1.95) translate(-100 -100)" fill="none" '
+            'stroke="{ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">{shape}</g>'
             '</svg>\n')
 
 

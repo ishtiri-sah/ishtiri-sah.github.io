@@ -7,8 +7,9 @@ Three faults have all shipped at least once, and each one is cheap to catch here
   1. one <article class="card"> holding several links — a loop that opened the card
      once and appended an <a> per item, so five comparisons became one card;
   2. a card with no image, or an image whose file is missing (a 404 on the live page);
-  3. two different cards showing the same photo file — the reader then reads one card's
-     picture as the other card's product;
+  3. two different cards showing the same product photo — the reader then reads one card's
+     picture as the other card's product. General-guide cards are exempt: they carry one
+     neutral drawing per category from img/guide/, not a product photo;
   4. a card whose photo belongs to a different product than the card's title says.
 
 Rule 3 is checked on the file name: when the name carries a model token (letters plus
@@ -62,7 +63,9 @@ def check(path):
         src_m = re.search(r'<img[^>]+src="(img/[^"]+)"', body)
         if src_m:
             src = src_m.group(1)
-            if src in seen and seen[src] != title:
+            # guide cards are meant to share one drawing per category; only a product
+            # photo has to be unique to its card
+            if src in seen and seen[src] != title and not src.startswith('img/guide/'):
                 faults.append('%s: one photo on two cards — %s / %s'
                               % (rel, seen[src][:40], title[:40]))
             seen.setdefault(src, title)

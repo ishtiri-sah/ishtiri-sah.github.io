@@ -6,6 +6,9 @@ Three faults have all shipped at least once, and each one is cheap to catch here
 
   1. one <article class="card"> holding several links — a loop that opened the card
      once and appended an <a> per item, so five comparisons became one card;
+  1b. a <div class="grid3"> holding fewer than two cards — the loop wrote the row wrapper
+     inside its own iteration, so every card sat alone in a three-column row and two
+     thirds of the screen stayed empty;
   2. a card with no image, or an image whose file is missing (a 404 on the live page);
   3. two different cards showing the same product photo — the reader then reads one card's
      picture as the other card's product. General-guide cards are exempt: they carry one
@@ -47,12 +50,28 @@ def norm(s):
     return re.sub(r'[\u064B-\u0652]', '', s).lower()
 
 
+def div_close(s, i):
+    depth = 0
+    for m in re.finditer(r'<div\b|</div>', s[i:]):
+        depth += -1 if m.group(0) == '</div>' else 1
+        if depth == 0:
+            return i + m.end()
+    return -1
+
+
 def check(path):
     rel = os.path.relpath(path, ROOT)
     html = open(path, encoding='utf-8').read()
     faults, eyeball = [], 0
     warnings = []
     seen = {}
+    for m in re.finditer(r'<div class="grid3">', html):
+        end = div_close(html, m.start())
+        if end < 0:
+            continue
+        n = len(re.findall(r'<article\b', html[m.end():end]))
+        if n < 2:
+            faults.append('%s: a grid3 row holds %d card(s)' % (rel, n))
     for m in CARD.finditer(html):
         body = m.group(1)
         h3 = re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S)

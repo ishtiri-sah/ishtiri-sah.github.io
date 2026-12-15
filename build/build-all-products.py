@@ -47,14 +47,24 @@ def product_rows():
             name = html.unescape(re.sub('<[^>]+>', '', h1.group(1))).strip() if h1 else rel
             price = re.search(r'class="pnum"[^>]*>(.*?)</p>', page, re.S)
             price = html.unescape(re.sub('<[^>]+>', '', price.group(1))).strip() if price else ''
+            price = price.translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
             rows.append((rel.replace('prices/', '../', 1) if False else rel, name, price))
         if rows:
             groups.append((label, rows))
     return groups
 
 
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def ar(n):
+    """Arabic-Indic digits, the way the rest of the site writes numbers."""
+    return str(n).translate(AR_DIGITS)
+
+
 def main():
     groups = product_rows()
+    groups.sort(key=lambda g: len(g[1]), reverse=True)
     total = sum(len(r) for _, r in groups)
     shell = open(SHELL, encoding='utf-8').read()
     head = shell[:shell.find('</header>') + len('</header>')]
@@ -64,10 +74,10 @@ def main():
              '<div class="wrap"><div class="simple">',
              '<span class="meta"><a href="../index.html">الرئيسية</a> / <a href="index.html">الأسعار</a> / كل المنتجات</span>',
              '<h1>كل المنتجات</h1>',
-             '<p class="sub">%d منتج في %d قسم، وكل واحد جنبه آخر سعر قريناه وتاريخه. '
-             'الصفحة دي مدخل واحد لكل حاجة بنتابعها.</p>' % (total, len(groups))]
+             '<p class="sub">%s منتج في %s أقسام، وكل واحد جنبه آخر سعر قريناه وتاريخه. '
+             'الصفحة دي مدخل واحد لكل حاجة بنتابعها.</p>' % (ar(total), ar(len(groups)))]
     for label, rows in groups:
-        parts.append('<h2>%s <span class="meta">(%d)</span></h2>' % (label, len(rows)))
+        parts.append('<h2>%s <span class="meta">(%s)</span></h2>' % (label, ar(len(rows))))
         parts.append('<ul class="alllist">')
         for rel, name, price in rows:
             href = rel.split('/', 1)[1] if rel.startswith('prices/') else rel
@@ -78,7 +88,7 @@ def main():
     parts.append('</div></div>')
     parts.append(tail)
     open(OUT, 'w', encoding='utf-8').write('\n'.join(parts))
-    print('wrote prices/all.html · %d products in %d groups' % (total, len(groups)))
+    print('wrote prices/all.html · %s products in %s groups' % (ar(total), ar(len(groups))))
 
 
 if __name__ == '__main__':

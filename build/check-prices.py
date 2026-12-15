@@ -4,11 +4,16 @@
 
 Faults (not warnings):
   1. a page that shows a price but never says when it was read;
-  2. a page whose newest price read is more than seven days old.
+  2. a page that this push touches and whose newest price read is more than
+     seven days old (a changed page must not ship a stale price).
+
+An old page this push does not touch is not a fault: it is listed as
+"مستحقة القراءة" (due for a read) and the weekly sweep clears it, so a push
+about one section is never blocked by pages another section owns.
 
     python3 build/check-prices.py
 """
-import datetime, glob, os, re, sys
+import datetime, glob, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
@@ -19,8 +24,30 @@ PRICE = re.compile(r'[\d٠-٩][\d,٠-٩.]*\s*(?:ج\.م|جنيه)')
 HUB = re.compile(r'^(index|all|sitemap)\.html$')
 
 
+def changed_files(root):
+    """Paths this push touches: working tree changes plus commits not on origin/main."""
+    names = set()
+    for cmd in (['git', 'status', '--porcelain'],
+                ['git', 'diff', '--name-only', 'origin/main...HEAD']):
+        try:
+            out = subprocess.run(cmd, cwd=root, capture_output=True, text=True).stdout
+        except Exception:
+            continue
+        for line in out.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if cmd[1] == 'status':
+                line = line[3:].strip()
+                if ' -> ' in line:
+                    line = line.split(' -> ')[-1]
+            names.add(line.replace(os.sep, '/'))
+    return names
+
+
 def main():
-    faults, today = [], datetime.date.today()
+    faults, due, today = [], [], datetime.date.today()
+    touched = changed_files(ROOT)
     for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))) + \
             sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
@@ -48,11 +75,15 @@ def main():
         elif hub:
             continue
         elif (today - max(reads)).days > 7:
-            faults.append('%s: newest price read is %s — older than 7 days'
-                          % (rel, max(reads).isoformat()))
+            msg = '%s: newest price read is %s — older than 7 days' % (rel, max(reads).isoformat())
+            (faults if rel in touched else due).append(msg)
     for f in faults:
         print(f)
-    print('\n%d price faults' % len(faults))
+    if due:
+        print('\nمستحقة القراءة (صفحات قديمة مش في البوش ده) — %d صفحة:' % len(due))
+        for d in due:
+            print('  ' + d)
+    print('\n%d price faults · %d due for a read' % (len(faults), len(due)))
     return 1 if faults else 0
 
 

@@ -300,3 +300,7 @@ body.hs-open .searchbox,body.hs-open .sres{display:none!important}
   .hs-wrap{max-width:760px;margin:0 auto;padding:12px 20px 14px}
   .tabs{flex-wrap:wrap;row-gap:8px}
 }
+
+/* hero link: must be readable on the dark hero, not green-on-green */
+.hero-link{display:inline-block;margin-top:6px;padding:8px 16px;border-radius:999px;background:#fff;color:#0b6e4f !important;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.6)}
+.hero-link:hover{background:#f2f7f4}

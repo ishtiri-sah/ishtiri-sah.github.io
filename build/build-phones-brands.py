@@ -78,7 +78,12 @@ def build_page(rec, tpl):
     half = rec['half']            # صباحاً / مساءً
 
     desc = f'سعر {name} على {STORE_LABEL} {egp(price)} جنيه، مقروء {date} مع المواصفات المنشورة وتاريخ قراءة السعر.'
-    old_html = f' <span class="pold">قبل الخصم {egp(old)} جنيه</span>' if old else ''
+    if old and old > rec.get('price', 0):
+        pct = round((old - rec['price']) * 100.0 / old)
+        old_html = (f' <span class="pold"><s>قبل الخصم {egp(old)} جنيه</s>'
+                    f' — خصم {pct}%</span>')
+    else:
+        old_html = ''
     spec_html = ''.join(f'<tr><th>{html.escape(l)}</th><td>{html.escape(v)}</td></tr>'
                         for l, v in spec_rows(rec['specs']))
 

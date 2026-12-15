@@ -863,6 +863,30 @@
    "list": 6249,
    "read_at": "2026-12-15T23:30:00+02:00",
    "url": "https://2b.com.eg/ar/sokany-digital-food-processor-7-1-1500-watt-2-liter-black-sk-03063.html"
+  },
+  "3825": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 14499,
+   "list": 20899,
+   "read_at": "2026-12-15T23:31:00+02:00",
+   "url": "https://2b.com.eg/ar/fresh-jumbo-touch-gas-cooker-5-burners-90-cm-silver-3825.html"
+  },
+  "BGGR 11125 GX": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 18149,
+   "list": 24199,
+   "read_at": "2026-12-15T23:31:00+02:00",
+   "url": "https://2b.com.eg/ar/beko-gas-cooker-5-burner-90cm-with-full-safety-silver-bggr-11125-gx.html"
+  },
+  "RLA2-90MG5GE": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 22999,
+   "list": 32499,
+   "read_at": "2026-12-15T23:31:00+02:00",
+   "url": "https://2b.com.eg/ar/toshiba-gas-cooker-5-burner-90-cm-full-safety-gray-rla2-90mg5ge-mg-eg.html"
   }
  }
 }

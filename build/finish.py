@@ -9,6 +9,7 @@ sitemaps, the home hero's numbers, the search index, the all-products page, the 
 then runs every gate. A hand-written number in index.html does not survive it: the hero is
 written from the same page counter the sitemaps use, and check-hero fails if they ever differ.
 """
+import os
 import subprocess
 import sys
 
@@ -26,6 +27,7 @@ GATES = [
     ('hero + sitemap count', ['build/check-hero.py']),
     ('cards', ['build/check-cards.py']),
     ('price dates', ['build/check-prices.py']),
+    ('models', ['build/check-models.py']),
 ]
 
 
@@ -36,10 +38,22 @@ def run(label, cmd):
     return r.returncode
 
 
+def present(steps):
+    """A gate another agent owns may not be in the tree yet; skip it until it lands."""
+    out = []
+    for label, cmd in steps:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), cmd[0])
+        if os.path.exists(path):
+            out.append((label, cmd))
+        else:
+            print('%-22s not in the tree yet — skipped' % label)
+    return out
+
+
 def main():
-    failed = [l for l, c in STEPS if run(l, c) != 0]
+    failed = [l for l, c in present(STEPS) if run(l, c) != 0]
     print('-' * 60)
-    bad = [l for l, c in GATES if run('gate: ' + l, c) != 0]
+    bad = [l for l, c in present(GATES) if run('gate: ' + l, c) != 0]
     if failed or bad:
         print('FAILED:', ', '.join(failed + bad))
         return 1

@@ -21,6 +21,13 @@ END = '<!-- note:end -->'
 
 def main():
     notes = json.load(open(NOTES, encoding='utf-8'))
+    # A mojibake character means the Arabic was damaged in transit: refuse to publish it.
+    broken = [k for k, v in notes.items() if '\ufffd' in v]
+    if broken:
+        for k in broken:
+            print('MOJIBAKE (U+FFFD) in', k)
+        print('%d note(s) contain a replacement character; nothing was applied.' % len(broken))
+        return 1
     done = 0
     for rel, html_block in notes.items():
         path = os.path.join(ROOT, rel)

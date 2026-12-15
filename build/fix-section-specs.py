@@ -29,14 +29,16 @@ bdi = bpr.bdi
 SECTIONS = ['vacuums', 'blenders', 'microwaves', 'monitors', 'printers', 'routers']
 # fields that only make sense on a phone; a laptop legitimately has الرام and المعالج
 PHONE_ONLY = ['الكاميرا الأمامية', 'الكاميرا الخلفية', 'الشريحة', 'NFC']
+# A store's pasted marketing blob is not a spec: it is dropped from every section table.
+DROP_LABELS = ['تفاصيل أخرى', 'وصف المنتج', 'الوصف']
 
-TABLE_RE = re.compile(r'<table class="cmp"><tbody>.*?</tbody></table>', re.S)
+TABLE_RE = re.compile(r'<table class="cmp(?: spec)?"><tbody>.*?</tbody></table>', re.S)
 
 
 def table_html(rows):
     body = ''.join(f'<tr><th>{html.escape(k)}</th><td>{bdi(html.escape(v))}</td></tr>'
                    for k, v in rows)
-    return f'<table class="cmp"><tbody>{body}</tbody></table>'
+    return f'<table class="cmp spec"><tbody>{body}</tbody></table>'
 
 
 def main():
@@ -59,8 +61,8 @@ def main():
             if not m:
                 continue
             table = m.group(0)
-            if not any(k in table for k in PHONE_ONLY):
-                continue          # already this section's own fields
+            if 'cmp spec' in table and not any(k in table for k in PHONE_ONLY + DROP_LABELS):
+                continue          # already this section's own fields, nothing to drop
             rows = bpb.spec_rows(rec['specs'])
             new_table = table_html(rows)
             if new_table == table:
@@ -86,7 +88,7 @@ def check_all_sections():
             scanned += 1
             page = open(path, encoding='utf-8').read()
             m = TABLE_RE.search(page)
-            if m and any(k in m.group(0) for k in PHONE_ONLY):
+            if m and any(k in m.group(0) for k in PHONE_ONLY + DROP_LABELS):
                 bad.append(os.path.relpath(path, ROOT))
     for b in bad:
         print('PHONE FIELD IN SECTION TABLE: ' + b)

@@ -98,6 +98,10 @@ table.cmp th,table.cmp td{padding:12px 14px;text-align:right;border-bottom:1px s
 table.cmp thead th{background:#0b6e4f;color:#fff;font-weight:700;white-space:nowrap}
 table.cmp tbody tr:nth-child(even){background:#fbfaf7}
 table.cmp tbody tr:last-child td{border-bottom:0}
+/* spec table: fixed columns so every section looks the same, whatever the value lengths */
+table.cmp.spec{table-layout:fixed}
+table.cmp.spec tbody th{width:34%;white-space:normal}
+table.cmp.spec tbody td{width:66%;overflow-wrap:anywhere}
 table.cmp td:first-child{font-weight:700}
 @media(max-width:620px){
  .bar{flex-wrap:nowrap;align-items:center;gap:6px;padding:6px 12px}

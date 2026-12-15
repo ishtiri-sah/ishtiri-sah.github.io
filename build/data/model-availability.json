@@ -1322,6 +1322,30 @@
    "list": 5279,
    "read_at": "2026-12-16T01:03:00+02:00",
    "url": "https://2b.com.eg/ar/imou-titan-pro-security-camera-6mp-wi-fi-camera-full-color-ipc-u7lp-6v0ne.html"
+  },
+  "TSF01": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 10999,
+   "list": 14699,
+   "read_at": "2026-12-16T01:21:00+02:00",
+   "url": "https://2b.com.eg/ar/smeg-toaster-50-s-retro-style-aesthetic-2-slice-950-watt-pastel-pink-tsf01pkau.html"
+  },
+  "TSF02": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 12649,
+   "list": 16849,
+   "read_at": "2026-12-16T01:21:00+02:00",
+   "url": "https://2b.com.eg/ar/smeg-toaster-50-s-style-4-slice-1500-watt-pink-tsf02pkuk.html"
+  },
+  "U8000H": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 28999,
+   "list": 40799,
+   "read_at": "2026-12-16T01:21:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-u8000h-tv-65-inch-4k-uhd-smart-led-built-in-receiver-ua65u8000h.html"
   }
  }
 }

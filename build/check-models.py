@@ -81,6 +81,12 @@ def main():
             found = models_in(title)
             if not found:
                 continue
+            # a known model that the title already names covers its shorter prefixes
+            # ("S26 Ultra" in the title means the token "S26" is not a separate model)
+            known_in_title = [k for k in table if k.lower() in title.lower()]
+            found = {t for t in found
+                     if not any(t.lower() != k.lower() and t.lower() in k.lower().replace(' ', '')
+                                for k in known_in_title)}
             states = {t: verdict(t, table) for t in found}
             if any(s == 'unavailable' for s in states.values()):
                 dead_cards += 1

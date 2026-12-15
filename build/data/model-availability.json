@@ -131,6 +131,110 @@
    "price": 45950,
    "read_at": "2026-12-15T13:55:00+02:00",
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blggegy/"
+  },
+  "S26 Ultra": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 112699,
+   "list": 159099,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-s26-ultra-16gb-ram-1tb-black.html"
+  },
+  "S25 Ultra": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 84999,
+   "list": 119999,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-s25-ultra-12gb-ram-1tb-black.html"
+  },
+  "Z Fold8": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 142999,
+   "list": 201899,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-z-fold8-12gb-ram-512gb-violet.html"
+  },
+  "Z Fold8 Ultra": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 156999,
+   "list": 221599,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-z-fold8-ultra-12gb-ram-512gb-violet.html"
+  },
+  "A56": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 29999,
+   "list": 42399,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-a56-8gb-ram-256gb-black.html"
+  },
+  "A16": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 12799,
+   "list": 18099,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-a16-4gb-ram-128gb-grey.html"
+  },
+  "S26": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 57699,
+   "list": 81499,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-s26-12gb-ram-256gb-black.html"
+  },
+  "Reno16 F": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 37999,
+   "list": 53599,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/oppo-reno16f-5g-12gb-ram-256gb-twilight-violet.html"
+  },
+  "iPhone 16": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 69999,
+   "list": 98799,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/apple-iphone-16-128gb-white-official-warranty.html"
+  },
+  "S26 Plus": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 67849,
+   "list": 95799,
+   "read_at": "2026-12-15T14:25:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-s26-plus-12gb-ram-256gb-white.html"
+  },
+  "Redmi Note 14 Pro+": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 26999,
+   "list": 38099,
+   "read_at": "2026-12-15T14:25:00+02:00",
+   "url": "https://2b.com.eg/ar/xiaomi-redmi-note-14-pro-plus-12gb-ram-512gb-black.html"
+  },
+  "realme 16 Pro": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 29999,
+   "list": 41499,
+   "read_at": "2026-12-15T14:25:00+02:00",
+   "url": "https://2b.com.eg/ar/realme-16-pro-12gb-ram-256gb-grey.html"
+  },
+  "Honor 600": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 29999,
+   "list": 42399,
+   "read_at": "2026-12-15T14:25:00+02:00",
+   "url": "https://2b.com.eg/ar/pre-order-honor-600-8gb-ram-256gb-black.html"
   }
  }
 }

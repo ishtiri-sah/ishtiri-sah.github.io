@@ -32,6 +32,17 @@ def main():
             continue
         hub = 'class="sub readline"' in flat or re.search(r'(^|/)index\.html$', rel) or \
             rel in ('prices/all.html', 'sitemap.html')
+        stated = re.search(r'أقدم قراية:\s*<b>(\d{1,2})\s+(\S+)\s+(\d{4})</b>', flat)
+        if stated and stated.group(2) in M:
+            claim = datetime.date(int(stated.group(3)), M[stated.group(2)], int(stated.group(1)))
+            listed = []
+            for row in re.findall(r'<tr>(.*?)</tr>', flat, re.S):
+                row_txt = re.sub(r'<[^>]+>', ' ', row)
+                for a, b, c in READ.findall(row_txt):
+                    listed.append(datetime.date(int(c), M[b], int(a)))
+            if listed and claim != min(listed):
+                faults.append('%s: says the oldest read is %s but its products start at %s'
+                              % (rel, claim.isoformat(), min(listed).isoformat()))
         if not reads:
             faults.append('%s: shows a price with no read date' % rel)
         elif hub:

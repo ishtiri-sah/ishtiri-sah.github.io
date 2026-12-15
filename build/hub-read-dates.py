@@ -43,18 +43,35 @@ def is_hub(path, text):
 def main():
     done = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)) + \
-            [os.path.join(ROOT, 'sitemap.html')]:
+            sorted(glob.glob(os.path.join(ROOT, '*.html'))) + [os.path.join(ROOT, 'sitemap.html')]:
         if not os.path.exists(path):
             continue
         text = open(path, encoding='utf-8').read()
-        if not is_hub(path, text):
+        # a hub is any page that already carries this line, or a section index
+        if not (is_hub(path, text) or 'أقدم قراية' in text):
             continue
+        # the oldest date the page itself prints next to a price — what the reader sees
         oldest = None
-        for href in set(re.findall(r'href="([^"#?]+\.html)"', text)):
-            target = os.path.normpath(os.path.join(os.path.dirname(path), href))
-            d = newest(target)
-            if d and (not oldest or d < oldest):
-                oldest = d
+        for row in re.findall(r'<tr>(.*?)</tr>', text, re.S):
+            flat_row = re.sub(r'<[^>]+>', ' ', row).translate(AR)
+            for a, b, c in READ.findall(flat_row):
+                d = (int(c), M[b], int(a))
+                if not oldest or d < oldest:
+                    oldest = d
+        if not oldest:
+            # list-style hubs print no dates: take them from the product pages they link to
+            for a, b, c in READ.findall(text.translate(AR)):
+                d = (int(c), M[b], int(a))
+                if not oldest or d < oldest:
+                    oldest = d
+        if not oldest:
+            for href in set(re.findall(r'href="([^"#?]+\.html)"', text)):
+                rel = os.path.normpath(os.path.join(os.path.dirname(path), href))
+                if os.path.basename(rel) == 'index.html' or '/prices/' not in rel.replace(os.sep, '/'):
+                    continue
+                d = newest(rel)
+                if d and (not oldest or d < oldest):
+                    oldest = d
         if not oldest:
             continue
         line = LINE % fmt(oldest)

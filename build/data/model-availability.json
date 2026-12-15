@@ -783,6 +783,22 @@
    "read_at": "2026-12-15T23:24:00+02:00",
    "url": "https://2b.com.eg/ar/one-life-stand-mixer-8-liter-1800-watt-8-digital-speed-silver-km190ds.html",
    "list": 11649
+  },
+  "TSF01PKAU": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 10999,
+   "list": 14699,
+   "read_at": "2026-12-15T23:26:00+02:00",
+   "url": "https://2b.com.eg/ar/smeg-toaster-50-s-retro-style-aesthetic-2-slice-950-watt-pastel-pink-tsf01pkau.html"
+  },
+  "TSF02PKUK": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 12649,
+   "list": 16849,
+   "read_at": "2026-12-15T23:26:00+02:00",
+   "url": "https://2b.com.eg/ar/smeg-toaster-50-s-style-4-slice-1500-watt-pink-tsf02pkuk.html"
   }
  }
 }

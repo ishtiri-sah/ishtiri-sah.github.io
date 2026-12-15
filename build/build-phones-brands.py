@@ -48,14 +48,39 @@ def load_records():
     return out
 
 
+# Keys that only a phone publishes: a monitor has a screen size, a laptop has RAM, so
+# neither of those makes a record a phone.
+PHONE_SPEC_KEYS = ['الكاميرا الرئيسية', 'الكاميرا الاماميه', 'الشريحة', 'سعة الرامات',
+                   'المساحة الداخلية', 'الرقائق (Chipset)']
+SPEC_NOISE = ['اختار من الفئات', 'MPN', 'باركود', 'اسم الموديل', 'كود المنتج', 'SKU',
+              'بلد المنشا', 'بلد الصناعة']
+
+
+def generic_spec_rows(specs):
+    """A non-phone product shows its own published specs, never a phone's field names."""
+    rows, seen = [], set()
+    for k, v in specs:
+        if not v or k in SPEC_NOISE or k in seen:
+            continue
+        seen.add(k)
+        if len(v) > 160:
+            v = v[:157].rstrip() + '…'
+        rows.append((k, v))
+        if len(rows) == 8:
+            break
+    return rows or [('المواصفات', 'مش منشورة على صفحة المنتج')]
+
+
 def spec_rows(specs):
     """2B spec key -> (label, value) in the order the price pages use."""
+    src = dict(specs)
+    if not any(k in src for k in PHONE_SPEC_KEYS):
+        return generic_spec_rows(specs)
     want = [('الشاشة', ['حجم الشاشة']), ('المعالج', ['الرقائق (Chipset)', 'البروسيسور (CPU)']),
             ('الرام', ['سعة الرامات']), ('التخزين', ['المساحة الداخلية']),
             ('الكاميرا', ['الكاميرا الرئيسية']), ('الكاميرا الأمامية', ['الكاميرا الاماميه']),
             ('البطارية', ['البطاريه']), ('الشريحة', ['الشريحة']),
             ('النظام', ['اصدار نظام التشغيل', 'نظام التشغيل']), ('الضمان', ['الضمان'])]
-    src = dict(specs)
     rows = []
     for label, keys in want:
         val = ''

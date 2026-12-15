@@ -1172,6 +1172,37 @@
    "list": 1649,
    "read_at": "2026-12-15T23:59:00+02:00",
    "url": "https://2b.com.eg/ar/sokany-hair-shaver-machine-8-watt-multi-color-sk9973.html"
+  },
+  "HP63R": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 419,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/etrain-hp63r-wired-stereo-foldable-headphone-with-mic-1-5m-red.html"
+  },
+  "530BT": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2799,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/jbl-tune-530bt-wireless-on-ear-headphone-white.html",
+   "list": 3999
+  },
+  "A3035011": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4999,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/anker-soundcore-space-one-b2c-a3035011-black.html",
+   "list": 7399
+  },
+  "A3062H11": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 8099,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/anker-soundcore-space-one-pro-b2b-a3062h11-black.html",
+   "list": 11099
   }
  }
 }

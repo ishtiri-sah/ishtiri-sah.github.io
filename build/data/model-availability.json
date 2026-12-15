@@ -280,6 +280,30 @@
    "status": "unavailable",
    "checked_at": "2026-12-15T16:05:00+02:00",
    "note": "2B مفيش نتايج · رنين مفيش نتايج (15 ديسمبر)"
+  },
+  "فريش 8 كيلو": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 20449,
+   "list": 27249,
+   "read_at": "2026-12-15T19:07:00+02:00",
+   "url": "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html"
+  },
+  "أريستون 8 كيلو": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 22049,
+   "list": 29399,
+   "read_at": "2026-12-15T19:07:00+02:00",
+   "url": "https://2b.com.eg/ar/ariston-front-loading-washing-machine-8-kg-1400-rpm-inverter-15-program-grey-wfst8gwhr.html"
+  },
+  "DFC287HVS": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 57049,
+   "list": 76099,
+   "read_at": "2026-12-15T19:07:00+02:00",
+   "url": "https://2b.com.eg/ar/lg-free-standing-dishwasher-14-place-10-programs-inverter-motor-silver-dfc287hvs.html"
   }
  }
 }

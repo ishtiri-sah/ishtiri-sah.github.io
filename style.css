@@ -321,3 +321,4 @@ body.hs-open .searchbox,body.hs-open .sres{display:none!important}
 .mstrip img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:contain}
 .mstrip figcaption{font-size:11px;line-height:1.35;color:#5a6b62;margin-top:4px;overflow-wrap:anywhere}
 @media (max-width:420px){.mstrip{gap:6px}.mstrip figcaption{font-size:10px}}
+.mcard:has(.mstrip),.card:has(.mstrip){align-self:start}

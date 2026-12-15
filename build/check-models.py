@@ -63,6 +63,10 @@ def _aliases(key):
     stripped = ' '.join(w for w in words if w not in BRANDS).strip()
     if stripped:
         out.add(stripped)
+        parts = stripped.split()
+        out.add(parts[-1])
+        if len(parts) > 1:
+            out.add(' '.join(parts[-2:]))
     return out
 
 

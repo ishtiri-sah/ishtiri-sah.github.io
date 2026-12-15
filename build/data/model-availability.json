@@ -1124,6 +1124,54 @@
    "read_at": "2026-12-15T23:57:00+02:00",
    "url": "https://2b.com.eg/ar/kieslect-ai-elite2-titan-smart-watch-silicon-yft2173eu-infin-black.html",
    "list": 6599
+  },
+  "HP8216": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2149,
+   "list": 2849,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/philips-hp8216-hair-dryer-1600-watt-black.html"
+  },
+  "V-427": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2749,
+   "list": 3699,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/vgr-v-427-professional-hair-dryer-1900-watt-black.html"
+  },
+  "HP8230": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2849,
+   "list": 3799,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/philips-hp8230-hair-dryer-2100-watt-3-heat-settings-6-speeds-black.html"
+  },
+  "ColorPro": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2649,
+   "list": 3549,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/wahl-colorpro-cord-cordless-clipper-uk-pin-blue-white-3029380.html"
+  },
+  "SK16048": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 649,
+   "list": 849,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/sokany-digital-hair-shaver-machine-8-watt-gold-sk16048.html"
+  },
+  "SK9973": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1249,
+   "list": 1649,
+   "read_at": "2026-12-15T23:59:00+02:00",
+   "url": "https://2b.com.eg/ar/sokany-hair-shaver-machine-8-watt-multi-color-sk9973.html"
   }
  }
 }

@@ -41,6 +41,22 @@ def pages():
     return sorted(page_mod.page_list())
 
 
+
+def flat_image(path):
+    """True when the image is a near-blank white block: a photo that reads as an empty box."""
+    try:
+        from PIL import Image, ImageStat
+    except ImportError:
+        return False
+    if not path.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+        return False
+    try:
+        im = Image.open(path).convert('L').resize((64, 64))
+    except Exception:
+        return False
+    st = ImageStat.Stat(im)
+    return st.mean[0] > 235 and st.stddev[0] < 10
+
 def norm(s):
     return re.sub(r'[\u064B-\u0652]', '', s).lower()
 
@@ -130,6 +146,9 @@ def check(path):
         if not os.path.exists(os.path.join(ROOT, src)):
             faults.append('%s: image missing on disk: %s' % (rel, src))
             continue
+        if flat_image(os.path.join(ROOT, src)):
+            faults.append('%s: photo reads as a blank white box (no contrast) — %s'
+                          % (rel, title[:60]))
         # model check: every number of two or more digits in the file name has to appear
         # in the card title. A warning, not a failure: many files still carry category
         # names instead of models, and the rename pass has to happen first.

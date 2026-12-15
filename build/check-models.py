@@ -22,7 +22,10 @@ REPORT = '--report' in sys.argv
 # a model token: letters + digits, e.g. DU7000, UT80, UA65U8000H, K65MA500D, A17, S26
 TOKEN = re.compile(r'\b(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z]{1,4}[- ]?\d{1,4}[A-Za-z0-9-]*\b')
 NOISE = {'4K', '8K', 'HD', 'FHD', 'UHD', 'LED', 'QLED', 'OLED', 'HDMI', 'USB', 'AI',
-         'GB', 'TB', 'W', 'V', 'HZ', 'BTU', 'L', 'KG', 'CC', 'MAH'}
+         'GB', 'TB', 'W', 'V', 'HZ', 'BTU', 'L', 'KG', 'CC', 'MAH',
+         # standards, not models: a rating on a spec sheet is not something a shop sells
+         'HDR10', 'WPA2', 'WPA3', 'USB4', 'FAT32', 'AES-128', 'R32', 'R410A', 'T1', 'T3',
+         'IP54', 'IP64', 'IP65', 'IP66', 'IP67', 'IP68', 'IP69', 'IPX1', 'IPX4', 'IPX5', 'IPX6', 'IPX7'}
 
 
 def load():

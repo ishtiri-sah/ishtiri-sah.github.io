@@ -536,6 +536,54 @@
    "list": 11599,
    "read_at": "2026-12-15T22:38:00+02:00",
    "url": "https://2b.com.eg/ar/bosch-series-6-vacuum-cleaner-1800-watt-canister-bagless-crystal-blue-bgs412000.html"
+  },
+  "AS-12CW4SWUHA00": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 21999,
+   "list": 30999,
+   "read_at": "2026-12-15T22:41:00+02:00",
+   "url": "https://2b.com.eg/ar/hisense-air-conditioner-1-5-hp-split-cooling-only-white-as-12cw4swuha00-as-12cw4swu00.html"
+  },
+  "AS-12HW4SWUHA00": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 23999,
+   "list": 33799,
+   "read_at": "2026-12-15T22:41:00+02:00",
+   "url": "https://2b.com.eg/ar/hisense-air-conditioner-1-5-hp-split-cooling-heating-white-as-12hw4swuha00-as-12hw4swu00.html"
+  },
+  "S4-Q12JA3AE": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 29999,
+   "list": 42299,
+   "read_at": "2026-12-15T22:41:00+02:00",
+   "url": "https://2b.com.eg/ar/lg-air-conditioner-1-5-hp-dual-cool-std-split-inverter-cooling-only-white-s4-q12ja3ae.html"
+  },
+  "BIE 121": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 22999,
+   "list": 32399,
+   "read_at": "2026-12-15T22:41:00+02:00",
+   "url": "https://2b.com.eg/ar/beko-air-conditioner-1-5-hp-inverter-split-heating-cooling-white-bie-121.html"
+  },
+  "CS12-AL84ST3": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 23899,
+   "list": 33699,
+   "read_at": "2026-12-15T22:41:00+02:00",
+   "url": "https://2b.com.eg/ar/condor-air-conditioner-1-5-hp-cooling-heating-smart-inverter-white-cs12-al84st3.html"
+  },
+  "MSEFT-12HRN8F": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 24749,
+   "list": 32999,
+   "read_at": "2026-12-15T22:41:00+02:00",
+   "url": "https://2b.com.eg/ar/midea-xtream-pro-air-conditioner-1-5-hp-cooling-heating-white-mseft-12hrn8f.html"
   }
  }
 }

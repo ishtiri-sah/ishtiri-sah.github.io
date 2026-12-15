@@ -648,6 +648,46 @@
    "list": 36099,
    "read_at": "2026-12-15T22:48:00+02:00",
    "url": "https://2b.com.eg/ar/bissell-stick-vacuum-cleaner-280-watt-power-clean-furguard-black-4241k.html"
+  },
+  "FMW-20MC-S": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3799,
+   "list": 5049,
+   "read_at": "2026-12-15T23:19:00+02:00",
+   "url": "https://2b.com.eg/ar/fresh-microwave-20-liter-700-watt-silver-fmw-20mc-s-23231.html"
+  },
+  "MM8P022VV": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4999,
+   "list": 7049,
+   "read_at": "2026-12-15T23:19:00+02:00",
+   "url": "https://2b.com.eg/ar/midea-solo-microwave-25-liter-800-watt-5-energy-levels-black.html"
+  },
+  "MW3-EM25PEI": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6599,
+   "list": 9299,
+   "read_at": "2026-12-15T23:19:00+02:00",
+   "url": "https://2b.com.eg/ar/toshiba-solo-microwave-25-liter-900-watt-inverter-black-mw3-em25pei-bk.html"
+  },
+  "ML3-EM45PFI": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 9499,
+   "list": 13399,
+   "read_at": "2026-12-15T23:19:00+02:00",
+   "url": "https://2b.com.eg/ar/toshiba-microwave-45-liter-1200-watt-inverter-digital-mirror.html"
+  },
+  "MH8265CIS": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 12999,
+   "list": 18499,
+   "read_at": "2026-12-15T23:19:00+02:00",
+   "url": "https://2b.com.eg/ar/lg-microwave-neo-chef-technology-42-liter-smart-inverter-easy-clean-black.html"
   }
  }
 }

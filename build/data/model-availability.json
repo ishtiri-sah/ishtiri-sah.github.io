@@ -1,5 +1,4 @@
 {
- "_note": "سعر كل موديل مسمّى في كارت مقارنة، مقروء من متجر بنتابعه. status=available مع price و read_at و url. status=unavailable لما نتأكد إنه مش موجود.",
  "models": {
   "UA65U8000H": {
    "status": "available",
@@ -1299,6 +1298,30 @@
    "list": 12669,
    "read_at": "2026-12-16T01:16:00+02:00",
    "url": "https://2b.com.eg/ar/tp-link-deco-m5-ac1300-whole-home-mesh-wi-fi-system-3-pack-white.html"
+  },
+  "K2EP-5R1W": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1499,
+   "list": 2089,
+   "read_at": "2026-12-16T01:03:00+02:00",
+   "url": "https://2b.com.eg/ar/imou-ranger-2-5mp-security-camera-wifi-6-ipc-k2ep-5r1w.html"
+  },
+  "K7FP-3H0WE": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2099,
+   "list": 2799,
+   "read_at": "2026-12-16T01:03:00+02:00",
+   "url": "https://2b.com.eg/ar/imou-cruiser-sc-3mp-bullet-weatherproof-full-color-h-265-wi-fi-p-t-security-camera-ipc-k7fp-3h0we.html"
+  },
+  "U7LP-6V0NE": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3799,
+   "list": 5279,
+   "read_at": "2026-12-16T01:03:00+02:00",
+   "url": "https://2b.com.eg/ar/imou-titan-pro-security-camera-6mp-wi-fi-camera-full-color-ipc-u7lp-6v0ne.html"
   }
  }
 }

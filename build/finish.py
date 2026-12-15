@@ -18,6 +18,7 @@ STEPS = [
     ('html sitemap', ['build/build-html-sitemap.py']),
     ('search index', ['build/build-search-index.py']),
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
+    ('section depth', ['build/section-depth.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),
 ]

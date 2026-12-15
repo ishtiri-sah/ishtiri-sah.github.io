@@ -27,3 +27,17 @@ def page_list():
 
 def page_count():
     return len(page_list())
+
+
+def section_pages():
+    """Every price section hub: prices/<section>/index.html and prices/<group>/<section>/index.html."""
+    out = []
+    for p in page_list():
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if rel.startswith('prices/') and rel.endswith('/index.html') and rel != 'prices/index.html':
+            out.append(rel)
+    return out
+
+
+def section_count():
+    return len(section_pages())

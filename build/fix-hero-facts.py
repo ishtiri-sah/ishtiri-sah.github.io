@@ -40,6 +40,8 @@ def main():
     before = h
     h = re.sub(r'(<span id="pagecount">)\d+(</span>)', lambda m: m.group(1) + str(count) + m.group(2), h)
     h = re.sub(r'آخر قراءة سعر [^<]*', 'آخر قراءة سعر ' + date_txt, h, count=1)
+    h = re.sub(r'(</span>\s*صفحة\s*·\s*)[\d٠-٩]+(\s*قسم)',
+               lambda m: m.group(1) + str(page_mod.section_count()) + m.group(2), h)
     h = re.sub(r'<script>\(function\(\)\{var el=document\.getElementById\("pagecount"\).*?</script>', '', h, flags=re.S)
     print(f'pages={count} · latest price read={date_txt} · changed={h != before}')
     if APPLY and h != before:

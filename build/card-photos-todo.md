@@ -1,96 +1,21 @@
 # Card photos: the real current state (regenerated 15 Dec 2026)
 
-Source: `python3 build/check-cards.py`. These cards render with NO image at all.
+Source: `python3 build/check-cards.py` — currently **0 faults**: every card has media.
 
 Rule: a card that names one model gets that model's real photo; a card that names two or more
-models gets a neutral photo of the category, never one of the named models. Two cards never
-share a file. If the model is not certain, leave the card without a photo.
+models must not show one named model, so it gets its own category tile (a generated
+`img/card/tile-*.svg`, one file per card, never shared) until an official photo of the right
+thing exists. Tiles are a stand-in, not the goal: replace them with maker photos where the card
+names its models, and with two photos side by side for a two-model comparison.
 
+Where photos cannot come from: amazon.eg blocks the cloud browser outright ("we can't work with
+Amazon" — do not retry or reach Amazon another way); jumia, noon and raneen refuse server-side
+requests; Wikimedia Commons has real photos but they are amateur snapshots with brand logos,
+which is worse than a tile. Maker sites that do open over plain requests: samsung.com/eg,
+fresh.com.eg, ariston.com/en-eg.
 
-## cat-care.html (1)
+Regenerate tiles: `python3 build/fill-empty-cards.py --apply` (idempotent, skips cards that have media).
 
-- [ ] مكواة شعر: تورنيدو ولا فيليبس
+## Open faults
 
-## cat-computer.html (2)
-
-- [ ] إزاي تختار مقوي واي فاي أو شبكة mesh
-- [ ] ماوسات لاسلكية في مصر: لوجيتك M185 وM240 وM330
-
-## cat-home.html (17)
-
-- [ ] تكييف 1.5 حصان: تبريد ولا بارد وساخن ولا إنفرتر؟
-- [ ] مكنسة لاسلكية: شاومي G20 Max ولا G20 ولا G20 Lite؟
-- [ ] سخان غاز 6 لتر: أريستون Speed 6 ولا زانوسي ولا فريش؟
-- [ ] إزاي تختار سخان غاز 6 لتر
-- [ ] ديب فريزر أفقي ولا رأسي؟ زانوسي 255 ولا توشيبا 273 ولا LG 32
-- [ ] بطانية كهربائية ولا مفرش مدفأ؟ Beurer TS 17، HK 123 XXL، HK
-- [ ] منقي هواء: شاومي 4 ولا Pro H؟
-- [ ] تلفزيون 43 بوصة 4K: سامسونج ولا LG ولا توشيبا
-- [ ] ثلاجة 340-370 لتر: سامسونج ولا توشيبا ولا فريش
-- [ ] مكواة شعر: تورنيدو ولا فيليبس
-- [ ] مكنسة كهربائية: برميلية ولا كيس؟ تورنيدو ولا فريش
-- [ ] مكواة بخار: تورنيدو 2200 سيراميك ولا 1800 تفلون ولا الستاند
-- [ ] سخانات غاز: تورنيدو 10 لتر وفريش 6 لتر
-- [ ] سخان غاز ولا سخان كهربائي: إزاي تختار
-- [ ] دفايات زيت ديلونجي: 7 ريشة ولا 9 ريشة ولا الرقمي
-- [ ] مكاوي بخار في مصر: قدرة وبخار وخزان مية
-- [ ] مكنسات كهربائية في مصر: قدرة وشفط وسعة وعاء
-
-## cat-kitchen.html (4)
-
-- [ ] قلاية هوائية: فريش ولا تيفال ولا كيسليكت؟ بتدفع في إيه؟
-- [ ] خلاط ولا هاند بلندر: تورنيدو TBL-500W و HB-600GWT وفريش
-- [ ] توستر شريحتين: تورنيدو ولا فيليبس
-- [ ] ميكروويف 25 لتر: تورنيدو سولو ولا جريل ولا فريش
-
-## cat-storage.html (1)
-
-- [ ] فلاشات USB في مصر: سرعة ومتانة وسعر
-
-## comps.html (20)
-
-- [ ] مكنسة لاسلكية: شاومي G20 Max ولا G20 ولا G20 Lite؟
-- [ ] ديب فريزر أفقي ولا رأسي؟ زانوسي 255 ولا توشيبا 273 ولا LG 32
-- [ ] ماكينة قهوة أوتوماتيك: فيليبس 1200 ولا 3200؟
-- [ ] منقي هواء: شاومي 4 ولا Pro H؟
-- [ ] مكنسة روبوت: شاومي E5 ولا S40 ولا H50 Pro؟
-- [ ] عجان ولا هاند ميكسر: تورنيدو 800 وات ولا 700 وات ولا هاند 40
-- [ ] مروحة سقف 56 بوصة: تورنيدو بإضاءة ولا من غيرها ولا فريش تايف
-- [ ] ميكروويف 25 ولا 32 ولا 39 لتر: LG وسامسونج
-- [ ] ثلاجة 340-370 لتر: سامسونج RB7300T وتوشيبا GR-EF37-S وفريش F
-- [ ] مكواة شعر: تورنيدو TSL-ANG و TRY-2SM وفيليبس BHS377
-- [ ] توستر شريحتين: تورنيدو TT-852-B ولا فيليبس HD2510 ولا HD2581
-- [ ] مكنسة كهربائية: تورنيدو TVC-2200B برميلية ولا TVC-180SG بكيس
-- [ ] خلاط ولا هاند بلندر: تورنيدو TBL-500W ولا HB-600GWT ولا فريش
-- [ ] مكواة بخار: تورنيدو 2200 سيراميك ولا 1800 تفلون ولا الستاند
-- [ ] سخانات غاز: تورنيدو 10 لتر غاز طبيعي وبوتاجاز، وفريش 6 لتر
-- [ ] دفايات زيت ديلونجي: 7 ريشة ولا 9 ريشة ولا الرقمي
-- [ ] ماوسات لاسلكية في مصر: لوجيتك M185 وM240 وM330
-- [ ] مكاوي بخار في مصر: قدرة وبخار وخزان مية
-- [ ] محضرات طعام في مصر: سعة الوعاء والسرعات والملحقات
-- [ ] مكنسات كهربائية في مصر: قدرة وشفط وسعة وعاء
-
-## index.html (14)
-
-- [ ] دفايات زيت ديلونجي: 7 ريشة ولا 9 ريشة ولا الرقمي
-- [ ] سخانات غاز: تورنيدو 10 لتر وفريش 6 لتر
-- [ ] سخان غاز ولا سخان كهربائي؟
-- [ ] مكواة بخار: تورنيدو 2200 ولا 1800 ولا الستاند
-- [ ] يو بي إس ولا أنفرتر
-- [ ] مكنسة لاسلكية: شاومي G20 Max ولا G20 ولا G20 Lite؟
-- [ ] إزاي تختار مكنسة لاسلكية
-- [ ] سخان غاز 6 لتر: أريستون Speed 6 ولا زانوسي ولا فريش؟
-- [ ] إزاي تختار سخان غاز 6 لتر
-- [ ] ديب فريزر أفقي ولا رأسي؟ زانوسي 255 ولا توشيبا 273 ولا LG 32
-- [ ] تكييف 1.5 حصان: بتدفع في إيه؟
-- [ ] موبايلات الفئة العليا
-- [ ] موبايلات متوسطة دنيا
-- [ ] موبايلات الفئة المتوسطة
-
-## phones.html (3)
-
-- [ ] سامسونج A56 وهونر 600 وأوبو Reno16 F
-- [ ] جالكسي S26 ولا S26+ ولا S26 Ultra: فرق 21,600 جنيه
-- [ ] S25 Ultra ولا S26 Ultra: الجديد أرخص 5,925 جنيه
-
-Total: 62 cards
+- none

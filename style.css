@@ -315,3 +315,9 @@ body.hs-open .searchbox,body.hs-open .sres{display:none!important}
 .depth h2{margin:0 0 10px;font-size:1.05rem}
 .depth ul{margin:0;padding:0 18px 0 0;list-style:disc}
 .depth li{margin:6px 0;line-height:1.8;font-size:.95rem}
+/* صور المصانع لكل موديل مسمّى جوه كارت المقارنة */
+.mstrip{display:flex;gap:8px;margin:0 0 10px;align-items:stretch}
+.mstrip figure{margin:0;flex:1 1 0;min-width:0;background:#fff;border:1px solid #e3e7e4;border-radius:12px;padding:6px 4px 4px;text-align:center}
+.mstrip img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:contain}
+.mstrip figcaption{font-size:11px;line-height:1.35;color:#5a6b62;margin-top:4px;overflow-wrap:anywhere}
+@media (max-width:420px){.mstrip{gap:6px}.mstrip figcaption{font-size:10px}}

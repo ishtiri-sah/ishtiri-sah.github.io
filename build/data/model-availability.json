@@ -919,6 +919,70 @@
    "list": 8999,
    "read_at": "2026-12-15T23:35:00+02:00",
    "url": "https://2b.com.eg/ar/olympic-gas-water-heater-digital-10-liter-lpg-gas-cylinder-white-5580.html"
+  },
+  "VX2479A": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6499,
+   "list": 8699,
+   "read_at": "2026-12-15T23:51:00+02:00",
+   "url": "https://2b.com.eg/ar/viewsonic-gaming-monitor-24-fhd-240hz-vx2479a-hd-pro.html"
+  },
+  "ThinkVision S24-4e": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 8549,
+   "list": 11399,
+   "read_at": "2026-12-15T23:51:00+02:00",
+   "url": "https://2b.com.eg/ar/lenovo-thinkvision-s24-4e-23-8-fhd-monitor-fhd-100hz-64b5kat1eu.html"
+  },
+  "LS24A600UCMXEG": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 11199,
+   "list": 15099,
+   "read_at": "2026-12-15T23:51:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-24-monitor-flat-ips-2-560-x-1-440-2k-1000-1-16-9-5ms-gtg-max-75-hz-250-cd-flicker-free-game-mode-2-hdmi-usb-c-hdr-hydraulic-ls24a600ucmxeg.html"
+  },
+  "LBP6030B": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 7199,
+   "list": 9899,
+   "read_at": "2026-12-15T23:51:00+02:00",
+   "url": "https://2b.com.eg/ar/canon-printer-i-sensys-laser-printer-black-lbp6030b.html"
+  },
+  "M111w": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 7349,
+   "list": 9189,
+   "read_at": "2026-12-15T23:51:00+02:00",
+   "url": "https://2b.com.eg/ar/hp-laser-jet-m111w-wireless-printer-white-7md68a-official-warranty.html"
+  },
+  "M141w": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 9799,
+   "list": 12248,
+   "read_at": "2026-12-15T23:51:00+02:00",
+   "url": "https://2b.com.eg/ar/hp-laserjet-mfp-m141w-wireless-all-in-one-printer-white-7md74a-official-warranty.html"
+  },
+  "AX12": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3199,
+   "list": 3999,
+   "read_at": "2026-12-15T23:51:00+02:00",
+   "url": "https://2b.com.eg/ar/tp-link-archer-ax1500-dual-band-wi-fi-6-router-ax12-black.html"
+  },
+  "AX10": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3999,
+   "list": 5719,
+   "read_at": "2026-12-15T23:51:00+02:00",
+   "url": "https://2b.com.eg/ar/tp-link-archer-ax10-ax1500-wi-fi-6-router.html"
   }
  }
 }

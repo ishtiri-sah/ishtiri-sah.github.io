@@ -903,6 +903,22 @@
    "list": 2949,
    "read_at": "2026-12-15T23:33:00+02:00",
    "url": "https://2b.com.eg/ar/sokany-electric-kettle-2200-watt-1-7-liter-red-sk09110.html"
+  },
+  "JSD2010DHSN": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 5999,
+   "list": 7999,
+   "read_at": "2026-12-15T23:35:00+02:00",
+   "url": "https://2b.com.eg/ar/media-gas-water-heater-10-liter-white-jsd2010dhsn.html"
+  },
+  "5580": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6199,
+   "list": 8999,
+   "read_at": "2026-12-15T23:35:00+02:00",
+   "url": "https://2b.com.eg/ar/olympic-gas-water-heater-digital-10-liter-lpg-gas-cylinder-white-5580.html"
   }
  }
 }

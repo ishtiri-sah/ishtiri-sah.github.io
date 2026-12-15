@@ -983,6 +983,78 @@
    "list": 5719,
    "read_at": "2026-12-15T23:51:00+02:00",
    "url": "https://2b.com.eg/ar/tp-link-archer-ax10-ax1500-wi-fi-6-router.html"
+  },
+  "M240": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 949,
+   "list": 1259,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/logitech-m240-mouse-bluetooth-silent-graphite.html"
+  },
+  "M220": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1499,
+   "list": 1989,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/lenovo-legion-m220-wireless-rgb-gaming-mouse-gy51u28359-black.html"
+  },
+  "Omen Vector": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1539,
+   "list": 1929,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/hp-omen-vector-essential-gaming-mouse-pn-8bc52aa-black.html"
+  },
+  "MK120": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 699,
+   "list": 929,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/logitechr-keyboard-desktop-mk120-nsea-ara-920-002546.html"
+  },
+  "K380S": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2669,
+   "list": 3559,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/logitech-k380s-multi-device-bluetooth-keyboard-ara-920-011867-tonal-graphite.html"
+  },
+  "G515": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6349,
+   "list": 8439,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/logitech-g515-gaming-keyboard-tkl-920-012872-black.html"
+  },
+  "15IRU8 256GB": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 25399,
+   "list": 35199,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15iru8-laptop-intelr-coretm-i3-1315u-8gb-256gb-ssd-intelr-uhd-graphics-15-6-fhd-arctic-grey.html"
+  },
+  "15IRU8 512GB": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 31499,
+   "list": 43699,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15iru8-laptop-intelr-coretm-i3-1315u-8gb-512gb-ssd-intelr-uhd-graphics-15-6-fhd-arctic-grey.html"
+  },
+  "15IRH10": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 44999,
+   "list": 62399,
+   "read_at": "2026-12-15T23:54:00+02:00",
+   "url": "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15irh10-laptop-intelr-coretm-i5-13420h-16gb-512gb-ssd-intelr-uhd-graphics-15-3-wuxga-60hz-cosmic-blue.html"
   }
  }
 }

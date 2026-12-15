@@ -17,9 +17,9 @@ MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, '�
 
 
 def main():
-    pages = [p for p in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)
-             if '/build/' not in p and '/tmp/' not in p]
-    count = len(pages)
+    import pages as page_mod
+    pages = page_mod.page_list()
+    count = page_mod.page_count()
     best = None
     for p in pages:
         try:

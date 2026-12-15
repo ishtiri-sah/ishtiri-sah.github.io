@@ -37,13 +37,8 @@ HUB = ('index.html', 'comps.html', 'phones.html')
 
 
 def pages():
-    out = []
-    for p in glob.glob(os.path.join(ROOT, '*.html')) + \
-             glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True):
-        if os.path.basename(p) in ('404.html',):
-            continue
-        out.append(p)
-    return sorted(out)
+    import pages as page_mod
+    return sorted(page_mod.page_list())
 
 
 def norm(s):
@@ -138,12 +133,16 @@ def check(path):
         # model check: every number of two or more digits in the file name has to appear
         # in the card title. A warning, not a failure: many files still carry category
         # names instead of models, and the rename pass has to happen first.
-        nums = re.findall(r'\d{2,}', os.path.basename(src))
-        if not nums:
+        # Only a real model token counts: letters followed by digits (A17, HD2510, C64).
+        # A bare number in a file name is a capacity or a power (128 GB, 12000 BTU, 332 L),
+        # not a claim about which model the photo shows.
+        tokens = [t for t in re.findall(r'[A-Za-z]{2,6}[-_ ]?\d{2,}[A-Za-z0-9-]*',
+                                        os.path.basename(src))]
+        if not tokens:
             eyeball += 1
             continue
-        tnums = set(re.findall(r'\d+', title))
-        missing = [n for n in nums if n not in tnums]
+        flat = re.sub(r'[-_ ]', '', title).lower()
+        missing = [t for t in tokens if re.sub(r'[-_ ]', '', t).lower() not in flat]
         if missing:
             warnings.append('%s: image name says %s, title does not — %s'
                             % (rel, ','.join(missing), title[:60]))

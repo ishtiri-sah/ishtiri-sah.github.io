@@ -799,6 +799,38 @@
    "list": 16849,
    "read_at": "2026-12-15T23:26:00+02:00",
    "url": "https://2b.com.eg/ar/smeg-toaster-50-s-style-4-slice-1500-watt-pink-tsf02pkuk.html"
+  },
+  "SK-10044": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 5499,
+   "list": 7349,
+   "read_at": "2026-12-15T23:28:00+02:00",
+   "url": "https://2b.com.eg/ar/sokani-digital-air-fryer-9-5-liter-2200-watt-10-programs-black-silver-sk10044.html"
+  },
+  "SAF80W-B5": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6299,
+   "list": 8399,
+   "read_at": "2026-12-15T23:28:00+02:00",
+   "url": "https://2b.com.eg/ar/black-decker-air-fryer-digital-8-liter-1700-watt-black-saf80w-b5.html"
+  },
+  "AF800B_KS": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 7349,
+   "list": 9799,
+   "read_at": "2026-12-15T23:28:00+02:00",
+   "url": "https://2b.com.eg/ar/kieslect-digital-air-fryer-with-viewing-window-8-liter-2000-watt-black-af800b-ks.html"
+  },
+  "AF900B_KS": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 8449,
+   "list": 11249,
+   "read_at": "2026-12-15T23:28:00+02:00",
+   "url": "https://2b.com.eg/ar/kieslect-air-fryer-smart-dual-zone-9-liter-2600-watt-with-12-preset-programs-black-af900b-ks.html"
   }
  }
 }

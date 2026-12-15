@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""An index page says when the prices it lists were read — the oldest of them, never today.
+
+A hub that lists 48 phones cannot claim one fresh read: the honest line is the oldest read among
+the prices it shows. This writes that line after the h1 and keeps it idempotent.
+
+    python3 build/hub-read-dates.py [--apply]
+"""
+import glob, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APPLY = '--apply' in sys.argv
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
+     'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+READ = re.compile(r'(?:مقروء|مقروءة)[^0-9٠-٩]{0,40}(\d{1,2})\s+(' + '|'.join(M) + r')\s+(\d{4})')
+LINE = '<p class="sub readline">الأسعار المعروضة هنا مقروءة من صفحات المنتجات — أقدم قراية: <b>%s</b>.</p>'
+
+
+def fmt(d):
+    for name, num in M.items():
+        if num == d[1]:
+            return '%d %s %d' % (d[2], name, d[0])
+
+
+def newest(path):
+    try:
+        t = open(path, encoding='utf-8').read().translate(AR)
+    except OSError:
+        return None
+    ds = [(int(c), M[b], int(a)) for a, b, c in READ.findall(t)]
+    return max(ds) if ds else None
+
+
+def is_hub(path, text):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    if rel in ('prices/all.html', 'prices/index.html', 'sitemap.html'):
+        return True
+    return rel.startswith('prices/') and rel.endswith('/index.html')
+
+
+def main():
+    done = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)) + \
+            [os.path.join(ROOT, 'sitemap.html')]:
+        if not os.path.exists(path):
+            continue
+        text = open(path, encoding='utf-8').read()
+        if not is_hub(path, text):
+            continue
+        oldest = None
+        for href in set(re.findall(r'href="([^"#?]+\.html)"', text)):
+            target = os.path.normpath(os.path.join(os.path.dirname(path), href))
+            d = newest(target)
+            if d and (not oldest or d < oldest):
+                oldest = d
+        if not oldest:
+            continue
+        line = LINE % fmt(oldest)
+        if 'class="sub readline"' in text:
+            new = re.sub(r'<p class="sub readline">.*?</p>', line, text, flags=re.S)
+        else:
+            h = re.search(r'</h1>', text)
+            if not h:
+                continue
+            new = text[:h.end()] + line + text[h.end():]
+        if new != text:
+            done += 1
+            if APPLY:
+                open(path, 'w', encoding='utf-8').write(new)
+    print('%d index pages given an honest oldest-read line%s' % (done, '' if APPLY else ' (dry run)'))
+
+
+if __name__ == '__main__':
+    main()

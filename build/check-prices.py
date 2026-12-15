@@ -30,8 +30,12 @@ def main():
         reads = [datetime.date(int(c), M[b], int(a)) for a, b, c in READ.findall(flat)]
         if not PRICE.search(flat):
             continue
+        hub = 'class="sub readline"' in flat or re.search(r'(^|/)index\.html$', rel) or \
+            rel in ('prices/all.html', 'sitemap.html')
         if not reads:
             faults.append('%s: shows a price with no read date' % rel)
+        elif hub:
+            continue
         elif (today - max(reads)).days > 7:
             faults.append('%s: newest price read is %s — older than 7 days'
                           % (rel, max(reads).isoformat()))

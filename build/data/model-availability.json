@@ -368,6 +368,54 @@
    "list": 44099,
    "read_at": "2026-12-15T22:10:00+02:00",
    "url": "https://2b.com.eg/ar/ariston-dishwasher-14-persons-9-programs-60-cm-inverter-inox-lfc3c33wfx.html"
+  },
+  "Hero 5411": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4199,
+   "list": 5799,
+   "read_at": "2026-12-15T22:17:00+02:00",
+   "url": "https://2b.com.eg/ar/olympic-electric-water-heater-mechanical-with-knob-50-liter-enamel-hero-5411.html"
+  },
+  "Termo Plus 5422": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4499,
+   "list": 6299,
+   "read_at": "2026-12-15T22:17:00+02:00",
+   "url": "https://2b.com.eg/ar/zanussi-electric-water-heater-50-liter-digital-display-termo-plus-white-5422.html"
+  },
+  "Termo Smart 5441": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4699,
+   "list": 6699,
+   "read_at": "2026-12-15T22:17:00+02:00",
+   "url": "https://2b.com.eg/ar/zanussi-electric-water-heater-50-liter-digital-display-termo-smart-white-5441.html"
+  },
+  "BGWH 6LW": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4519,
+   "list": 6399,
+   "read_at": "2026-12-15T22:17:00+02:00",
+   "url": "https://2b.com.eg/ar/beko-gas-water-heater-with-digital-adaptor-6-liter-natural-gas-ng-white-bgwh-6lw.html"
+  },
+  "GHE-C06CTE-W": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4999,
+   "list": 6999,
+   "read_at": "2026-12-15T22:17:00+02:00",
+   "url": "https://2b.com.eg/ar/6-ghe-c06cte-w.html"
+  },
+  "Delta 5567": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 5699,
+   "list": 7599,
+   "read_at": "2026-12-15T22:17:00+02:00",
+   "url": "https://2b.com.eg/ar/zanussi-gas-water-heater-6-liter-delta-digital-display-natural-discharge-built-in-adapter-lpg-gas-cylinder-vicky4-white-5567.html"
   }
  }
 }

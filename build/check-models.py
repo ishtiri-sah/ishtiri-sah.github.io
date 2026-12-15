@@ -52,9 +52,24 @@ def age_days(stamp):
     return (now - d).days
 
 
+BRANDS = ('samsung', 'galaxy', 'realme', 'redmi', 'xiaomi', 'oppo', 'reno', 'honor', 'apple',
+          'iphone', 'huawei', 'infinix', 'tecno', 'lg', 'toshiba', 'fresh', 'hyundai', 'ultra',
+          'anker', 'logitech', 'philips', 'tefal', 'bosch', 'cagito', 'shark')
+
+
+def _aliases(key):
+    out = {key.lower()}
+    words = key.lower().split()
+    stripped = ' '.join(w for w in words if w not in BRANDS).strip()
+    if stripped:
+        out.add(stripped)
+    return out
+
+
 def verdict(token, table):
+    t = token.lower()
     for key, rec in table.items():
-        if key.lower() == token.lower() or key.lower().replace(' ', '') == token.lower().replace(' ', ''):
+        if t in _aliases(key) or t.replace(' ', '') in {a.replace(' ', '') for a in _aliases(key)}:
             if rec.get('status') == 'available':
                 if age_days(rec.get('read_at', '')) > MAX_AGE:
                     return 'stale'

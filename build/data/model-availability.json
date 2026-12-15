@@ -736,6 +736,53 @@
    "list": 9249,
    "read_at": "2026-12-15T23:22:00+02:00",
    "url": "https://2b.com.eg/ar/kenwood-air-fryer-1800-watt-7-liters-black-hfp80-000bk-one-year-warranty.html"
+  },
+  "HB11938A": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1449,
+   "read_at": "2026-12-15T23:24:00+02:00",
+   "url": "https://2b.com.eg/ar/mienta-essentials-hand-blender-1000-watt-600-mil-silver-hb11938a.html",
+   "list": 1949
+  },
+  "BL1221A": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2599,
+   "read_at": "2026-12-15T23:24:00+02:00",
+   "url": "https://2b.com.eg/ar/mienta-countertop-blender-with-2-mills-1-5-liter-600-watt-white-bl1221a.html",
+   "list": 3449
+  },
+  "MS4 ErgoMaster": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4499,
+   "read_at": "2026-12-15T23:24:00+02:00",
+   "url": "https://2b.com.eg/ar/bosch-hand-blender-series-4-ergo-master-multifunction-800-watt-black.html"
+  },
+  "KM38232C": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6199,
+   "read_at": "2026-12-15T23:24:00+02:00",
+   "url": "https://2b.com.eg/ar/mienta-stand-mixer-5-5-liter-1300-watt-black-km38232c.html",
+   "list": 8249
+  },
+  "KM10BK": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6899,
+   "read_at": "2026-12-15T23:24:00+02:00",
+   "url": "https://2b.com.eg/ar/one-life-stand-mixer-10-liter-2000-watt-black-8spds-km10bk.html",
+   "list": 9199
+  },
+  "KM190DS": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 8749,
+   "read_at": "2026-12-15T23:24:00+02:00",
+   "url": "https://2b.com.eg/ar/one-life-stand-mixer-8-liter-1800-watt-8-digital-speed-silver-km190ds.html",
+   "list": 11649
   }
  }
 }

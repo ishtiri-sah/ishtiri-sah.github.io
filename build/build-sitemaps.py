@@ -22,6 +22,13 @@ FRONT = {'index.html', 'comps.html', 'phones.html', 'about.html', 'credits.html'
          'methodology.html', 'sitemap.html', 'contact.html'}
 
 
+def is_redirect(path):
+    try:
+        return 'http-equiv="refresh"' in open(path, encoding='utf-8').read()
+    except OSError:
+        return False
+
+
 def lastmod(path):
     return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
 
@@ -32,12 +39,16 @@ def collect():
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         if rel == '404.html':
             continue
+        if is_redirect(p):
+            continue
         if rel in FRONT or rel.startswith('cat-'):
             front.append(rel)
         else:
             rest.append(rel)
     for p in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if is_redirect(p):
+            continue
         if os.path.basename(rel) == 'index.html' and rel.count('/') == 1:
             front.append(rel)
         else:

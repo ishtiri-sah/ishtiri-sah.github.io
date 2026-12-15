@@ -52,6 +52,8 @@ def main():
     all_html = [os.path.relpath(p, ROOT).replace(os.sep, "/")
                 for p in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)]
     all_html = [p for p in all_html if p != "404.html" and p != "sitemap.html"]
+    all_html = [p for p in all_html
+                if 'http-equiv="refresh"' not in open(os.path.join(ROOT, p), encoding="utf-8", errors="ignore").read()]
     price_pages = [p for p in all_html if p.startswith("prices/")]
 
     groups = []

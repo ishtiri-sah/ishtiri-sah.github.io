@@ -106,11 +106,14 @@ def main():
     for p in pages:
         if os.path.basename(p) == '404.html':
             continue
+        raw = open(p, encoding='utf-8').read()
+        if 'http-equiv="refresh"' in raw:
+            continue
         u = url_for(p)
         if u in seen:
             continue
         seen.add(u)
-        h = open(p, encoding='utf-8').read()
+        h = raw
         mt = re.search(r'<title>(.*?)</title>', h, re.S)
         if not mt:
             continue

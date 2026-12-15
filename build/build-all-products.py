@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Write /prices/all.html: one page that links every product page on the site.
+
+Google crawls a section hub, reads its product links and stops. A single page that lists
+every product by name and price gives the crawler one strong path through the whole
+catalogue and gives a reader a place to see everything we track.
+
+    python3 build/build-all-products.py
+"""
+import glob
+import html
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHELL = os.path.join(ROOT, 'prices', 'index.html')
+OUT = os.path.join(ROOT, 'prices', 'all.html')
+
+LABELS = [
+    ('prices/mobiles/', 'موبايلات'),
+    ('prices/laptops/', 'لابتوبات'),
+    ('prices/audio/', 'سماعات وصوتيات'),
+    ('prices/kitchen/', 'أجهزة المطبخ'),
+    ('prices/home/', 'أجهزة منزلية صغيرة'),
+    ('prices/air-conditioners/', 'تكييفات'),
+    ('prices/appliances/', 'أجهزة كبيرة'),
+    ('prices/storage/', 'تخزين وفلاشات'),
+    ('prices/watches/', 'ساعات ذكية'),
+    ('prices/furniture/', 'أثاث'),
+    ('prices/models/', 'موديلات الموبايل'),
+]
+
+
+def product_rows():
+    groups = []
+    seen = set()
+    for prefix, label in LABELS:
+        rows = []
+        for p in sorted(glob.glob(os.path.join(ROOT, prefix, '**', '*.html'), recursive=True)):
+            rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+            if rel.endswith('/index.html') or rel in seen:
+                continue
+            seen.add(rel)
+            page = open(p, encoding='utf-8').read()
+            h1 = re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S)
+            name = html.unescape(re.sub('<[^>]+>', '', h1.group(1))).strip() if h1 else rel
+            price = re.search(r'class="pnum"[^>]*>(.*?)</p>', page, re.S)
+            price = html.unescape(re.sub('<[^>]+>', '', price.group(1))).strip() if price else ''
+            rows.append((rel.replace('prices/', '../', 1) if False else rel, name, price))
+        if rows:
+            groups.append((label, rows))
+    return groups
+
+
+def main():
+    groups = product_rows()
+    total = sum(len(r) for _, r in groups)
+    shell = open(SHELL, encoding='utf-8').read()
+    head = shell[:shell.find('</header>') + len('</header>')]
+    tail = shell[shell.find('<footer'):]
+    head = head.replace('<title>الأسعار</title>', '<title>كل المنتجات اللي بنتابعها في مصر | اشتري صح</title>')
+    parts = [head,
+             '<div class="wrap"><div class="simple">',
+             '<span class="meta"><a href="../index.html">الرئيسية</a> / <a href="index.html">الأسعار</a> / كل المنتجات</span>',
+             '<h1>كل المنتجات</h1>',
+             '<p class="sub">%d منتج في %d قسم، وكل واحد جنبه آخر سعر قريناه وتاريخه. '
+             'الصفحة دي مدخل واحد لكل حاجة بنتابعها.</p>' % (total, len(groups))]
+    for label, rows in groups:
+        parts.append('<h2>%s <span class="meta">(%d)</span></h2>' % (label, len(rows)))
+        parts.append('<ul class="alllist">')
+        for rel, name, price in rows:
+            href = rel.split('/', 1)[1] if rel.startswith('prices/') else rel
+            parts.append('<li><a href="%s">%s</a>%s</li>' % (
+                html.escape(href), html.escape(name),
+                (' <b>%s</b>' % html.escape(price)) if price else ''))
+        parts.append('</ul>')
+    parts.append('</div></div>')
+    parts.append(tail)
+    open(OUT, 'w', encoding='utf-8').write('\n'.join(parts))
+    print('wrote prices/all.html · %d products in %d groups' % (total, len(groups)))
+
+
+if __name__ == '__main__':
+    main()

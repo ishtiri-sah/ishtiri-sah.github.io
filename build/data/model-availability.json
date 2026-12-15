@@ -608,6 +608,30 @@
    "list": 30649,
    "read_at": "2026-12-15T22:45:00+02:00",
    "url": "https://2b.com.eg/ar/ariston-washing-machine-8-kg-front-load-inverter-motor-grey-wfst8gwhr.html"
+  },
+  "MF205W105WB-TK": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 21499,
+   "list": 29599,
+   "read_at": "2026-12-15T22:46:00+02:00",
+   "url": "https://2b.com.eg/ar/midea-digital-washing-machine-10-5kg-1400-rpm-front-loading-fully-automatic-with-inverter-titanium-grey-mf205w105wb-tk.html"
+  },
+  "TW-BK115GF4EG": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 25599,
+   "list": 36349,
+   "read_at": "2026-12-15T22:46:00+02:00",
+   "url": "https://2b.com.eg/ar/toshiba-front-loading-fully-automatic-washing-machine-10-5-kg-1400-rpm-inverter-grey-tw-bk115gf4eg-mk.html"
+  },
+  "B3WFU501040MCI": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 26499,
+   "list": 35349,
+   "read_at": "2026-12-15T22:46:00+02:00",
+   "url": "https://2b.com.eg/ar/beko-washing-machine-pro-10-kg-smart-inverter-motor-1600-rpm-b3wfu501040mci.html"
   }
  }
 }

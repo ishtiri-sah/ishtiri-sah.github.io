@@ -141,7 +141,8 @@ def check(path):
             src = src_m.group(1)
             # guide cards are meant to share one drawing per category; only a product
             # photo has to be unique to its card
-            if src in seen and seen[src] != title and not src.startswith('img/guide/'):
+            if src in seen and seen[src] != title and not src.startswith('img/guide/') \
+                    and not src.startswith('img/factory/'):
                 faults.append('%s: one photo on two cards — %s / %s'
                               % (rel, seen[src][:40], title[:40]))
             seen.setdefault(src, title)
@@ -156,8 +157,17 @@ def check(path):
             if hub and links_page:
                 faults.append('%s: card has no image — %s' % (rel, title[:60]))
             continue
-        if len(imgs) > 1:
+        factory = all(i.startswith('img/factory/') for i in imgs)
+        if len(imgs) > 1 and not factory:
             faults.append('%s: card holds %d images — %s' % (rel, len(imgs), title[:60]))
+        elif factory and len(imgs) > 4:
+            faults.append('%s: card holds %d factory images — %s' % (rel, len(imgs), title[:60]))
+        missing_factory = [i for i in imgs if i.startswith('img/factory/')
+                           and not os.path.exists(os.path.join(ROOT, i))]
+        if missing_factory:
+            faults.append('%s: factory image missing on disk: %s'
+                          % (rel, ', '.join(missing_factory[:3])))
+            continue
         src = imgs[0]
         if not os.path.exists(os.path.join(ROOT, src)):
             faults.append('%s: image missing on disk: %s' % (rel, src))

@@ -1243,6 +1243,22 @@
    "list": 2099,
    "read_at": "2026-12-16T01:05:00+02:00",
    "url": "https://2b.com.eg/ar/logitech-m350s-pebble-mouse-2-bluetooth-graphite.html"
+  },
+  "X1 Lite": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1649,
+   "list": 2199,
+   "read_at": "2026-12-16T01:09:00+02:00",
+   "url": "https://2b.com.eg/ar/rush-brush-x1-lite-hair-straightener-5-levels-temperature-to-230-c-purple-9310.html"
+  },
+  "SK673": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 499,
+   "list": 699,
+   "read_at": "2026-12-16T01:09:00+02:00",
+   "url": "https://2b.com.eg/ar/sokany-digital-curling-iron-diameter-25mm-980-f-gold-black-sk673.html"
   }
  }
 }

@@ -146,6 +146,16 @@ def check(path):
         if not os.path.exists(os.path.join(ROOT, src)):
             faults.append('%s: image missing on disk: %s' % (rel, src))
             continue
+        dm = re.search(r'<span class="mdate">آخر تحديث (\d{1,2})\s+(\S+)\s+(\d{4})</span>', body)
+        if dm:
+            MONTHS = {'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'مايو':5,'يونيو':6,
+                      'يوليو':7,'أغسطس':8,'سبتمبر':9,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12}
+            if dm.group(2) in MONTHS:
+                import datetime
+                d = datetime.date(int(dm.group(3)), MONTHS[dm.group(2)], int(dm.group(1)))
+                if (datetime.date.today() - d).days > 7:
+                    faults.append('%s: stale card date %s (older than 7 days) — %s'
+                                  % (rel, d.isoformat(), title[:50]))
         if flat_image(os.path.join(ROOT, src)):
             faults.append('%s: photo reads as a blank white box (no contrast) — %s'
                           % (rel, title[:60]))

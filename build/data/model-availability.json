@@ -302,8 +302,72 @@
    "merchant": "2B",
    "price": 57049,
    "list": 76099,
-   "read_at": "2026-12-15T19:07:00+02:00",
+   "read_at": "2026-12-15T22:10:00+02:00",
    "url": "https://2b.com.eg/ar/lg-free-standing-dishwasher-14-place-10-programs-inverter-motor-silver-dfc287hvs.html"
+  },
+  "RDNE400K02DXIEG": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 20049,
+   "list": 26749,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/beko-refrigerator-400-liter-net-capacity-350-liter-2-doors-no-frost-silver-rdne400k02dxieg.html"
+  },
+  "RF45FTVBK": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 27099,
+   "list": 36149,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/tornado-refrigerator-351-liter-inverter-no-frost-black-rf45ftvbk.html"
+  },
+  "GR-RT468WE-PMN": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 19899,
+   "list": 28149,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/toshiba-inverter-refrigerator-gross-388-liter-net-338-liter-2-doors-no-frost-starry-silver-gr-rt468we-pmn-49-pro.html"
+  },
+  "FDF-270": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 13299,
+   "list": 17749,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/fresh-fdf-270-extra-chest-deep-freezer-defrost-200-liters-up-to-32-c-freezing-black-8332.html"
+  },
+  "RFNM200E20S": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 22189,
+   "list": 31349,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/5-168-rfnm200e20s.html"
+  },
+  "FNU-MT270T": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 25549,
+   "list": 34099,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/fresh-upright-deep-freezer-6-drawers-200-liter-stainless-fnu-mt270t-nd-4o-500019855.html"
+  },
+  "LV-DWED2RC-DI14": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 21899,
+   "list": 29499,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/levon-digital-dishwasher-14-place-8-programs-automatic-opening-lv-dwed2rc-di14-4132201.html"
+  },
+  "LFC3C33WFX": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 33049,
+   "list": 44099,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/ariston-dishwasher-14-persons-9-programs-60-cm-inverter-inox-lfc3c33wfx.html"
   }
  }
 }

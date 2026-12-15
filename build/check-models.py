@@ -91,9 +91,14 @@ def main():
         html = open(p, encoding='utf-8').read()
         rel = os.path.relpath(p, ROOT)
         flagged = False
+        guide = os.path.basename(p).startswith('p')
         for m in re.finditer(r'<article\b.*?</article>', html, re.S):
             a = m.group(0)
             if 'مقارنة' not in a:
+                continue
+            # a guide's article body is prose that may cite a manufacturer's published
+            # figures for a model we do not track; only its embedded cards are cards
+            if guide and 'class="card"' not in a[:60]:
                 continue
             cards += 1
             title = re.sub('<[^>]+>', ' ', a)

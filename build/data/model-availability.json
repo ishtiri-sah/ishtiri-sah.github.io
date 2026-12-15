@@ -887,6 +887,22 @@
    "list": 32499,
    "read_at": "2026-12-15T23:31:00+02:00",
    "url": "https://2b.com.eg/ar/toshiba-gas-cooker-5-burner-90-cm-full-safety-gray-rla2-90mg5ge-mg-eg.html"
+  },
+  "11638": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 949,
+   "list": 1249,
+   "read_at": "2026-12-15T23:33:00+02:00",
+   "url": "https://2b.com.eg/ar/fresh-kettle-1-7-liter-plastic-black-11638.html"
+  },
+  "SK09110": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2199,
+   "list": 2949,
+   "read_at": "2026-12-15T23:33:00+02:00",
+   "url": "https://2b.com.eg/ar/sokany-electric-kettle-2200-watt-1-7-liter-red-sk09110.html"
   }
  }
 }

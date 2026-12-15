@@ -989,7 +989,7 @@
    "merchant": "2B",
    "price": 949,
    "list": 1259,
-   "read_at": "2026-12-15T23:54:00+02:00",
+   "read_at": "2026-12-16T01:05:00+02:00",
    "url": "https://2b.com.eg/ar/logitech-m240-mouse-bluetooth-silent-graphite.html"
   },
   "M220": {
@@ -1227,6 +1227,22 @@
    "list": 5279,
    "read_at": "2026-12-16T01:03:00+02:00",
    "url": "https://2b.com.eg/ar/imou-titan-pro-security-camera-6mp-wi-fi-camera-full-color-ipc-u7lp-6v0ne.html"
+  },
+  "M196": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 689,
+   "list": 919,
+   "read_at": "2026-12-16T01:05:00+02:00",
+   "url": "https://2b.com.eg/ar/logitech-m196-mouse-bluetooth-graphite.html"
+  },
+  "M350S": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1589,
+   "list": 2099,
+   "read_at": "2026-12-16T01:05:00+02:00",
+   "url": "https://2b.com.eg/ar/logitech-m350s-pebble-mouse-2-bluetooth-graphite.html"
   }
  }
 }

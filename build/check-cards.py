@@ -42,6 +42,22 @@ def pages():
 
 
 
+def pale_image(path):
+    """True when a photo is so close to white and so low in contrast that it fades on cream."""
+    try:
+        from PIL import Image, ImageStat
+    except ImportError:
+        return False
+    if not path.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+        return False  # tiles and drawings are meant to be light
+    try:
+        im = Image.open(path).convert('L').resize((64, 64))
+    except Exception:
+        return False
+    st = ImageStat.Stat(im)
+    return st.mean[0] > 225 and st.stddev[0] < 60
+
+
 def flat_image(path):
     """True when the image is a near-blank white block: a photo that reads as an empty box."""
     try:
@@ -49,7 +65,7 @@ def flat_image(path):
     except ImportError:
         return False
     if not path.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
-        return False
+        return False  # tiles and drawings are meant to be light
     try:
         im = Image.open(path).convert('L').resize((64, 64))
     except Exception:
@@ -156,6 +172,9 @@ def check(path):
                 if (datetime.date.today() - d).days > 7:
                     faults.append('%s: stale card date %s (older than 7 days) — %s'
                                   % (rel, d.isoformat(), title[:50]))
+        if pale_image(os.path.join(ROOT, src)):
+            warnings.append('%s: pale photo (mean>225, contrast<60) — reads washed out on cream — %s'
+                            % (rel, title[:50]))
         if flat_image(os.path.join(ROOT, src)):
             faults.append('%s: photo reads as a blank white box (no contrast) — %s'
                           % (rel, title[:60]))

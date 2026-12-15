@@ -1,0 +1,136 @@
+{
+ "_note": "سعر كل موديل مسمّى في كارت مقارنة، مقروء من متجر بنتابعه. status=available مع price و read_at و url. status=unavailable لما نتأكد إنه مش موجود.",
+ "models": {
+  "UA65U8000H": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 28999,
+   "list": 40799,
+   "read_at": "2026-12-15T14:06:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-u8000h-tv-65-inch-4k-uhd-smart-led-built-in-receiver-ua65u8000h.html"
+  },
+  "K65MA500D": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 49999,
+   "list": 70399,
+   "read_at": "2026-12-15T14:10:00+02:00",
+   "url": "https://2b.com.eg/ar/kajito-tv-65-inch-4k-smart-frameless-mini-led-with-built-in-receiver-k65ma500d.html"
+  },
+  "UA43F6000": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 15799,
+   "list": 22299,
+   "read_at": "2026-12-15T14:11:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-tv-43-inch-led-fhd-smart-built-in-receiver-black-ua43f6000.html"
+  },
+  "UT43SEL4": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 10499,
+   "list": 14799,
+   "read_at": "2026-12-15T14:11:00+02:00",
+   "url": "https://2b.com.eg/ar/ultra-tv-43-inch-smart-fhd-led-ut43sel4.html"
+  },
+  "L43MB-AFME": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 12699,
+   "list": 17899,
+   "read_at": "2026-12-15T14:11:00+02:00",
+   "url": "https://2b.com.eg/ar/xiaomi-tv-43-inch-led-fhd-smart-google-tv-with-built-in-receiver-l43mb-afme-2026.html"
+  },
+  "DU7000": {
+   "status": "unavailable",
+   "checked_at": "2026-12-15T14:04:00+02:00",
+   "note": "2B مفيش نتايج · رنين Out of stock · سامسونج مصر شالته من الموقع"
+  },
+  "UT80": {
+   "status": "unavailable",
+   "checked_at": "2026-12-15T14:07:00+02:00",
+   "note": "2B مفيش نتايج · صفحة LG مصر من غير سعر"
+  },
+  "U8000F": {
+   "status": "unverified",
+   "note": "محتاج قراءة"
+  },
+  "A17": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 18350,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-light-blue-256gb-sm-a175flbomea/"
+  },
+  "A17 5G": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 23850,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/"
+  },
+  "A07": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 11700,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07-light-violet-128gb-sm-a075flvhegy/"
+  },
+  "A07s": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 9270,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07s-light-violet-64gb-sm-a077flvdegy/"
+  },
+  "A08": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 14760,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a08-dark-blue-128gb-sm-a085fdbhegy/"
+  },
+  "A18": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 14240,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/"
+  },
+  "A26 5G": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 20140,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a26-5g-white-256gb-sm-a266bzwjmea/"
+  },
+  "A37 5G": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 35815,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g-awesome-white-256gb-sm-a376bzwwmea/"
+  },
+  "A57 5G": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 48360,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-512gb-sm-a576blbwmea/"
+  },
+  "S25 FE": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 48400,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/"
+  },
+  "S26 FE": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 45950,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blggegy/"
+  }
+ }
+}

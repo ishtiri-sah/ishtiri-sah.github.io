@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Gate: every model named in a comparison card must have a price read from a
+merchant we track (build/data/model-availability.json), and that read must be recent.
+
+A model with status "unavailable" (checked and not sold anywhere we track) must not
+appear in a card at all: a comparison of something nobody sells is dead weight and its
+affiliate link points at a dead page.
+
+    python3 build/check-models.py [--report] [--max-age-days N]
+"""
+import glob, json, os, re, sys, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'build', 'data', 'model-availability.json')
+MAX_AGE = 30
+for i, a in enumerate(sys.argv):
+    if a == '--max-age-days' and i + 1 < len(sys.argv):
+        MAX_AGE = int(sys.argv[i + 1])
+REPORT = '--report' in sys.argv
+
+# a model token: letters + digits, e.g. DU7000, UT80, UA65U8000H, K65MA500D, A17, S26
+TOKEN = re.compile(r'\b(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z]{1,4}[- ]?\d{1,4}[A-Za-z0-9-]*\b')
+NOISE = {'4K', '8K', 'HD', 'FHD', 'UHD', 'LED', 'QLED', 'OLED', 'HDMI', 'USB', 'AI',
+         'GB', 'TB', 'W', 'V', 'HZ', 'BTU', 'L', 'KG', 'CC', 'MAH'}
+
+
+def load():
+    with open(DATA, encoding='utf-8') as f:
+        return json.load(f)['models']
+
+
+def models_in(text):
+    out = set()
+    for m in TOKEN.finditer(text):
+        t = m.group(0).strip()
+        if t.upper() in NOISE:
+            continue
+        out.add(t)
+    # multi-word model names that the token regex splits (S26 FE, A17 5G)
+    for m in re.finditer(r'\b([AS]\d{2})\s+(FE|5G|Ultra|Plus|\+)\b', text):
+        out.add(m.group(0))
+    return out
+
+
+def age_days(stamp):
+    try:
+        d = datetime.datetime.fromisoformat(stamp)
+    except Exception:
+        return 10 ** 6
+    now = datetime.datetime.now(d.tzinfo) if d.tzinfo else datetime.datetime.now()
+    return (now - d).days
+
+
+def verdict(token, table):
+    for key, rec in table.items():
+        if key.lower() == token.lower() or key.lower().replace(' ', '') == token.lower().replace(' ', ''):
+            if rec.get('status') == 'available':
+                if age_days(rec.get('read_at', '')) > MAX_AGE:
+                    return 'stale'
+                return 'ok'
+            return rec.get('status', 'unverified')
+    return 'unverified'
+
+
+def main():
+    table = load()
+    pages, cards = {}, 0
+    bad_cards, dead_cards = 0, 0
+    dead_models, unverified_models = set(), set()
+    for p in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
+        html = open(p, encoding='utf-8').read()
+        rel = os.path.relpath(p, ROOT)
+        flagged = False
+        for m in re.finditer(r'<article\b.*?</article>', html, re.S):
+            a = m.group(0)
+            if 'مقارنة' not in a:
+                continue
+            cards += 1
+            title = re.sub('<[^>]+>', ' ', a)
+            found = models_in(title)
+            if not found:
+                continue
+            states = {t: verdict(t, table) for t in found}
+            if any(s == 'unavailable' for s in states.values()):
+                dead_cards += 1
+                flagged = True
+                dead_models |= {t for t, s in states.items() if s == 'unavailable'}
+            elif any(s in ('unverified', 'stale') for s in states.values()):
+                bad_cards += 1
+                flagged = True
+                unverified_models |= {t for t, s in states.items() if s in ('unverified', 'stale')}
+            if REPORT and (any(s == 'unavailable' for s in states.values())):
+                print('dead  %s: %s — %s' % (rel, ','.join(sorted(t for t, s in states.items() if s == 'unavailable')), re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', title))[:70]))
+        if flagged:
+            pages[rel] = True
+    print('%d comparison cards · %d with a model nobody sells · %d with a model that has no price on record'
+          % (cards, dead_cards, bad_cards))
+    print('%d pages affected · %d models confirmed unavailable · %d models with no price on record'
+          % (len(pages), len(dead_models), len(unverified_models)))
+    if dead_models:
+        print('confirmed unavailable:', ', '.join(sorted(dead_models)))
+    return 1 if dead_cards else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -688,6 +688,54 @@
    "list": 18499,
    "read_at": "2026-12-15T23:19:00+02:00",
    "url": "https://2b.com.eg/ar/lg-microwave-neo-chef-technology-42-liter-smart-inverter-easy-clean-black.html"
+  },
+  "UKS15EE1": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 649,
+   "list": 899,
+   "read_at": "2026-12-15T23:22:00+02:00",
+   "url": "https://2b.com.eg/ar/ultra-kettle-1500-watt-capacity-2-liters-stainless-steel-uks15ee1.html"
+  },
+  "TKS-2217E": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1399,
+   "list": 1849,
+   "read_at": "2026-12-15T23:22:00+02:00",
+   "url": "https://2b.com.eg/ar/tornado-kettle-1-7l-1850-2200-watt-stainless-tks-2217e.html"
+  },
+  "Kg-2318": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1549,
+   "list": 2099,
+   "read_at": "2026-12-15T23:22:00+02:00",
+   "url": "https://2b.com.eg/ar/tank-glass-kettle-1-7-liter-classic-1850-watt-white-kg-2318.html"
+  },
+  "MF-CY85WK": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 5999,
+   "list": 8449,
+   "read_at": "2026-12-15T23:22:00+02:00",
+   "url": "https://2b.com.eg/ar/midea-digital-air-fryer-9-liter-2200-watt-with-heatxpress-technology-black-mfcy85wk.html"
+  },
+  "NA230": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6799,
+   "list": 9099,
+   "read_at": "2026-12-15T23:22:00+02:00",
+   "url": "https://2b.com.eg/ar/philips-air-fryer-slim-6-2-liter-1700-watt-rapid-air-technology-touch-screen-black-model-na230.html"
+  },
+  "HFP80.000BK": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6949,
+   "list": 9249,
+   "read_at": "2026-12-15T23:22:00+02:00",
+   "url": "https://2b.com.eg/ar/kenwood-air-fryer-1800-watt-7-liters-black-hfp80-000bk-one-year-warranty.html"
   }
  }
 }

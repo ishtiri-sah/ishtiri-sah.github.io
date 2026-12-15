@@ -831,6 +831,38 @@
    "list": 11249,
    "read_at": "2026-12-15T23:28:00+02:00",
    "url": "https://2b.com.eg/ar/kieslect-air-fryer-smart-dual-zone-9-liter-2600-watt-with-12-preset-programs-black-af900b-ks.html"
+  },
+  "OK0059-04": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 8899,
+   "list": 11899,
+   "read_at": "2026-12-15T23:30:00+02:00",
+   "url": "https://2b.com.eg/ar/arzum-okka-semi-automatic-espresso-machine-1400-watt-barista-solo-capsule-black-copper-ok0059-04-1067.html"
+  },
+  "EC890.W": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 12949,
+   "list": 17249,
+   "read_at": "2026-12-15T23:30:00+02:00",
+   "url": "https://2b.com.eg/ar/de-longhi-dedica-duo-espresso-machine-with-cold-brew-1450-watt-15-bar-pressure-white-ec890-w.html"
+  },
+  "FP141535A": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3299,
+   "list": 4399,
+   "read_at": "2026-12-15T23:30:00+02:00",
+   "url": "https://2b.com.eg/ar/mienta-food-processor-28-function-1000-w-2-5-l-chopper-2-l-blender-black-fp141535a.html"
+  },
+  "SK-03063": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4699,
+   "list": 6249,
+   "read_at": "2026-12-15T23:30:00+02:00",
+   "url": "https://2b.com.eg/ar/sokany-digital-food-processor-7-1-1500-watt-2-liter-black-sk-03063.html"
   }
  }
 }

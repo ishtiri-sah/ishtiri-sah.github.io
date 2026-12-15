@@ -1055,6 +1055,75 @@
    "list": 62399,
    "read_at": "2026-12-15T23:54:00+02:00",
    "url": "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15irh10-laptop-intelr-coretm-i5-13420h-16gb-512gb-ssd-intelr-uhd-graphics-15-3-wuxga-60hz-cosmic-blue.html"
+  },
+  "MP695": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1199,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/l-avvento-mp695-nano-power-bank-10000mah-pd-35w-with-charge-lanyard-lcd-indicato-black.html"
+  },
+  "PB311": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1350,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/ugreen-power-bank-10000mah-20w-two-ways-charging-black.html",
+   "list": 1599
+  },
+  "533": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3299,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/anker-533-power-bank-10-000mah-25w-a1249h11-black.html",
+   "list": 3999
+  },
+  "MP556": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 839,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/devia-extreme-speed-series-pd-35w-2c-quick-charger-eu-white.html"
+  },
+  "MP367": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1259,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/l-avvento-mp367-fast-charger-65w-dual-pd-qc3-white.html"
+  },
+  "409909304": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2039,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/mophie-409909304-67w-2-port-gan-fast-wall-charger-840056158269-white.html",
+   "list": 2499
+  },
+  "11": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2599,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/huawei-band-11-black.html",
+   "list": 3199
+  },
+  "11 Pro": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3199,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/huawei-band-11-pro-black.html",
+   "list": 4449
+  },
+  "AI Elite2": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4999,
+   "read_at": "2026-12-15T23:57:00+02:00",
+   "url": "https://2b.com.eg/ar/kieslect-ai-elite2-titan-smart-watch-silicon-yft2173eu-infin-black.html",
+   "list": 6599
   }
  }
 }

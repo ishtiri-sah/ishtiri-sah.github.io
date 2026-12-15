@@ -1283,6 +1283,22 @@
    "list": 4919,
    "read_at": "2026-12-16T01:12:00+02:00",
    "url": "https://2b.com.eg/ar/logitech-g435-lightspeed-wireless-rgb-gaming-headset-emea-981-001050-black.html"
+  },
+  "Deco X10": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 6999,
+   "list": 8749,
+   "read_at": "2026-12-16T01:16:00+02:00",
+   "url": "https://2b.com.eg/ar/tp-link-ax1500-whole-home-mesh-wi-fi-6-system-2pack-deco-x10-white.html"
+  },
+  "Deco M5": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 9499,
+   "list": 12669,
+   "read_at": "2026-12-16T01:16:00+02:00",
+   "url": "https://2b.com.eg/ar/tp-link-deco-m5-ac1300-whole-home-mesh-wi-fi-system-3-pack-white.html"
   }
  }
 }

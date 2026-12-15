@@ -584,6 +584,30 @@
    "list": 32999,
    "read_at": "2026-12-15T22:41:00+02:00",
    "url": "https://2b.com.eg/ar/midea-xtream-pro-air-conditioner-1-5-hp-cooling-heating-white-mseft-12hrn8f.html"
+  },
+  "WFST87XA": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 19249,
+   "list": 25649,
+   "read_at": "2026-12-15T22:45:00+02:00",
+   "url": "https://2b.com.eg/ar/beko-washing-machine-8kg-front-loading-full-automatic-digital-1400-rpm-inverter-gray-wfst87xa.html"
+  },
+  "PC-BLS2874": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 20449,
+   "list": 27249,
+   "read_at": "2026-12-15T22:45:00+02:00",
+   "url": "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html"
+  },
+  "WFST8GWHR": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 22999,
+   "list": 30649,
+   "read_at": "2026-12-15T22:45:00+02:00",
+   "url": "https://2b.com.eg/ar/ariston-washing-machine-8-kg-front-load-inverter-motor-grey-wfst8gwhr.html"
   }
  }
 }

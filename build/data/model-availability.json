@@ -1259,6 +1259,30 @@
    "list": 699,
    "read_at": "2026-12-16T01:09:00+02:00",
    "url": "https://2b.com.eg/ar/sokany-digital-curling-iron-diameter-25mm-980-f-gold-black-sk673.html"
+  },
+  "H390": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1499,
+   "list": 1989,
+   "read_at": "2026-12-16T01:12:00+02:00",
+   "url": "https://2b.com.eg/ar/logitech-h390-usb-computer-headset-black.html"
+  },
+  "G335": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2899,
+   "list": 3859,
+   "read_at": "2026-12-16T01:12:00+02:00",
+   "url": "https://2b.com.eg/ar/logitech-g335-wired-gaming-headset-3-5m-black.html"
+  },
+  "G435": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3699,
+   "list": 4919,
+   "read_at": "2026-12-16T01:12:00+02:00",
+   "url": "https://2b.com.eg/ar/logitech-g435-lightspeed-wireless-rgb-gaming-headset-emea-981-001050-black.html"
   }
  }
 }

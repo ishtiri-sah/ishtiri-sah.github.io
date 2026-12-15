@@ -416,6 +416,126 @@
    "list": 7599,
    "read_at": "2026-12-15T22:17:00+02:00",
    "url": "https://2b.com.eg/ar/zanussi-gas-water-heater-6-liter-delta-digital-display-natural-discharge-built-in-adapter-lpg-gas-cylinder-vicky4-white-5567.html"
+  },
+  "SI181740A": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1549,
+   "list": 2049,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/mienta-steam-iron-2400-watt-350-ml-blue-si181740a.html"
+  },
+  "NIJW650T": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3549,
+   "list": 4749,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/panasonic-steam-iron-tank-200-ml-1850-watt-blue-nijw650t.html"
+  },
+  "TST-SS2600": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 8979,
+   "list": 12899,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/tornado-stand-steam-iron-2200-2600-watt-white-x-black-tst-ss2600.html"
+  },
+  "MT206": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4549,
+   "list": 6099,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/media-tech-iron-garment-steamer-1750-watt-mt206.html"
+  },
+  "GS42509A": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 4699,
+   "list": 6249,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/mienta-garment-steamer-1650-watt-2-1-liter-black-gs42509a.html"
+  },
+  "STE1020": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 5999,
+   "list": 7549,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/philips-garment-steamer-1000-series-1800-watt-1-8-liter-red-ste1020-40.html"
+  },
+  "UFS18E2": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1749,
+   "list": 2349,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/ultra-stand-fan-18-inch-5-blades-3-speeds-80-watt-black-grey-ufs18e2.html"
+  },
+  "SF351338A": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2049,
+   "list": 2749,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/mienta-stand-fan-18-inch-7-blades-3-speeds-black-sf351338a.html"
+  },
+  "FASE50EG": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 2799,
+   "list": 3899,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/toshiba-stand-fan-18-inch-with-timer-black-fase50eg-k.html"
+  },
+  "CF236": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1199,
+   "list": 1599,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/ata-ceiling-fan-56-inch-3-blades-290-rpm-white-cf236.html"
+  },
+  "UFC56WE1": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 1299,
+   "list": 1749,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/ultra-ceiling-fan-56-inch-3-blades-5-speeds-85-volt-white-ufc56we1.html"
+  },
+  "CFA601": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3699,
+   "list": 4949,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/prifix-alpha-ceiling-fan-60-inch-with-remote-control-3-blades-3-speed-black-cfa601.html"
+  },
+  "500021785": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3499,
+   "list": 4649,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/fresh-promo-vacuum-cleaner-5-liters-1600-watt-grey-500021785.html"
+  },
+  "HYUCB1601": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 3799,
+   "list": 5049,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/hyundai-vacuum-cleaner-1800-watt-3-liter-dust-tank-gray-hyucb1601.html"
+  },
+  "BGS412000": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 8699,
+   "list": 11599,
+   "read_at": "2026-12-15T22:38:00+02:00",
+   "url": "https://2b.com.eg/ar/bosch-series-6-vacuum-cleaner-1800-watt-canister-bagless-crystal-blue-bgs412000.html"
   }
  }
 }

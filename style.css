@@ -322,3 +322,7 @@ body.hs-open .searchbox,body.hs-open .sres{display:none!important}
 .mstrip figcaption{font-size:11px;line-height:1.35;color:#5a6b62;margin-top:4px;overflow-wrap:anywhere}
 @media (max-width:420px){.mstrip{gap:6px}.mstrip figcaption{font-size:10px}}
 .mcard:has(.mstrip),.card:has(.mstrip){align-self:start}
+
+/* kitchen template: the model's own product photo in the section header */
+.model-h .mphoto{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #e6e6e6;padding:6px;flex:0 0 auto}
+@media (max-width:520px){.model-h .mphoto{width:84px;height:84px;padding:4px}}

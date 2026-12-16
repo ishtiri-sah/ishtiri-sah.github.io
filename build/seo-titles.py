@@ -44,6 +44,13 @@ def hub(html):
     return str(len(prices)), '{:,}'.format(min(prices)), '{:,}'.format(max(prices))
 
 
+def fit(title, brand=BRAND):
+    """Drop the brand suffix when it would push the readable part past what Google shows."""
+    if len(title) > 60 and title.endswith(brand):
+        return title[:-len(brand)]
+    return title
+
+
 def plural(n):
     """Arabic counting: 1 موديل، 2 موديلين، 3-10 موديلات، 11+ موديلًا."""
     n = int(n)
@@ -71,13 +78,13 @@ def main():
                 print('%-58s skipped (no numbers)' % rel)
                 continue
             n, cheap, dear = got
-            title = '%s: %s من %s لـ%s جنيه%s' % (lead, plural(n), cheap, dear, BRAND)
+            title = fit('%s: %s من %s جنيه%s' % (lead, plural(n), cheap, BRAND))
             desc = '%s، كل واحد بسعره وتاريخ قراءته من صفحة المتجر. أرخصهم %s جنيه وأغلاهم %s جنيه.' % (
                 plural(n), cheap, dear)
             old_t = re.search(r'<title>(.*?)</title>', html, re.S)
             new = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % title, html, count=1, flags=re.S)
             new = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), new, count=1)
-            print('== %s\n   OLD: %s\n   NEW: %s' % (rel, old_t.group(1).strip() if old_t else '', title))
+            print('== %s\n   OLD: %s\n   NEW: %s  [%d chars]' % (rel, old_t.group(1).strip() if old_t else '', title, len(title)))
             if apply and new != html:
                 open(path, 'w', encoding='utf-8').write(new)
             continue
@@ -86,14 +93,15 @@ def main():
             print('%-58s skipped (no name/price/date)' % rel)
             continue
         # the h1 already reads like the query ("سعر <model> في مصر"); add the click reason
-        title = '%s: %s جنيه (مقروء %s)%s' % (name, price, date, BRAND)
+        # no date in the title: it eats the characters Google shows before truncating
+        title = fit('%s %s جنيه%s' % (name, price, BRAND))
         desc = '%s بـ%s جنيه%s، والسعر مقروء %s. المواصفات من صفحة الشركة والسعر من صفحة المتجر.' % (
             name, price, (' على ' + store) if store else '', date)
         old_t = re.search(r'<title>(.*?)</title>', html, re.S)
         new = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % title, html, count=1, flags=re.S)
         new = re.sub(r'(<meta name="description" content=")[^"]*(")',
                      lambda m: m.group(1) + desc + m.group(2), new, count=1)
-        print('== %s\n   OLD: %s\n   NEW: %s' % (rel, old_t.group(1).strip() if old_t else '', title))
+        print('== %s\n   OLD: %s\n   NEW: %s  [%d chars]' % (rel, old_t.group(1).strip() if old_t else '', title, len(title)))
         if apply and new != html:
             open(path, 'w', encoding='utf-8').write(new)
 

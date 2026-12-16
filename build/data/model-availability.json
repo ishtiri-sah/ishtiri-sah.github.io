@@ -51,8 +51,11 @@
    "note": "2B مفيش نتايج · صفحة LG مصر من غير سعر"
   },
   "U8000F": {
-   "status": "unverified",
-   "note": "محتاج قراءة"
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 61799,
+   "read_at": "2026-12-16T04:03:00+02:00",
+   "url": "https://btech.com/en/p/efe2261f-aeae-4413-8aad-54193ed507a5"
   },
   "A17": {
    "status": "available",
@@ -1346,6 +1349,59 @@
    "list": 40799,
    "read_at": "2026-12-16T01:21:00+02:00",
    "url": "https://2b.com.eg/ar/samsung-u8000h-tv-65-inch-4k-uhd-smart-led-built-in-receiver-ua65u8000h.html"
+  },
+  "A26": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 20140,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a26-5g-white-256gb-sm-a266bzwjmea/"
+  },
+  "A37": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 35815,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g-awesome-white-256gb-sm-a376bzwwmea/"
+  },
+  "A57": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 48360,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-512gb-sm-a576blbwmea/"
+  },
+  "DWED2RC-DI14": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 21899,
+   "list": 29499,
+   "read_at": "2026-12-15T21:26:00+02:00",
+   "url": "https://2b.com.eg/ar/levon-digital-dishwasher-14-place-8-programs-automatic-opening-lv-dwed2rc-di14-4132201.html"
+  },
+  "RT468WE-PMN": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 19899,
+   "list": 28149,
+   "read_at": "2026-12-15T21:26:00+02:00",
+   "url": "https://2b.com.eg/ar/toshiba-inverter-refrigerator-gross-388-liter-net-338-liter-2-doors-no-frost-starry-silver-gr-rt468we-pmn-49-pro.html"
+  },
+  "CY85WK": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 5999,
+   "list": 8449,
+   "read_at": "2026-12-15T21:26:00+02:00",
+   "url": "https://2b.com.eg/ar/midea-digital-air-fryer-9-liter-2200-watt-with-heatxpress-technology-black-mfcy85wk.html"
+  },
+  "A56 5G": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 29999,
+   "list": 42399,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-a56-8gb-ram-256gb-black.html"
   }
  }
 }

@@ -1542,6 +1542,27 @@
    "price": 44999,
    "read_at": "2026-12-16T11:42:00+02:00",
    "url": "https://btech.com/ar/p/xiaomi-robot-vacuum-x20-max-black-5200mah"
+  },
+  "837/14": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 3500,
+   "read_at": "2026-12-16T13:02:00+02:00",
+   "url": "https://btech.com/ar/p/ariete-vintage-oil-heater-1500-watt-green-837-14"
+  },
+  "OR37719B": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 5689,
+   "read_at": "2026-12-16T13:02:00+02:00",
+   "url": "https://btech.com/ar/p/mienta-oil-heater-11-fin-2300-watt-black-or37719b"
+  },
+  "NGH-3211B": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 6299,
+   "read_at": "2026-12-16T13:02:00+02:00",
+   "url": "https://btech.com/ar/p/jac-oil-heater-2000-watt-black-ngh-3211b"
   }
  }
 }

@@ -1521,6 +1521,27 @@
    "price": 5899,
    "read_at": "2026-12-16T11:40:00+02:00",
    "url": "https://btech.com/ar/p/kenwood-meat-grinder-2000-watt-mg700-54"
+  },
+  "OV71GL": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 22880,
+   "read_at": "2026-12-16T11:42:00+02:00",
+   "url": "https://btech.com/ar/p/xiaomi-robot-vacuum-s40-pro-white-ov71gl"
+  },
+  "H50 Pro": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 34900,
+   "read_at": "2026-12-16T11:42:00+02:00",
+   "url": "https://btech.com/ar/p/xiaomi-robot-vacuum-h50-pro-with-self-clean-station"
+  },
+  "X20 Max": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 44999,
+   "read_at": "2026-12-16T11:42:00+02:00",
+   "url": "https://btech.com/ar/p/xiaomi-robot-vacuum-x20-max-black-5200mah"
   }
  }
 }

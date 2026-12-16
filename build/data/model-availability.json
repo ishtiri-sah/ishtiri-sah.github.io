@@ -1442,7 +1442,7 @@
    "status": "available",
    "merchant": "B.TECH",
    "price": 14500,
-   "read_at": "2026-12-16T11:26:00+02:00",
+   "read_at": "2026-12-16T11:40:00+02:00",
    "url": "https://btech.com/ar/p/general-meat-mincer-240-watt-silver-b250b-4"
   },
   "MK-GX1711": {
@@ -1507,6 +1507,20 @@
    "price": 38729,
    "read_at": "2026-12-16T11:26:00+02:00",
    "url": "https://btech.com/ar/p/beko-no-frost-8-drawers-312-liters-silver-rfne312e13s"
+  },
+  "MGP1800": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 4400,
+   "read_at": "2026-12-16T11:40:00+02:00",
+   "url": "https://btech.com/ar/p/castle-electric-meat-grinder-1800w-red-mgp1800"
+  },
+  "MG700": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 5899,
+   "read_at": "2026-12-16T11:40:00+02:00",
+   "url": "https://btech.com/ar/p/kenwood-meat-grinder-2000-watt-mg700-54"
   }
  }
 }

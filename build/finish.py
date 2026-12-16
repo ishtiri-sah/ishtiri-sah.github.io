@@ -27,6 +27,7 @@ GATES = [
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('cards', ['build/check-cards.py']),
+    ('page IDs', ['build/check-page-ids.py']),
     ('price dates', ['build/check-prices.py']),
     ('models', ['build/check-models.py']),
 ]

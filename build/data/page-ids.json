@@ -1,0 +1,632 @@
+{
+ "c01.html": {
+  "first_commit": "d0bed172815109a32c62469d4c4bd2a4c9be6b73",
+  "first_title": "اشتري صح | مقارنة قلايات هوائية في مصر: تلات موديلات بأسعار مختلفة"
+ },
+ "c02.html": {
+  "first_commit": "05e78ff86637c65cb51c52f958518e5c0cfd1715",
+  "first_title": "اشتري صح | مقارنة باور بانك في مصر: من 795 جنيه لـ4,129 جنيه"
+ },
+ "c03.html": {
+  "first_commit": "e9a016d4a9a29e0726c962434aad3859ecd582df",
+  "first_title": "اشتري صح | مقارنة سماعات بلوتوث في مصر: 1,190 جنيه لحد 1,800 جنيه"
+ },
+ "c04.html": {
+  "first_commit": "3921955a66459c24c3de0dfdeb8296f089b515fc",
+  "first_title": "اشتري صح | مقارنة مراوح استاند 18 بوصة في مصر: من 1,747 لـ2,599 جنيه"
+ },
+ "c05.html": {
+  "first_commit": "11e240be7a46bf573a29f531000c2bfba6b57601",
+  "first_title": "اشتري صح | مقارنة ساعات وسوارات ذكية في مصر: من 1,699 لـ6,269 جنيه",
+  "retitled": true,
+  "retitled_reason": "repurposed by the site agent before the page-ID gate existed (recorded 16 Dec 2026)"
+ },
+ "c06.html": {
+  "first_commit": "1c5b2dfc0d58a594c0d7becea2d5c6ca0c06dedb",
+  "first_title": "اشتري صح | مقارنة تلات موبايلات في نفس الفئة السعرية: من 20 لـ22 ألف جنيه",
+  "retitled": true,
+  "retitled_reason": "repurposed by the site agent before the page-ID gate existed (recorded 16 Dec 2026)"
+ },
+ "c07.html": {
+  "first_commit": "ae93fa6e988e1bf61633353f8128bf06127ac4fa",
+  "first_title": "مقارنة تلات موبايلات في نفس الفئة: سامسونج A26 وريدمي نوت 14 برو وريلمي 16"
+ },
+ "c08.html": {
+  "first_commit": "45600b40ae90dc57c797f7ded07beda21335d457",
+  "first_title": "مقارنة موبايلات من 15 لـ25 ألف جنيه: بطارية وشحن وكاميرا",
+  "retitled": true,
+  "retitled_reason": "repurposed by the site agent before the page-ID gate existed (recorded 16 Dec 2026)"
+ },
+ "c09.html": {
+  "first_commit": "c47829a2833cbca9960232e79d4b99143b27b726",
+  "first_title": "مقارنة غلايات كهربائية 1.7 لتر في مصر: تلات موديلات"
+ },
+ "c10.html": {
+  "first_commit": "68c3ff7fa64fc4ae72f4fdab5068c352b7b65abd",
+  "first_title": "مقارنة ماوسات لاسلكية في مصر: تلات اختيارات من 800 لـ1100 جنيه"
+ },
+ "c12.html": {
+  "first_commit": "3586abbaf750b541cc9e0325eeb9739e00d527f7",
+  "first_title": "مقارنة مجففات شعر في مصر: قدرة وسرعات وملحقات"
+ },
+ "c13.html": {
+  "first_commit": "16dce893c79d8ccab75688e8ccf439485dfb511c",
+  "first_title": "مقارنة فلاشات USB في مصر: سرعة ومتانة وسعر"
+ },
+ "c14.html": {
+  "first_commit": "19bd6ea961c9d8686abd488ac730490f736e024a",
+  "first_title": "مقارنة مكاوي بخار في مصر: قدرة وبخار وخزان مية"
+ },
+ "c15.html": {
+  "first_commit": "c80d9613255885510b4afc21352846f315088bbd",
+  "first_title": "مقارنة محضرات طعام في مصر: سعة الوعاء والسرعات والملحقات"
+ },
+ "c16.html": {
+  "first_commit": "d34ef2b1d9ad1ade8a17fab2f7fd514686cc1a21",
+  "first_title": "مقارنة موبايلات من 10 لـ15 ألف جنيه: شاشة وبطارية وكاميرا"
+ },
+ "c17.html": {
+  "first_commit": "2ef475bd5eb55753517c104ca411949ace34484f",
+  "first_title": "مقارنة موبايلات فوق 35 ألف جنيه: هونر 200 برو وجالكسي S24 FE وآيفون 15"
+ },
+ "c18.html": {
+  "first_commit": "53e3b0fb47aecb9613d725c1129af9a0aed671fc",
+  "first_title": "مقارنة مكنسات كهربائية في مصر: قدرة وشفط وسعة وعاء"
+ },
+ "c19.html": {
+  "first_commit": "8b40b2ce9a809e61fc8e202437ad2cc5a3855151",
+  "first_title": "مقارنة توسترات في مصر: درجات التحميص والقدرة والملحقات"
+ },
+ "c20.html": {
+  "first_commit": "10d76f60d2b002de9f0b544dc8a06cdce5560e8e",
+  "first_title": "مقارنة موبايلات من 25 لـ35 ألف جنيه: سامسونج A56 وهونر 600 وأوبو Reno16 F"
+ },
+ "c21.html": {
+  "first_commit": "eec45917ec40ac8b066fc4645db66a804a99fc09",
+  "first_title": "مقارنة شواحن سريعة في مصر: أنكر 30 واط وشاومي 67 واط وأنكر 735 65 واط"
+ },
+ "c22.html": {
+  "first_commit": "8c49b1f3063f17f26a856eac3a6512e0e91ff895",
+  "first_title": "مقارنة موبايلات في حدود 10 آلاف جنيه: سامسونج A17 وتكنو سبارك 50 وريلمي C85"
+ },
+ "c23.html": {
+  "first_commit": "16a3357827175fcba53672c42d7641b12da6bec7",
+  "first_title": "سامسونج فئة A: A17 ولا A26 5G ولا A37 5G"
+ },
+ "c24.html": {
+  "first_commit": "16a3357827175fcba53672c42d7641b12da6bec7",
+  "first_title": "A57 5G ولا S26 FE ولا S25 FE: سامسونج بـ48 ألف"
+ },
+ "c25.html": {
+  "first_commit": "16a3357827175fcba53672c42d7641b12da6bec7",
+  "first_title": "سامسونج A17 ولا A17 5G: تستاهل 5,500 جنيه زيادة؟"
+ },
+ "c26.html": {
+  "first_commit": "ec3031c51325a3b034d598986ca7e14f8396b9b0",
+  "first_title": "موبايل سامسونج في حدود 15 ألف جنيه: A18 ولا A08 ولا A07"
+ },
+ "c27.html": {
+  "first_commit": "36003d3ac03b9578dd0302af55a5e83d539e32c7",
+  "first_title": "جالكسي S26 ولا S26+ ولا S26 Ultra: فرق 21,600 جنيه"
+ },
+ "c28.html": {
+  "first_commit": "36003d3ac03b9578dd0302af55a5e83d539e32c7",
+  "first_title": "S25 Ultra ولا S26 Ultra: الجديد أرخص 5,925 جنيه"
+ },
+ "c29.html": {
+  "first_commit": "36003d3ac03b9578dd0302af55a5e83d539e32c7",
+  "first_title": "Z Fold8 ولا Z Fold8 Ultra: فرق 16,000 جنيه في إيه؟"
+ },
+ "c30.html": {
+  "first_commit": "6aaadc1d79dfd8368c821afa5222b0496c4d181b",
+  "first_title": "دفايات في مصر: سيراميك وزيت وهالوجين ومروحة وكونفيكتور",
+  "retitled": true,
+  "retitled_reason": "repurposed by the site agent before the page-ID gate existed (recorded 16 Dec 2026)"
+ },
+ "c40.html": {
+  "first_commit": "a834f9de2786863922e32d44b9ed42fc7d468e73",
+  "first_title": "دفايات زيت ديلونجي: 7 ريشة ولا 9 ريشة ولا الرقمي؟"
+ },
+ "c41.html": {
+  "first_commit": "a834f9de2786863922e32d44b9ed42fc7d468e73",
+  "first_title": "سخانات مياه كهربائية 50 لتر: تورنيدو وأريستون وفريش"
+ },
+ "c42.html": {
+  "first_commit": "100345d6645c1ade6cff8fba3cd0334bde6f13f0",
+  "first_title": "سخانات غاز 10 لتر: تورنيدو غاز طبيعي ولا بوتاجاز ولا فريش 6 لتر"
+ },
+ "c43.html": {
+  "first_commit": "e42f6e65bf822d34d65e0de10c45f6a62178cbd2",
+  "first_title": "غسالة فريش 8 كيلو انفرتر ولا LG 8 كيلو بخار؟"
+ },
+ "c44.html": {
+  "first_commit": "bc9b7d3b45208856de147412ebff7440d9c370ec",
+  "first_title": "تلفزيون 43 بوصة: توشيبا 4K ولا سامسونج U8000F ولا TCL QLED؟"
+ },
+ "c45.html": {
+  "first_commit": "6f3db5d97286ca0a30bbb33214c29ae6796e831d",
+  "first_title": "تكييف 1.5 حصان: شارب بارد وساخن ولا LG DUALCOOL ولا LG بارد بس؟"
+ },
+ "c46.html": {
+  "first_commit": "5c6e75080eefd33ac939bdc2c6e1874d30ba591b",
+  "first_title": "مكواة بخار: تورنيدو 2200 سيراميك ولا 1800 تفلون ولا الاستاند 2.5 لتر؟"
+ },
+ "c47.html": {
+  "first_commit": "aa57da750802dc3f0014542a4444c8219b07baad",
+  "first_title": "خلاط ولا هاند بلندر؟ تورنيدو 1.5 لتر ولا HB-600 ولا فريش تيربو ميكس"
+ },
+ "c48.html": {
+  "first_commit": "7f740c385b03dcbb5b5f3158afeab3cef0c76d34",
+  "first_title": "ميكروويف 25 لتر: سولو ولا جريل؟ تورنيدو TM-25MS وMOM-C25BBE وفريش"
+ },
+ "c49.html": {
+  "first_commit": "1b1292b582b5a7ed3ef5337195ff8c57301041b5",
+  "first_title": "غلاية كهربائية: ستانلس ولا زجاج؟ تورنيدو TKS-2217E وTKG-2117 وفريش"
+ },
+ "c50.html": {
+  "first_commit": "937907106a33ef3d01f881715205a5a3e19baaa5",
+  "first_title": "مكنسة كهربائية: برميلية ولا كيس؟ تورنيدو TVC-2200B وTVC-180SG وفريش",
+  "retitled": true,
+  "retitled_reason": "repurposed by the site agent before the page-ID gate existed (recorded 16 Dec 2026)"
+ },
+ "c51.html": {
+  "first_commit": "616994ad1cd006d50c31413cadf9dc2f3c86faa5",
+  "first_title": "توستر شريحتين: تورنيدو TT-852-B ولا فيليبس HD2510 ولا HD2581؟"
+ },
+ "c52.html": {
+  "first_commit": "d8770e761b7c1487acc424bb988a0425405b158f",
+  "first_title": "لابتوب للدراسة والشغل: ASUS Vivobook 15 ولا IdeaPad Slim 3؟"
+ },
+ "c53.html": {
+  "first_commit": "91c651ed9f43d68a0476653daec9003d363b6aa0",
+  "first_title": "غسالة أطباق 14 فرد: LG ولا بوش؟ DFB325HS وDFC287HVS وSMS6ECI83T"
+ },
+ "c54.html": {
+  "first_commit": "2d69741390e7820d8a07358cf0a2f4ad1203b671",
+  "first_title": "مكواة شعر: تورنيدو TSL-ANG ولا TRY-2SM ولا فيليبس BHS377؟"
+ },
+ "c55.html": {
+  "first_commit": "03600d3dddd5f055c8678b22fc01a56094ba6392",
+  "first_title": "ثلاجة 340-370 لتر: سامسونج ولا توشيبا ولا فريش؟"
+ },
+ "c56.html": {
+  "first_commit": "85a67eeb61033951699c5622d31a486259577c8d",
+  "first_title": "تلفزيون 43 بوصة 4K: سامسونج ولا LG ولا توشيبا؟"
+ },
+ "c57.html": {
+  "first_commit": "f622651dea88a2843983c148f9368b259a0e98cc",
+  "first_title": "موبايل من 8 لـ10 آلاف: سامسونج A16 ولا Redmi Note 14 ولا realme C75؟"
+ },
+ "c58.html": {
+  "first_commit": "e39fd383db026c8a5add0f472d211a84a8792416",
+  "first_title": "غسالة 10-11 كيلو: LG ولا سامسونج ولا تورنيدو؟"
+ },
+ "c59.html": {
+  "first_commit": "71d8383c10e9233c8af474a38f54113af73084d6",
+  "first_title": "قلاية هوائية: فيليبس 6.2 لتر ولا فريش 7 لتر ولا فريش 5 لتر؟"
+ },
+ "c60.html": {
+  "first_commit": "492636804bc37c9ca9c6c0ff8208aaf9427eacf7",
+  "first_title": "شاشة 24 بوصة: LG FHD ولا سامسونج ألعاب ولا سامسونج QHD؟"
+ },
+ "c61.html": {
+  "first_commit": "be7ed346bfc95c5ee0bf2732e71312ee34591faf",
+  "first_title": "ميكروويف 25 ولا 32 ولا 39 لتر: أي واحد لمطبخك؟"
+ },
+ "c62.html": {
+  "first_commit": "8ef1ab9ac4548e94f5618be8ef274d1f06fe8385",
+  "first_title": "مروحة سقف 56 بوصة: بإضاءة ولا من غيرها؟"
+ },
+ "c63.html": {
+  "first_commit": "a613081c0651bed3705810c07fb0d006b0c46dd5",
+  "first_title": "معقم رضّاعات: كهربائي ولا مايكروويف؟"
+ },
+ "c64.html": {
+  "first_commit": "1474befaa0c3e1e46c4376719a35f9159c82b92e",
+  "first_title": "هيدست جيمنج: سلكي رخيص ولا 7.1 ولا لاسلكي؟"
+ },
+ "c65.html": {
+  "first_commit": "df4c47a139c75300b196aaf606798b0616a36d47",
+  "first_title": "عجان ولا هاند ميكسر؟ تورنيدو 800 وات ولا 700 وات ولا هاند 400 وات"
+ },
+ "c66.html": {
+  "first_commit": "a137aac8b1dafbe373b1afe082f30b46a6aab0fe",
+  "first_title": "بوتاجاز 5 شعلة 90×60: أمان كامل ولا من غيره؟"
+ },
+ "c67.html": {
+  "first_commit": "a85c76193a5d6b37855d12a6cf3deed29db5973e",
+  "first_title": "مكواة بخار عادية ولا بخار واقف؟ فيليبس 2400 وتورنيدو"
+ },
+ "c68.html": {
+  "first_commit": "ae9f4bfe186a69e4067909c2c9650dad5e1cfc52",
+  "first_title": "مجفف شعر فيليبس: 3000 ولا SalonDry ولا Prestige Pro؟"
+ },
+ "c69.html": {
+  "first_commit": "95a12591859bf139bcbc73653bc80066d4ab93d0",
+  "first_title": "طابعة ليزر للبيت: HP M141w ولا M236sdw ولا كانون؟"
+ },
+ "c70.html": {
+  "first_commit": "44f540d7e3df92146597f679ba0737ffcb8a5c40",
+  "first_title": "راوتر واي فاي للبيت: TP-Link C64 ولا C80 ولا AX10؟"
+ },
+ "c71.html": {
+  "first_commit": "fd5456fdfde242169b62ae3b635485f91d91f712",
+  "first_title": "ماوس جيمنج: G502 HERO ولا G305 ولا G502 X؟"
+ },
+ "c72.html": {
+  "first_commit": "4714abb1bc0a0c7550358f8cb4dce7bf3772ce53",
+  "first_title": "ماكينة حلاقة كهربائية: فيليبس 3000 ولا 5000؟"
+ },
+ "c73.html": {
+  "first_commit": "1faf30d91c84a5734d8ad2806101a4a6d54aa3a1",
+  "first_title": "مكنسة روبوت: شاومي E5 ولا S40 ولا H50 Pro؟"
+ },
+ "c74.html": {
+  "first_commit": "0e3b5678b7670af84cb812318f53b4913cf0f095",
+  "first_title": "منقي هواء: شاومي 4 ولا Pro H؟"
+ },
+ "c75.html": {
+  "first_commit": "102efda40a06504a3c6b35ac74e60392635513fa",
+  "first_title": "كيبورد جيمنج: G213 ولا G413 ولا G512 X 75؟"
+ },
+ "c76.html": {
+  "first_commit": "2ea78a12b3ce8e0cca4d308f27a6c2e4765a8426",
+  "first_title": "ماكينة قهوة أوتوماتيك: فيليبس 1200 ولا 3200؟"
+ },
+ "c77.html": {
+  "first_commit": "521c174beeb6e5bfe13b02b9303bde755ca2e46b",
+  "first_title": "ماكينة تشذيب لحية: فيليبس 1000 ولا 3000 ولا 5000؟"
+ },
+ "c78.html": {
+  "first_commit": "dd69cf64a3c67aa09cd049f209cd02096efedbf8",
+  "first_title": "جهاز مراقبة الطفل: فيديو ولا صوت DECT ولا تناظري؟"
+ },
+ "c79.html": {
+  "first_commit": "410d418cdbaf4ba0d4e68de8ceaf8e1020827a74",
+  "first_title": "تابلت سامسونج: A9 ولا A9 Plus ولا S9 FE؟"
+ },
+ "c80.html": {
+  "first_commit": "f037a7b420197cc45d568ad68da3ecdd36cfe605",
+  "first_title": "كاميرا مراقبة منزلية: C201 ولا C302 ولا CW100 Dual؟"
+ },
+ "c81.html": {
+  "first_commit": "7d99f93e724e2f9e88766c3182b212070f5fd517",
+  "first_title": "فرشاة أسنان كهربائية: سونيكير 5100 ولا 6100 ولا DiamondClean؟"
+ },
+ "c82.html": {
+  "first_commit": "2b35d014016dd9c46d9c45732f69ac4b62573b97",
+  "first_title": "مقوي واي فاي ولا شبكة mesh: Deco X10 و X20 و RE705X"
+ },
+ "c83.html": {
+  "first_commit": "dc56ff3dda7d19ffd18c1633dec870fc73158dcc",
+  "first_title": "جهاز إزالة الشعر بالضوء: Lumea 9000 ولا Lumea Essential؟"
+ },
+ "c84.html": {
+  "first_commit": "d204adbe4accc7ea46960274896fbc6a2651cf00",
+  "first_title": "تلفزيون 55 بوصة: شاومي A Pro 2026 ولا A 2025؟"
+ },
+ "c85.html": {
+  "first_commit": "d58c164f03bd69121acf61f165cac300808054d2",
+  "first_title": "بطانية كهربائية ولا مفرش مدفأ؟ Beurer TS 17، HK 123 XXL، HK 145"
+ },
+ "c86.html": {
+  "first_commit": "6c49c810284a05fc728d49ed6d19a8c76e36c8c7",
+  "first_title": "ديب فريزر أفقي ولا رأسي؟ زانوسي 255 ولا توشيبا 273 ولا LG 323"
+ },
+ "c87.html": {
+  "first_commit": "ec269117ef11afbeef95d15eb1271edd11fb054b",
+  "first_title": "تلفزيون 65 بوصة: سامسونج DU7000 ولا LG UT80؟"
+ },
+ "c88.html": {
+  "first_commit": "9d0919c7a528c3bb85a2a29b81cf8edc28d2e3a6",
+  "first_title": "سخان غاز 6 لتر: أريستون Speed 6 ولا زانوسي ولا فريش؟"
+ },
+ "c89.html": {
+  "first_commit": "01bd88d381da60da93d43aad8052b74ecff3b32e",
+  "first_title": "مكنسة لاسلكية: شاومي G20 Max ولا G20 ولا G20 Lite؟"
+ },
+ "c90.html": {
+  "first_commit": "404214ff2a4423d20b5ba0110e5a1732e989f67d",
+  "first_title": "فرن بلت إن 60 سم: أريستون 72 لتر ولا فريش 73 لتر؟"
+ },
+ "c91.html": {
+  "first_commit": "6f903e5da527a82e2c3922da1f2a45c529a4f90b",
+  "first_title": "سخان مياه فوري كهربائي: 9 ولا 11 ولا 13.5 كيلو وات؟"
+ },
+ "c92.html": {
+  "first_commit": "6f903e5da527a82e2c3922da1f2a45c529a4f90b",
+  "first_title": "سماعة أذن بعزل ضوضاء: هواوي FreeBuds 7i ولا أنكر Liberty 4 Pro؟"
+ },
+ "c93.html": {
+  "first_commit": "ef8f73647341c84f27c8e8a0cb80e528d0be7b8f",
+  "first_title": "قلاية هوائية: فريش ولا تيفال ولا كيسليكت؟ بتدفع في إيه؟"
+ },
+ "c94.html": {
+  "first_commit": "18c39d7832ca2b99bcf286b7da541b5a2ec81263",
+  "first_title": "تكييف 1.5 حصان: تبريد فقط ولا بارد وساخن ولا إنفرتر؟"
+ },
+ "c95.html": {
+  "first_commit": "070d9c6d75641c38e1e8bd1fbbf4c5d6ad50e149",
+  "first_title": "شفاط مطبخ: 60 ولا 90 سم؟ فريش ولا إل جي ولا بوش"
+ },
+ "c96.html": {
+  "first_commit": "bbf69858f83426ab80fe1e5d4cac7d7cc441d44f",
+  "first_title": "ديب فريزر: 130 ولا 205 ولا 280 لتر؟"
+ },
+ "p11.html": {
+  "first_commit": "1eae02e25e8620d7b642a9d359d28ca96e18cc9b",
+  "first_title": "اشتري صح | إزاي تختار موبايل في مصر: دليل بالفئات السعرية"
+ },
+ "p20.html": {
+  "first_commit": "a834f9de2786863922e32d44b9ed42fc7d468e73",
+  "first_title": "أفضل دفاية في مصر: زيت ولا سيراميك ولا هالوجين"
+ },
+ "p21.html": {
+  "first_commit": "a834f9de2786863922e32d44b9ed42fc7d468e73",
+  "first_title": "سخان مياه كهربائي: السعة والقدرة والاستهلاك"
+ },
+ "p22.html": {
+  "first_commit": "a834f9de2786863922e32d44b9ed42fc7d468e73",
+  "first_title": "إزاي تدفّي أوضة من غير ما تزود فاتورة الكهرباء"
+ },
+ "p23.html": {
+  "first_commit": "100345d6645c1ade6cff8fba3cd0334bde6f13f0",
+  "first_title": "سخان غاز ولا سخان كهربائي؟ إزاي تختار في مصر"
+ },
+ "p24.html": {
+  "first_commit": "e42f6e65bf822d34d65e0de10c45f6a62178cbd2",
+  "first_title": "إزاي تختار غسالة أوتوماتيك: السعة واللفات والبرامج والضمان"
+ },
+ "p25.html": {
+  "first_commit": "bc9b7d3b45208856de147412ebff7440d9c370ec",
+  "first_title": "إزاي تختار تلفزيون: الدقة والهرتز والمنافذ والمسافة"
+ },
+ "p26.html": {
+  "first_commit": "6f3db5d97286ca0a30bbb33214c29ae6796e831d",
+  "first_title": "إزاي تختار تكييف 1.5 حصان: BTU والإنفرتر والتركيب"
+ },
+ "p27.html": {
+  "first_commit": "5c6e75080eefd33ac939bdc2c6e1874d30ba591b",
+  "first_title": "إزاي تختار مكواة بخار: الوات والخامة والخزان والبخار"
+ },
+ "p28.html": {
+  "first_commit": "aa57da750802dc3f0014542a4444c8219b07baad",
+  "first_title": "إزاي تختار خلاط: الوات والسعة والسرعات والمطحنة"
+ },
+ "p29.html": {
+  "first_commit": "7f740c385b03dcbb5b5f3158afeab3cef0c76d34",
+  "first_title": "إزاي تختار ميكروويف: السولو والجريل والقدرة والمنيوهات"
+ },
+ "p30.html": {
+  "first_commit": "1b1292b582b5a7ed3ef5337195ff8c57301041b5",
+  "first_title": "إزاي تختار توستر: الشريحة والتحمير والفتات"
+ },
+ "p31.html": {
+  "first_commit": "937907106a33ef3d01f881715205a5a3e19baaa5",
+  "first_title": "إزاي تختار مكنسة كهربائية: الشفط والسعة والفلتر"
+ },
+ "p32.html": {
+  "first_commit": "9f9147795c41c33c3e538de231b07bbdfb725fa6",
+  "first_title": "إزاي تختار غلاية كهربائية: الخامة والقدرة والفصل التلقائي"
+ },
+ "p33.html": {
+  "first_commit": "d8770e761b7c1487acc424bb988a0425405b158f",
+  "first_title": "إزاي تختار لابتوب: المعالج والرام والشاشة والبطارية"
+ },
+ "p34.html": {
+  "first_commit": "91c651ed9f43d68a0476653daec9003d363b6aa0",
+  "first_title": "إزاي تختار غسالة أطباق: السعة والبرامج والاستهلاك"
+ },
+ "p35.html": {
+  "first_commit": "2d69741390e7820d8a07358cf0a2f4ad1203b671",
+  "first_title": "إزاي تختار مكواة شعر: الحرارة واللوح والإيقاف التلقائي"
+ },
+ "p36.html": {
+  "first_commit": "03600d3dddd5f055c8678b22fc01a56094ba6392",
+  "first_title": "إزاي تختار ثلاجة: السعة الصافية والتبريد والاستهلاك"
+ },
+ "p37.html": {
+  "first_commit": "85a67eeb61033951699c5622d31a486259577c8d",
+  "first_title": "إزاي تختار تلفزيون: المقاس ومعدل التحديث والـHDR"
+ },
+ "p38.html": {
+  "first_commit": "f622651dea88a2843983c148f9368b259a0e98cc",
+  "first_title": "مواصفات الموبايل: الشاشة والمعالج والبطارية وسنوات التحديثات"
+ },
+ "p39.html": {
+  "first_commit": "e39fd383db026c8a5add0f472d211a84a8792416",
+  "first_title": "إزاي تختار غسالة أوتوماتيك: السعة والاستهلاك وسرعة الدوران"
+ },
+ "p40.html": {
+  "first_commit": "71d8383c10e9233c8af474a38f54113af73084d6",
+  "first_title": "إزاي تختار قلاية هوائية: السعة والقدرة والوظائف"
+ },
+ "p41.html": {
+  "first_commit": "492636804bc37c9ca9c6c0ff8208aaf9427eacf7",
+  "first_title": "إزاي تختار شاشة كمبيوتر: الدقة واللوحة ومعدل التحديث"
+ },
+ "p42.html": {
+  "first_commit": "be7ed346bfc95c5ee0bf2732e71312ee34591faf",
+  "first_title": "إزاي تختار ميكروويف: السعة والنوع والقدرة"
+ },
+ "p43.html": {
+  "first_commit": "8ef1ab9ac4548e94f5618be8ef274d1f06fe8385",
+  "first_title": "إزاي تختار مروحة سقف: المقاس والسرعات والإضاءة"
+ },
+ "p44.html": {
+  "first_commit": "a613081c0651bed3705810c07fb0d006b0c46dd5",
+  "first_title": "إزاي تختار معقم رضّاعات: النوع والسعة والسرعة"
+ },
+ "p45.html": {
+  "first_commit": "1474befaa0c3e1e46c4376719a35f9159c82b92e",
+  "first_title": "إزاي تختار هيدست جيمنج: التوصيل والوزن والصوت"
+ },
+ "p46.html": {
+  "first_commit": "df4c47a139c75300b196aaf606798b0616a36d47",
+  "first_title": "إزاي تختار عجان أو هاند ميكسر: القدرة والوعاء والملحقات"
+ },
+ "p47.html": {
+  "first_commit": "a137aac8b1dafbe373b1afe082f30b46a6aab0fe",
+  "first_title": "إزاي تختار بوتاجاز 5 شعلة: الأمان والفنر والمقاس"
+ },
+ "p48.html": {
+  "first_commit": "a85c76193a5d6b37855d12a6cf3deed29db5973e",
+  "first_title": "إزاي تختار مكواة بخار: الوات والبخار والقاعدة"
+ },
+ "p49.html": {
+  "first_commit": "ae9f4bfe186a69e4067909c2c9650dad5e1cfc52",
+  "first_title": "إزاي تختار مجفف شعر: الوات وسرعة الهوا والأيونات"
+ },
+ "p50.html": {
+  "first_commit": "95a12591859bf139bcbc73653bc80066d4ab93d0",
+  "first_title": "إزاي تختار طابعة ليزر: السرعة والدوبلكس والتكلفة"
+ },
+ "p51.html": {
+  "first_commit": "44f540d7e3df92146597f679ba0737ffcb8a5c40",
+  "first_title": "إزاي تختار راوتر للبيت: النطاقات والجيل والتغطية"
+ },
+ "p52.html": {
+  "first_commit": "fd5456fdfde242169b62ae3b635485f91d91f712",
+  "first_title": "إزاي تختار ماوس جيمنج: الحساسية والوزن والأزرار"
+ },
+ "p53.html": {
+  "first_commit": "4714abb1bc0a0c7550358f8cb4dce7bf3772ce53",
+  "first_title": "إزاي تختار ماكينة حلاقة كهربائية: الشفرات والرطب والجاف"
+ },
+ "p54.html": {
+  "first_commit": "1faf30d91c84a5734d8ad2806101a4a6d54aa3a1",
+  "first_title": "إزاي تختار مكنسة روبوت: الشفط والبطارية والمحطة"
+ },
+ "p55.html": {
+  "first_commit": "0e3b5678b7670af84cb812318f53b4913cf0f095",
+  "first_title": "إزاي تختار منقي هواء: معدل التنقية والمساحة والضجيج"
+ },
+ "p56.html": {
+  "first_commit": "102efda40a06504a3c6b35ac74e60392635513fa",
+  "first_title": "إزاي تختار كيبورد جيمنج: المفاتيح ونقطة التشغيل والمقاس"
+ },
+ "p57.html": {
+  "first_commit": "2ea78a12b3ce8e0cca4d308f27a6c2e4765a8426",
+  "first_title": "إزاي تختار ماكينة قهوة أوتوماتيك: المشروبات ونظام الحليب"
+ },
+ "p58.html": {
+  "first_commit": "521c174beeb6e5bfe13b02b9303bde755ca2e46b",
+  "first_title": "إزاي تختار ماكينة تشذيب لحية: الأطوال والشفرات والشحن"
+ },
+ "p59.html": {
+  "first_commit": "dd69cf64a3c67aa09cd049f209cd02096efedbf8",
+  "first_title": "إزاي تختار جهاز مراقبة الطفل: الفيديو والمدى والتداخل"
+ },
+ "p60.html": {
+  "first_commit": "410d418cdbaf4ba0d4e68de8ceaf8e1020827a74",
+  "first_title": "إزاي تختار تابلت: المقاس والدقة والذاكرة والقلم"
+ },
+ "p61.html": {
+  "first_commit": "f037a7b420197cc45d568ad68da3ecdd36cfe605",
+  "first_title": "إزاي تختار كاميرا مراقبة منزلية: الدقة والتخزين والمكان"
+ },
+ "p62.html": {
+  "first_commit": "7d99f93e724e2f9e88766c3182b212070f5fd517",
+  "first_title": "إزاي تختار فرشاة أسنان كهربائية: الأوضاع والرؤوس والتكلفة"
+ },
+ "p63.html": {
+  "first_commit": "2b35d014016dd9c46d9c45732f69ac4b62573b97",
+  "first_title": "إزاي تختار مقوي واي فاي أو شبكة mesh: التغطية والسرعة"
+ },
+ "p64.html": {
+  "first_commit": "dc56ff3dda7d19ffd18c1633dec870fc73158dcc",
+  "first_title": "إزاي تختار جهاز إزالة الشعر بالضوء: الملحقات والإعدادات"
+ },
+ "p65.html": {
+  "first_commit": "d204adbe4accc7ea46960274896fbc6a2651cf00",
+  "first_title": "إزاي تختار تلفزيون 55 بوصة: الشاشة والمسافة والمنافذ"
+ },
+ "p66.html": {
+  "first_commit": "d58c164f03bd69121acf61f165cac300808054d2",
+  "first_title": "إزاي تختار تدفئة السرير: مفرش مدفأ ولا كيس تدفئة"
+ },
+ "p67.html": {
+  "first_commit": "6c49c810284a05fc728d49ed6d19a8c76e36c8c7",
+  "first_title": "إزاي تختار ديب فريزر: أفقي ولا رأسي، السعة والمساحة والنوفروست"
+ },
+ "p68.html": {
+  "first_commit": "ec269117ef11afbeef95d15eb1271edd11fb054b",
+  "first_title": "إزاي تختار تلفزيون 65 بوصة: المسافة والشاشة والمنافذ"
+ },
+ "p69.html": {
+  "first_commit": "9d0919c7a528c3bb85a2a29b81cf8edc28d2e3a6",
+  "first_title": "إزاي تختار سخان غاز 6 لتر: الضغط والإشعال والأمان"
+ },
+ "p70.html": {
+  "first_commit": "01bd88d381da60da93d43aad8052b74ecff3b32e",
+  "first_title": "إزاي تختار مكنسة لاسلكية: الشفط والبطارية والوزن"
+ },
+ "p71.html": {
+  "first_commit": "404214ff2a4423d20b5ba0110e5a1732e989f67d",
+  "first_title": "إزاي تختار فرن بلت إن 60 سم: السعة والوظائف والتركيب"
+ },
+ "p72.html": {
+  "first_commit": "09360fe64770bd509da4e5a51edf04395fe1d75f",
+  "first_title": "شاحن سريع للموبايل: الواط والبروتوكول والكابل"
+ },
+ "p73.html": {
+  "first_commit": "09360fe64770bd509da4e5a51edf04395fe1d75f",
+  "first_title": "كابل USB-C: الشحن ونقل البيانات والصورة"
+ },
+ "p74.html": {
+  "first_commit": "09360fe64770bd509da4e5a51edf04395fe1d75f",
+  "first_title": "سبيكر بلوتوث: الصوت والمقاومة للماء والبطارية"
+ },
+ "p75.html": {
+  "first_commit": "09360fe64770bd509da4e5a51edf04395fe1d75f",
+  "first_title": "تلفزيون 32 بوصة: HD ولا Full HD وكام هرتز"
+ },
+ "p76.html": {
+  "first_commit": "22e6435d57fa93f738b2ddcbfad14d388c2cbd62",
+  "first_title": "موبايل مستعمل: إزاي تتأكد منه قبل ما تدفع"
+ },
+ "p77.html": {
+  "first_commit": "22e6435d57fa93f738b2ddcbfad14d388c2cbd62",
+  "first_title": "جراب وحماية شاشة: إزاي تحمي موبايلك صح"
+ },
+ "p78.html": {
+  "first_commit": "22e6435d57fa93f738b2ddcbfad14d388c2cbd62",
+  "first_title": "فلتر مياه للبيت: المراحل والضغط والصيانة"
+ },
+ "p79.html": {
+  "first_commit": "22e6435d57fa93f738b2ddcbfad14d388c2cbd62",
+  "first_title": "يو بي إس ولا أنفرتر للبيت: القدرة والبطارية"
+ },
+ "p80.html": {
+  "first_commit": "9356d2fe60be3e842f003180206c667649fbda92",
+  "first_title": "شاحن لاسلكي: السرعة والحرارة والتوافق"
+ },
+ "p81.html": {
+  "first_commit": "9356d2fe60be3e842f003180206c667649fbda92",
+  "first_title": "بطارية موبايل بديلة: إمتى تغيرها وإزاي تختار"
+ },
+ "p82.html": {
+  "first_commit": "9356d2fe60be3e842f003180206c667649fbda92",
+  "first_title": "حلة ضغط وأواني طهي: الخامة والقاعدة والمقاس"
+ },
+ "p83.html": {
+  "first_commit": "9356d2fe60be3e842f003180206c667649fbda92",
+  "first_title": "شفاط مطبخ: القدرة والضجيج والتركيب"
+ },
+ "p84.html": {
+  "first_commit": "b07acb7a2a033398ad8378b52953fcae89b278e8",
+  "first_title": "بطاقة ذاكرة microSD: السرعة والسعة والاستخدام"
+ },
+ "p85.html": {
+  "first_commit": "b07acb7a2a033398ad8378b52953fcae89b278e8",
+  "first_title": "محول USB-C: المنافذ والفيديو والشحن"
+ },
+ "p86.html": {
+  "first_commit": "b07acb7a2a033398ad8378b52953fcae89b278e8",
+  "first_title": "كاميرا ويب: الدقة والصورة والميكروفون"
+ },
+ "p87.html": {
+  "first_commit": "b07acb7a2a033398ad8378b52953fcae89b278e8",
+  "first_title": "نقل بياناتك لموبايل جديد: خطوة بخطوة"
+ }
+}

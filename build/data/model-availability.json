@@ -1437,6 +1437,76 @@
    "price": 24499,
    "read_at": "2026-12-16T00:19:00+02:00",
    "url": "https://www.samsung.com/eg/washers-and-dryers/washing-machines/ww5000t-8kg-front-load-white-ww80t4040cx1as/"
+  },
+  "B250b-4": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 14500,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/general-meat-mincer-240-watt-silver-b250b-4"
+  },
+  "MK-GX1711": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 14509,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/panasonic-meat-mincer-with-attachments-1700-watt-silver-mk-gx1711"
+  },
+  "20864": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 8900,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/fresh-paris-builtin-pyramids-hood-90-cm-black-20864"
+  },
+  "HC7Z3625S": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 19666,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/lg-built-in-t-shape0hood-60cm-silver-hc7z2425scbkzeec"
+  },
+  "DWK095G60": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 24629,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/bosch-built-in-hood-90cm-bk-dwk095g60"
+  },
+  "WPVF371B": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 32999,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/white-point-deep-freezer-black-wpvf371b"
+  },
+  "Fnu-Lr250s": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 19899,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/fresh-no-frost-deep-freezer-130-liters-silver-fnu-lr250s"
+  },
+  "GF-18H-G": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 21174,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/toshiba-no-frost-4-drawers-195-liters-gold-gf-18h-g"
+  },
+  "GF-22H-S": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 23309,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/toshiba-deep-freezer-223liters-5drawers-gf-22h-s"
+  },
+  "RFNE312E13S": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 38729,
+   "read_at": "2026-12-16T11:26:00+02:00",
+   "url": "https://btech.com/ar/p/beko-no-frost-8-drawers-312-liters-silver-rfne312e13s"
   }
  }
 }

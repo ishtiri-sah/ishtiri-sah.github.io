@@ -11,7 +11,7 @@
 """
 import glob, os, re, sys
 
-ROOT = '/tmp/site'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 
 CATS = {

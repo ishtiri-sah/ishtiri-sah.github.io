@@ -1402,6 +1402,20 @@
    "list": 42399,
    "read_at": "2026-12-15T14:22:00+02:00",
    "url": "https://2b.com.eg/ar/samsung-galaxy-a56-8gb-ram-256gb-black.html"
+  },
+  "A11": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 17549,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-tab-a11-plus-5g-6gb-ram-128gb-gray.html"
+  },
+  "Tab A11+": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 17549,
+   "read_at": "2026-12-15T22:10:00+02:00",
+   "url": "https://2b.com.eg/ar/samsung-galaxy-tab-a11-plus-5g-6gb-ram-128gb-gray.html"
   }
  }
 }

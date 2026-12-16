@@ -27,12 +27,60 @@ def facts(html):
         (store.group(1) if store else '')
 
 
+def hub(html):
+    """Count, cheapest and dearest for a section hub, read off its own page."""
+    flat = html.translate(AR)
+    n = re.search(r'عدد الموديلات المعروضة:\s*(\d+)', flat)
+    cheap = re.search(r'أرخص موديل:[^<]*?([\d,]{3,})\s*جنيه', flat)
+    dear = re.search(r'أغلى موديل:[^<]*?([\d,]{3,})\s*جنيه', flat)
+    if n and cheap and dear:
+        return n.group(1), cheap.group(1), dear.group(1)
+    prices = []
+    for r in re.findall(r'<tr>(.*?)</tr>', flat, re.S):
+        cells = re.sub(r'<[^>]+>', ' ', r)
+        prices += [int(x.replace(',', '')) for x in re.findall(r'([\d,]{3,})\s*جنيه', cells)]
+    if len(prices) < 3:
+        return None
+    return str(len(prices)), '{:,}'.format(min(prices)), '{:,}'.format(max(prices))
+
+
+def plural(n):
+    """Arabic counting: 1 موديل، 2 موديلين، 3-10 موديلات، 11+ موديلًا."""
+    n = int(n)
+    if n == 1:
+        return 'موديل واحد'
+    if n == 2:
+        return 'موديلين'
+    if 3 <= n <= 10:
+        return '%d موديلات' % n
+    return '%d موديلًا' % n
+
+
 def main():
     pages = [a for a in sys.argv[1:] if not a.startswith('--')]
     apply = '--apply' in sys.argv
+    hubs = '--hubs' in sys.argv
     for rel in pages:
         path = os.path.join(ROOT, rel)
         html = open(path, encoding='utf-8').read()
+        if hubs:
+            got = hub(html)
+            lead = re.search(r'<h1[^>]*>(.*?)</h1>', html, re.S)
+            lead = re.sub(r'<[^>]+>', ' ', lead.group(1)).strip() if lead else ''
+            if not got or not lead:
+                print('%-58s skipped (no numbers)' % rel)
+                continue
+            n, cheap, dear = got
+            title = '%s: %s من %s لـ%s جنيه%s' % (lead, plural(n), cheap, dear, BRAND)
+            desc = '%s، كل واحد بسعره وتاريخ قراءته من صفحة المتجر. أرخصهم %s جنيه وأغلاهم %s جنيه.' % (
+                plural(n), cheap, dear)
+            old_t = re.search(r'<title>(.*?)</title>', html, re.S)
+            new = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % title, html, count=1, flags=re.S)
+            new = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), new, count=1)
+            print('== %s\n   OLD: %s\n   NEW: %s' % (rel, old_t.group(1).strip() if old_t else '', title))
+            if apply and new != html:
+                open(path, 'w', encoding='utf-8').write(new)
+            continue
         name, price, date, store = facts(html)
         if not (name and price and date):
             print('%-58s skipped (no name/price/date)' % rel)

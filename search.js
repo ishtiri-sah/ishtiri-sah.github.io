@@ -163,8 +163,12 @@
         }
       }
       if (near.length) {
+        var secA = sections();
         out.innerHTML = '<div class="none">مفيش نتيجة لـ«' + input.value + '». أقرب نتائج:</div>' +
-          near.map(function (o) { return '<a href="' + root + o.u + '">' + o.t + '</a>'; }).join('');
+          near.map(function (o) { return '<a href="' + root + o.u + '">' + o.t + '</a>'; }).join('') +
+          (secA.length ? '<div class="none-secs">' + secA.map(function (x) {
+            return '<a href="' + root + x.u + '">' + x.t + '</a>';
+          }).join('') + '</div>' : '');
         return;
       }
       var ws = suggest(toks), secs = sections(), html = '';

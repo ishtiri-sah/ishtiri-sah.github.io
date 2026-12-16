@@ -1,0 +1,242 @@
+{
+ "rounds": {
+  "2": [
+   {
+    "page": "prices/air-conditioners/lg-dualcool-2-25hp-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/air-conditioners/midea-mission-4hp-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/kitchen/ariston-5b-90cm-cast-iron-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/kitchen/beko-5b-90cm-digital-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/kitchen/zanussi-5b-90cm-airfry-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/mobiles/realme-16-5g-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/mobiles/realme-16-pro-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/mobiles/vivo-y05e-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/storage/microsd/sandisk-ultra-32gb-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/storage/ssd/crucial-x9-1tb-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/storage/ssd/kingston-xs1000-1tb-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/storage/ssd/transcend-storejet-25m3-1tb-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/storage/usb/kingston-dtxs-128gb-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/appliances/heaters/electric-15l/ariston-rubis15veg.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/electric-30l/ariston-rubis30veg.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/electric-50l/ariston-rubis50veg.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/electric-50l/olympic-hero-plus-50l.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/electric-50l/unionaire-iheat-ewh50c100vpr3.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/gas-10l/ariston-speed-evo-10-ng.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/gas-10l/zanussi-zyg10113wl.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/instant/fresh-fast-13-5.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/instant/fresh-instant-11kw.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/appliances/heaters/instant/fresh-instant-9kw.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/microsd/kingston-sdcs2-256gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/microsd/kingston-sdcs2-64gb-a1.html",
+    "shop": "raneen"
+   }
+  ],
+  "3": [
+   {
+    "page": "prices/storage/microsd/kingston-sdcs2-64gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/microsd/sandisk-extreme-pro-256gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/microsd/sandisk-sdcz71-32gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/ssd/gigabyte-gp-vsd1tb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/ssd/sandisk-extreme-portable-1tb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/ssd/trendsend-25-m3-1tb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/ssd/wd-my-passport-1tb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/ssd/wd-wdbyft0040bbk-4tb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/usb/kingston-dtx-128gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/usb/kingston-dtx-256gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/usb/lexar-d35c-128gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/usb/redragon-ru012d3-128gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/storage/usb/redragon-ru016-64gb.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/audio/anker-soundcore-liberty-4-pro-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/audio/anker-soundcore-r50i-nc-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/audio/anker-soundcore-r50i-vi-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/audio/huawei-freebuds-7i-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/home/ultra-steam-iron-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/laptops/asus-vivobook-x1504ma-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/laptops/dell-latitude-5450-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/laptops/hp-15-fd1062ne-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/laptops/hp-15fd2023-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/laptops/lenovo-ideapad-slim-3-14iwc11-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/watches/amazfit-active-max-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/watches/apple-watch-s11-46mm-2b.html",
+    "shop": "2B"
+   }
+  ],
+  "4": [
+   {
+    "page": "prices/watches/huawei-watch-gt5-41mm-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/watches/itel-isw-o20b-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/watches/redmi-watch-6-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/furniture/dolab-shib-board-176.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/furniture/gazama-shib-board-60.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/furniture/kneba-maqadin-zan-200.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/furniture/serir-king-musky-120.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/furniture/tarabeeza-sufra-4-karasi.html",
+    "shop": "raneen"
+   }
+  ]
+ }
+}

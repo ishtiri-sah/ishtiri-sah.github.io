@@ -25,7 +25,9 @@ NOISE = {'4K', '8K', 'HD', 'FHD', 'UHD', 'LED', 'QLED', 'OLED', 'HDMI', 'USB', '
          'GB', 'TB', 'W', 'V', 'HZ', 'BTU', 'L', 'KG', 'CC', 'MAH',
          # standards, not models: a rating on a spec sheet is not something a shop sells
          'HDR10', 'WPA2', 'WPA3', 'USB4', 'FAT32', 'AES-128', 'R32', 'R410A', 'T1', 'T3',
-         'IP54', 'IP64', 'IP65', 'IP66', 'IP67', 'IP68', 'IP69', 'IPX1', 'IPX4', 'IPX5', 'IPX6', 'IPX7'}
+                  'DVB-S2', 'DVB-T2', 'DVB-C', 'AX1500', 'AC1300', 'AX3000', 'QC3', 'QC4', 'IP69K',
+         'DDR5', 'DDR4', 'W2', 'P3', 'S2', 'T2',
+'IP54', 'IP64', 'IP65', 'IP66', 'IP67', 'IP68', 'IP69', 'IPX1', 'IPX4', 'IPX5', 'IPX6', 'IPX7'}
 
 
 def load():

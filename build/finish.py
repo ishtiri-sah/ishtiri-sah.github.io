@@ -32,6 +32,7 @@ GATES = [
     ('page IDs', ['build/check-page-ids.py']),
     ('page dates', ['build/check-dates.py']),
     ('price dates', ['build/check-prices.py']),
+    ('hub read dates', ['build/check-hub-dates.py']),
     ('models', ['build/check-models.py']),
 ]
 

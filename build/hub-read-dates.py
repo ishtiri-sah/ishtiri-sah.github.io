@@ -51,57 +51,47 @@ def main():
         # a hub is any page that already carries this line, or a section index
         if not (is_hub(path, text) or 'أقدم قراية' in text):
             continue
-        # the line this script wrote last time is not evidence: strip it, or the page
-        # keeps repeating its own old date forever (feedback loop found 16 Dec)
+        # the line this script wrote last time is not evidence: strip it first
         body = re.sub(r'<p class="sub readline">.*?</p>', '', text, flags=re.S)
-        # the oldest date the page itself prints next to a price — what the reader sees
+        # the hub's date is the oldest price read among the product pages under it —
+        # never a saved field on the page, never a guide's publication date (16 Dec fix)
         oldest = None
-        for row in re.findall(r'<tr>(.*?)</tr>', body, re.S):
-            flat_row = re.sub(r'<[^>]+>', ' ', row).translate(AR)
-            for a, b, c in READ.findall(flat_row):
-                d = (int(c), M[b], int(a))
-                if not oldest or d < oldest:
-                    oldest = d
+        base = os.path.dirname(path)
+        rel_base = os.path.relpath(base, ROOT).replace(os.sep, '/')
+        for prod in glob.glob(os.path.join(base, '**', '*.html'), recursive=True):
+            rel = os.path.relpath(prod, ROOT).replace(os.sep, '/')
+            if os.path.basename(prod) in ('index.html', 'all.html'):
+                continue
+            if not rel.startswith('prices/'):
+                continue
+            try:
+                if 'http-equiv="refresh"' in open(prod, encoding='utf-8').read():
+                    continue
+            except OSError:
+                continue
+            d = newest(prod)
+            if d and (not oldest or d < oldest):
+                oldest = d
         if not oldest:
-            # list-style hubs print no dates: take them from the product pages they link to
+            # a hub whose products live in other sections (prices/models): use the pages it links
             for href in set(re.findall(r'href="([^"#?]+\.html)"', body)):
-                rel = os.path.normpath(os.path.join(os.path.dirname(path), href))
-                if os.path.basename(rel) == 'index.html' or '/prices/' not in rel.replace(os.sep, '/'):
+                rel = os.path.normpath(os.path.join(base, href))
+                rel = os.path.relpath(rel, ROOT).replace(os.sep, '/')
+                if not rel.startswith('prices/') or os.path.basename(rel) in ('all.html', 'index.html'):
                     continue
-                if os.path.basename(rel) in ('all.html', 'sitemap.html'):
-                    continue
-                # only a product page that actually shows a price can set the read date:
-                # guides (p10, c13) and the sitemap carry other dates, not a price read
-                if '/prices/' not in rel.replace(os.sep, '/'):
-                    continue
-                try:
-                    if not PRICE.search(open(rel, encoding='utf-8').read()):
-                        continue
-                except OSError:
+                if not os.path.exists(rel):
                     continue
                 d = newest(rel)
                 if d and (not oldest or d < oldest):
                     oldest = d
         if not oldest:
-            # a section of sections (storage -> microsd/, ssd/): take its children's claim
-            for href in set(re.findall(r'href="([^"#?]+/)"', body)):
-                rel = os.path.normpath(os.path.join(os.path.dirname(path), href, 'index.html'))
-                try:
-                    sub = open(rel, encoding='utf-8').read()
-                except OSError:
-                    continue
-                m = re.search(r'أقدم قراية:\s*<b>(\d{1,2})\s+(\S+)\s+(\d{4})</b>', sub)
-                if m and m.group(2) in M:
-                    d = (int(m.group(3)), M[m.group(2)], int(m.group(1)))
-                    if not oldest or d < oldest:
-                        oldest = d
-        if not oldest:
-            # last resort: prose on the page itself
-            for a, b, c in READ.findall(body.translate(AR)):
-                d = (int(c), M[b], int(a))
-                if not oldest or d < oldest:
-                    oldest = d
-        if not oldest:
+            # a hub with no product page under it must not claim a read date at all
+            if 'class="sub readline"' in text:
+                new = re.sub(r'<p class="sub readline">.*?</p>', '', text, flags=re.S)
+                if new != text:
+                    done += 1
+                    if APPLY:
+                        open(path, 'w', encoding='utf-8').write(new)
             continue
         line = LINE % fmt(oldest)
         if 'class="sub readline"' in text:

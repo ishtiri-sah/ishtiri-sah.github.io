@@ -24,8 +24,15 @@ PRICE = re.compile(r'[\d٠-٩][\d,٠-٩.]*\s*(?:ج\.م|جنيه)')
 HUB = re.compile(r'^(index|all|sitemap)\.html$')
 
 
+def price_sig(text):
+    """The set of price figures a page publishes — the thing a stale date would mislabel."""
+    return sorted(set(re.findall(r'[\d٠-٩][\d,٠-٩.]*\s*(?:ج\.م|جنيه)', text.translate(AR))))
+
+
 def changed_files(root):
-    """Paths this push touches: working tree changes plus commits not on origin/main."""
+    """Paths this push touches: working tree changes plus commits not on origin/main.
+    A page whose prices are identical to origin/main's version does not count: this
+    push is not publishing that number, so its read date is not this push's problem."""
     names = set()
     for cmd in (['git', 'status', '--porcelain'],
                 ['git', 'diff', '--name-only', 'origin/main...HEAD']):
@@ -42,7 +49,18 @@ def changed_files(root):
                 if ' -> ' in line:
                     line = line.split(' -> ')[-1]
             names.add(line.replace(os.sep, '/'))
-    return names
+    keep = set()
+    for rel in names:
+        try:
+            old = subprocess.run(['git', 'show', 'origin/main:%s' % rel], cwd=root,
+                                 capture_output=True, text=True).stdout
+            new = open(os.path.join(root, rel), encoding='utf-8').read()
+        except Exception:
+            keep.add(rel)
+            continue
+        if not old or price_sig(old) != price_sig(new):
+            keep.add(rel)
+    return keep
 
 
 def main():

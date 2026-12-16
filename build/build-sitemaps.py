@@ -56,11 +56,20 @@ def collect():
     return front, rest
 
 
+def loc(rel):
+    """The canonical form: a directory page is listed as the directory, matching its <link rel=canonical>."""
+    if rel == 'index.html':
+        return BASE
+    if rel.endswith('/index.html'):
+        return BASE + rel[:-len('index.html')]
+    return BASE + rel
+
+
 def urlset(entries):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for rel, lm in entries:
-        out.append('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (BASE, rel, lm))
+        out.append('<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (loc(rel), lm))
     out.append('</urlset>')
     return '\n'.join(out) + '\n'
 

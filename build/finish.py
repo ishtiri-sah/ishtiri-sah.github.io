@@ -21,6 +21,7 @@ STEPS = [
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
     ('section depth', ['build/section-depth.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
+    ('page dates', ['build/page-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),
 ]
 GATES = [
@@ -28,6 +29,7 @@ GATES = [
     ('page shell + disclosure', ['build/check-shell.py']),
     ('cards', ['build/check-cards.py']),
     ('page IDs', ['build/check-page-ids.py']),
+    ('page dates', ['build/check-dates.py']),
     ('price dates', ['build/check-prices.py']),
     ('models', ['build/check-models.py']),
 ]

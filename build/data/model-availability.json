@@ -1563,6 +1563,35 @@
    "price": 6299,
    "read_at": "2026-12-16T13:02:00+02:00",
    "url": "https://btech.com/ar/p/jac-oil-heater-2000-watt-black-ngh-3211b"
+  },
+  "CPH2865": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 37999,
+   "list": 53599,
+   "read_at": "2026-12-15T14:22:00+02:00",
+   "url": "https://2b.com.eg/ar/oppo-reno16f-5g-12gb-ram-256gb-twilight-violet.html"
+  },
+  "BRI955": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 31999,
+   "read_at": "2026-12-16T13:08:00+02:00",
+   "url": "https://btech.com/ar/p/philips-lumea-9000-laser-hair-removal-white-gold-bri955"
+  },
+  "S40": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 22880,
+   "read_at": "2026-12-16T11:42:00+02:00",
+   "url": "https://btech.com/ar/p/xiaomi-robot-vacuum-s40-pro-white-ov71gl"
+  },
+  "UFN205LBLBADS": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 17769,
+   "read_at": "2026-12-16T11:29:00+02:00",
+   "url": "https://btech.com/ar/p/unionaire-deep-freezer-no-frost-205l-5drawers-ufn205lblbads"
   }
  }
 }

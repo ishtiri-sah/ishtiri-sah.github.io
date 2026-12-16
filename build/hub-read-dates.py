@@ -15,6 +15,7 @@ AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
 READ = re.compile(r'(?:مقروء|مقروءة)[^0-9٠-٩]{0,40}(\d{1,2})\s+(' + '|'.join(M) + r')\s+(\d{4})')
+PRICE = re.compile(r'[\d٠-٩][\d,٠-٩.]*\s*(?:ج\.م|جنيه)')
 LINE = '<p class="sub readline">الأسعار المعروضة هنا مقروءة من صفحات المنتجات — أقدم قراية: <b>%s</b>.</p>'
 
 
@@ -50,9 +51,12 @@ def main():
         # a hub is any page that already carries this line, or a section index
         if not (is_hub(path, text) or 'أقدم قراية' in text):
             continue
+        # the line this script wrote last time is not evidence: strip it, or the page
+        # keeps repeating its own old date forever (feedback loop found 16 Dec)
+        body = re.sub(r'<p class="sub readline">.*?</p>', '', text, flags=re.S)
         # the oldest date the page itself prints next to a price — what the reader sees
         oldest = None
-        for row in re.findall(r'<tr>(.*?)</tr>', text, re.S):
+        for row in re.findall(r'<tr>(.*?)</tr>', body, re.S):
             flat_row = re.sub(r'<[^>]+>', ' ', row).translate(AR)
             for a, b, c in READ.findall(flat_row):
                 d = (int(c), M[b], int(a))
@@ -60,17 +64,42 @@ def main():
                     oldest = d
         if not oldest:
             # list-style hubs print no dates: take them from the product pages they link to
-            for a, b, c in READ.findall(text.translate(AR)):
-                d = (int(c), M[b], int(a))
-                if not oldest or d < oldest:
-                    oldest = d
-        if not oldest:
-            for href in set(re.findall(r'href="([^"#?]+\.html)"', text)):
+            for href in set(re.findall(r'href="([^"#?]+\.html)"', body)):
                 rel = os.path.normpath(os.path.join(os.path.dirname(path), href))
                 if os.path.basename(rel) == 'index.html' or '/prices/' not in rel.replace(os.sep, '/'):
                     continue
+                if os.path.basename(rel) in ('all.html', 'sitemap.html'):
+                    continue
+                # only a product page that actually shows a price can set the read date:
+                # guides (p10, c13) and the sitemap carry other dates, not a price read
+                if '/prices/' not in rel.replace(os.sep, '/'):
+                    continue
+                try:
+                    if not PRICE.search(open(rel, encoding='utf-8').read()):
+                        continue
+                except OSError:
+                    continue
                 d = newest(rel)
                 if d and (not oldest or d < oldest):
+                    oldest = d
+        if not oldest:
+            # a section of sections (storage -> microsd/, ssd/): take its children's claim
+            for href in set(re.findall(r'href="([^"#?]+/)"', body)):
+                rel = os.path.normpath(os.path.join(os.path.dirname(path), href, 'index.html'))
+                try:
+                    sub = open(rel, encoding='utf-8').read()
+                except OSError:
+                    continue
+                m = re.search(r'أقدم قراية:\s*<b>(\d{1,2})\s+(\S+)\s+(\d{4})</b>', sub)
+                if m and m.group(2) in M:
+                    d = (int(m.group(3)), M[m.group(2)], int(m.group(1)))
+                    if not oldest or d < oldest:
+                        oldest = d
+        if not oldest:
+            # last resort: prose on the page itself
+            for a, b, c in READ.findall(body.translate(AR)):
+                d = (int(c), M[b], int(a))
+                if not oldest or d < oldest:
                     oldest = d
         if not oldest:
             continue

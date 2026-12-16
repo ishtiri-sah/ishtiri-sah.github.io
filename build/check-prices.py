@@ -91,6 +91,15 @@ def main():
         if not reads:
             faults.append('%s: shows a price with no read date' % rel)
         elif hub:
+            # a hub's claim is a claim about prices too: flag it when it is older than a week
+            claim_date = None
+            if stated and stated.group(2) in M:
+                claim_date = datetime.date(int(stated.group(3)), M[stated.group(2)], int(stated.group(1)))
+            elif reads:
+                claim_date = max(reads)
+            if claim_date and (today - claim_date).days > 7:
+                msg = '%s: hub says its prices start at %s — older than 7 days' % (rel, claim_date.isoformat())
+                (faults if rel in touched else due).append(msg)
             continue
         elif (today - max(reads)).days > 7:
             msg = '%s: newest price read is %s — older than 7 days' % (rel, max(reads).isoformat())

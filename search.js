@@ -54,9 +54,27 @@
     laptop: ['لابتوب', 'لاب توب', 'كمبيوتر'], mobile: ['موبايل', 'هاتف']
   };
 
+  // spelling and plural variants people actually type: تليفزيون/تلفزيون, غسالات/غسالة, موبيل/موبايل
+  var SPELL = { 'تليفزيون': 'تلفزيون', 'موبيل': 'موبايل', 'لاب': 'لابتوب', 'توب': 'لابتوب',
+                'لاب توب': 'لابتوب', 'كمبيوتر': 'لابتوب', 'بوتجاز': 'بوتاجاز', 'ثلاجه': 'ثلاجة' };
+
+  function variants(w) {
+    var v = [w];
+    if (SPELL[w]) v.push(SPELL[w]);
+    if (w.indexOf('ال') === 0 && w.length > 4) v.push(w.slice(2));
+    if (/ات$/.test(w) && w.length >= 6) { var st = w.slice(0, -2); v.push(st, st + 'ه'); }
+    if (/(ون|ين)$/.test(w) && w.length >= 7) v.push(w.slice(0, -2));
+    return v;
+  }
+
   function expand(toks) {
     var out = [];
-    for (var i = 0; i < toks.length; i++) out.push(BRANDS[toks[i]] || [toks[i]]);
+    for (var i = 0; i < toks.length; i++) {
+      var alts = (BRANDS[toks[i]] || [toks[i]]).slice();
+      var extra = variants(toks[i]);
+      for (var j = 0; j < extra.length; j++) if (alts.indexOf(extra[j]) < 0) alts.push(extra[j]);
+      out.push(alts);
+    }
     return out;
   }
 

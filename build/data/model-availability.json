@@ -1423,6 +1423,20 @@
    "price": 15519,
    "read_at": "2026-12-16T07:03:00+02:00",
    "url": "https://btech.com/en/samsung-43-inch-4k-uhd-smart-led-tv-43cu7000.html"
+  },
+  "S731B": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 48400,
+   "read_at": "2026-12-15T13:55:00+02:00",
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/"
+  },
+  "WW5000T": {
+   "status": "available",
+   "merchant": "samsung.com/eg",
+   "price": 24499,
+   "read_at": "2026-12-16T00:19:00+02:00",
+   "url": "https://www.samsung.com/eg/washers-and-dryers/washing-machines/ww5000t-8kg-front-load-white-ww80t4040cx1as/"
   }
  }
 }

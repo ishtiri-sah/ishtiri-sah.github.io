@@ -25,6 +25,7 @@ STEPS = [
 ]
 GATES = [
     ('hero + sitemap count', ['build/check-hero.py']),
+    ('page shell + disclosure', ['build/check-shell.py']),
     ('cards', ['build/check-cards.py']),
     ('price dates', ['build/check-prices.py']),
     ('models', ['build/check-models.py']),

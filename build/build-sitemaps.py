@@ -22,6 +22,13 @@ FRONT = {'index.html', 'comps.html', 'phones.html', 'about.html', 'credits.html'
          'methodology.html', 'sitemap.html', 'contact.html'}
 
 
+def is_noindex(path):
+    try:
+        return 'content="noindex' in open(path, encoding='utf-8').read()
+    except OSError:
+        return False
+
+
 def is_redirect(path):
     try:
         return 'http-equiv="refresh"' in open(path, encoding='utf-8').read()
@@ -39,7 +46,7 @@ def collect():
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         if rel == '404.html':
             continue
-        if is_redirect(p):
+        if is_redirect(p) or is_noindex(p):
             continue
         if rel in FRONT or rel.startswith('cat-'):
             front.append(rel)
@@ -47,7 +54,7 @@ def collect():
             rest.append(rel)
     for p in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
-        if is_redirect(p):
+        if is_redirect(p) or is_noindex(p):
             continue
         if os.path.basename(rel) == 'index.html' and rel.count('/') == 1:
             front.append(rel)

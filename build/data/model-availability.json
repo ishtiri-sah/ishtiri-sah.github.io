@@ -1592,6 +1592,27 @@
    "price": 17769,
    "read_at": "2026-12-16T11:29:00+02:00",
    "url": "https://btech.com/ar/p/unionaire-deep-freezer-no-frost-205l-5drawers-ufn205lblbads"
+  },
+  "S26 Ultra 256": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 75999,
+   "read_at": "2026-12-16T16:09:00+02:00",
+   "url": "https://btech.com/ar/p/samsung-galaxy-s26-ultra-256-gb-12-gb-5g-dual-sim"
+  },
+  "S25 Ultra 256": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 70478,
+   "read_at": "2026-12-16T16:09:00+02:00",
+   "url": "https://btech.com/ar/p/samsung-galaxy-s25-ultra-256gb-12gb-5g-dual-sim"
+  },
+  "S26 FE 256": {
+   "status": "available",
+   "merchant": "B.TECH",
+   "price": 42392,
+   "read_at": "2026-12-16T16:10:00+02:00",
+   "url": "https://btech.com/ar/p/samsung-galaxy-s26-fe-256-gb-8-gb-5g-dual-sim-blueberry"
   }
  }
 }

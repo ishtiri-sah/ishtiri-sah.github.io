@@ -72,6 +72,39 @@ BRANDS = {
 }
 
 
+# the section a page lives in, in the words people search with
+SECTION_WORDS = {
+    'mobiles': 'موبايل موبايلات هاتف تليفون',
+    'laptops': 'لابتوب لاب توب كمبيوتر',
+    'audio': 'سماعة سماعات سبيكر',
+    'kitchen': 'مطبخ أجهزة مطبخ',
+    'home': 'أجهزة منزلية',
+    'appliances': 'أجهزة منزلية',
+    'watches': 'ساعة ساعات',
+    'storage': 'تخزين فلاشة هارد',
+    'monitors': 'شاشة مونيتور',
+    'printers': 'طابعة',
+    'routers': 'راوتر واي فاي',
+    'vacuums': 'مكنسة مكنسات',
+    'irons': 'مكواة مكاوي',
+    'fans': 'مروحة مراوح',
+    'dispensers': 'كولر مبرد مياه',
+    'furniture': 'أثاث',
+    'blenders': 'خلاط',
+    'microwaves': 'ميكروويف',
+    'models': 'موديلات',
+}
+
+
+def section_words(url):
+    parts = [x for x in url.split('/') if x]
+    out = []
+    for part in parts:
+        if part in SECTION_WORDS:
+            out.append(SECTION_WORDS[part])
+    return ' '.join(out)
+
+
 def url_for(path):
     rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
     if rel == 'index.html':
@@ -123,7 +156,7 @@ def main():
         md = re.search(r'<meta name="description" content="(.*?)"', h, re.S)
         desc = re.sub(r'\s+', ' ', html.unescape(md.group(1))).strip() if md else ''
         alts = aliases_for(title + ' ' + desc)
-        k = ' '.join(x for x in (title, desc, ' '.join(alts)) if x)
+        k = ' '.join(x for x in (title, desc, ' '.join(alts), section_words(u)) if x)
         entries.append({'t': title, 'u': u, 'k': k, 'a': ' '.join(alts)})
 
     entries.sort(key=lambda e: e['u'])

@@ -43,14 +43,122 @@
     x.send();
   }
 
+  // every word has to appear somewhere in the entry; the title counts for more
+  // people type the brand in Latin, the pages write it in Arabic
+  var BRANDS = {
+    hp: ['اتش بي', 'hp'], lg: ['ال جي', 'lg'], dell: ['ديل', 'dell'],
+    lenovo: ['لينوفو', 'lenovo'], asus: ['اسوس', 'asus'], acer: ['ايسر', 'acer'],
+    anker: ['انكر', 'anker'], tefal: ['تيفال', 'tefal'], philips: ['فيليبس', 'philips'],
+    samsung: ['سامسونج', 'samsung'], huawei: ['هواوي', 'huawei'], xiaomi: ['شاومي', 'xiaomi'],
+    bosch: ['بوش', 'bosch'], fresh: ['فريش', 'fresh'], tornado: ['تورنيدو', 'tornado'],
+    laptop: ['لابتوب', 'لاب توب', 'كمبيوتر'], mobile: ['موبايل', 'هاتف']
+  };
+
+  function expand(toks) {
+    var out = [];
+    for (var i = 0; i < toks.length; i++) out.push(BRANDS[toks[i]] || [toks[i]]);
+    return out;
+  }
+
+  // the URL slug carries the brand and model in Latin letters ("anker-soundcore-r50i"),
+  // which the Arabic title does not always repeat
+  function slug(o) {
+    return norm((o.u || '').replace(/\.html$/, '').replace(/[-_\/]+/g, ' '));
+  }
+
+  function score(o, groups, idf) {
+    var t = norm(o.t), k = norm(o.k + ' ' + (o.a || '') + ' ' + slug(o)), total = 0;
+    for (var i = 0; i < groups.length; i++) {
+      var alts = groups[i], best = -1;
+      for (var j = 0; j < alts.length; j++) {
+        var w = alts[j], weight = idf[w] || 1;
+        if (t.indexOf(w) > -1) best = Math.max(best, 12 * weight);
+        else if (k.indexOf(w) > -1) best = Math.max(best, 4 * weight);
+      }
+      if (best < 0) return -1;
+      total += best;
+    }
+    return total;
+  }
+
+  // a word that appears in many entries says less about which page you want
+  function weights(toks) {
+    var idf = {};
+    for (var n = 0; n < toks.length; n++) {
+      var w = toks[n], df = 0;
+      for (var i = 0; i < idx.length; i++) {
+        if (norm(idx[i].t + ' ' + idx[i].k + ' ' + slug(idx[i])).indexOf(w) > -1) df++;
+      }
+      idf[w] = 1 / (1 + Math.log(1 + df));
+    }
+    return idf;
+  }
+
+  function sections() {
+    var out = [];
+    for (var i = 0; i < idx.length; i++) {
+      if (idx[i].u && /\/$/.test(idx[i].u) && idx[i].t.indexOf('أسعار') === 0) out.push(idx[i]);
+    }
+    return out.slice(0, 8);
+  }
+
+  function suggest(toks) {
+    var seen = {}, words = [];
+    for (var i = 0; i < idx.length && words.length < 6; i++) {
+      var all = norm(idx[i].t + ' ' + idx[i].k).split(' ');
+      for (var j = 0; j < all.length; j++) {
+        var w = all[j];
+        if (w.length < 3 || seen[w]) continue;
+        for (var n = 0; n < toks.length; n++) {
+          if (toks[n].length >= 3 && w.indexOf(toks[n].slice(0, 3)) === 0) { seen[w] = 1; words.push(w); break; }
+        }
+      }
+    }
+    return words;
+  }
+
   function run() {
     var v = norm(input.value);
     if (!v) { out.innerHTML = ''; return; }
+    var toks = v.split(' ').filter(function (w) { return w.length > 1 || w.length === 1; });
     load(function () {
-      var hits = idx.filter(function (o) { return norm(o.t + ' ' + o.k).indexOf(v) > -1; }).slice(0, 6);
-      out.innerHTML = hits.length
-        ? hits.map(function (o) { return '<a href="' + root + o.u + '">' + o.t + '</a>'; }).join('')
-        : '<div class="none">مفيش نتيجة للكلمة دي. جرّب كلمة أعم، زي: موبايل، قلاية، تكييف.</div>';
+      var groups = expand(toks), idf = weights(toks), hits = [];
+      for (var i = 0; i < idx.length; i++) {
+        var sc = score(idx[i], groups, idf);
+        if (sc >= 0) hits.push([sc, idx[i]]);
+      }
+      hits.sort(function (a, b) { return b[0] - a[0]; });
+      hits = hits.slice(0, 6);
+      if (hits.length) {
+        out.innerHTML = hits.map(function (h) {
+          return '<a href="' + root + h[1].u + '">' + h[1].t + '</a>';
+        }).join('');
+        return;
+      }
+      // nothing matches every word: show what matches the rarest one, labelled honestly
+      var rare = toks.slice().sort(function (a, b) { return (idf[a] || 1) - (idf[b] || 1); })[0];
+      var near = [];
+      if (rare) {
+        for (var n = 0; n < idx.length; n++) {
+          if (norm(idx[n].t + ' ' + idx[n].k).indexOf(rare) > -1) near.push(idx[n]);
+          if (near.length === 4) break;
+        }
+      }
+      if (near.length) {
+        out.innerHTML = '<div class="none">مفيش نتيجة لـ«' + input.value + '». أقرب نتائج:</div>' +
+          near.map(function (o) { return '<a href="' + root + o.u + '">' + o.t + '</a>'; }).join('');
+        return;
+      }
+      var ws = suggest(toks), secs = sections(), html = '';
+      html += '<div class="none">مفيش نتيجة لـ«' + input.value + '».';
+      if (ws.length) html += ' جرّب: ' + ws.map(function (w) { return '<b>' + w + '</b>'; }).join(' · ');
+      html += '</div>';
+      if (secs.length) {
+        html += '<div class="none-secs">' + secs.map(function (s) {
+          return '<a href="' + root + s.u + '">' + s.t + '</a>';
+        }).join('') + '</div>';
+      }
+      out.innerHTML = html;
     });
   }
 

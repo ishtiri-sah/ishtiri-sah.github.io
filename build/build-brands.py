@@ -69,7 +69,7 @@ NOUN = {
     'laptops': 'لابتوبات', 'audio': 'سماعات', 'storage': 'تخزين', 'furniture': 'أثاث',
     'kitchen': 'أجهزة مطبخ', 'home': 'أجهزة منزلية',
     'appliances/refrigerators': 'تلاجات', 'appliances/washers': 'غسالات',
-    'appliances/tvs': 'تليفزيونات', 'appliances/heaters': 'سخانات',
+    'appliances/tvs': 'تليفزيونات', 'appliances/heaters': 'سخانات', 'appliances/heaters/instant': 'سخانات فورية',
 }
 
 TITLE = re.compile(r'<title>سعر (.*?) في مصر')

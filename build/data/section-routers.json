@@ -254,5 +254,132 @@
     "1 Year"
    ]
   ]
+ },
+ {
+  "slug": "tp-link-archer-ax10-2b",
+  "name": "تي بي لينك Archer AX10 راوتر واي فاي 6",
+  "brand": "",
+  "price": 3999,
+  "old": null,
+  "date": "17 ديسمبر 2026",
+  "clock": "4:06:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-17T16:06:00+02:00",
+  "url": "https://2b.com.eg/ar/tp-link-archer-ax10-ax1500-wi-fi-6-router.html",
+  "img": "img/routers/tp-link-archer-ax10.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/d33f1c152d6eb7e8608a208d80f21a14/n/t/nt090-1-2b.jpg",
+  "store": "2B",
+  "specs": [
+   [
+    "الماركة",
+    "تى بى-لينك"
+   ],
+   [
+    "MPN",
+    "AX10"
+   ],
+   [
+    "اسم الموديل",
+    "AX1500"
+   ],
+   [
+    "نوع الجهاز",
+    "روتر"
+   ],
+   [
+    "المعيار",
+    "Wi-Fi 6 (802.11ax)"
+   ],
+   [
+    "التردد",
+    "2.4 - 2.5 جيجاهرتز"
+   ],
+   [
+    "التشفير",
+    "WPA / WPA2 / WPA3"
+   ]
+  ]
+ },
+ {
+  "slug": "d-link-dir-806a-2b",
+  "name": "دي لينك AC750 راوتر واي فاي",
+  "brand": "",
+  "price": 1299,
+  "old": null,
+  "date": "17 ديسمبر 2026",
+  "clock": "4:06:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-17T16:06:00+02:00",
+  "url": "https://2b.com.eg/ar/d-link-ac750-wi-fi-router-dir-806a-ena-black.html",
+  "img": "img/routers/d-link-dir-806a.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/d33f1c152d6eb7e8608a208d80f21a14/n/t/nt288-1.jpg",
+  "store": "2B",
+  "specs": [
+   [
+    "الماركة",
+    "دى- لينك"
+   ],
+   [
+    "MPN",
+    "DIR-806A/ENA"
+   ],
+   [
+    "نوع الجهاز",
+    "روتر"
+   ],
+   [
+    "التردد",
+    "2.4 و5 جيجاهرتز"
+   ],
+   [
+    "الهوائيات",
+    "اتنين خارجيين + واحد داخلي"
+   ]
+  ]
+ },
+ {
+  "slug": "mercusys-mw306r-2b",
+  "name": "ميركسيس MW306R راوتر لاسلكي 300 ميجابت",
+  "brand": "",
+  "price": 549,
+  "old": null,
+  "date": "17 ديسمبر 2026",
+  "clock": "4:06:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-17T16:06:00+02:00",
+  "url": "https://2b.com.eg/ar/mercusys-mw306r-300-mbps-multi-mode-wireless-n-router.html",
+  "img": "img/routers/mercusys-mw306r.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/d33f1c152d6eb7e8608a208d80f21a14/n/t/nt066-2b-1-min.jpg",
+  "store": "2B",
+  "specs": [
+   [
+    "الماركة",
+    "ميركسيس"
+   ],
+   [
+    "MPN",
+    "MW306R"
+   ],
+   [
+    "نوع الجهاز",
+    "روتر"
+   ],
+   [
+    "المعيار",
+    "802.11 b/g/n"
+   ],
+   [
+    "التردد",
+    "2.4 - 2.5 جيجاهرتز"
+   ],
+   [
+    "الهوائيات",
+    "3 هوائيات ثابتة"
+   ],
+   [
+    "المنافذ",
+    "WAN 10/100 ميجابت"
+   ]
+  ]
  }
 ]

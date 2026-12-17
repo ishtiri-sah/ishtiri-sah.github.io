@@ -362,5 +362,83 @@
     "Year"
    ]
   ]
+ },
+ {
+  "slug": "hp-smart-tank-582-2b",
+  "name": "اتش بي سمارت تانك 582 الكل في واحد واي فاي",
+  "brand": "",
+  "price": 7849,
+  "old": null,
+  "date": "17 ديسمبر 2026",
+  "clock": "4:06:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-17T16:06:00+02:00",
+  "url": "https://2b.com.eg/ar/hp-printer-smart-tank-582-all-in-one-wi-fi-4a8d6a.html",
+  "img": "img/printers/hp-smart-tank-582.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/d33f1c152d6eb7e8608a208d80f21a14/p/r/pr234-1.jpg",
+  "store": "2B",
+  "specs": [
+   [
+    "الماركة",
+    "اتش بى"
+   ],
+   [
+    "MPN",
+    "4A8D6A"
+   ],
+   [
+    "الوظيفة",
+    "طباعة ونسخ ومسح ضوئي"
+   ],
+   [
+    "طابعة لاسلكية",
+    "نعم"
+   ],
+   [
+    "التوصيل",
+    "واي فاي"
+   ],
+   [
+    "سرعة الطباعة",
+    "حتى 12 صفحة/دقيقة أسود و5 ألوان"
+   ]
+  ]
+ },
+ {
+  "slug": "hp-smart-tank-580-2b",
+  "name": "اتش بي سمارت تانك 580 الكل في واحد لاسلكية",
+  "brand": "",
+  "price": 7499,
+  "old": null,
+  "date": "17 ديسمبر 2026",
+  "clock": "4:06:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-17T16:06:00+02:00",
+  "url": "https://2b.com.eg/ar/hp-printer-smart-tank-580-wireless-all-in-one-1f3y2a.html",
+  "img": "img/printers/hp-smart-tank-580.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/d33f1c152d6eb7e8608a208d80f21a14/p/r/pr974-1_2.jpg",
+  "store": "2B",
+  "specs": [
+   [
+    "الماركة",
+    "اتش بى"
+   ],
+   [
+    "MPN",
+    "1F3Y2A"
+   ],
+   [
+    "الوظيفة",
+    "طباعة ونسخ ومسح ضوئي"
+   ],
+   [
+    "طابعة لاسلكية",
+    "نعم"
+   ],
+   [
+    "التوصيل",
+    "لاسلكي"
+   ]
+  ]
  }
 ]

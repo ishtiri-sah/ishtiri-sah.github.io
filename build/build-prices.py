@@ -8,6 +8,7 @@ Rules: no Amazon link anywhere in this section; every price carries the store an
        date+time it was read; a figure we did not read is left out, never estimated.
 """
 import glob, json, os, re, sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Output tree: the checkout this script sits in, unless SITE_ROOT says otherwise.
@@ -27,9 +28,25 @@ def norm(name):
     n = re.sub(r"^(Galaxy|Samsung)\s+", "", n, flags=re.I)
     return n.strip()
 
+
+GUARD = """
+STOP: this script rebuilds /prices/index.html and /prices/models/index.html from a TSV
+snapshot, so running it throws away everything added to those two pages since the
+snapshot was taken (today that is the brands link and the newer sections).
+
+If the TSV is older than the page it would overwrite, it refuses to run.
+To run it on purpose:  PRICES_TSV_OK=1 python3 build/build-prices.py
+"""
+
 def load_prices():
     f = sorted(x for x in glob.glob(os.path.join(DATA, "prices", "*.tsv"))
                 if "appliances" not in os.path.basename(x))[-1]
+    target = os.path.join(ROOT, "prices", "index.html")
+    if os.path.exists(target) and os.path.getmtime(f) < os.path.getmtime(target) \
+            and not os.environ.get("PRICES_TSV_OK"):
+        sys.exit(GUARD + "\ntsv: %s (%s)\npage: %s (%s)" % (
+            f, time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(f))),
+            target, time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(target)))))
     rows = {}
     for line in open(f, encoding="utf-8"):
         p = line.rstrip("\n").split("\t")

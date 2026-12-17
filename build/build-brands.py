@@ -159,7 +159,7 @@ def build():
 
     groups = {k: v for k, v in groups.items() if len(v) >= 2}
     shell = open(os.path.join(ROOT, 'prices', 'audio', 'index.html'), encoding='utf-8').read()
-    head = shell[:shell.find('</header>') + len('</header>')]
+    head = clean_head(shell)
     foot = shell[shell.find('<footer'):]
     written = 0
     by_section = {}
@@ -189,8 +189,17 @@ def build():
 MARK = '<!--brands-block-->'
 
 
-def brands_index(by_section, shell):
+def clean_head(shell):
     head = shell[:shell.find('</header>') + len('</header>')]
+    head = re.sub(r'<title>.*?</title>', '', head, flags=re.S)
+    head = re.sub(r'<title>.*?(?=<)', '', head, flags=re.S)
+    head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+    head = re.sub(r'<link rel="canonical" href="[^"]*">', '', head, count=1)
+    return head
+
+
+def brands_index(by_section, shell):
+    head = clean_head(shell)
     foot = shell[shell.find('<footer'):]
     parts = []
     for section in sorted(by_section):

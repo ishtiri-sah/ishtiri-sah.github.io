@@ -29,6 +29,16 @@ LABELS = [
     ('prices/watches/', 'ساعات ذكية'),
     ('prices/furniture/', 'أثاث'),
     ('prices/models/', 'موديلات الموبايل'),
+    # sections that were only reachable through a prices/home/ redirect stub (17 Dec)
+    ('prices/vacuums/', 'مكانس كهربائية'),
+    ('prices/fans/', 'مراوح'),
+    ('prices/dispensers/', 'مبردات مياه'),
+    ('prices/blenders/', 'خلاطات'),
+    ('prices/irons/', 'مكاوي'),
+    ('prices/microwaves/', 'ميكروويف وأفران'),
+    ('prices/monitors/', 'شاشات كمبيوتر'),
+    ('prices/printers/', 'طابعات'),
+    ('prices/routers/', 'راوترات'),
 ]
 
 
@@ -43,6 +53,10 @@ def product_rows():
                 continue
             seen.add(rel)
             page = open(p, encoding='utf-8').read()
+            # a redirect stub is not a product page: its canonical target is. Listing the
+            # stub would send every internal link to a noindex page (17 Dec).
+            if 'http-equiv="refresh"' in page:
+                continue
             h1 = re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S)
             name = html.unescape(re.sub('<[^>]+>', '', h1.group(1))).strip() if h1 else rel
             price = re.search(r'class="pnum"[^>]*>(.*?)</p>', page, re.S)

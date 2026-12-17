@@ -77,6 +77,15 @@ DESC = re.compile(r'على ([^ ]+) ([0-9,]+) جنيه، مقروء[ة]? ([0-9]+ 
 H1 = re.compile(r'<h1>(.*?)</h1>', re.S)
 
 
+
+ISO = re.compile(r'[A-Za-z][A-Za-z0-9 .+\-]*[A-Za-z0-9]|[A-Za-z]')
+
+
+def iso(text):
+    """Wrap Latin runs so an RTL line does not reorder them into the numbers."""
+    return ISO.sub(lambda m: '<span dir="ltr" style="unicode-bidi:isolate">%s</span>' % m.group(0), text)
+
+
 OLDEST = ['']
 
 
@@ -126,7 +135,7 @@ def page_body(section, key, ar, blurb, items, other_brands):
     lo, hi = min(i['price'] for i in items), max(i['price'] for i in items)
     cheapest = min(items, key=lambda i: i['price'])
     rows = '\n'.join(
-        f'<tr><td><a href="../{i["href"]}">{html.escape(i["name"])}</a></td>'
+        f'<tr><td><a href="../{i["href"]}">{iso(html.escape(i["name"]))}</a></td>'
         f'<td>{i["store"]}</td><td class="num">{egp(i["price"])} جنيه</td>'
         f'<td>{i["date"]}</td></tr>'
         for i in sorted(items, key=lambda i: i['price']))
@@ -137,7 +146,7 @@ def page_body(section, key, ar, blurb, items, other_brands):
 <p class="sub">{blurb}</p>
 <div class="meta">بقلم محمود صلاح | آخر تحديث {max(i["date"] for i in items)}</div>
 <p>الصفحة دي فيها كل {noun} {ar} اللي لقيناها على المتاجر اللي بنتابعها: <b>{len(items)}</b> موديل، من <b>{egp(lo)}</b> لـ<b>{egp(hi)}</b> جنيه. كل سعر مقروء من صفحة المنتج عند التاجر، ومكتوب جنبه تاريخ القراءة — لأن السعر بيتغير من غير إشعار.</p>
-<p>أرخص موديل هنا {html.escape(cheapest["name"])} بـ<b>{egp(cheapest["price"])}</b> جنيه. ولو عايز تقارن بالموديلات التانية في نفس الفئة، ارجع لـ<a href="../">{NOUN.get(section, "القسم")}</a> وشوف الجدول كامل.</p>
+<p>أرخص موديل هنا {iso(html.escape(cheapest["name"]))} بـ<b>{egp(cheapest["price"])}</b> جنيه. ولو عايز تقارن بالموديلات التانية في نفس الفئة، ارجع لـ<a href="../">{NOUN.get(section, "القسم")}</a> وشوف الجدول كامل.</p>
 <div class="sec-h"><h2>{noun} {ar} بسعرها</h2></div>
 <table class="cmp"><thead><tr><th>الموديل</th><th>المتجر</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
 {rows}

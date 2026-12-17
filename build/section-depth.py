@@ -11,6 +11,14 @@ something worth reading at the top instead of a bare list of prices.
 import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+ISO = re.compile(r'[A-Za-z][A-Za-z0-9 .+\-]*[A-Za-z0-9]|[A-Za-z]')
+
+
+def iso(text):
+    """Wrap Latin runs so an RTL line does not reorder them into the numbers."""
+    return ISO.sub(lambda m: '<span dir="ltr" style="unicode-bidi:isolate">%s</span>' % m.group(0), text)
+
 APPLY = '--apply' in sys.argv
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
@@ -56,8 +64,8 @@ def main():
                     newest = (t, m.group(0))
         lines = ['<div class="depth">', '<h2>الصورة الكبيرة</h2>', '<ul>',
                  '<li>عدد الموديلات المعروضة: %d</li>' % len(items),
-                 '<li>أرخص موديل: %s بسعر %s جنيه عند %s</li>' % (cheap[1], '{:,}'.format(cheap[0]), cheap[2]),
-                 '<li>أغلى موديل: %s بسعر %s جنيه عند %s</li>' % (dear[1], '{:,}'.format(dear[0]), dear[2]),
+                 '<li>أرخص موديل: %s بسعر %s جنيه عند %s</li>' % (iso(cheap[1]), '{:,}'.format(cheap[0]), cheap[2]),
+                 '<li>أغلى موديل: %s بسعر %s جنيه عند %s</li>' % (iso(dear[1]), '{:,}'.format(dear[0]), dear[2]),
                  '<li>نص المدى: %s جنيه — يعني نص الموديلات تحت الرقم ده ونصها فوقه</li>' % '{:,}'.format(mid)]
         if newest:
             lines.append('<li>أحدث قراية سعر في القسم: %s</li>' % newest[1])

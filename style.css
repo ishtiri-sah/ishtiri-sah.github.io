@@ -329,3 +329,8 @@ body.hs-open .searchbox,body.hs-open .sres{display:none!important}
 /* kitchen template: the model's own product photo in the section header */
 .model-h .mphoto{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #e6e6e6;padding:6px;flex:0 0 auto}
 @media (max-width:520px){.model-h .mphoto{width:84px;height:84px;padding:4px}}
+
+.amz{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.amz-h{font-weight:800;font-size:.92rem;margin:0 0 6px}
+.amz-lead{margin:0 0 8px;font-size:.82rem;color:#5b6b60;line-height:1.6}
+.amz a{font-weight:700}

@@ -11,7 +11,8 @@ Rules this follows:
   - a card whose subject is not a product gets no image at all
   - the date is the page's own last-updated line, read from the page itself; a page
     with no date on it gets no date on its card, never today's date
-  - idempotent: a card that already carries a thumbnail or a date is left alone
+  - the date is re-read on every build: when the page's date moves, the card's does too
+  - a card that already carries the right thumbnail is left alone
 
 Run from the repo root:  python3 build/home-cards.py
 """
@@ -152,6 +153,7 @@ def main():
     allowed = {k for k in want if have.get(k, 0) >= want[k] or want[k] > 4}
 
     out, last, added_img = [], 0, 0
+    refreshed_date = 0
     for m, title in zip(cards, titles):
         open_tag, body, close_tag = m.group(1), m.group(2), m.group(3)
         href = HREF.search(body)
@@ -171,11 +173,18 @@ def main():
                 body = (f'<img class="mthumb" src="{src}" alt="" width="104" height="78" '
                         f'loading="lazy" decoding="async">') + body
                 added_img += 1
-            if 'class="mdate"' not in body:
-                d = date_of(os.path.join(ROOT, href.group(1).split("#")[0]))
-                if d:
-                    body = body + f'<span class="mdate">آخر تحديث {d}</span>'
+            # The date belongs to the page, not to the card: read it every build and
+            # rewrite the card whenever the page has moved on. Leaving an old date in
+            # place made the card lie about how fresh the article is.
+            d = date_of(os.path.join(ROOT, href.group(1).split("#")[0]))
+            if d:
+                span = f'<span class="mdate">آخر تحديث {d}</span>'
+                if 'class="mdate"' not in body:
+                    body = body + span
                     added_date += 1
+                elif span not in body:
+                    body = re.sub(r'<span class="mdate">.*?</span>', span, body, count=1)
+                    refreshed_date += 1
         out.append(s[last:m.start()])
         out.append(open_tag + body + close_tag)
         last = m.end()
@@ -183,7 +192,7 @@ def main():
     s2 = "".join(out)
     if s2 != s:
         open(home, "w", encoding="utf-8").write(s2)
-    print(f"home-cards: thumbnails {added_img}, dates {added_date}, distinct photos {len(taken)}")
+    print(f"home-cards: thumbnails {added_img}, dates added {added_date}, dates refreshed {refreshed_date}, distinct photos {len(taken)}")
 
 
 if __name__ == "__main__":

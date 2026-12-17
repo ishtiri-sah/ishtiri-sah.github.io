@@ -17,6 +17,7 @@ STEPS = [
     ('sitemaps', ['build/build-sitemaps.py']),
     ('all-products page', ['build/build-all-products.py']),
     ('html sitemap', ['build/build-html-sitemap.py']),
+    ('comps page', ['build/sync-comps.py']),
     ('search index', ['build/build-search-index.py']),
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
     ('section depth', ['build/section-depth.py', '--apply']),

@@ -25,9 +25,14 @@ MARK_B = '<!-- amz:end -->'
 
 # page -> [(text that must appear in the card's h3, ASIN, product the ASIN really is)]
 DIRECT = {
-    'c10.html': [('M240', 'B07W5JKVKC', 'لوجيتك M240 Silent')],
-    'c08.html': [('A17 5G', 'B0FLDJKZ9J', 'سامسونج جالكسي A17 5G')],
+    'c10.html': [('M240', 'B07W5JKVKC', 'لوجيتك M240 Silent'),
+                 ('M196', 'B0DB5FS252', 'لوجيتك M196')],
+    'c08.html': [('A17 5G', 'B0FLDJKZ9J', 'سامسونج جالكسي A17 5G'),
+                 ('A56', 'B0F38C9B36', 'سامسونج جالكسي A56 8/256')],
     'c07.html': [('A07', 'B0FR8X25RH', 'سامسونج جالكسي A07')],
+    'c03.html': [('Space One Pro', 'B0CZDHS41T', 'أنكر ساوندكور Space One Pro'),
+                 ('Space One', 'B0C6ML9BXD', 'أنكر ساوندكور Space One'),
+                 ('Tune 530BT', 'B0FSGN86M9', 'JBL Tune 530BT')],
 }
 
 LEAD = ('<p class="amz-lead">مش بنبيع الجهاز ده. اللينك بيوديك على أمازون، '
@@ -65,6 +70,18 @@ def main():
         for start, end in reversed(list(cards(out))):
             block = out[start:end]
             name = h3_of(block)
+            # upgrade an Amazon block that is already in place but still searches
+            if MARK_A in block:
+                for key, asin, label in sorted(DIRECT.get(rel, []), key=lambda x: -len(x[0])):
+                    if key in name and 'amazon.eg/dp/' not in block:
+                        block2 = re.sub(re.escape(MARK_A) + '.*?' + re.escape(MARK_B),
+                                        amz_block(asin, label), block, flags=re.S)
+                        if block2 != block:
+                            out = out[:start] + block2 + out[end:]
+                            direct += 1
+                            changed = True
+                        break
+                continue
             m = re.search(r'<div class="buy">.*?</div>', block, re.S)
             if not m:
                 continue
@@ -76,7 +93,7 @@ def main():
                 buy = buy.replace('s?k=%3F', 's?k=' + urllib.parse.quote_plus(name))
                 fixed_q += 1
             hit = None
-            for key, asin, label in DIRECT.get(rel, []):
+            for key, asin, label in sorted(DIRECT.get(rel, []), key=lambda x: -len(x[0])):
                 if key in name:
                     hit = (asin, label)
                     break

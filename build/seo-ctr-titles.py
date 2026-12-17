@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Titles and descriptions for pages that get impressions and no clicks (17 Dec 2026).
+
+Search Console, 5-15 Dec: 172 impressions, 10 clicks (5.8%). These pages showed up in
+results and nobody clicked, so each title leads with the number the searcher is looking
+for (a price or a price gap), and each description answers the query with the actual
+figures and the day they were read.
+
+Rule kept: no date in the title (Google cuts around 60 characters) — the read date lives
+in the description. Publish dates and price-read dates are never touched here.
+
+    python3 build/seo-ctr-titles.py
+"""
+import html
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+PAGES = {
+    'index.html': (
+        'اشتري صح: أسعار موبايلات ولابتوبات وأجهزة في مصر',
+        'أسعار موبايلات سامسونج ولابتوبات وأجهزة منزلية في مصر، كل سعر مقروء من صفحة المتجر '
+        'بتاريخه. أرخص موبايل من 9,270 جنيه، وأرخص لابتوب من 22,999 جنيه.',
+    ),
+    'c08.html': (
+        'A17 5G بـ20,499 ولا A56 بـ29,999؟ فرق 9,500 جنيه',
+        'سامسونج A17 5G سعره 20,499 جنيه، وسامسونج A56 سعره 29,999 جنيه على 2B، مقروء 15 ديسمبر 2026. '
+        'الفرق 9,500 جنيه، وهنا اللي بتدفع فيه الزيادة: الشاشة والتحديث والكاميرا.',
+    ),
+    'prices/mobiles/samsung-galaxy-a17.html': (
+        'سعر سامسونج جالاكسي A17 في مصر: 18,350 جنيه',
+        'جالاكسي A17 سعره 18,350 جنيه على متجر سامسونج مصر، مقروء 14 ديسمبر 2026. شاشة 6.7 بوصة، '
+        'بطارية 5,000 مللي، وكاميرا 50 ميجا — والمواصفات الكاملة في صفحة واحدة.',
+    ),
+    'prices/under-15k.html': (
+        '4 موبايلات سامسونج تحت 15 ألف: من 9,270 لـ14,760 جنيه',
+        'أربع موبايلات سامسونج تحت 15 ألف جنيه في مصر: A07s بـ9,270، A07 بـ11,700، A18 بـ14,240، '
+        'A08 بـ14,760 جنيه، بأسعار متجر سامسونج مصر المقروءة 14 ديسمبر 2026.',
+    ),
+    'prices/5g.html': (
+        'أرخص موبايل 5G من سامسونج في مصر: A26 5G بـ20,140',
+        'خمس موبايلات سامسونج بشبكة 5G في مصر: A26 5G بـ20,140، A17 5G بـ23,850، A27 5G بـ26,800، '
+        'A37 5G بـ35,815، A57 5G بـ48,360 جنيه، مقروءة 14 ديسمبر 2026.',
+    ),
+    'prices/20-30k.html': (
+        'موبايلات سامسونج من 20 لـ30 ألف: A26 5G وA27 5G',
+        'تلاتة موبايلات سامسونج بين 20 و30 ألف جنيه: A26 5G بـ20,140، A17 5G بـ23,850، A27 5G بـ26,800، '
+        'بأسعار متجر سامسونج مصر المقروءة 14 ديسمبر 2026، والفرق في الشاشة والكاميرا.',
+    ),
+    'prices/models/index.html': (
+        '48 موبايل سامسونج بسعره: من 6,999 لـ144,999 جنيه',
+        '48 موديل موبايل، كل واحد بسعره وتاريخ قراءته من صفحة المتجر: أرخصهم 6,999 جنيه وأغلاهم '
+        '144,999 جنيه، مقروءة من متجر سامسونج مصر وصفحات 2B.',
+    ),
+    'c20.html': (
+        'A56 ولا هونر 600 ولا Reno16 F: مقارنة المواصفات',
+        'جالكسي A56 5G وهونر 600 وأوبو Reno16 F 5G جنب بعض: الشاشة والبطارية والشحن والكاميرا، '
+        'ومواصفات منشورة من صفحات الشركات نفسها، وإيه اللي بيفرق فعلاً قبل ما تختار.',
+    ),
+}
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def main():
+    changed = []
+    for rel, (title, desc) in PAGES.items():
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            print('MISSING', rel)
+            continue
+        t = open(path, encoding='utf-8').read()
+        new = t
+        new = re.sub(r'<title>.*?</title>', '<title>%s</title>' % esc(title), new, count=1, flags=re.S)
+        new = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                     lambda m: m.group(1) + esc(desc) + m.group(2), new, count=1)
+        new = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                     lambda m: m.group(1) + esc(title) + m.group(2), new, count=1)
+        new = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                     lambda m: m.group(1) + esc(desc) + m.group(2), new, count=1)
+        new = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")',
+                     lambda m: m.group(1) + esc(title) + m.group(2), new, count=1)
+        new = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',
+                     lambda m: m.group(1) + esc(desc) + m.group(2), new, count=1)
+        if new != t:
+            open(path, 'w', encoding='utf-8').write(new)
+            changed.append(rel)
+        print('%-42s %3d chars | %s' % (rel, len(title), title))
+    print('\n%d pages rewritten' % len(changed))
+
+
+if __name__ == '__main__':
+    main()

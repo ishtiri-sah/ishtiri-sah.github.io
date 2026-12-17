@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Make every section index say the number its own table proves.
+
+A section index carried a title like «٩ موديلات من ٢٠,٩٩٩ جنيه» while the table under it listed
+7 models starting at 21,999: the count and the price were written once and never followed the
+table when a price was re-read. A reader who clicks that title lands on a page that contradicts
+it, and a search result that promises a price the page does not show is worse than no number.
+
+Everything here is computed from the page's own priced rows — the `class="num"` cells — and
+written back into the title, the description, the social tags and the hub-depth prose block.
+Idempotent: running it again changes nothing.
+
+    python3 build/fix-index-claims.py [--apply]
+"""
+import glob
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APPLY = '--apply' in sys.argv
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+NUMCELL = re.compile(r'class="num">\s*([\d,٠-٩]+)')
+COUNT = re.compile(r'(\d+)(\s*)(موديلات|موديل|منتج)')
+MINPRICE = re.compile(r'(من\s*)([\d,]+)(\s*جنيه)')
+UPDLINE = re.compile(r'(\d+)(\s*منتج في القايمة)')
+PROSE = re.compile(r'(\d+)(\s*موديل في القايمة، من\s*)([\d,]+)(\s*جنيه لـ)([\d,]+)(\s*جنيه)')
+DIFF = re.compile(r'(الفرق بين أرخص واحد وأغلى واحد\s*)([\d,]+)(\s*جنيه)')
+CHEAPEST = re.compile(r'(أرخصهم\s*)([\d,]+)(\s*جنيه)')
+DEAREST = re.compile(r'(أغلاهم\s*)([\d,]+)(\s*جنيه)')
+THPRICE = re.compile(r'(</th>|<th[^>]*>[^<]*?—\s*)([\d,]+)(\s*جنيه</th>)')
+
+
+def prices_of(text):
+    flat = text.translate(AR)
+    return [int(v.replace(',', '')) for v in NUMCELL.findall(flat)]
+
+
+def fix_text(t, n, lo, hi=None):
+    """Rewrite the count and the cheapest price wherever this page states them."""
+    t = COUNT.sub(lambda m: '%d%s%s' % (n, m.group(2), m.group(3)), t, count=1)
+    t = MINPRICE.sub(lambda m: '%s%s%s' % (m.group(1), format(lo, ','), m.group(3)), t, count=1)
+    t = CHEAPEST.sub(lambda m: '%s%s%s' % (m.group(1), format(lo, ','), m.group(3)), t, count=1)
+    if hi is not None:
+        t = DEAREST.sub(lambda m: '%s%s%s' % (m.group(1), format(hi, ','), m.group(3)), t, count=1)
+    return t
+
+
+def fix_page(path):
+    text = open(path, encoding='utf-8').read()
+    prices = prices_of(text)
+    if not prices:
+        return None
+    n, lo, hi = len(prices), min(prices), max(prices)
+    out = text
+
+    # <title>, <meta description>, social tags — the lines a search result shows
+    def tag(m):
+        return m.group(1) + fix_text(m.group(2), n, lo, hi) + m.group(3)
+    out = re.sub(r'(<title>)(.*?)(</title>)', tag, out, count=1, flags=re.S)
+    out = re.sub(r'(<meta name="description" content=")([^"]*)(")', tag, out, count=1)
+    out = re.sub(r'(<meta property="og:title" content=")([^"]*)(")', tag, out, count=1)
+    out = re.sub(r'(<meta property="og:description" content=")([^"]*)(")', tag, out, count=1)
+    out = re.sub(r'(<meta name="twitter:title" content=")([^"]*)(")', tag, out, count=1)
+    out = re.sub(r'(<meta name="twitter:description" content=")([^"]*)(")', tag, out, count=1)
+
+    # the table's own counter and the hub-depth prose
+    out = UPDLINE.sub(lambda m: '%d%s' % (n, m.group(2)), out, count=1)
+    out = PROSE.sub(lambda m: '%d%s%s%s%s%s' % (n, m.group(2), format(lo, ','), m.group(4),
+                                                format(hi, ','), m.group(6)), out, count=1)
+    out = DIFF.sub(lambda m: '%s%s%s' % (m.group(1), format(hi - lo, ','), m.group(3)), out, count=1)
+
+    # the cheapest/dearest comparison header: first th carries the cheapest, second the dearest
+    heads = list(THPRICE.finditer(out))
+    if len(heads) >= 2:
+        out = out[:heads[0].start(2)] + format(lo, ',') + out[heads[0].end(2):]
+        heads = list(THPRICE.finditer(out))
+        out = out[:heads[1].start(2)] + format(hi, ',') + out[heads[1].end(2):]
+
+    if out == text:
+        return dict(n=n, lo=lo, changed=False)
+    if APPLY:
+        open(path, 'w', encoding='utf-8').write(out)
+    return dict(n=n, lo=lo, changed=True)
+
+
+def main():
+    changed = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if rel.startswith('prices/brands') or rel == 'prices/models/index.html':
+            continue
+        r = fix_page(path)
+        if not r:
+            continue
+        if r['changed']:
+            changed += 1
+            print('%-42s %d موديل · أرخص %s جنيه%s'
+                  % (rel, r['n'], format(r['lo'], ','), '' if APPLY else ' [dry]'))
+    print('%d section indexes changed' % changed)
+
+
+if __name__ == '__main__':
+    main()

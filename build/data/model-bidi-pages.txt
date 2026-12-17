@@ -1,0 +1,25 @@
+# Explicitly scoped pages for bidi normalization.
+c98.html
+prices/monitors/index.html
+prices/monitors/lenovo/index.html
+prices/monitors/lenovo-l27-4e-2b.html
+prices/monitors/lenovo-legion-25-10-2b.html
+prices/monitors/lenovo-legion-27-10-2b.html
+prices/monitors/samsung-32-uhd-a700-2b.html
+prices/monitors/samsung-odyssey-g55c-27-2b.html
+prices/monitors/viewsonic-vx2479a-hd-pro-2b.html
+prices/printers/canon-pixma-g3470-2b.html
+prices/printers/epson-ecotank-l3351-2b.html
+prices/printers/hp-laserjet-m111w-2b.html
+prices/printers/hp-smart-tank-580-2b.html
+prices/printers/hp-smart-tank-582-2b.html
+prices/printers/hp-smart-tank-596-2b.html
+prices/printers/index.html
+prices/routers/d-link-dir-612-2b.html
+prices/routers/d-link-dir-806a-2b.html
+prices/routers/index.html
+prices/routers/mercusys-mw306r-2b.html
+prices/routers/ruijie-rg-ew1300g-2b.html
+prices/routers/tp-link-archer-ax10-2b.html
+prices/routers/tp-link-archer-be230-2b.html
+prices/routers/tp-link-deco-x10-2pack-2b.html

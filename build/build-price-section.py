@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+from model_bidi import isolate_html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -187,7 +188,7 @@ def build_index(section, cfg, recs, shell):
                lambda m: m.group(1) + cfg['title'] + m.group(2), h, count=1)
     h = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
                lambda m: m.group(1) + f'https://ishtiri-sah.github.io/prices/{section}/' + m.group(2), h, count=1)
-    return h
+    return isolate_html(h)
 
 
 def main():
@@ -207,7 +208,7 @@ def main():
         p = os.path.join(out_dir, rec['slug'] + '.html')
         print(('wrote ' if APPLY else 'would write ') + os.path.relpath(p, ROOT))
         if APPLY:
-            open(p, 'w', encoding='utf-8').write(page)
+            open(p, 'w', encoding='utf-8').write(isolate_html(page))
     idx = build_index(section, cfg, recs, shell)
     ip = os.path.join(out_dir, 'index.html')
     print(('wrote ' if APPLY else 'would write ') + os.path.relpath(ip, ROOT))

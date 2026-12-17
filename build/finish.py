@@ -26,6 +26,7 @@ STEPS = [
     ('card dates', ['build/card-dates.py', '--apply']),
     ('page dates', ['build/page-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),
+    ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
     ('home trust block', ['build/add-home-trust.py']),
     # not a gate: an identical price block can be real, so this only reports
     ('duplicate price blocks', ['build/check-dup-prices.py']),

@@ -27,6 +27,8 @@ def claims(text):
     flat = text.translate(AR)
     c = COUNT.search(flat)
     p = MINPRICE.search(flat)
+    if not c and 'موديلين' in flat:
+        return 2, (int(p.group(1).replace(',', '')) if p else None)
     return (int(c.group(1)) if c else None), (int(p.group(1).replace(',', '')) if p else None)
 
 

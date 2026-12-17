@@ -37,9 +37,18 @@ def prices_of(text):
     return [int(v.replace(',', '')) for v in NUMCELL.findall(flat)]
 
 
+def counted(n, word):
+    """Arabic says two models as موديلين, not 2 موديلات."""
+    if n == 2:
+        return 'موديلين' if word.startswith('موديل') else word + 'ين'
+    if 3 <= n <= 10:
+        return '%d %s' % (n, word)
+    return '%d %s' % (n, word.rstrip('ات') if word.endswith('ات') else word)
+
+
 def fix_text(t, n, lo, hi=None):
     """Rewrite the count and the cheapest price wherever this page states them."""
-    t = COUNT.sub(lambda m: '%d%s%s' % (n, m.group(2), m.group(3)), t, count=1)
+    t = COUNT.sub(lambda m: counted(n, m.group(3)), t, count=1)
     t = MINPRICE.sub(lambda m: '%s%s%s' % (m.group(1), format(lo, ','), m.group(3)), t, count=1)
     t = CHEAPEST.sub(lambda m: '%s%s%s' % (m.group(1), format(lo, ','), m.group(3)), t, count=1)
     if hi is not None:

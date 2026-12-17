@@ -30,6 +30,7 @@ STEPS = [
 GATES = [
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
+    ('one document per page', ['build/check-single-doc.py']),
     ('cards', ['build/check-cards.py']),
     ('page IDs', ['build/check-page-ids.py']),
     ('page dates', ['build/check-dates.py']),

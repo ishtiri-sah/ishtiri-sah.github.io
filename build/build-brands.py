@@ -171,7 +171,9 @@ def build():
         desc = (f'{len(items)} موديل من {ar} بأسعار مقروءة من صفحات المنتج: '
                 f'من {egp(min(i["price"] for i in items))} لـ{egp(max(i["price"] for i in items))} جنيه.')
         doc = (head +
-               f'<title>{title}</title><meta name="description" content="{html.escape(desc, quote=True)}">' +
+               f'<title>{title}</title><meta name="description" content="{html.escape(desc, quote=True)}">'
+               f'<meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc, quote=True)}">'
+               f'<meta property="og:url" content="https://ishtiri-sah.github.io/prices/{section}/{key}/">' +
                f'<link rel="canonical" href="https://ishtiri-sah.github.io/prices/{section}/{key}/">\n' +
                page_body(section, key, ar, blurb, items, others) + foot)
         out = os.path.join(ROOT, 'prices', section, key, 'index.html')
@@ -195,6 +197,13 @@ def clean_head(shell):
     head = re.sub(r'<title>.*?(?=<)', '', head, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', '', head, count=1)
+    head = re.sub(r'<meta property="og:title" content="[^"]*">', '', head, count=1)
+    head = re.sub(r'<meta property="og:description" content="[^"]*">', '', head, count=1)
+    head = re.sub(r'<meta property="og:url" content="[^"]*">', '', head, count=1)
+    head = re.sub(r'<meta name="twitter:title" content="[^"]*">', '', head, count=1)
+    head = re.sub(r'<meta name="twitter:description" content="[^"]*">', '', head, count=1)
+    # a brand page sits three levels down, so a relative asset path from the section shell breaks
+    head = head.replace('href="../../', 'href="/').replace('src="../../', 'src="/')
     return head
 
 

@@ -46,7 +46,9 @@ CSS = ('<style>.vblock{margin:22px 0}.vblock h2{font-size:1.05rem;margin:0 0 10p
 
 
 def block(vid, line):
-    thumb = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % vid
+    # oar2 is the frame at the video's own aspect ratio: hqdefault is 4:3 and leaves bars
+    # top and bottom of a 9:16 frame, so a Short looks padded before anyone taps it
+    thumb = 'https://i.ytimg.com/vi/%s/oar2.jpg' % vid
     embed = ('https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0' % vid)
     return (START + CSS + '<div class="vblock"><h2>%s</h2>'
             '<a class="vthumb" href="https://www.youtube.com/watch?v=%s" data-embed="%s" '

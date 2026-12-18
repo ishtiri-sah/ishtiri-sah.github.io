@@ -58,7 +58,7 @@ def main():
             d = cache[target]
             if not d:
                 return card
-            new = re.sub(r'(<span class="mdate">آخر تحديث )[^<]*(</span>)',
+            new = re.sub(r'(<span class="mdate"[^>]*>آخر تحديث )[^<]*(</span>)',
                          lambda mm: mm.group(1) + fmt(d) + mm.group(2), card)
             if new != card:
                 changed += 1

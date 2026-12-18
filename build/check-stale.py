@@ -21,7 +21,7 @@ MONTHS = {
     'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12,
 }
 DATE_RE = re.compile(r'(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(20\d\d)')
-MARK_RE = re.compile(r'<p class="stale">.*?</p>\n?', re.S)
+MARK_RE = re.compile(r'<p class="stale"[^>]*>.*?</p>\n?', re.S)
 
 
 def read_date(html):
@@ -58,12 +58,12 @@ def main():
             continue
         stale.append((path, d, age))
         if apply:
-            note = (f'<p class="stale">آخر قراءة للسعر: {d.day} {d.strftime("%-d") and ""}'
+            note = (f'<p class="stale"[^>]*>آخر قراءة للسعر: {d.day} {d.strftime("%-d") and ""}'
                     f'{d.day} {[k for k, v in MONTHS.items() if v == d.month][0]} {d.year}'
                     f' — عدّى {age} يوم، السعر محتاج تحديث.</p>\n')
             html = MARK_RE.sub('', html)
             html = html.replace('</div>', note + '</div>', 1) if False else re.sub(
-                r'(<p class="pnum">.*?</p>)', r'\1\n' + note, html, count=1, flags=re.S)
+                r'(<p class="pnum"[^>]*>.*?</p>)', r'\1\n' + note, html, count=1, flags=re.S)
             open(path, 'w', encoding='utf-8').write(html)
     print(f'fresh (<= {days} days): {fresh} | stale: {len(stale)} | undated: {len(undated)}')
     for path, d, age in stale[:20]:

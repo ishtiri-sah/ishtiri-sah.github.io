@@ -18,7 +18,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'data', 'dup-prices.json')
 
-CUR = re.compile(r'<p class="pnum">\s*([0-9,]+)\s*جنيه')
+CUR = re.compile(r'<p class="pnum"[^>]*>\s*([0-9,]+)\s*جنيه')
 OLD = re.compile(r'قبل الخصم\s*([0-9,]+)\s*جنيه')
 OLD2 = re.compile(r'بدل\s*([0-9,]+)')
 DATE = re.compile(r'مقروء[ة]? ([0-9]+ [أ-ي]+ [0-9]{4})')

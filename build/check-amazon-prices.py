@@ -19,7 +19,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWED = {'methodology.html'}
-SRC = re.compile(r'class="psrc">(.{0,300}?)</p>', re.S)
+SRC = re.compile(r'class="psrc"[^>]*>(.{0,300}?)</p>', re.S)
 PRICE_AMZ = re.compile(r'(سعر|السعر|بـ)\s*(?:أمازون|amazon)|(?:أمازون|amazon)\s*(?:بـ|بسعر)\s*[\d٠-٩]', re.I)
 
 

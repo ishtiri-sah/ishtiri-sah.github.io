@@ -14,26 +14,34 @@ import subprocess
 import sys
 
 STEPS = [
-    ('sitemaps', ['build/build-sitemaps.py']),
-    ('all-products page', ['build/build-all-products.py']),
-    ('html sitemap', ['build/build-html-sitemap.py']),
-    ('comps page', ['build/sync-comps.py']),
+    # 1. text the pages already carry, normalised and made consistent
+    ('model code direction', ['build/normalize-model-bidi.py']),
     ('guide price lines', ['build/add-guide-prices.py', '--apply']),
-    ('index title claims', ['build/fix-index-claims.py', '--apply']),
-    ('amazon on product pages', ['build/add-amazon-all.py', '--apply']),
-    ('search index', ['build/build-search-index.py']),
-    ('index read dates', ['build/hub-read-dates.py', '--apply']),
     ('section depth', ['build/section-depth.py', '--apply']),
-    ('card dates', ['build/card-dates.py', '--apply']),
-    ('page dates', ['build/page-dates.py', '--apply']),
-    ('hero facts', ['build/fix-hero-facts.py', '--apply']),
+    ('index title claims', ['build/fix-index-claims.py', '--apply']),
+    ('hub rows', ['build/sync-hub-rows.py', '--apply']),
+    ('amazon on product pages', ['build/add-amazon-all.py', '--apply']),
+    # 2. dates flow one way: page, then the card that quotes it
     ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
+    ('page dates', ['build/page-dates.py', '--apply']),
+    ('card dates', ['build/card-dates.py', '--apply']),
+    ('hero facts', ['build/fix-hero-facts.py', '--apply']),
     ('home trust block', ['build/add-home-trust.py']),
     ('ga4 tag', ['build/ga-tag.py', '--apply']),
+    # 3. derived pages, built from the content above
+    ('comps page', ['build/sync-comps.py']),
+    ('all-products page', ['build/build-all-products.py']),
+    ('html sitemap', ['build/build-html-sitemap.py']),
+    ('search index', ['build/build-search-index.py']),
+    # the read line is added to the hub pages including all.html and sitemap.html, so it has to
+    # come after those two are built or the rebuild wipes it
+    ('index read dates', ['build/hub-read-dates.py', '--apply']),
+    # 4. the sitemap last, so its lastmod is the file's real mtime, then announce
+    ('sitemaps', ['build/build-sitemaps.py']),
     ('indexnow ping', ['build/submit-indexnow.py']),
-    ('model code direction', ['build/normalize-model-bidi.py']),
-    # not a gate: an identical price block can be real, so this only reports
+    # reports, not gates: an identical price block can be real, a hub mismatch can be one page
     ('duplicate price blocks', ['build/check-dup-prices.py']),
+    ('hub audit', ['build/audit-hubs.py', '--json']),
 ]
 GATES = [
     ('hero + sitemap count', ['build/check-hero.py']),

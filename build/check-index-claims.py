@@ -15,7 +15,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')  # + ٬ below: the Arabic thousands mark
 NUMCELL = re.compile(r'class="num">\s*([\d,٠-٩]+)')
 COUNT = re.compile(r'(\d+)\s*(موديلات|موديل|منتج)')
 MINPRICE = re.compile(r'من\s*([\d,]+)\s*جنيه')
@@ -24,7 +24,7 @@ DEAREST = re.compile(r'أغلاهم\s*([\d,]+)\s*جنيه')
 
 
 def claims(text):
-    flat = text.translate(AR)
+    flat = text.translate(AR).replace('\u066c', ',')
     c = COUNT.search(flat)
     p = MINPRICE.search(flat)
     if not c and 'موديلين' in flat:
@@ -43,7 +43,8 @@ def main():
         if not prices:
             continue
         checked += 1
-        n, lo, hi = len(prices), min(prices), max(prices)
+        models = len(prices)
+        n, lo, hi = models or len(prices), min(prices), max(prices)
         for label, pattern in (('title', r'<title>(.*?)</title>'),
                                ('description', r'<meta name="description" content="([^"]*)"'),
                                ('og:title', r'<meta property="og:title" content="([^"]*)"'),

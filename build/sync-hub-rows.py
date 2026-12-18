@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Make a section hub's price and date cells match the product page they link to.
+"""Make every index row repeat exactly what the page it links to says.
 
-    python3 build/sync-hub-rows.py --page prices/mobiles/index.html [--page ...] [--apply]
+A section index row is a summary of a product page: this model, this price, read on this day.
+When the product page was re-read and the index was not rebuilt, the row kept the old date —
+13 rows across the washers, refrigerators and TVs indexes were still saying 8 December while
+the pages said 16 December. The price matched, so nothing looked broken; only the date lied.
 
-Takes explicit pages, never a glob. Each table row whose link points at a product page
-gets that page's own price and read date, so a hub can never quote a price the page
-below it has already changed. Without --apply it prints what would change.
+Idempotent: a row already saying what its page says is left untouched.
+
+    python3 build/sync-hub-rows.py [--apply]
 """
-import argparse, os, re, sys
+import glob
+import os
+import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APPLY = '--apply' in sys.argv
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+ROW = re.compile(r'<tr[^>]*>.*?</tr>', re.S)
+LINK = re.compile(r'<a href="([^"#]+\.html)"')
+DATE = re.compile(r'(\d{1,2})\s+(\S+)\s+(\d{4})')
 
 
 def facts(path):
+<<<<<<< HEAD
     """The price text the page itself prints, and its read stamp.
 
     A page with no price prints «السعر بيتغير — راجع المتجر»; the hub row must say the
@@ -29,26 +41,44 @@ def facts(path):
     d = re.search(r'مقروء (\d{1,2} [^\s<]+ \d{4}) الساعة (\d{1,2}:\d{2}:\d{2} (?:صباحًا|مساءً))', s)
     stamp = '%s، %s' % (d.group(1), d.group(2)) if d else None
     return cell, stamp
+=======
+    try:
+        flat = open(path, encoding='utf-8', errors='replace').read().translate(AR)
+    except OSError:
+        return None
+    price = re.search(r'class="pnum">\s*([\d,]+)', flat)
+    date = re.search(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})', flat)
+    return dict(price=price.group(1) if price else None,
+                date=date.groups() if date else None)
+
+
+def sync_row(row, f):
+    out = row
+    if f['price']:
+        out = re.sub(r'(class="num">\s*)[\d,]+', lambda m: m.group(1) + f['price'], out, count=1)
+    if f['date']:
+        want = '%s %s %s' % f['date']
+        out = DATE.sub(lambda m: want, out, count=1)
+    return out
+>>>>>>> 5c2f0929 (wip)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--page', action='append', required=True)
-    ap.add_argument('--apply', action='store_true')
-    a = ap.parse_args()
-    changed = 0
-    for rel in a.page:
-        hub = os.path.join(ROOT, rel)
-        s = open(hub, encoding='utf-8').read()
-        orig = s
-        base = os.path.dirname(hub)
-        for row in re.findall(r'<tr>.*?</tr>', s, re.S):
-            m = re.search(r'href="([^"#]+\.html)"', row)
-            if not m:
+    changed = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        t = open(path, encoding='utf-8').read()
+        new = t
+        n = 0
+        for row in ROW.findall(t):
+            link = LINK.search(row)
+            if not link:
                 continue
-            tgt = os.path.normpath(os.path.join(base, m.group(1)))
-            if not os.path.exists(tgt):
+            target = os.path.normpath(os.path.join(os.path.dirname(path), link.group(1)))
+            f = facts(target)
+            if not f:
                 continue
+<<<<<<< HEAD
             price, date = facts(tgt)
             if not price:
                 continue
@@ -65,7 +95,21 @@ def main():
         if s != orig and a.apply:
             open(hub, 'w', encoding='utf-8').write(s)
     print('%d rows %s' % (changed, 'written' if a.apply else 'would change'))
+=======
+            fixed = sync_row(row, f)
+            if fixed != row:
+                new = new.replace(row, fixed, 1)
+                n += 1
+        if new != t:
+            changed.append((rel, n))
+            if APPLY:
+                open(path, 'w', encoding='utf-8').write(new)
+    for rel, n in changed:
+        print('%s: %d rows synced%s' % (rel, n, '' if APPLY else ' [dry]'))
+    print('hub rows synced: %d rows across %d indexes' % (sum(n for _, n in changed), len(changed)))
+    return 0
+>>>>>>> 5c2f0929 (wip)
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

@@ -20,7 +20,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
-AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')  # + ٬ below: the Arabic thousands mark
 NUMCELL = re.compile(r'class="num">\s*([\d,٠-٩]+)')
 COUNT = re.compile(r'(\d+)(\s*)(موديلات|موديل|منتج)')
 MINPRICE = re.compile(r'(من\s*)([\d,]+)(\s*جنيه)')
@@ -33,7 +33,7 @@ THPRICE = re.compile(r'(</th>|<th[^>]*>[^<]*?—\s*)([\d,]+)(\s*جنيه</th>)')
 
 
 def prices_of(text):
-    flat = text.translate(AR)
+    flat = text.translate(AR).replace('\u066c', ',')
     return [int(v.replace(',', '')) for v in NUMCELL.findall(flat)]
 
 

@@ -41,6 +41,7 @@ GATES = [
     ('one document per page', ['build/check-single-doc.py']),
     ('no throwaway paths', ['build/check-hardcoded-paths.py']),
     ('index title claims', ['build/check-index-claims.py']),
+    ('no amazon prices', ['build/check-amazon-prices.py']),
     ('cards', ['build/check-cards.py']),
     ('page IDs', ['build/check-page-ids.py']),
     ('page dates', ['build/check-dates.py']),

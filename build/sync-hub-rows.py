@@ -14,11 +14,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def facts(path):
+    """The price text the page itself prints, and its read stamp.
+
+    A page with no price prints «السعر بيتغير — راجع المتجر»; the hub row must say the
+    same thing rather than keep an old number.
+    """
     s = open(path, encoding='utf-8').read()
-    p = re.search(r'<p class="pnum">([\d,]+) جنيه', s)
+    m = re.search(r'<p class="pnum">(.*?)</p>', s, re.S)
+    cell = None
+    if m:
+        raw = m.group(1)
+        raw = raw.split('<span class="pold">')[0]
+        cell = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', raw)).strip()
     d = re.search(r'مقروء (\d{1,2} [^\s<]+ \d{4}) الساعة (\d{1,2}:\d{2}:\d{2} (?:صباحًا|مساءً))', s)
     stamp = '%s، %s' % (d.group(1), d.group(2)) if d else None
-    return (p.group(1) if p else None), stamp
+    return cell, stamp
 
 
 def main():
@@ -44,7 +54,7 @@ def main():
                 continue
             new = row
             if '<td class="num">' in row:
-                new = re.sub(r'(<td class="num">)[\d,]+ جنيه(</td>)', r'\g<1>%s جنيه\g<2>' % price, new)
+                new = re.sub(r'(<td class="num">).*?(</td>)', lambda m: m.group(1) + price + m.group(2), new, count=1)
             if date:
                 new = re.sub(r'(<td>)\d{1,2} [^<]*?(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)[^<]*?(</td>)',
                              r'\g<1>%s\g<2>' % date, new)

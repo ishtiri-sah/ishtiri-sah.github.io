@@ -31,7 +31,10 @@ def is_noindex(path):
 
 def is_redirect(path):
     try:
-        return 'http-equiv="refresh"' in open(path, encoding='utf-8').read()
+        t = open(path, encoding='utf-8').read()
+        # a moved page is still a redirect whether it moves with a meta refresh or with
+        # location.replace — both point at the real page and neither belongs in a sitemap
+        return 'http-equiv="refresh"' in t or 'location.replace(' in t
     except OSError:
         return False
 

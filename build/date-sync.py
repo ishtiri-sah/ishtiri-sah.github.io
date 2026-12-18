@@ -1,4 +1,5 @@
 import glob, re, sys
+import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY='--apply' in sys.argv
 TODAY=8

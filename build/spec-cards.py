@@ -7,6 +7,7 @@ decide the purchase, taken from that product's own spec strip on the same page
 Dry run by default; --apply writes.
 """
 import glob, html, re, sys
+import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = "--apply" in sys.argv

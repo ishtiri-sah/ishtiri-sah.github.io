@@ -2,5 +2,13 @@
  "storage/ssd/sandisk-extreme-portable-1tb": {
   "since": "2026-12-17",
   "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ },
+ "appliances/heaters/electric-30l/ariston-rubis30veg": {
+  "since": "2026-12-18",
+  "note": "رنين بيقول إنه مش في المخزن دلوقتي (Out of stock على صفحة المنتج)"
+ },
+ "appliances/heaters/electric-50l/unionaire-iheat-ewh50c100vpr3": {
+  "since": "2026-12-18",
+  "note": "رنين بيقول إنه مش في المخزن دلوقتي (Out of stock على صفحة المنتج)"
  }
 }

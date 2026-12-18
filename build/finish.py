@@ -20,6 +20,7 @@ STEPS = [
     ('comps page', ['build/sync-comps.py']),
     ('guide price lines', ['build/add-guide-prices.py', '--apply']),
     ('index title claims', ['build/fix-index-claims.py', '--apply']),
+    ('amazon on product pages', ['build/add-amazon-all.py', '--apply']),
     ('search index', ['build/build-search-index.py']),
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
     ('section depth', ['build/section-depth.py', '--apply']),

@@ -25,14 +25,15 @@ START = '<!-- video:start -->'
 END = '<!-- video:end -->'
 
 # page -> (video id, one line above the player)
+# Only a public video goes on a page: a private one renders «This video is private» to the
+# reader. Checked with oEmbed on 18 Dec 2026 — 200 means public, 403 means private:
+#   public  c9kO7bquV6Q, tynMRu9psDg
+#   private lm5ET44Myl0 (WiFi/mesh), FC10nUy4-dM (duplex), 84-_5msUtRA (camera),
+#           NAQWs598oqQ (coffee grinder), kmywEATlR5M (UPS)
+# The five private ones go in as soon as they are published — same block, nothing else to change.
 VIDEOS = {
     'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو'),
     'c98.html': ('tynMRu9psDg', 'شوف المقارنة دي بالفيديو'),
-    'c70.html': ('lm5ET44Myl0', 'الواي فاي بيقطع في آخر أوضة؟ شوف الفيديو'),
-    'c69.html': ('FC10nUy4-dM', 'دوبلكس طباعة مش دوبلكس سكان: شوف الفيديو'),
-    'c80.html': ('84-_5msUtRA', 'تصوير ليلي بالألوان: شوف الفيديو'),
-    'c76.html': ('NAQWs598oqQ', 'الشفرات ولا التروس؟ شوف الفيديو'),
-    'prices/laptops/index.html': ('kmywEATlR5M', '٦٥٠ ڤولت أمبير مش ٦٥٠ وات: شوف الفيديو'),
 }
 
 CSS = ('<style>.vblock{margin:22px 0}.vblock h2{font-size:1.05rem;margin:0 0 10px}'
@@ -62,16 +63,27 @@ def block(vid, line):
 
 def anchor_index(t):
     """Right under «الخلاصة السريعة»: the verdict first, then the video of the same comparison."""
-    m = re.search(r'<div class="sec-h"><h2>الخلاصة السريعة</h2></div>', t)
+    m = re.search(r'<div class="verdict">', t)
     if not m:
         return None
-    # the verdict block closes with the first </div> after it
-    end = t.find('</div>', m.end())
+    end = t.find('</div>', t.find('</ul>', m.end()))
     return end + len('</div>') if end > 0 else None
 
 
 def main():
     done = 0
+    # a page that is no longer assigned a video loses its block, so the page never keeps a
+    # player for a video that was pulled or made private
+    for rel in ('c70.html', 'c69.html', 'c80.html', 'c76.html', 'prices/laptops/index.html'):
+        path = os.path.join(ROOT, rel)
+        if rel in VIDEOS or not os.path.exists(path):
+            continue
+        t = open(path, encoding='utf-8').read()
+        if START in t:
+            t = re.sub(re.escape(START) + '.*?' + re.escape(END), '', t, flags=re.S)
+            if APPLY:
+                open(path, 'w', encoding='utf-8').write(t)
+            print('%s: block removed' % rel)
     for rel, (vid, line) in VIDEOS.items():
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
@@ -80,8 +92,8 @@ def main():
         t = open(path, encoding='utf-8').read()
         b = block(vid, line)
         if START in t:
-            t = re.sub(re.escape(START) + '.*?' + re.escape(END), b, t, flags=re.S)
-        else:
+            t = re.sub(re.escape(START) + '.*?' + re.escape(END), '', t, flags=re.S)
+        if True:
             i = anchor_index(t)
             if i is None:
                 h1 = re.search(r'</h1>', t)

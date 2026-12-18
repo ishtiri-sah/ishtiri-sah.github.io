@@ -22,6 +22,7 @@ STEPS = [
     ('hub rows', ['build/sync-hub-rows.py', '--apply']),
     ('row buy links', ['build/add-row-buy-links.py', '--apply']),
     ('index answers', ['build/add-index-answer.py', '--apply']),
+    ('video blocks', ['build/add-video-block.py', '--apply']),
     ('amazon on product pages', ['build/add-amazon-all.py', '--apply']),
     ('amazon on comparison cards', ['build/add-amazon-cards.py', '--apply']),
     # 2. dates flow one way: page, then the card that quotes it

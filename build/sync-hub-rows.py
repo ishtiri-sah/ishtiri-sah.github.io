@@ -25,23 +25,6 @@ DATE = re.compile(r'(\d{1,2})\s+(\S+)\s+(\d{4})')
 
 
 def facts(path):
-<<<<<<< HEAD
-    """The price text the page itself prints, and its read stamp.
-
-    A page with no price prints «السعر بيتغير — راجع المتجر»; the hub row must say the
-    same thing rather than keep an old number.
-    """
-    s = open(path, encoding='utf-8').read()
-    m = re.search(r'<p class="pnum">(.*?)</p>', s, re.S)
-    cell = None
-    if m:
-        raw = m.group(1)
-        raw = raw.split('<span class="pold">')[0]
-        cell = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', raw)).strip()
-    d = re.search(r'مقروء (\d{1,2} [^\s<]+ \d{4}) الساعة (\d{1,2}:\d{2}:\d{2} (?:صباحًا|مساءً))', s)
-    stamp = '%s، %s' % (d.group(1), d.group(2)) if d else None
-    return cell, stamp
-=======
     try:
         flat = open(path, encoding='utf-8', errors='replace').read().translate(AR)
     except OSError:
@@ -60,7 +43,6 @@ def sync_row(row, f):
         want = '%s %s %s' % f['date']
         out = DATE.sub(lambda m: want, out, count=1)
     return out
->>>>>>> 5c2f0929 (wip)
 
 
 def main():
@@ -78,24 +60,6 @@ def main():
             f = facts(target)
             if not f:
                 continue
-<<<<<<< HEAD
-            price, date = facts(tgt)
-            if not price:
-                continue
-            new = row
-            if '<td class="num">' in row:
-                new = re.sub(r'(<td class="num">).*?(</td>)', lambda m: m.group(1) + price + m.group(2), new, count=1)
-            if date:
-                new = re.sub(r'(<td>)\d{1,2} [^<]*?(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)[^<]*?(</td>)',
-                             r'\g<1>%s\g<2>' % date, new)
-            if new != row:
-                s = s.replace(row, new)
-                changed += 1
-                print('%s: %s -> %s / %s' % (rel, m.group(1), price, date))
-        if s != orig and a.apply:
-            open(hub, 'w', encoding='utf-8').write(s)
-    print('%d rows %s' % (changed, 'written' if a.apply else 'would change'))
-=======
             fixed = sync_row(row, f)
             if fixed != row:
                 new = new.replace(row, fixed, 1)
@@ -108,7 +72,6 @@ def main():
         print('%s: %d rows synced%s' % (rel, n, '' if APPLY else ' [dry]'))
     print('hub rows synced: %d rows across %d indexes' % (sum(n for _, n in changed), len(changed)))
     return 0
->>>>>>> 5c2f0929 (wip)
 
 
 if __name__ == '__main__':

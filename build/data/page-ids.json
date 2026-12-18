@@ -35,7 +35,8 @@
   "first_commit": "45600b40ae90dc57c797f7ded07beda21335d457",
   "first_title": "مقارنة موبايلات من 15 لـ25 ألف جنيه: بطارية وشحن وكاميرا",
   "retitled": true,
-  "retitled_reason": "repurposed by the site agent before the page-ID gate existed (recorded 16 Dec 2026)"
+  "retitled_reason": "query «سعر سامسونج a17»: العنوان ماكانش فيه كلمة سعر ولا اسم الماركة كامل",
+  "title": "سامسونج A17 5G ولا A56؟ السعر والفرق 9,500 جنيه"
  },
  "c09.html": {
   "first_commit": "c47829a2833cbca9960232e79d4b99143b27b726",
@@ -67,7 +68,10 @@
  },
  "c17.html": {
   "first_commit": "2ef475bd5eb55753517c104ca411949ace34484f",
-  "first_title": "مقارنة موبايلات فوق 35 ألف جنيه: هونر 200 برو وجالكسي S24 FE وآيفون 15"
+  "first_title": "مقارنة موبايلات فوق 35 ألف جنيه: هونر 200 برو وجالكسي S24 FE وآيفون 15",
+  "title": "S25 FE ولا أوبو رينو 16 ولا آيفون 16؟ مقارنة الفئة العليا",
+  "retitled": true,
+  "retitled_reason": "العنوان كان بيوصف الصفحة مش بيسأل سؤال المشتري، ومفيش «مقارنة» في أوله"
  },
  "c18.html": {
   "first_commit": "53e3b0fb47aecb9613d725c1129af9a0aed671fc",
@@ -79,7 +83,10 @@
  },
  "c20.html": {
   "first_commit": "10d76f60d2b002de9f0b544dc8a06cdce5560e8e",
-  "first_title": "مقارنة موبايلات من 25 لـ35 ألف جنيه: سامسونج A56 وهونر 600 وأوبو Reno16 F"
+  "first_title": "مقارنة موبايلات من 25 لـ35 ألف جنيه: سامسونج A56 وهونر 600 وأوبو Reno16 F",
+  "title": "جالكسي A56 ولا هونر 600 ولا أوبو Reno16 F؟ مقارنة كاملة",
+  "retitled": true,
+  "retitled_reason": "أسماء الماركات كانت لاتينية مختصرة، والناس بتكتب «جالكسي» و«أوبو»"
  },
  "c21.html": {
   "first_commit": "eec45917ec40ac8b066fc4645db66a804a99fc09",
@@ -627,6 +634,9 @@
  },
  "p87.html": {
   "first_commit": "b07acb7a2a033398ad8378b52953fcae89b278e8",
-  "first_title": "نقل بياناتك لموبايل جديد: خطوة بخطوة"
+  "first_title": "نقل بياناتك لموبايل جديد: خطوة بخطوة",
+  "title": "نقل بياناتك لموبايل جديد (أندرويد وآيفون): خطوة بخطوة",
+  "retitled": true,
+  "retitled_reason": "المنصتين اللي الناس بتدور بيهم مش مذكورين في العنوان"
  }
 }

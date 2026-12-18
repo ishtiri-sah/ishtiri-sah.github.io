@@ -43,11 +43,22 @@ def main():
             c = cells(r)
             if len(c) < 3:
                 continue
-            price = re.search(r'([\d,]+)', c[2].translate(AR))
-            if not price:
+            # The price cell is the one that is only a number and "جنيه"; a spec cell
+            # ("46 مم", "5 سرعات") starts with a number too, so column order is not enough.
+            price = None
+            date = ''
+            for cell in c:
+                t = cell.translate(AR)
+                if price is None:
+                    m = re.fullmatch(r'([\d,]+)\s*جنيه', t.strip())
+                    if m:
+                        price = int(m.group(1).replace(',', ''))
+                        continue
+                if not date and re.search(r'\d{4}', t):
+                    date = t
+            if price is None:
                 continue
-            items.append((int(price.group(1).replace(',', '')), c[0], c[1],
-                          c[3] if len(c) > 3 else ''))
+            items.append((price, c[0], c[1], date))
         if len(items) < 5:
             continue
         prices = sorted(i[0] for i in items)

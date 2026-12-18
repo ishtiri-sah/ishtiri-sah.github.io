@@ -178,40 +178,6 @@
    "store": "raneen"
   },
   {
-   "slug": "sandisk-sdcz71-32gb",
-   "cat": "microsd",
-   "ar": "سان ديسك SDCZ71 32 جيجا كارت ذاكرة",
-   "brand": "سان ديسك",
-   "price": 222,
-   "was": 299,
-   "ts": "2026-12-11T14:19:09+02:00",
-   "url": "https://www.raneen.com/en/sandisk-memory-card-32-gb-sdcz71-032g-b35-black",
-   "specs": [
-    [
-     "البراند",
-     "سان ديسك"
-    ],
-    [
-     "السعة",
-     "32 جيجابايت"
-    ],
-    [
-     "الواجهة",
-     "UHS-I (مش مؤكدة على الصفحة)"
-    ],
-    [
-     "السرعات المعلنة",
-     "مش منشورة"
-    ],
-    [
-     "الضمان",
-     "من غير ضمان (مكتوب على الصفحة)"
-    ]
-   ],
-   "img": null,
-   "store": "raneen"
-  },
-  {
    "slug": "kingston-sdcs2-256gb",
    "cat": "microsd",
    "ar": "كينجستون SDCS2 256 جيجا Class 10 مع محول",

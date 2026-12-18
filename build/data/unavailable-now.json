@@ -10,5 +10,25 @@
  "appliances/heaters/electric-50l/unionaire-iheat-ewh50c100vpr3": {
   "since": "2026-12-18",
   "note": "رنين بيقول إنه مش في المخزن دلوقتي (Out of stock على صفحة المنتج)"
+ },
+ "storage/microsd/sandisk-extreme-pro-256gb": {
+  "since": "2026-12-18",
+  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ },
+ "storage/ssd/trendsend-25-m3-1tb": {
+  "since": "2026-12-18",
+  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ },
+ "storage/usb/lexar-d35c-128gb": {
+  "since": "2026-12-18",
+  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ },
+ "storage/usb/redragon-ru012d3-128gb": {
+  "since": "2026-12-18",
+  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ },
+ "storage/usb/redragon-ru016-64gb": {
+  "since": "2026-12-18",
+  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
  }
 }

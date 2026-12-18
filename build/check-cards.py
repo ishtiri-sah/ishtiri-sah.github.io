@@ -42,6 +42,23 @@ def pages():
 
 
 
+PRICE = re.compile(r'[\d٠-٩][\d,٠-٩.]*\s*(?:جنيه|ج\.م)')
+
+
+def card_has_price(body):
+    """True when the page the card points at publishes a price, so the 7-day rule applies."""
+    m = re.search(r'<h3><a href="([^"]+)"', body)
+    if not m:
+        return False
+    target = os.path.join(ROOT, m.group(1).split('#')[0])
+    if not os.path.exists(target):
+        return False
+    try:
+        return bool(PRICE.search(open(target, encoding='utf-8', errors='replace').read()))
+    except Exception:
+        return False
+
+
 def pale_image(path):
     """True when a photo is so close to white and so low in contrast that it fades on cream."""
     try:
@@ -179,9 +196,14 @@ def check(path):
             if dm.group(2) in MONTHS:
                 import datetime
                 d = datetime.date(int(dm.group(3)), MONTHS[dm.group(2)], int(dm.group(1)))
-                if (datetime.date.today() - d).days > 7:
-                    faults.append('%s: stale card date %s (older than 7 days) — %s'
-                                  % (rel, d.isoformat(), title[:50]))
+                # A price moves under the reader's feet, so a card that shows one has to
+                # be re-read inside a week. A guide with no price on it changes when its
+                # content changes, not when the calendar does: 30 days, and the review is
+                # about the guide still pointing at a product that exists.
+                limit = 7 if card_has_price(body) else 30
+                if (datetime.date.today() - d).days > limit:
+                    faults.append('%s: stale card date %s (older than %d days) — %s'
+                                  % (rel, d.isoformat(), limit, title[:50]))
         if pale_image(os.path.join(ROOT, src)):
             warnings.append('%s: pale photo (mean>225, contrast<60) — reads washed out on cream — %s'
                             % (rel, title[:50]))

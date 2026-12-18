@@ -55,6 +55,7 @@ GATES = [
     ('no throwaway paths', ['build/check-hardcoded-paths.py']),
     ('index title claims', ['build/check-index-claims.py']),
     ('no amazon prices', ['build/check-amazon-prices.py']),
+    ('consumable yields', ['build/check-consumable-claims.py']),
     ('cards', ['build/check-cards.py']),
     ('page IDs', ['build/check-page-ids.py']),
     ('page dates', ['build/check-dates.py']),

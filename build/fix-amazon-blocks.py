@@ -30,6 +30,7 @@ DIRECT = {
     'c08.html': [('A17 5G', 'B0FLDJKZ9J', 'سامسونج جالكسي A17 5G'),
                  ('A56', 'B0F38C9B36', 'سامسونج جالكسي A56 8/256')],
     'c07.html': [('A07', 'B0FR8X25RH', 'سامسونج جالكسي A07')],
+    'c13.html': [('Kyson', 'B08KHVTS1M', 'كينجستون DataTraveler Kyson 128 جيجا')],
     'c12.html': [('HP8230', 'B00BCQIIMS', 'فيليبس HP8230/00 ThermoProtect Hair Dryer 2100 وات')],
     'c03.html': [('Space One Pro', 'B0CZDHS41T', 'أنكر ساوندكور Space One Pro'),
                  ('Space One', 'B0C6ML9BXD', 'أنكر ساوندكور Space One'),

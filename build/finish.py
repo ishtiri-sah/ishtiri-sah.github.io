@@ -23,6 +23,7 @@ STEPS = [
     ('row buy links', ['build/add-row-buy-links.py', '--apply']),
     ('index answers', ['build/add-index-answer.py', '--apply']),
     ('amazon on product pages', ['build/add-amazon-all.py', '--apply']),
+    ('amazon on comparison cards', ['build/add-amazon-cards.py', '--apply']),
     # 2. dates flow one way: page, then the card that quotes it
     ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
     ('page dates', ['build/page-dates.py', '--apply']),

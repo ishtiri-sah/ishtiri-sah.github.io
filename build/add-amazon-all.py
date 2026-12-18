@@ -26,6 +26,11 @@ APPLY = '--apply' in sys.argv
 TAG = 'ishtirisah-21'
 START = '<!-- amz:start -->'
 END = '<!-- amz:end -->'
+# page -> ASIN, only where the product page names the exact model the ASIN's own title names
+DIRECT = {
+    'prices/routers/tp-link-archer-ax10-2b.html': 'B07YP3T5H7',   # TP-Link Archer AX10 AX1500
+    'prices/monitors/lenovo-legion-27-10-2b.html': 'B0FHKXPWKS',  # Lenovo Legion 27-10 68C5G4EU
+}
 LEAD = ('<p class="amz-lead">مش بنبيع الجهاز ده. اللينك بيوديك على أمازون، '
         'وبناخد عمولة لو اشتريت منه.</p>')
 DISC = ('<p><span class="aff-disc">لو اشتريت من لينك أمازون على الصفحة دي بناخد عمولة، '
@@ -52,9 +57,11 @@ def query_of(t):
     return name or None
 
 
-def block(q):
-    href = ('https://www.amazon.eg/s?k=%s&tag=%s'
-            % (urllib.parse.quote_plus(q), TAG))
+def block(q, asin=None):
+    if asin:
+        href = 'https://www.amazon.eg/dp/%s?tag=%s' % (asin, TAG)
+    else:
+        href = 'https://www.amazon.eg/s?k=%s&tag=%s' % (urllib.parse.quote_plus(q), TAG)
     return (START + '<div class="amz"><div class="amz-h">متاح على أمازون مصر</div>' + LEAD + DISC +
             '<a href="%s" target="_blank" rel="sponsored nofollow noopener">'
             'شوف الموديل ده على أمازون مصر</a></div>' % href + END)
@@ -78,6 +85,11 @@ def place(t, b):
     return t.replace('</body>', b + '\n</body>', 1)
 
 
+def tidy(t):
+    t = re.sub(r'\n*' + re.escape(START), '\n' + START, t)
+    return re.sub(re.escape(END) + r'\n+', END, t)
+
+
 def main():
     added = []
     skipped = []
@@ -91,8 +103,7 @@ def main():
         if 'amazon.eg' in t:
             m = re.search(re.escape(START) + '.*?' + re.escape(END), t, re.S)
             if m:
-                t = t[:m.start()] + t[m.end():]
-                t = place(t, block(query_of(t)))
+                t = tidy(place(t[:m.start()] + t[m.end():], block(query_of(t), DIRECT.get(rel))))
                 if APPLY:
                     open(p, 'w', encoding='utf-8').write(t)
                 added.append(rel)
@@ -101,7 +112,7 @@ def main():
         if not q:
             skipped.append(rel)
             continue
-        b = block(q)
+        b = block(q, DIRECT.get(rel))
         t = place(t, b)
         if APPLY:
             open(p, 'w', encoding='utf-8').write(t)

@@ -14,6 +14,7 @@ children, and each child holds a real, non-overlapping slice of the site.
 import datetime
 import glob
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://ishtiri-sah.github.io/'
@@ -39,7 +40,31 @@ def is_redirect(path):
         return False
 
 
+MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
+          'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+STAMP = re.compile(r'(?:آخر تحديث:?|مقروءة?)\s*(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(\d{4})')
+
+
 def lastmod(path):
+    """The day the page says it changed, not the day the file was written.
+
+    A checkout touches every file's mtime, so an mtime-based sitemap tells Google that all 425
+    pages changed today, every day — and a lastmod that is always today is a lastmod Google
+    learns to ignore. The page's own update line is the honest answer; a page without one falls
+    back to the file's mtime.
+    """
+    try:
+        text = open(path, encoding='utf-8', errors='replace').read()
+    except OSError:
+        return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+    found = []
+    for d, m, y in STAMP.findall(text):
+        try:
+            found.append(datetime.date(int(y), MONTHS[m], int(d)))
+        except Exception:
+            pass
+    if found:
+        return max(found).isoformat()
     return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
 
 

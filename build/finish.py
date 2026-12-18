@@ -32,6 +32,7 @@ STEPS = [
     ('comps page', ['build/sync-comps.py']),
     ('all-products page', ['build/build-all-products.py']),
     ('html sitemap', ['build/build-html-sitemap.py']),
+    ('faq schema on indexes', ['build/add-faq-schema.py', '--apply']),
     ('search index', ['build/build-search-index.py']),
     # the read line is added to the hub pages including all.html and sitemap.html, so it has to
     # come after those two are built or the rebuild wipes it

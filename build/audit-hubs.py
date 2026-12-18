@@ -32,7 +32,7 @@ M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ماي
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
 PRICE = re.compile(r'([\d,]+)\s*(?:جنيه|ج\.م)')
 DATE = re.compile(r'(\d{1,2})\s+(' + '|'.join(M) + r')\s+(\d{4})')
-NUMCELL = re.compile(r'class="num">\s*([\d,]+)')
+NUMCELL = re.compile(r'class="num"[^>]*>\s*([\d,]+)')
 ROW = re.compile(r'<tr[^>]*>(.*?)</tr>', re.S)
 LINK = re.compile(r'<a href="([^"#]+\.html)"')
 
@@ -84,7 +84,7 @@ def audit(path):
             faults.append('%s: row points at a noindex page — %s' % (rel, name))
         if facts['redirect']:
             faults.append('%s: row points at a redirect — %s' % (rel, name))
-        row_price = re.search(r'class="num">\s*([\d,]+)', row.translate(AR).replace('\u066c', ','))
+        row_price = row_price_cell(row.translate(AR).replace('\u066c', ','))
         if row_price and facts['price'] is None:
             faults.append('%s: row shows a price for a page that has none — %s' % (rel, name))
         if row_price and facts['price'] is not None:
@@ -127,6 +127,17 @@ def audit(path):
                 faults.append('%s: %s promises from %s، the table starts at %s'
                               % (rel, label, p.group(1), format(min(prices), ',')))
     return rel, checked, faults
+
+
+def row_price_cell(row):
+    """The price cell in a table row: class="num" on some indexes, data-label="السعر" on others."""
+    m = re.search(r'class="num"[^>]*>\s*([\d,]+)', row)
+    if m:
+        return m
+    m = re.search(r'data-label="السعر"[^>]*>\s*([\d,]+)', row)
+    if m:
+        return m
+    return re.search(r'>\s*([\d,]{3,})\s*(?:جنيه|ج\.م)', row)
 
 
 def main():

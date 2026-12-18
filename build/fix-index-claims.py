@@ -21,7 +21,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')  # + ٬ below: the Arabic thousands mark
-NUMCELL = re.compile(r'class="num">\s*([\d,٠-٩]+)')
+NUMCELL = re.compile(r'class="num"[^>]*>\s*([\d,٠-٩]+)')
 COUNT = re.compile(r'(\d+)(\s*)(موديلات|موديل|منتج)')
 MINPRICE = re.compile(r'(من\s*)([\d,]+)(\s*جنيه)')
 UPDLINE = re.compile(r'(\d+)(\s*منتج في القايمة)')

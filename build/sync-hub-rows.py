@@ -38,11 +38,24 @@ def facts(path):
 def sync_row(row, f):
     out = row
     if f['price']:
-        out = re.sub(r'(class="num">\s*)[\d,]+', lambda m: m.group(1) + f['price'], out, count=1)
+        out = re.sub(r'(class="num"[^>]*>\s*)[\d,]+', lambda m: m.group(1) + f['price'], out, count=1)
+        if out == row:
+            out = re.sub(r'(data-label="السعر"[^>]*>\s*)[\d,]+', lambda m: m.group(1) + f['price'], out, count=1)
     if f['date']:
         want = '%s %s %s' % f['date']
         out = DATE.sub(lambda m: want, out, count=1)
     return out
+
+
+def row_price_cell(row):
+    """The price cell in a table row: class="num" on some indexes, data-label="السعر" on others."""
+    m = re.search(r'class="num"[^>]*>\s*([\d,]+)', row)
+    if m:
+        return m
+    m = re.search(r'data-label="السعر"[^>]*>\s*([\d,]+)', row)
+    if m:
+        return m
+    return re.search(r'>\s*([\d,]{3,})\s*(?:جنيه|ج\.م)', row)
 
 
 def main():

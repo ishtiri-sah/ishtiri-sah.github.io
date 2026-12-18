@@ -36,6 +36,13 @@ VIDEOS = {
     'c98.html': ('tynMRu9psDg', 'شوف المقارنة دي بالفيديو'),
 }
 
+# The figures a video says out loud on screen. A thumbnail and a voice track move faster than a
+# price table, so before the block goes in, every figure the video shows has to still be on the
+# page. If a price moved, the block comes out instead of sitting next to a contradiction.
+FIGURES = {
+    'c26.html': ['14,760', '14,240'],
+}
+
 CSS = ('<style>.vblock{margin:22px 0}.vblock h2{font-size:1.05rem;margin:0 0 10px}'
        '.vthumb{display:block;position:relative;width:min(100%,260px);aspect-ratio:9/16;'
        'border-radius:14px;overflow:hidden;background:#000;text-decoration:none}'
@@ -92,6 +99,14 @@ def main():
             print('missing page', rel)
             continue
         t = open(path, encoding='utf-8').read()
+        missing = [f for f in FIGURES.get(rel, []) if f not in t]
+        if missing:
+            print('%s: video pulled, the page no longer shows %s' % (rel, ', '.join(missing)))
+            if START in t:
+                t2 = re.sub(re.escape(START) + '.*?' + re.escape(END), '', t, flags=re.S)
+                if APPLY:
+                    open(path, 'w', encoding='utf-8').write(t2)
+            continue
         b = block(vid, line)
         if START in t:
             t = re.sub(re.escape(START) + '.*?' + re.escape(END), '', t, flags=re.S)

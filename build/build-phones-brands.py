@@ -102,7 +102,9 @@ def build_page(rec, tpl):
     clock = rec['clock']          # e.g. «1:30:19»
     half = rec['half']            # صباحاً / مساءً
 
-    desc = f'سعر {name} على {STORE_LABEL} {egp(price)} جنيه، مقروء {date} مع المواصفات المنشورة وتاريخ قراءة السعر.'
+    label = rec.get('store_label', STORE_LABEL)
+    host = rec.get('store_host', STORE_HOST)
+    desc = f'سعر {name} على {label} {egp(price)} جنيه، مقروء {date} مع المواصفات المنشورة وتاريخ قراءة السعر.'
     if old and old > rec.get('price', 0):
         pct = round((old - rec['price']) * 100.0 / old)
         old_html = (f' <span class="pold"><s>قبل الخصم {egp(old)} جنيه</s>'
@@ -124,25 +126,32 @@ def build_page(rec, tpl):
                   f'<a href="../../prices/">الأسعار</a> / موبايلات / {name}')
     h = h.replace('<h1>سعر فيفو Y05e، 4 جيجا رام، 64 جيجا في مصر</h1>', f'<h1>سعر {name} في مصر</h1>')
     h = h.replace('بقلم محمود صلاح | آخر تحديث 11 ديسمبر 2026', f'بقلم محمود صلاح | آخر تحديث {date}')
+    h = re.sub(r'(<p class="plab">السعر على )[^<]*(</p>)', lambda m: m.group(1) + label + m.group(2), h, count=1)
     h = h.replace('<p class="pnum">8,599 جنيه <span class="pold">قبل الخصم 11,899 جنيه</span></p>',
                   f'<p class="pnum">{egp(price)} جنيه{old_html}</p>')
     h = re.sub(r'<p class="psrc">.*?</p>',
                f'<p class="psrc">مقروء {date} الساعة {clock} {half} بتوقيت القاهرة، من صفحة المنتج على '
-               f'<span class="mdl" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">{STORE_HOST}</span>. '
+               f'<span class="mdl" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">{host}</span>. '
                'ده السعر المعروض على الصفحة في اللحظة دي، وممكن يتغيّر بعدها بدقايق.</p>', h, count=1)
     h = re.sub(r'<a class="pbtn" href="[^"]+"', f'<a class="pbtn" href="{url}"', h, count=1)
     h = re.sub(r'<p class="updline">.*?</p>',
                f'<p class="updline">آخر تحديث للصفحة: {date}، {clock} {half} بتوقيت القاهرة.</p>', h, count=1)
     h = re.sub(r'<p>فيفو Y05e، 4 جيجا رام، 64 جيجا سعره .*?</p>',
-               f'<p>{name} سعره {egp(price)} جنيه على {STORE_LABEL}، والسعر ده مقروء {date} الساعة {clock} {half}. '
+               f'<p>{name} سعره {egp(price)} جنيه على {label}، والسعر ده مقروء {date} الساعة {clock} {half}. '
                'والمواصفات تحت منقولة من صفحة المنتج نفسها، وأي خانة مش منشورة مكتوب جنبها إنها مش منشورة.</p>', h, count=1)
     h = re.sub(r'<img src="\.\./\.\./img/mobiles/[^"]+"[^>]*alt="[^"]*"',
                f'<img src="../../{img}" width="1000" height="1000" alt="صورة {name}"', h, count=1)
     h = re.sub(r'<figcaption.*?</figcaption>',
-               f'<figcaption style="font-size:.85rem;color:#6b6b6b;margin-top:6px">صورة المنتج من صفحة المنتج على {STORE_LABEL}. '
+               f'<figcaption style="font-size:.85rem;color:#6b6b6b;margin-top:6px">صورة المنتج من صفحة المنتج على {label}. '
                f'<a href="{img_src}" target="_blank" rel="noopener">مصدر الصورة</a></figcaption>', h, count=1)
-    h = re.sub(r'<table class="cmp"><tbody>.*?</tbody></table>',
-               f'<table class="cmp"><tbody>{spec_html}</tbody></table>', h, count=1)
+    h = re.sub(r'<table class="cmp(?: spec)?"><tbody>.*?</tbody></table>',
+               f'<table class="cmp spec"><tbody>{spec_html}</tbody></table>', h, count=1)
+    if rec.get('note'):
+        h = re.sub(r'<!-- note:start -->.*?<!-- note:end -->',
+                   '<!-- note:start -->' + rec['note'] + '<!-- note:end -->', h, count=1, flags=re.S)
+    if rec.get('store_line'):
+        h = re.sub(r'(<p class="updline">.*?</p>)',
+                   lambda m: m.group(1) + '\n<p class="note">' + rec['store_line'] + '</p>', h, count=1, flags=re.S)
     h = re.sub(r'"name": "فيفو Y05e، 4 جيجا رام، 64 جيجا"', f'"name": "{name}"', h)
     h = re.sub(r'"brand": \{"@type": "Brand", "name": "فيفو"\}', f'"brand": {{"@type": "Brand", "name": "{brand}"}}', h)
     h = re.sub(r'"price": "8599"', f'"price": "{price}"', h)

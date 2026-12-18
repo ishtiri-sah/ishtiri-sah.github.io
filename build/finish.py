@@ -57,6 +57,7 @@ GATES = [
     ('no amazon prices', ['build/check-amazon-prices.py']),
     ('consumable yields', ['build/check-consumable-claims.py']),
     ('section pages', ['build/check-section-pages.py']),
+    ('conflict markers', ['build/check-conflict-markers.py']),
     ('cards', ['build/check-cards.py']),
     ('page IDs', ['build/check-page-ids.py']),
     ('page dates', ['build/check-dates.py']),

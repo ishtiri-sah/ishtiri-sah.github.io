@@ -32,9 +32,21 @@ END = '<!-- video:end -->'
 #           NAQWs598oqQ (coffee grinder), kmywEATlR5M (UPS)
 # The five private ones go in as soon as they are published — same block, nothing else to change.
 VIDEOS = {
-    'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو'),
-    'c98.html': ('tynMRu9psDg', 'شوف المقارنة دي بالفيديو'),
+    'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو', None),
+    'c98.html': ('tynMRu9psDg', 'شوف المقارنة دي بالفيديو', None),
 }
+
+# Waiting for their publish time, with the page each one actually belongs on. A video goes only
+# where the page is about the same thing: the mesh short belongs to the routers section, not to a
+# two-router comparison; the duplex short's examples are Brother, so it sits on the printers
+# section as general advice with that said in the line above it.
+#   lm5ET44Myl0 19 Dec -> prices/routers/index.html (the section that has the Deco X10 mesh)
+#   FC10nUy4-dM 20 Dec -> prices/printers/index.html (with a context line)
+#   84-_5msUtRA 21 Dec -> c80.html (night colour: the page is about exactly that)
+#   NAQWs598oqQ 22 Dec -> no matching page: the site has espresso machines, not grinders
+#   kmywEATlR5M 23 Dec -> no matching page: nothing on the site is about a UPS
+# The last two stay off the site until a page about them exists. A page with no video is
+# cleaner than a page with a video about something else.
 
 # The figures a video says out loud on screen. A thumbnail and a voice track move faster than a
 # price table, so before the block goes in, every figure the video shows has to still be on the
@@ -52,13 +64,13 @@ CSS = ('<style>.vblock{margin:22px 0}.vblock h2{font-size:1.05rem;margin:0 0 10p
        '.vframe{width:min(100%,260px);aspect-ratio:9/16;border:0;border-radius:14px}</style>')
 
 
-def block(vid, line):
+def block(vid, line, context=None):
     # oar2 is the frame at the video's own aspect ratio: hqdefault is 4:3 and leaves bars
     # top and bottom of a 9:16 frame, so a Short looks padded before anyone taps it
     thumb = 'https://i.ytimg.com/vi/%s/oar2.jpg' % vid
     embed = ('https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0' % vid)
-    return (START + CSS + '<div class="vblock"><h2>%s</h2>'
-            '<a class="vthumb" href="https://www.youtube.com/watch?v=%s" data-embed="%s" '
+    note = '<p class="vnote">%s</p>' % context if context else ''
+    body = ('<a class="vthumb" href="https://www.youtube.com/watch?v=%s" data-embed="%s" '
             'aria-label="%s"><img src="%s" alt="" width="260" height="462" loading="lazy" '
             'decoding="async"><span class="vplay">▶</span></a></div>'
             '<script>(function(){var a=document.currentScript.previousElementSibling'
@@ -67,11 +79,15 @@ def block(vid, line):
             'f.src=a.dataset.embed;f.title=a.getAttribute("aria-label")||"فيديو";'
             'f.allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture";'
             'f.allowFullscreen=true;f.loading="lazy";a.replaceWith(f);});})();</script>'
-            % (line, vid, embed, line, thumb) + END)
+            % (vid, embed, line, thumb))
+    return START + CSS + '<div class="vblock"><h2>%s</h2>' % line + note + body + END
 
 
 def anchor_index(t):
     """Right under «الخلاصة السريعة»: the verdict first, then the video of the same comparison."""
+    a = re.search(r'<p class="sub answer">.*?</p>', t, re.S)
+    if a:
+        return a.end()  # a section index: right under its own answer line
     m = re.search(r'<div class="verdict">', t)
     if not m:
         return None
@@ -93,7 +109,7 @@ def main():
             if APPLY:
                 open(path, 'w', encoding='utf-8').write(t)
             print('%s: block removed' % rel)
-    for rel, (vid, line) in VIDEOS.items():
+    for rel, (vid, line, context) in VIDEOS.items():
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             print('missing page', rel)
@@ -107,7 +123,7 @@ def main():
                 if APPLY:
                     open(path, 'w', encoding='utf-8').write(t2)
             continue
-        b = block(vid, line)
+        b = block(vid, line, context)
         if START in t:
             t = re.sub(re.escape(START) + '.*?' + re.escape(END), '', t, flags=re.S)
         if True:

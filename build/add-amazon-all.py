@@ -60,6 +60,14 @@ def block(q):
             'شوف الموديل ده على أمازون مصر</a></div>' % href + END)
 
 
+def place(t, b):
+    """Last thing in the article, never under the site footer."""
+    for anchor in ('</article>', '<footer'):
+        if anchor in t:
+            return t.replace(anchor, b + '\n' + anchor, 1)
+    return t.replace('</body>', b + '\n</body>', 1)
+
+
 def main():
     added = []
     skipped = []
@@ -72,8 +80,11 @@ def main():
             continue
         if 'amazon.eg' in t:
             m = re.search(re.escape(START) + '.*?' + re.escape(END), t, re.S)
-            if m and 'aff-disc' not in m.group(0):
-                t = t[:m.start()] + block(query_of(t)) + t[m.end():]
+            need_disc = m and 'aff-disc' not in m.group(0)
+            misplaced = m and '<footer' in t and m.start() > t.find('<footer')
+            if m and (need_disc or misplaced):
+                t = t[:m.start()] + t[m.end():]
+                t = place(t, block(query_of(t)))
                 if APPLY:
                     open(p, 'w', encoding='utf-8').write(t)
                 added.append(rel)
@@ -83,10 +94,7 @@ def main():
             skipped.append(rel)
             continue
         b = block(q)
-        if '</article>' in t:
-            t = t.replace('</article>', b + '\n</article>', 1)
-        else:
-            t = t.replace('</body>', b + '\n</body>', 1)
+        t = place(t, b)
         if APPLY:
             open(p, 'w', encoding='utf-8').write(t)
         added.append(rel)

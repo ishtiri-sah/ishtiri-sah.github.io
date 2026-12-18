@@ -61,10 +61,20 @@ def block(q):
 
 
 def place(t, b):
-    """Last thing in the article, never under the site footer."""
-    for anchor in ('</article>', '<footer'):
-        if anchor in t:
-            return t.replace(anchor, b + '\n' + anchor, 1)
+    """Inside the article column, as its last block: above the site footer, never below it.
+
+    A product page closes its content with </div></div> (the page grid and its wrap) and then
+    the footer. Dropping the block just before the footer leaves it outside that column, where
+    it reads as a banner stuck under the page instead of the last thing the article says.
+    """
+    if '</article>' in t:
+        return t.replace('</article>', b + '\n</article>', 1)
+    f = t.find('<footer')
+    if f > 0:
+        close = t.rfind('</div></div>', 0, f)
+        if close > 0:
+            return t[:close] + b + '\n' + t[close:]
+        return t[:f] + b + '\n' + t[f:]
     return t.replace('</body>', b + '\n</body>', 1)
 
 
@@ -80,9 +90,7 @@ def main():
             continue
         if 'amazon.eg' in t:
             m = re.search(re.escape(START) + '.*?' + re.escape(END), t, re.S)
-            need_disc = m and 'aff-disc' not in m.group(0)
-            misplaced = m and '<footer' in t and m.start() > t.find('<footer')
-            if m and (need_disc or misplaced):
+            if m:
                 t = t[:m.start()] + t[m.end():]
                 t = place(t, block(query_of(t)))
                 if APPLY:

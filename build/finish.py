@@ -28,6 +28,7 @@ STEPS = [
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),
     ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
     ('home trust block', ['build/add-home-trust.py']),
+    ('ga4 tag', ['build/ga-tag.py', '--apply']),
     ('indexnow ping', ['build/submit-indexnow.py']),
     ('model code direction', ['build/normalize-model-bidi.py']),
     # not a gate: an identical price block can be real, so this only reports

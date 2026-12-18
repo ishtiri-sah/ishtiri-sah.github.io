@@ -5,7 +5,9 @@
 Idempotent: re-running changes nothing.
 """
 import re
-P = "/tmp/site/c01.html"
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+P = ROOT + "/c01.html"
 s = open(P, encoding="utf-8").read()
 
 # 1) quick answer to the top, right after the affiliate line

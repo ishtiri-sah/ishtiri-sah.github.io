@@ -1,6 +1,9 @@
 import re, html, json, glob, os
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
-CACHE = '/tmp/sam'
+CACHE = os.environ.get('SPEC_CACHE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '.cache', 'sam')
+os.makedirs(CACHE, exist_ok=True)
 
 MODELS = [
     ('A18',   'galaxy_a_galaxy_a18_light_blue_128gb_sm_a185glbkegy_.html'),
@@ -77,7 +80,7 @@ def main():
     for name, fn in MODELS:
         d = extract(name, fn)
         out.append(d)
-    json.dump(out, open('/tmp/site-work/specs-clean.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(out, open(ROOT + '/build/data/specs-clean.json', 'w'), ensure_ascii=False, indent=1)
     keys = ['weight', 'battery', 'video', 'screen', 'res', 'tech', 'hz', 'rear', 'front', 'ois',
             'cpu', 'cores', 'ram', 'storage', 'sd', 'nfc', 'updates']
     for d in out:

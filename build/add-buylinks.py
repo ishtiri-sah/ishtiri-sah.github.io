@@ -3,8 +3,10 @@
 The URL comes from the dated price read (prices/2026-12-08.tsv), so the link is the
 listing the price was read from."""
 import re, sys, csv
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
-TSV = '/tmp/site-work/prices/2026-12-08.tsv'
+TSV = ROOT + '/build/data/prices/2026-12-08.tsv'
 STYLE = ('display:inline-block;margin:8px 0 0;padding:8px 14px;border:1px solid #b9dfcb;'
          'background:#e7f5ee;color:#0b6e4f;border-radius:10px;font-weight:700;'
          'text-decoration:none;font-size:.9rem')
@@ -64,5 +66,5 @@ def run(paths, apply=False):
 
 if __name__ == '__main__':
     apply = '--apply' in sys.argv
-    files = ['/tmp/site/c%d.html' % i for i in (22,23,24,25,26,27,28,29)]
+    files = [ROOT + '/c%d.html' % i for i in (22,23,24,25,26,27,28,29)]
     run(files, apply)

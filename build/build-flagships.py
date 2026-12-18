@@ -5,11 +5,13 @@ import sys, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from read_stamp import price_stamp, specs_stamp
 import importlib.util
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 # c27-c29 were published on 8 Dec from a template that has since moved on (favicons,
 # title suffix, byline). A re-run would rewrite them, so refuse to start unless the
 # original helpers are present: a rebuild must never change a page by accident.
-_helpers = '/tmp/site-work/build-pages.py'
-_missing = [p for p in (_helpers, '/tmp/site-work/add-buylinks.py') if not os.path.exists(p)]
+_helpers = ROOT + '/build/build-pages.py'
+_missing = [p for p in (_helpers, ROOT + '/build/add-buylinks.py') if not os.path.exists(p)]
 if _missing:
     raise SystemExit('build-flagships: refusing to run, missing %s. c27-c29 are already '
                      'published; re-running would rebuild them with a newer template.'
@@ -349,11 +351,11 @@ for p in PAGES:
                               '"datePublished": "2026-12-08", "dateModified": "2026-12-08"')
     assert '2026-12-08' in out, p['slug']
     assert 'amazon.eg' not in out.lower() and 'tag=ishtirisah' not in out, ('amazon link on ' + p['slug'])
-    open('/tmp/site/' + p['slug'], 'w', encoding='utf-8').write(out)
+    open(ROOT + '/' + p['slug'], 'w', encoding='utf-8').write(out)
     print(p['slug'], len(out), 'title', len(p['title']), 'desc', len(p['desc']))
 
 # every model links its exact Samsung Egypt listing (the one its price was read from)
 import importlib.util as _ilu
-_sp = _ilu.spec_from_file_location('bl', '/tmp/site-work/add-buylinks.py')
+_sp = _ilu.spec_from_file_location('bl', ROOT + '/build/add-buylinks.py')
 bl = _ilu.module_from_spec(_sp); _sp.loader.exec_module(bl)
-bl.run(['/tmp/site/' + p['slug'] for p in PAGES], True)
+bl.run([ROOT + '/' + p['slug'] for p in PAGES], True)

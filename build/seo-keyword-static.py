@@ -11,7 +11,7 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("SITE_ROOT") or os.path.dirname(HERE)
-sys.path.insert(0, "/tmp/site-internal/build")
+sys.path.insert(0, ROOT + "/build")
 import content_keyword
 
 FAQ_HEAD = '<h2>الأسئلة الشائعة</h2>'

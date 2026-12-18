@@ -9,6 +9,8 @@ if _os.environ.get('ALLOW_REBUILD') != '1':
     raise SystemExit('%s is frozen: the published HTML is the source. Set ALLOW_REBUILD=1 to rebuild on purpose.'
                      % _os.path.basename(__file__))
 import json
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 DATE_AR = '7 ديسمبر 2026'
 PUBLISH_DATE = DATE_AR            # the day the page went up; builders may override it
@@ -672,7 +674,7 @@ PAGES.append(dict(
 def main():
     for p in PAGES:
         html_out = build(p)
-        open('/tmp/site/' + p['slug'], 'w', encoding='utf-8').write(html_out)
+        open(ROOT + '/' + p['slug'], 'w', encoding='utf-8').write(html_out)
         print(p['slug'], len(html_out))
 
 

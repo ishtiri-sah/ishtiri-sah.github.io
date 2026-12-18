@@ -6,7 +6,9 @@
    /prices/light.html    — the lightest Samsung phones
 """
 import importlib.util, re
-spec = importlib.util.spec_from_file_location("bp", "/tmp/site-work/build-prices.py")
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+spec = importlib.util.spec_from_file_location("bp", ROOT + "/build/build-prices.py")
 bp = importlib.util.module_from_spec(spec); spec.loader.exec_module(bp)
 
 prices = bp.load_prices(); specs = bp.load_specs()
@@ -104,7 +106,7 @@ sec = ['<div class="sec-h"><h2>الـ120 هرتز بتفرق في إيه فعل�
        "ابدأ من أرخص واحد لو الشبكة والكاميرا مش أولوية، واطلع لفوق لو عايز تثبيت كاميرا أو مساحة أكبر.</p>",
        "<p>ولو الميزانية هي اللي بتحكم، شوف صفحة تحت 15 ألف الأول، لأن أرخص جهاز 120 هرتز في القايمة "
        f"سعره {bp.egp(rows[0][1]['price'])} جنيه.</p>"]
-open("/tmp/site/prices/120hz.html","w",encoding="utf-8").write(page(
+open(ROOT + "/prices/120hz.html","w",encoding="utf-8").write(page(
     "/prices/120hz.html", t, d, "موبايلات سامسونج بشاشة 120 هرتز", "شاشة 120 هرتز", intro, rows,
     ["الموديل","الرام والمساحة","الشاشة","معدل التحديث","السعر","مقروء في"], sec, latest,
     related_for("120hz.html", [("كل أسعار الموبايلات","mobiles/")]),
@@ -136,7 +138,7 @@ sec2 = ['<div class="sec-h"><h2>الدعم معناه إيه في الاستخد
         '<div class="sec-h"><h2>إزاي تستخدم الجدول</h2></div>',
         "<p>قارن تاريخين بس: تاريخ انتهاء الدعم، وسعر الجهاز. الفرق في السعر لو مش كبير، خد الأطول دعمًا. "
         "ولو الفرق كبير، احسبها على سنين الاستخدام اللي فاضلة للجهاز.</p>"]
-open("/tmp/site/prices/updates.html","w",encoding="utf-8").write(page(
+open(ROOT + "/prices/updates.html","w",encoding="utf-8").write(page(
     "/prices/updates.html", t2, d2, "دعم التحديثات: مين هيفضل مدعوم لحد امتى", "دعم التحديثات", intro2, rows2,
     ["الموديل","الرام والمساحة","الشاشة","الدعم لحد","السعر","مقروء في"], sec2, latest2,
     related_for("updates.html", [("كل الموديلات بأسعارها","models/")]),
@@ -164,7 +166,7 @@ sec3 = ['<div class="sec-h"><h2>الوزن بيفرق في إيه</h2></div>',
         '<div class="sec-h"><h2>قبل ما تختار</h2></div>',
         "<p>شوف وزن الجهاز اللي في إيدك دلوقتي الأول، وقارنه باللي في الجدول. لو الفرق 20 جرام أو أكتر، "
         "هتحسه من أول يوم. ولو أقل من كده، الوزن مش سبب كافي تختار على أساسه.</p>"]
-open("/tmp/site/prices/light.html","w",encoding="utf-8").write(page(
+open(ROOT + "/prices/light.html","w",encoding="utf-8").write(page(
     "/prices/light.html", t3, d3, "أخف موبايلات سامسونج في مصر", "أخف الموبايلات", intro3, rows3,
     ["الموديل","الرام والمساحة","الشاشة","الوزن","السعر","مقروء في"], sec3, latest3,
     related_for("light.html", [("كل أسعار الموبايلات","mobiles/")]),

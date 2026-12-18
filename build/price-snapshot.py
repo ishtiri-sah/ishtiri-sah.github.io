@@ -2,13 +2,15 @@
 """Egyptian price snapshot, machine-readable sources only.
 
 Every price is written with the exact date and time it was read.
-Writes /tmp/site-work/prices/YYYY-MM-DD.tsv, one row per model per store:
+Writes build/data/prices/YYYY-MM-DD.tsv, one row per model per store:
   source <TAB> model <TAB> store <TAB> price_egp <TAB> read_at <TAB> url
 """
 import re, json, subprocess, datetime, os
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-OUT_DIR = '/tmp/site-work/prices'
+OUT_DIR = ROOT + '/build/data/prices'
 
 def fetch(url):
     r = subprocess.run(['curl', '-s', '-A', UA, '-L', '--max-time', '30', url],

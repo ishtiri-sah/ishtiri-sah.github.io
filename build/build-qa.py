@@ -5,9 +5,11 @@
    /prices/camera.html  — Samsung phones with OIS, rear camera by price
 """
 import importlib.util, re
-spec = importlib.util.spec_from_file_location("bp", "/tmp/site-work/build-prices.py")
+spec = importlib.util.spec_from_file_location("bp", ROOT + "/build/build-prices.py")
 bp = importlib.util.module_from_spec(spec); spec.loader.exec_module(bp)
 import rel as _rel
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 prices = bp.load_prices(); specs = bp.load_specs()
 
@@ -96,7 +98,7 @@ sec1 = ['<div class="sec-h"><h2>إيه اللي بتاخده في المدى د�
         "<p>ولو مش متأكد من المدى السعري نفسه، ابدأ من فهرس الأسعار وحدد ميزانيتك الأول، "
         "أو شوف صفحة الـ5G لو الشبكة هي اللي بتدور عليها.</p>"]
 rel1 = _rel.related_for("20-30k.html", [("كل الموديلات بأسعارها", "models/"), ("كل أسعار الموبايلات", "mobiles/"), ("إزاي تختار موبايل في مصر", "../../phones.html")])
-open("/tmp/site/prices/20-30k.html", "w", encoding="utf-8").write(
+open(ROOT + "/prices/20-30k.html", "w", encoding="utf-8").write(
     page("/prices/20-30k.html", t1, d1, "موبايلات سامسونج من 20 لـ30 ألف جنيه", "من 20 لـ30 ألف",
          intro1, band, ["الموديل", "الرام والمساحة", "الشاشة", "معدل التحديث", "السعر", "مقروء في"], sec1, latest1, rel1,
          extra=lambda r: [bp.bdi(r.get("hz") or "—")]))
@@ -127,7 +129,7 @@ sec2 = ['<div class="sec-h"><h2>OIS يعني إيه في الاستخدام</h2>
         "<p>الأجهزة الاقتصادية تحت 20 ألف مش هنا لأن كاميرتها الأساسية من غير OIS حسب صفحة سامسونج مصر. "
         "لو ميزانيتك أقل من كده، شوف صفحة تحت 15 ألف وقارن على أساس الإضاءة مش الثبات.</p>"]
 rel2 = _rel.related_for("camera.html", [("كل الموديلات بأسعارها", "models/"), ("كل المقارنات", "../../comps.html"), ("إزاي تختار موبايل في مصر", "../../phones.html")])
-open("/tmp/site/prices/camera.html", "w", encoding="utf-8").write(
+open(ROOT + "/prices/camera.html", "w", encoding="utf-8").write(
     page("/prices/camera.html", t2, d2, "موبايلات سامسونج بكاميرا ثابتة (OIS)", "الكاميرا والثبات",
          intro2, cam, ["الموديل", "الرام والمساحة", "الشاشة", "الكاميرا الخلفية", "الأمامية", "السعر", "مقروء في"], sec2, latest2, rel2,
          extra=lambda r: [bp.bdi(cam_fmt(r) or "—"), bp.bdi(fmt_mp(r.get("front")) or "—")]))

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Build the price section: /prices/ hub, /prices/mobiles/ category, one page per device.
 
-Data: /tmp/site-work/prices/<latest>.tsv (store, name, source, price, read-at, url)
+Data: build/data/prices/<latest>.tsv (store, name, source, price, read-at, url)
       + specs-clean.json + specs-flagship.json (specs read off the maker's own page)
 Rules: no Amazon link anywhere in this section; every price carries the store and the
        date+time it was read; a figure we did not read is left out, never estimated.
@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("SITE_ROOT") or os.path.dirname(HERE)
 # Input data: build/data next to this script. Falls back to the old scratch dir
 # for runs that still keep their dated reads there.
-DATA = os.path.join(HERE, "data") if os.path.isdir(os.path.join(HERE, "data")) else "/tmp/site-work"
+DATA = os.path.join(HERE, "data") if os.path.isdir(os.path.join(HERE, "data")) else ROOT + "/build/data"
 SITE = "https://ishtiri-sah.github.io"
 TODAY = "2026-12-08"
 

@@ -8,7 +8,7 @@ Dry run by default; --apply writes.
 """
 import glob, html, re, sys
 
-ROOT = "/tmp/site"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = "--apply" in sys.argv
 
 LABELS_SKIP = ("حاجات تانية", "تانية")

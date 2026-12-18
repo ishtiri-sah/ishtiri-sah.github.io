@@ -9,6 +9,8 @@ already carries class="pick" is left alone. Verdicts use only numbers already
 printed on the page.
 """
 import re, sys
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 PICKS = {
     'c20.html': {
@@ -60,4 +62,4 @@ def patch(path, picks):
     print(path, 'added', n)
 
 for page, picks in PICKS.items():
-    patch('/tmp/site/' + page, picks)
+    patch(ROOT + '/' + page, picks)

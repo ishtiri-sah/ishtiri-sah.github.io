@@ -7,7 +7,7 @@ title that is missing it. Safe to run after every build.
 """
 import glob, json, os, re
 
-ROOT = "/tmp/site"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAND = "اشتري صح"
 ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any">'
          '<link rel="icon" type="image/svg+xml" href="/favicon.svg">'

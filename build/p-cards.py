@@ -1,5 +1,7 @@
 import glob, re
-for page in sorted(glob.glob('/tmp/site/p0*.html')) + sorted(glob.glob('/tmp/site/p1*.html')):
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+for page in sorted(glob.glob(ROOT + '/p0*.html')) + sorted(glob.glob(ROOT + '/p1*.html')):
     h = open(page, encoding='utf-8').read()
     i = h.find('<div class="speccard"')
     if i < 0:

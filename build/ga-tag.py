@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Every page carries the GA4 tag. Idempotent: pages that already have it are left alone.
 
-The tag was added once from a throwaway checkout (/tmp/site), so a page built afterwards
+The tag was added once from a throwaway checkout (a throwaway checkout), so a page built afterwards
 silently shipped without it and no gate noticed. This reads the repo it lives in.
 """
 import glob

@@ -3,9 +3,9 @@
 """Build the appliance part of the price section: /prices/appliances/ hub,
 three category pages (refrigerators, washers, TVs) and one page per device.
 
-Data: /tmp/site-work/prices/appliances-2026-12-08.tsv (price rows, read 2026-12-08T10:08)
-      /tmp/site-work/specs-appliances.json (spec rows read off the maker's own page)
-      /tmp/site-work/appliance-verified.json (which product URLs resolved to samsung.com/eg)
+Data: build/data/prices/appliances-2026-12-08.tsv (price rows, read 2026-12-08T10:08)
+      build/data/specs-appliances.json (spec rows read off the maker's own page)
+      build/data/appliance-verified.json (which product URLs resolved to samsung.com/eg)
 
 A device publishes only when its price is dated AND its own page resolved to the Egypt
 site AND its specs were read. Anything else waits.
@@ -19,6 +19,8 @@ if _os.environ.get('ALLOW_REBUILD') != '1':
     raise SystemExit('%s is frozen: the published HTML is the source. Set ALLOW_REBUILD=1 to rebuild on purpose.'
                      % _os.path.basename(__file__))
 import importlib.util, json, os, re, sys
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("bp", os.path.join(HERE, "build-prices.py"))

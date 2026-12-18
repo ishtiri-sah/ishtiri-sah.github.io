@@ -7,6 +7,8 @@ raise SystemExit('disabled-build-heaters.py is disabled: it writes c30.html with
 # -*- coding: utf-8 -*-
 import re
 from urllib.parse import quote_plus
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 TAG = "ishtirisah-21"
 
 def amz(q):
@@ -113,7 +115,7 @@ body = ('<span class="meta"><a href="index.html">الرئيسية</a> / <a href=
  '<p class="upd">آخر تحديث: 9 ديسمبر 2026</p>'
  + quick + trust + intro + secs + table + src)
 
-s = open('/tmp/site/c01.html', encoding='utf-8').read()
+s = open(ROOT + '/c01.html', encoding='utf-8').read()
 i = s.find('<article class="post">')
 j = s.find('</article>')
 out = s[:i] + '<article class="post">\n' + body + '\n' + s[j:]
@@ -124,7 +126,7 @@ out = re.sub(r'(<meta property="og:url" content=")[^"]*(")', r'\1https://ishtiri
 out = re.sub(r'<meta property="og:title" content="[^"]*"', '<meta property="og:title" content="دفايات في مصر: إيه اللي يناسب أوضتك | اشتري صح"', out)
 out = re.sub(r'<meta name="description" content="[^"]*"',
              '<meta name="description" content="خمس أنواع دفايات في مصر: سيراميك وزيت وهالوجين ومروحة وكونفيكتور، ومين يشتري كل نوع، والمواصفات من صفحات المنتج بتاريخ 9 ديسمبر 2026."', out)
-open('/tmp/site/c30.html', 'w', encoding='utf-8').write(out)
+open(ROOT + '/c30.html', 'w', encoding='utf-8').write(out)
 print("c30 written", len(out))
 print("canonical ok:", 'ishtiri-sah.github.io/c30.html' in out)
 print("title ok:", '<title>دفايات' in out)

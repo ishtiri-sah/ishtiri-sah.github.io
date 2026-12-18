@@ -13,7 +13,7 @@
 """
 import glob, os, re, sys, html
 
-ROOT = '/tmp/site'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 PAGE = f'{ROOT}/prices/models/index.html'
 MARK = 'id="all-devices"'

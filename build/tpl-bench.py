@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 import re
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 CSS = ("\n.upd{margin:6px 0 0;color:#7b8794;font-size:.86rem}\n"
        ".trust{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:14px 0 6px;"
        "font-size:.85rem;color:#5b6773}\n"
@@ -49,9 +51,9 @@ def picks(s, table):
                 s = s.replace(sec, sec.replace('<div class="buy">', line + '<div class="buy">', 1), 1)
                 break
     return s
-css("/tmp/site")
+css(ROOT)
 for page in ("c01.html", "p01.html"):
-    p = "/tmp/site/" + page
+    p = ROOT + "/" + page
     s = open(p, encoding="utf-8").read()
     s = common(s)
     if page in PICKS: s = picks(s, PICKS[page])

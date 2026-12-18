@@ -4,6 +4,8 @@ the update date sits on its own line under the headline, and add the trust row
 directly under the quick-answer box. Idempotent: skips a page that already has
 .upd and .trust."""
 import re, glob, sys
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 def patch(path):
     s = open(path, encoding='utf-8').read()
@@ -31,7 +33,7 @@ def patch(path):
     open(path, 'w', encoding='utf-8').write(s)
     return (path, 'patched')
 
-pages = sorted(glob.glob('/tmp/site/c*.html'))
+pages = sorted(glob.glob(ROOT + '/c*.html'))
 pages = [p for p in pages if not p.endswith(('c01.html', 'c30.html'))]
 for p in pages:
     r = patch(p)

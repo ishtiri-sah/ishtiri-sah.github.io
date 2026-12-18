@@ -10,9 +10,11 @@ if _os.environ.get('ALLOW_REBUILD') != '1':
     raise SystemExit('%s is frozen: the published HTML is the source. Set ALLOW_REBUILD=1 to rebuild on purpose.'
                      % _os.path.basename(__file__))
 import importlib.util, os
-spec = importlib.util.spec_from_file_location("bp", "/tmp/site-work/build-prices.py")
+spec = importlib.util.spec_from_file_location("bp", ROOT + "/build/build-prices.py")
 bp = importlib.util.module_from_spec(spec); spec.loader.exec_module(bp)
 import rel as _rel
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 prices = bp.load_prices(); specs = bp.load_specs()
 rows = [(k, v) for k, v in prices.items() if "5G" in k]
@@ -68,5 +70,5 @@ h += ['</tbody></table></div>',
       'السعر بيتبدل من غير إشعار، فاتأكد من صفحة المنتج يوم الشراء.</p>',
       "</div></div>", bp.footer(1),
       "</body></html>"]
-open("/tmp/site/prices/5g.html", "w", encoding="utf-8").write("\n".join(h))
+open(ROOT + "/prices/5g.html", "w", encoding="utf-8").write("\n".join(h))
 print("wrote /prices/5g.html rows:", len(rows), [k for k,_ in rows])

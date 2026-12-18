@@ -3,6 +3,8 @@
 each pick on the benchmark pages. Idempotent: skips a section that already has
 a <p class="why">. Reasoning uses only numbers already printed on the page."""
 import re, sys
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 WHY = {
     'تيفال إيزي فراي كلاسيك EY201':
@@ -38,5 +40,5 @@ def patch(path):
         open(path, 'w', encoding='utf-8').write(s)
     print(path, 'added', n)
 
-for p in sys.argv[1:] or ['/tmp/site/c01.html']:
+for p in sys.argv[1:] or [ROOT + '/c01.html']:
     patch(p)

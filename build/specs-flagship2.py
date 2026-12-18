@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Extract labelled spec values from rendered samsung.com/eg /specs/ pages."""
 import re, html, json, sys, glob
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 LAB = {
  'cpu_speed': 'سرعة وحدة المعالجة المركزية',
@@ -71,12 +73,12 @@ if __name__ == '__main__':
              ('r-galaxy-z-fold8', 'Z Fold8'), ('r-galaxy-z-fold8-ultra', 'Z Fold8 Ultra')]
     res = []
     for f, n in files:
-        r = extract('/tmp/sam/%s.html' % f, n)
+        r = extract(os.path.join(CACHE, '%s.html' % f), n)
         res.append(r)
         print('=====', n)
         for k in ['cores', 'cpu_speed', 'screen', 'res', 'tech', 'hz', 'rear', 'ois', 'front', 'vidspec', 'slow',
                   'ram', 'storage', 'net', 'usb', 'bt', 'nfc', 'dims', 'weight', 'video_play', 'battery', 'support', 'dex', 'ERROR']:
             if r.get(k) is not None:
                 print('   %-12s %s' % (k, str(r[k])[:80]))
-    json.dump(res, open('/tmp/site-work/specs-flagship.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(res, open(ROOT + '/build/data/specs-flagship.json', 'w'), ensure_ascii=False, indent=1)
     print('\nwrote specs-flagship.json', len(res), 'records')

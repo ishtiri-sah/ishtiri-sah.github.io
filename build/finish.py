@@ -38,6 +38,7 @@ GATES = [
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),
+    ('no throwaway paths', ['build/check-hardcoded-paths.py']),
     ('index title claims', ['build/check-index-claims.py']),
     ('cards', ['build/check-cards.py']),
     ('page IDs', ['build/check-page-ids.py']),

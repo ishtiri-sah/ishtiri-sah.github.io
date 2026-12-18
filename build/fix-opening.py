@@ -3,6 +3,8 @@
 Earlier passes inserted it by a class-attribute index, which on some pages landed it inside the
 spec card's list item. This finds it wherever it is and moves it after the byline. Idempotent."""
 import glob, re
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
 def fix(s):
     m = re.search(r'<div class="verdict">.*?</div>', s, re.S)
@@ -29,7 +31,7 @@ def fix(s):
     return s2[:tgt2] + v + s2[tgt2:]
 
 n = 0
-for f in sorted(glob.glob('/tmp/site/**/*.html', recursive=True)):
+for f in sorted(glob.glob(ROOT + '/**/*.html', recursive=True)):
     s = open(f, encoding='utf-8').read()
     if 'class="verdict"' not in s:
         continue

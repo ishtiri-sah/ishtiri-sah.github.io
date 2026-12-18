@@ -1,7 +1,10 @@
 import re, html, json, os, subprocess, sys
+import os as _os
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 
-TSV = '/tmp/site-work/prices/2026-12-07.tsv'
-CACHE = '/tmp/sam'
+TSV = ROOT + '/build/data/prices/2026-12-07.tsv'
+CACHE = os.environ.get('SPEC_CACHE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '.cache', 'sam')
+os.makedirs(CACHE, exist_ok=True)
 os.makedirs(CACHE, exist_ok=True)
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 
@@ -87,7 +90,7 @@ def main():
         d['read_at'] = read_at
         out.append(d)
         print(json.dumps(d, ensure_ascii=False)[:400])
-    json.dump(out, open('/tmp/site-work/samsung-specs.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(out, open(ROOT + '/build/data/samsung-specs.json', 'w'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':

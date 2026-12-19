@@ -98,6 +98,26 @@ def verdict(page):
     return 'مش مقروء', 'availability=%s' % avail[:40]
 
 
+def grab_json(s, key):
+    """The object that follows "key": in the page JSON, brace-matched."""
+    i = s.find('"%s":{' % key)
+    if i < 0:
+        return None
+    j = s.find('{', i)
+    depth = 0
+    for k in range(j, min(len(s), j + 400000)):
+        if s[k] == '{':
+            depth += 1
+        elif s[k] == '}':
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(s[j:k + 1].replace('\\"', '"'))
+                except Exception:
+                    return None
+    return None
+
+
 def fetch(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode('utf-8', 'replace')
 
@@ -134,17 +154,32 @@ def read_product(url, label=''):
             out['state'], out['why'] = 'متوفر', 'availability=InStock'
     else:
         out['why'] = 'مفيش availability في الـschema (%s)' % (avail[:40] or 'فاضي')
-    # sizes: Raneen lists each variant with its own availability flag
-    for m in re.finditer(r'\{([^{}]*?"size"[^{}]*?)\}', html):
-        blob = m.group(1)
-        size = re.search(r'"size"\s*:\s*"([^"]+)"', blob)
-        if not size:
+    # sizes: the page JSON keeps a per-option salable map. An option id that appears there is
+    # available; the label ("40", "41.5") is the size the shopper picks. Nothing is guessed: an
+    # id missing from the map is not offered as available.
+    labels = dict(re.findall(r'\{"id":"(\d+)","label":"([^"]{1,20})"', html))
+    # size swatches: <input value="32022" ... data-option-label="40">
+    for vid, lab in re.findall(r'value="(\d+)"[^>]*?data-option-label="([^"]{1,12})"', html):
+        labels.setdefault(vid, lab)
+    sal = grab_json(html, 'salable') or {}
+    for attr, opts in sal.items():
+        if not isinstance(opts, dict):
             continue
-        av = re.search(r'"(?:isAvailable|available)"\s*:\s*"?([01]|true|false)', blob)
-        pr = re.search(r'"price"\s*:\s*"?([\d.]+)', blob)
-        out['sizes'].append({'label': size.group(1),
-                             'available': (av.group(1) in ('1', 'true')) if av else None,
-                             'price': int(float(pr.group(1))) if pr else None})
+        for oid in opts:
+            label = labels.get(oid, '')
+            if re.fullmatch(r'\d{2}(?:\.5)?', label or ''):
+                out['sizes'].append({'label': label, 'available': True, 'price': price})
+    # the page's own stock map: "colorId,sizeId": {"is_in_stock": true|false}
+    stock = {}
+    for pair, blob in re.findall(r'"(\d+,\d+)":\{"is_in_stock":(true|false)', html):
+        stock[pair.split(',')[1]] = (blob == 'true')
+    if stock:
+        out['sizes'] = [{'label': labels.get(sid, sid), 'available': st, 'price': price}
+                        for sid, st in stock.items() if re.fullmatch(r'\d{2}(?:\.5)?', labels.get(sid, ''))]
+    if not out['sizes']:
+        for oid, label in labels.items():
+            if re.fullmatch(r'\d{2}(?:\.5)?', label or ''):
+                out['sizes'].append({'label': label, 'available': False, 'price': None})
     return out
 
 

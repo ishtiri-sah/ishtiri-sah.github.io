@@ -20,6 +20,26 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/3000551",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 159,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:33+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/4005900908049",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 399,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:35+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/5281018003916",
   "label": "beauty",
   "state": "ناقص",
@@ -60,6 +80,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/6624000181022",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 159,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:37+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/8806179656862-hnf",
   "label": "kitchen",
   "state": "ناقص",
@@ -80,6 +110,26 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/8y-o03a-0md8",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 260,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:32+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/adams-heaven-vaseline-medical-skin-moisturizer-with-cocoa-butter-100-ml-white",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 89,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:39+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/al-rawey-1549-3",
   "label": "kitchen",
   "state": "ناقص",
@@ -87,6 +137,16 @@
   "price": 309,
   "currency": "EGP",
   "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alcoach-cast-iron-adjustable-dumbbell-50kg-set-hand-weight-with-solid-dumbbell-handles-changed-into-barbell-handily-perfect-for-bodybuilding-fitness-weight-lifting-training-home-gym",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 9819,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:36+02:00",
   "sizes": []
  },
  {
@@ -180,6 +240,56 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/asquare-2151",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 379,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:41+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/avon-care-nourishing-and-moisturizing-cream-400ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 579,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:43+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/b-potato-banana-shampoo-for-kids-200ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 59,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:45+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/beauty-of-joseon-dynasty-cream-50ml-for-women",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 59,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:47+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/beesline-apitherapy-instant-bright-moisturizing-radiating-and-unifying-facial-day-cream-for-all-skin-types-50-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 709,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:50+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/berghoff-aluminum-frying-pan-with-handle-20-cm-black",
   "label": "kitchen",
   "state": "متوفر",
@@ -197,6 +307,66 @@
   "price": 3059,
   "currency": "EGP",
   "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/betadine-intimate-moisturizing-wash-for-women-250-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 219,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:52+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/bh-g260-electromagnetic-fitness-bike-150kg-silver",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 36019,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:37+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/bionnex-rensaderm-foaming-gel-facial-cleanser-for-oily-and-acne-prone-skin-200-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 469,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:25+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/bionnex-rensaderm-revitalizing-facial-toner-for-oily-and-acne-prone-skin-200-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 449,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:29+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/biotherm-2-in-1-medical-cream-for-unifying-skin-tone-60-ml-white",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 349,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:33+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/bobini-baby-shower-gel-shampoo-300ml-hypoallergenic-floral-scent",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 199,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:36+02:00",
   "sizes": []
  },
  {
@@ -230,6 +400,46 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/cica-lab-life-soothing-cream-50-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 409,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:39+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/cleo-cleo-vitamin-c-cleansing-gel-150ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 129,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:44+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/colgate-cavity-protection-fluoride-toothpaste-with-calcium-100-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 389,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:47+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/cosrx-advanced-snail-mucin-gel-cleanser-150ml-for-women",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 849,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:52+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/crawling-design-baby-toy-multicolor",
   "label": "toys",
   "state": "متوفر",
@@ -237,6 +447,196 @@
   "price": 389,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:36+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dabur-original-miswak-antibacterial-herbal-toothpaste-with-al-arak-extract-170-g",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 49,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:55+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/double-ab-spinning-wheel-abdominal-exercise-roda-pull-up-coaster-black-green",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 450,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:48+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dove-dove-intensive-repair-shampoo-1l",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 369,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dove-go-fresh-48h-antiperspirant-deodorant-spray-with-apple-and-white-tea-scent-with-moisturizing-cream-250-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 279,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:03+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dove-go-fresh-antiperspirant-and-anti-transpirant-deodorant-spray-with-moisturizing-cream-250-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 280,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:06+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dove-men-and-care-48h-antiperspirant-anti-yellow-stains-and-anti-white-marks-deodorant-spray-with-sandalwood-scent-and-mineral-powder-250-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 280,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:09+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dove-nourishing-secrets-restoring-ritual-body-lotion-with-coconut-oil-and-almond-milk-extract-for-all-skin-types-400-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 279,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:12+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dumbbell-weight-range-weight-2k-in-2-light-blue",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 909,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:46+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-1033",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 639,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:52+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-1034",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 6049,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:56+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-1037",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1919,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-1047",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 299,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:49+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-1053",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 499,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:53+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-1117",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 250,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:56+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-943",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1019,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:04+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-946",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 849,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:07+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-956",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 789,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-957",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 2009,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:04+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eg-scout-as-ms-960",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1209,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:09+02:00",
   "sizes": []
  },
  {
@@ -260,6 +660,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/emami-miracle-almond-double-conditioning-shampoo-with-nourishing-7-oils-400-ml-brown",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 409,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:16+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/emami-shampoo-200-ml-for-women",
   "label": "beauty",
   "state": "ناقص",
@@ -280,6 +690,66 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/eva-skin-care-cream-with-glycerin-for-dryskin-170-gm",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 89,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:19+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eva-smokers-cleansing-tooth-powder-with-clove-40g",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 62,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:25+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eva-smokers-cleansing-tooth-powder-with-miswak-40g",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 62,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:29+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/exbrith-rubber-inflatable-basketball-6-cm-3-pieces-multicolor",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 199,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:11+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/exercise-wheel-to-remove-sagging-abdomen-and-melt-fat-white-and-blue-1",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 8359,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:15+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/garnier-fast-clear-daily-exfoliating-face-wash-with-vitamin-c-for-less-bacteria-and-skin-oils-150-ml-white-and-blue-421005402",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 179,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:33+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/go-men-filp-flop-slipper",
   "label": "https://www.raneen.com/ar/go-men-filp-flop-slipper",
   "state": "متوفر",
@@ -287,6 +757,16 @@
   "price": 259,
   "currency": "EGP",
   "read_at": "2026-12-19T11:38:38+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/gorilla-sportsr-power-bag-5kg-10kg-15kg-20kg-25kg-30kg-filled-non-slip-handles-sandbag-weight-bag-fitness-exercise-weighted-strength-training-functional-fitness-powerlifting-workout",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 2689,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:19+02:00",
   "sizes": []
  },
  {
@@ -300,6 +780,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/hepta-panthenol-face-body-cream-100ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 129,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:36+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/hepta-panthenol-plus-carbamide-lotion-120g-for-women",
   "label": "beauty",
   "state": "متوفر",
@@ -307,6 +797,26 @@
   "price": 189,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:11+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/himalaya-hair-cream-210-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 59,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:41+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/himalaya-protein-hair-cream-extra-nourishment-140ml-unisex-adult",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 99,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:44+02:00",
   "sizes": []
  },
  {
@@ -840,6 +1350,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/k0-2j9w-swa6",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 399,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:22+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/kenwood-6l-electric-pressure-cooker-1000w-16-in-1-multifunctional-programmable-multicooker-with-safety-feature-black",
   "label": "kitchen",
   "state": "ناقص",
@@ -847,6 +1367,56 @@
   "price": 6549,
   "currency": "EGP",
   "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/l-oreal-paris-smartbond-step-3-moisturizing-conditioner-after-color-250ml-for-women-250ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 369,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:47+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/l-oreal-professional-expert-mythic-oil-shampoo-for-women-1000-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 409,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:51+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/l-oreal-professionnel-serie-expert-vitamino-color-shampoo-for-colored-hair-300-ml-pink",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 859,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:54+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/l-oreal-professionnel-smart-bond-step-1-additive-hair-strengthening-system-for-women-500ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 369,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:06:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/l-oreal-serre-expert-vitamino-colour-gentle-cleansing-shampoo-for-colored-hair-unisex-150ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 309,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:02+02:00",
   "sizes": []
  },
  {
@@ -860,6 +1430,36 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/lavie-high-porosity-cream-100gram",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 61,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:06+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/lavie-low-porosity-cream-100gram",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 92,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:10+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ld-3s3s-lga5",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 839,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:27+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/lia24ys01db2350",
   "label": "kitchen",
   "state": "ناقص",
@@ -867,6 +1467,16 @@
   "price": 3249,
   "currency": "EGP",
   "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/liveup-ls3204-exersice-band-1200-15-0-5-cm-multicolor-2",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 110,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:31+02:00",
   "sizes": []
  },
  {
@@ -890,6 +1500,66 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/moisturizing-cream-for-skin-with-panthenol-hair-oil-multi-colored",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 249,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:14+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mx-ezg9-u9mk",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1009,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:09:34+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/neutrogena-hydro-boost-water-gel-facial-cleanser-200-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 369,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/neutrogena-spot-controlling-and-cleansing-facial-wash-with-salicylic-acid-200-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 459,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:21+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/nivea-48h-smoothing-body-lotion-with-deep-moisture-serum-and-shea-butter-for-dry-skin-400-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 379,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:25+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/nivea-cocoa-butter-body-cream-50-ml-gold",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 41,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:29+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black",
   "label": "beauty",
   "state": "ناقص",
@@ -897,6 +1567,36 @@
   "price": 89,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:14+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/nivea-men-sensitive-shaving-cream-100-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 120,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:54+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/nivea-soft-moisturizing-cream-with-berry-blossom-freshies-scent-and-jojoba-oil-for-face-body-and-hands-100-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 99,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:56+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/non-slip-exercise-mat-pink-2",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 729,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:12+02:00",
   "sizes": []
  },
  {
@@ -910,6 +1610,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/penguin-waterproof-sport-mat-60-180-cm-blue-1",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 499,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:17+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/porcelain-dinnerware-set-7-pieces-dark-blue",
   "label": "kitchen",
   "state": "متوفر",
@@ -917,6 +1627,26 @@
   "price": 1279,
   "currency": "EGP",
   "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/profit-klj-8-2a-fitness-bike-120kg-lcd-display-black",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 6349,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:41+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/profit-weight-bench-kl-j-309a-2-black-grey",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 11289,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:21+02:00",
   "sizes": []
  },
  {
@@ -960,6 +1690,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/rubber-band-with-handle-for-training-yellow-black",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 180,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:25+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/sairo-apres-shampooing-hair-conditioner-normal-hair-750-ml-multicolor",
   "label": "beauty",
   "state": "ناقص",
@@ -967,6 +1707,26 @@
   "price": 109,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:15+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sanosan-kids-2in1-shower-gel-and-shampoo-with-strawberry-scent-and-organic-olive-extract-and-milk-protein-400-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 509,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:04:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sensodyne-original-toothpaste-50-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 70,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:00+02:00",
   "sizes": []
  },
  {
@@ -1007,6 +1767,16 @@
   "price": 249,
   "currency": "EGP",
   "read_at": "2026-12-19T11:53:45+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sh1096818g53-1",
+  "label": "sport",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 359,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:28+02:00",
   "sizes": []
  },
  {
@@ -1140,6 +1910,26 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/signal-complete-8-nature-elements-clove-sensitive-toothpaste-100-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 70,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:02+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sky-iveen-baby-shampoo-250ml-for-women",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 119,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:04+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/star-men",
   "label": "shoes",
   "state": "متوفر",
@@ -1147,6 +1937,16 @@
   "price": 239,
   "currency": "EGP",
   "read_at": "2026-12-19T11:53:56+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/super-active-treadmill-with-a-weight-capacity-of-up-to-160-kg-black",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 26199,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:45+02:00",
   "sizes": []
  },
  {
@@ -1170,6 +1970,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/ta-sports-exercise-rubber-dumbbell-10-kg-td1210",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1509,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:08:33+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/tefal-clipso-plus-pressure-cooker-12-liter-silver-ho1054080slv",
   "label": "kitchen",
   "state": "ناقص",
@@ -1187,6 +1997,16 @@
   "price": 685,
   "currency": "EGP",
   "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/tola-baby-shampoo-250-ml-hair-oil-replacement-150-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 319,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:06+02:00",
   "sizes": []
  },
  {
@@ -1270,6 +2090,66 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/vaseline-blue-seal-nourishing-skin-jelly-with-vitamin-e-100-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 139,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:08+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/vaseline-intensive-care-aloe-soothe-non-greasy-lotion-for-dry-skin-400-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 279,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:10+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/vaseline-lip-therapy-7g-for-women",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 179,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:12+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/vaseline-tamara-jelly-pure-to-deeply-protect-and-maintain-skin-moisture-110-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 71,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:15+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/vichy-normaderm-phytosolution-gel-400-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 1149,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/wild-emoform-toothpaste-for-sensitive-teeth-50-ml",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 90,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:19+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/wooden-beech-building-block-set-51-pieces-beige",
   "label": "toys",
   "state": "متوفر",
@@ -1307,6 +2187,26 @@
   "price": 999,
   "currency": "EGP",
   "read_at": "2026-12-19T11:38:30+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/xq-salicylic-acid-face-wash-for-oily-combination-skin-200ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 449,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:05:21+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/york-chrome-dumbbell-set-with-soft-coated-handle-up-to-20-kg",
+  "label": "sport",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 2819,
+  "currency": "EGP",
+  "read_at": "2026-12-19T20:07:42+02:00",
   "sizes": []
  },
  {

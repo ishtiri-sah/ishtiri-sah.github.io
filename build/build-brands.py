@@ -198,6 +198,7 @@ def build():
 
 
 MARK = '<!--brands-block-->'
+END = '<!--/brands-block-->'
 
 
 def clean_head(shell):
@@ -249,16 +250,22 @@ def link_sections(by_section):
         if not os.path.exists(idx):
             continue
         s = open(idx, encoding='utf-8').read()
-        i = s.find(MARK)
-        if i >= 0:
-            j = s.find('-->', i + len(MARK))
-            s = s[:i] + s[j + 3:]
+        # The old marker had no closing tag, so removing it meant hunting for the next "-->" in
+        # the file. When there was none the slice went to -1 and the whole document was pasted
+        # in a second time: two <html> in one file. The block is now delimited at both ends.
+        s = re.sub(re.escape(MARK) + r'.*?(?:' + re.escape(END) + r'|(?=<footer))', '', s, flags=re.S)
         noun = NOUN.get(section, 'منتجات')
         links = ''.join(f'<a href="{k}/">{a} ({n})</a>' for k, a, n in sorted(brands, key=lambda x: x[1]))
         block = (MARK + f'<div class="sec-h"><h2>ماركات {noun}</h2></div>'
-                 f'<div class="pstrip">{links}<a href="../brands/">كل الماركات</a></div>')
+                 f'<div class="pstrip">{links}<a href="../brands/">كل الماركات</a></div>' + END)
         j = s.rfind('<footer')
+        if j < 0:
+            print('no footer in', idx, '- skipped rather than write a broken page')
+            continue
         s = s[:j] + block + s[j:]
+        if s.count('<html') != 1:
+            print('refusing to write %s: %d <html> in the result' % (idx, s.count('<html')))
+            continue
         open(idx, 'w', encoding='utf-8').write(s)
     print('sections linked:', len(by_section))
 

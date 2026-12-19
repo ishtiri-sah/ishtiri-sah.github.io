@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""A page in the sitemap must not point its canonical at another page.
+
+A URL Google is asked to index while its canonical says "index that other page instead" is a URL
+that never gets indexed: /prices/all.html sat in the sitemap with a canonical to /prices/ for days.
+This fails the build if a sitemap URL's canonical names a different URL.
+"""
+import glob
+import os
+import re
+import sys
+
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BASE = 'https://ishtiri-sah.github.io/'
+loc = re.findall(r'<loc>([^<]+)</loc>', open('sitemap-2026.xml', encoding='utf-8').read())
+bad = []
+for url in loc:
+    rel = url[len(BASE):] if url.startswith(BASE) else None
+    if not rel:
+        continue
+    path = rel or 'index.html'
+    if path.endswith('/'):
+        path += 'index.html'
+    if not os.path.exists(path):
+        continue
+    s = open(path, encoding='utf-8').read()
+    m = re.search(r'<link rel="canonical" href="([^"]+)"', s)
+    if not m:
+        continue
+    canon = m.group(1)
+    if canon.rstrip('/') != url.rstrip('/'):
+        bad.append('%s: canonical points at %s' % (url, canon))
+if bad:
+    print('\n'.join(bad[:20]))
+    sys.exit(1)
+print('canonical: %d sitemap URLs, each one canonical to itself' % len(loc))

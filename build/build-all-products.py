@@ -83,7 +83,18 @@ def main():
     shell = open(SHELL, encoding='utf-8').read()
     head = shell[:shell.find('</header>') + len('</header>')]
     tail = shell[shell.find('<footer'):]
-    head = head.replace('<title>الأسعار</title>', '<title>كل المنتجات اللي بنتابعها في مصر | اشتري صح</title>')
+    # all.html is its own index, not a copy of /prices/: its own title, description and canonical,
+    # or Google reads it as a duplicate and drops it from the index
+    head = re.sub(r'<title>[^<]*</title>',
+                  '<title>كل المنتجات اللي بنتابعها في مصر بأسعارها | اشتري صح</title>', head, count=1)
+    head = re.sub(r'<meta name="description" content="[^"]*">',
+                  '<meta name="description" content="كل منتج بنتابعه في مصر في صفحة واحدة: '
+                  '%s منتج في %s قسم، وكل واحد جنبه آخر سعر قريناه وتاريخ القراءة من صفحة المتجر.">'
+                  % (ar(total), ar(len(groups))), head, count=1)
+    head = re.sub(r'<link rel="canonical" href="[^"]*">',
+                  '<link rel="canonical" href="https://ishtiri-sah.github.io/prices/all.html">', head, count=1)
+    head = re.sub(r'<meta property="og:url" content="[^"]*">',
+                  '<meta property="og:url" content="https://ishtiri-sah.github.io/prices/all.html">', head, count=1)
     parts = [head,
              '<div class="wrap"><div class="simple">',
              '<span class="meta"><a href="../index.html">الرئيسية</a> / <a href="index.html">الأسعار</a> / كل المنتجات</span>',

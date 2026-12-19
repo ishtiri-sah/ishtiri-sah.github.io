@@ -69,7 +69,16 @@ PRICE = re.compile(r'<td class="num">\s*([\d,]+)\s*جنيه')
 DATE = re.compile(r'<td>\s*(\d{1,2})\s+(\S+)\s+(\d{4})،\s*([\d:]+)\s*(صباح|مساء)')
 
 
-def latin_key(hub_dir, href, cache):
+STOP = {'com', 'www', 'en', 'ar', 'eg', 'html', 'raneen', 'shop', 'product', 'products',
+        'p', 'catalog', 'media', 'cache', 'item', 'buy', 'offer'}
+
+
+def slug_tokens(slug):
+    return {t for t in slug.lower().split('-')
+            if len(t) > 1 and t not in STOP and not t.isdigit()}
+
+
+def latin_key(hub_dir, href, cache, url=''):
     """Latin brand/model tokens from the merchant's own slug and the page's model spans.
 
     Nothing is transliterated: the tokens come from the store URL and from the Latin text the
@@ -97,7 +106,14 @@ def latin_key(hub_dir, href, cache):
     if h1:
         tokens.update(t.lower() for t in re.findall(r'[A-Za-z][A-Za-z0-9\-]{1,20}',
                                                     re.sub(r'<[^>]+>', ' ', h1.group(0))))
-    key = ' '.join(sorted(t for t in tokens if len(t) > 1))
+    # the affiliate link is the second source: its slug names the product even when our own page
+    # does not exist yet, so the row is still findable in Latin
+    if url:
+        for slug in re.findall(r'/(?:en|ar)/([a-z0-9\-]{4,})', url):
+            tokens |= slug_tokens(slug)
+    # the section's own English words, the ones the store writes in its slug
+    tokens |= slug_tokens(hub_dir.rstrip('/').split('/')[-1])
+    key = ' '.join(sorted(t for t in tokens if len(t) > 1 and t not in STOP))
     cache[path] = key
     return key
 
@@ -121,9 +137,11 @@ def tag_rows(tbody, hub_dir='', cache=None):
         nl = ''
         if cache is not None:
             # the row's own product link: a bare file name, never a nav link like ../../index.html
-            link = re.search(r'href="([a-z0-9][a-z0-9\-]*\.html)"', body)
-            if link:
-                nl = latin_key(hub_dir, link.group(1), cache)
+            link = re.search(r'href="((?:\.\./)*[a-z0-9][a-z0-9\-]*\.html)"', body)
+            ext = re.search(r'href="(https?://[^"]+)"', body)
+            if link or ext:
+                nl = latin_key(hub_dir, link.group(1) if link else '',
+                               cache, ext.group(1) if ext else '')
         out.append('<tr' + attrs + ' data-nl="%s">' % nl.replace('"', '&quot;') + body)
         n += 1
     return '\n'.join(out), n

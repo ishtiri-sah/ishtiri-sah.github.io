@@ -33,6 +33,7 @@ STEPS = [
     ('orphans', ['build/check-orphans.py']),
     ('inbound links', ['build/check-inbound.py']),
     ('category cards', ['build/check-cat-cards.py']),
+    ('hub rows', ['build/check-hub-rows.py']),
     ('page dates', ['build/page-dates.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),

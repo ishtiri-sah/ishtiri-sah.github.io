@@ -89,10 +89,9 @@ def latin_key(hub_dir, href, cache, url=''):
         return cache[path]
     key = ''
     try:
-        page = open(os.path.join(ROOT, path), encoding='utf-8').read()
+        page = open(os.path.join(ROOT, path), encoding='utf-8').read() if href else ''
     except OSError:
-        cache[path] = ''
-        return ''
+        page = ''
     tokens = set()
     STOP = {'com', 'www', 'en', 'ar', 'eg', 'html', 'raneen', 'samsung', 'shop', 'product',
             'products', 'p', 'catalog', 'media', 'cache'}

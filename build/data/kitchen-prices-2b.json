@@ -232,9 +232,9 @@
    "slug": "fresh-jampo-5b-90cm-raneen",
    "brand": "فريش",
    "ar": "فريش جامبو بوتاجاز غاز، 5 شعلات، 90×60 سم، بفرن — فضي",
-   "price": 13040,
-   "was": null,
-   "ts": "2026-12-12T00:48:44+02:00",
+   "price": 13038,
+   "was": 14663,
+   "ts": "2026-12-19T09:40:00+02:00",
    "store": "raneen",
    "url": "https://www.raneen.com/ar/fresh-jampo-gas-cooker-5-burners-90-60-cm-silver500003117slv-conf",
    "specs": [
@@ -289,8 +289,8 @@
    "brand": "زانوسي",
    "ar": "زانوسي بوتاجاز بلت إن غاز، 4 شعلات، 60×60 سم، ZGH65414XA — فضي",
    "price": 11890,
-   "was": null,
-   "ts": "2026-12-12T00:48:44+02:00",
+   "was": 13312,
+   "ts": "2026-12-19T09:40:00+02:00",
    "store": "raneen",
    "url": "https://www.raneen.com/ar/zanussi-zgh65414xa-stainless-steel-gas-cooker-built-in-4-burner-60-60-cm-silver-1",
    "specs": [
@@ -347,7 +347,7 @@
    "ar": "فريش قلاية هوائية 7 لتر، 1800 وات، ميكانيكية، FAF-M1800",
    "price": 4549,
    "was": 6049,
-   "ts": "2026-12-13T20:23:00+02:00",
+   "ts": "2026-12-19T09:40:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/fresh-air-fryer-mechanical-1800-watt-7-liter-with-hand-silver-faf-m1800-18916.html",
    "specs": [
@@ -391,7 +391,7 @@
    "ar": "تيفال قلاية هوائية رقمية 5 لتر، 1600 وات، EY2458E2",
    "price": 6899,
    "was": 9199,
-   "ts": "2026-12-13T20:23:00+02:00",
+   "ts": "2026-12-19T09:40:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/tefal-digital-air-fryer-5-liters-1600-watt-ey2458e2-black.html",
    "specs": [
@@ -435,7 +435,7 @@
    "ar": "كيسليكت قلاية هوائية رقمية 8 لتر، 2000 وات، بشباك مشاهدة، AF800B_KS",
    "price": 7349,
    "was": 9799,
-   "ts": "2026-12-13T20:23:00+02:00",
+   "ts": "2026-12-19T09:40:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/kieslect-digital-air-fryer-with-viewing-window-8-liter-2000-watt-black-af800b-ks.html",
    "specs": [

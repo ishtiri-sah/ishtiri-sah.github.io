@@ -22,10 +22,16 @@ APPLY = '--apply' in sys.argv
 MARK = '<!--unavailable-notice-->'
 
 
-def notice(note):
+def notice(meta):
+    """The headline says what actually happened: a delisted product is not «غير متوفر».
+
+    meta: {'note': ..., 'headline': optional}. The headline defaults to the out-of-stock wording.
+    """
+    note = meta.get('note', 'المتجر مش عارضه للبيع')
+    headline = meta.get('headline') or 'غير متوفر حاليًا'
     return (MARK + '<div class="unavail" style="border:2px solid #b45309;background:#fff7ed;'
             'border-radius:12px;padding:12px 14px;margin:10px 0 14px">'
-            '<b style="color:#b45309">غير متوفر حاليًا</b> — '
+            '<b style="color:#b45309">' + headline + '</b> — '
             + note +
             '. السعر اللي تحت هو آخر سعر مقروء من صفحة المنتج بتاريخه، مش سعر بيع دلوقتي.</div>')
 
@@ -75,7 +81,7 @@ def main():
         if box < 0:
             print('no price box:', slug)
             continue
-        s = s[:box] + notice(meta.get('note', 'المتجر مش عارضه للبيع')) + '\n' + s[box:]
+        s = s[:box] + notice(meta) + '\n' + s[box:]
         if APPLY:
             open(path, 'w', encoding='utf-8').write(s)
         print(('marked ' if APPLY else 'would mark ') + slug)

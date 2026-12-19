@@ -14,11 +14,25 @@ No matching offer, or a price that differs, means «مش مقروء» — and an
 notice at all.
 
     python3 build/check-raneen-stock.py            # every page in unavailable-now.json
+    python3 build/check-raneen-stock.py --urls links.txt --out build/data/raneen-stock.json
+
+`--urls FILE` reads one merchant URL per line (an optional `label|url` also works) and checks
+those products directly, for products that have no page on our site yet. The JSON it writes is
+one object per URL:
+
+    {"url", "label", "state": "متوفر" | "ناقص" | "مش مقروء", "why",
+     "price", "currency", "read_at", "sizes": [{"label", "available", "price"}]}
+
+HOW IT RUNS: plain HTTPS GET, no browser and no lease. A desktop User-Agent is the only header,
+and that is what gets past the Varnish layer that answers 405 to the cloud browser. It needs a
+machine with outbound internet: the repo box (workspace) has it, the tools box does not. Any agent
+that gets 405 or an empty body is fetching through a browser, not through this script.
 """
 import json
 import os
 import re
 import sys
+import datetime
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -84,7 +98,79 @@ def verdict(page):
     return 'مش مقروء', 'availability=%s' % avail[:40]
 
 
+def fetch(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode('utf-8', 'replace')
+
+
+def read_product(url, label=''):
+    """One merchant URL -> state, price and the per-size availability."""
+    out = {'url': url, 'label': label, 'state': 'مش مقروء', 'why': '', 'price': None,
+           'currency': 'EGP', 'read_at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
+           'sizes': []}
+    try:
+        html = fetch(url)
+    except Exception as exc:
+        out['why'] = 'الصفحة مااتفتحتش (%s)' % str(exc)[:60]
+        return out
+    off = offers(html)
+    price = None
+    for o in off:
+        p = o.get('price') or (o.get('priceSpecification') or {}).get('price')
+        try:
+            price = int(float(str(p).replace(',', '')))
+            out['currency'] = o.get('priceCurrency') or 'EGP'
+            break
+        except Exception:
+            continue
+    out['price'] = price
+    avail = ' '.join(str(o.get('availability', '')) for o in off)
+    is_avail = re.search(r'isAvailable:\s*"?(\d)"?', html)
+    if 'OutOfStock' in avail:
+        out['state'], out['why'] = 'ناقص', 'availability=OutOfStock في الـschema'
+    elif 'InStock' in avail:
+        if is_avail and is_avail.group(1) == '0':
+            out['state'], out['why'] = 'ناقص', 'InStock في الـschema بس isAvailable=0'
+        else:
+            out['state'], out['why'] = 'متوفر', 'availability=InStock'
+    else:
+        out['why'] = 'مفيش availability في الـschema (%s)' % (avail[:40] or 'فاضي')
+    # sizes: Raneen lists each variant with its own availability flag
+    for m in re.finditer(r'\{([^{}]*?"size"[^{}]*?)\}', html):
+        blob = m.group(1)
+        size = re.search(r'"size"\s*:\s*"([^"]+)"', blob)
+        if not size:
+            continue
+        av = re.search(r'"(?:isAvailable|available)"\s*:\s*"?([01]|true|false)', blob)
+        pr = re.search(r'"price"\s*:\s*"?([\d.]+)', blob)
+        out['sizes'].append({'label': size.group(1),
+                             'available': (av.group(1) in ('1', 'true')) if av else None,
+                             'price': int(float(pr.group(1))) if pr else None})
+    return out
+
+
+def main_urls(src, dst):
+    urls = []
+    for line in open(src, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        label, _, url = line.partition('|')
+        urls.append((label.strip(), url.strip() if url else label.strip()))
+    rows = [read_product(u, l) for l, u in urls]
+    json.dump(rows, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    c = {}
+    for r in rows:
+        c[r['state']] = c.get(r['state'], 0) + 1
+    print('raneen stock: %d رابط · %s -> %s' % (len(rows), ' · '.join('%s %d' % kv for kv in c.items()), dst))
+    return 0
+
+
 def main():
+    args = sys.argv[1:]
+    if '--urls' in args:
+        src = args[args.index('--urls') + 1]
+        dst = args[args.index('--out') + 1] if '--out' in args else 'build/data/raneen-stock.json'
+        return main_urls(src, dst)
     data = json.load(open(os.path.join(ROOT, 'build', 'data', 'unavailable-now.json'), encoding='utf-8'))
     counts = {'متوفر': 0, 'ناقص': 0, 'مش مقروء': 0}
     for slug in sorted(data):

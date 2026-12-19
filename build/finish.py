@@ -28,6 +28,7 @@ STEPS = [
     ('amazon on comparison cards', ['build/add-amazon-cards.py', '--apply']),
     # 2. dates flow one way: page, then the card that quotes it
     ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
+    ('delisted pages', ['build/check-delisted.py']),
     ('page dates', ['build/page-dates.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),

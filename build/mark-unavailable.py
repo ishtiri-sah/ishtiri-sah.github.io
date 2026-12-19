@@ -36,6 +36,27 @@ def notice(meta):
             '. السعر اللي تحت هو آخر سعر مقروء من صفحة المنتج بتاريخه، مش سعر بيع دلوقتي.</div>')
 
 
+def delisted_schema(s):
+    """A delisted product's structured data must not offer a dead link.
+
+    The Offer still carried the shop URL that now answers 404, with no availability field, so
+    search engines read it as a live offer. Discontinued says what happened, and the dead URL goes.
+    """
+    def fix(m):
+        try:
+            obj = json.loads(m.group(1))
+        except Exception:
+            return m.group(0)
+        if not isinstance(obj, dict) or obj.get('@type') != 'Product':
+            return m.group(0)
+        off = obj.get('offers')
+        if isinstance(off, dict):
+            off['availability'] = 'https://schema.org/Discontinued'
+            off.pop('url', None)
+        return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>'
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, s, flags=re.S)
+
+
 def strip(path):
     """Take a notice out when the JSON no longer lists the page: the JSON is the one source.
 
@@ -82,6 +103,8 @@ def main():
             print('no price box:', slug)
             continue
         s = s[:box] + notice(meta) + '\n' + s[box:]
+        if meta.get('headline'):
+            s = delisted_schema(s)
         if APPLY:
             open(path, 'w', encoding='utf-8').write(s)
         print(('marked ' if APPLY else 'would mark ') + slug)

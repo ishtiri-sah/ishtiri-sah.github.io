@@ -39,11 +39,17 @@ for p in files:
             indeg[t] += 1
 
 zero = [f for f, n in indeg.items() if n == 0]
-stubs = [f for f in zero
-         if 'noindex' in open(f, encoding='utf-8', errors='ignore').read()[:1500]
-         and 'http-equiv="refresh"' in open(f, encoding='utf-8', errors='ignore').read()[:1500]]
+def is_stub(f):
+    head = open(f, encoding='utf-8', errors='ignore').read()[:1500]
+    return 'http-equiv="refresh"' in head and 'noindex' in head
+
+
+stubs = [f for f in zero if is_stub(f)]
+# a redirect stub without noindex gets indexed as a thin page, so it does not count as exempt
+bad_stub = [f for f in zero if 'http-equiv="refresh"' in open(f, encoding='utf-8', errors='ignore').read()[:1500]
+            and not is_stub(f)]
 # 404.html is the error page: it is served, never linked to, and that is correct
-real = sorted(set(zero) - set(stubs) - {'404.html'})
+real = sorted(set(zero) - set(stubs) - {'404.html'} | set(bad_stub))
 if real:
     print('orphaned pages (%d):' % len(real))
     for f in real:

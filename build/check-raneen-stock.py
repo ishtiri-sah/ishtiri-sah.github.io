@@ -33,6 +33,7 @@ import os
 import re
 import sys
 import datetime
+import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -183,7 +184,7 @@ def read_product(url, label=''):
     return out
 
 
-def main_urls(src, dst):
+def main_urls(src, dst, delay=0.0):
     urls = []
     for line in open(src, encoding='utf-8'):
         line = line.strip()
@@ -191,7 +192,16 @@ def main_urls(src, dst):
             continue
         label, _, url = line.partition('|')
         urls.append((label.strip(), url.strip() if url else label.strip()))
-    fresh = [read_product(u, l) for l, u in urls]
+    fresh = []
+    for l, u in urls:
+        if delay:
+            time.sleep(delay)
+        r = read_product(u, l)
+        if '429' in (r.get('why') or ''):
+            # rate limited: wait once, then try again before recording it as unread
+            time.sleep(25)
+            r = read_product(u, l)
+        fresh.append(r)
     # merge by URL: a new reading replaces the old one, EXCEPT an unread result never erases a
     # reading that worked. Doubt does not outrank a fact.
     existing = {}
@@ -220,7 +230,8 @@ def main():
     if '--urls' in args:
         src = args[args.index('--urls') + 1]
         dst = args[args.index('--out') + 1] if '--out' in args else 'build/data/raneen-stock.json'
-        return main_urls(src, dst)
+        delay = float(args[args.index('--delay') + 1]) if '--delay' in args else 0.0
+        return main_urls(src, dst, delay)
     data = json.load(open(os.path.join(ROOT, 'build', 'data', 'unavailable-now.json'), encoding='utf-8'))
     counts = {'متوفر': 0, 'ناقص': 0, 'مش مقروء': 0}
     for slug in sorted(data):

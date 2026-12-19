@@ -21,7 +21,7 @@ APPLY = '--apply' in sys.argv
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 ROW = re.compile(r'<tr[^>]*>.*?</tr>', re.S)
 LINK = re.compile(r'<a href="([^"#]+\.html)"')
-DATE = re.compile(r'(\d{1,2})\s+(\S+)\s+(\d{4})')
+DATE = re.compile(r'(\d{1,2}\s+\S+\s+\d{4})(?:،\s*[\d:]+\s*(?:صباحًا|مساءً))?')
 
 
 def facts(path):
@@ -31,8 +31,10 @@ def facts(path):
         return None
     price = re.search(r'class="pnum">\s*([\d,]+)', flat)
     date = re.search(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})', flat)
+    clock = re.search(r'الساعة\s*([\d:]+)\s*(صباحًا|مساءً)', flat)
     return dict(price=price.group(1) if price else None,
-                date=date.groups() if date else None)
+                date=date.groups() if date else None,
+                clock=clock.groups() if clock else None)
 
 
 MONTHS = ('يناير', 'فبراير', 'مارس', 'أبريل', 'ابريل', 'مايو', 'يونيو', 'يوليو',
@@ -56,6 +58,8 @@ def sync_row(row, f):
     if not f['date']:
         return out
     want = '%s %s %s' % f['date']
+    if f.get('clock'):
+        want += '، %s %s' % f['clock']
     cells = list(CELL.finditer(out))
     for i, m in enumerate(cells):
         body = m.group(2)

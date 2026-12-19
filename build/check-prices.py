@@ -66,6 +66,13 @@ def changed_files(root):
 def main():
     faults, due, today = [], [], datetime.date.today()
     touched = changed_files(ROOT)
+    # A page that says the product is unavailable keeps its last dated price as a record, not as a
+    # current price: the merchant delisted it, so its read date can never move. Those pages, and the
+    # dates they contribute to an index's «أقدم قراية» line, are not a stale read.
+    frozen = set()
+    for path in glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True):
+        if '<!--unavailable-notice-->' in open(path, encoding='utf-8', errors='replace').read():
+            frozen.add(os.path.relpath(path, ROOT).replace(os.sep, '/'))
     for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))) + \
             sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
@@ -75,16 +82,27 @@ def main():
         reads = [datetime.date(int(c), M[b], int(a)) for a, b, c in READ.findall(flat)]
         if not PRICE.search(flat):
             continue
+        if rel in frozen:
+            continue
         hub = 'class="sub readline"' in flat or re.search(r'(^|/)index\.html$', rel) or \
             rel in ('prices/all.html', 'sitemap.html')
+        live = []
         stated = re.search(r'أقدم قراية:\s*<b>(\d{1,2})\s+(\S+)\s+(\d{4})</b>', flat)
         if stated and stated.group(2) in M:
             claim = datetime.date(int(stated.group(3)), M[stated.group(2)], int(stated.group(1)))
             listed = []
             for row in re.findall(r'<tr>(.*?)</tr>', flat, re.S):
                 row_txt = re.sub(r'<[^>]+>', ' ', row)
+                href = re.search(r'href="([^"#]+\.html)"', row)
+                frozen_row = False
+                if href:
+                    target = os.path.normpath(os.path.join(os.path.dirname(path), href.group(1)))
+                    frozen_row = os.path.relpath(target, ROOT).replace(os.sep, '/') in frozen
                 for a, b, c in READ.findall(row_txt):
-                    listed.append(datetime.date(int(c), M[b], int(a)))
+                    d = datetime.date(int(c), M[b], int(a))
+                    listed.append(d)
+                    if not frozen_row:
+                        live.append(d)
             if listed and claim != min(listed):
                 faults.append('%s: says the oldest read is %s but its products start at %s'
                               % (rel, claim.isoformat(), min(listed).isoformat()))
@@ -97,6 +115,12 @@ def main():
                 claim_date = datetime.date(int(stated.group(3)), M[stated.group(2)], int(stated.group(1)))
             elif reads:
                 claim_date = max(reads)
+            if live:
+                claim_date = min(live)
+            elif claim_date:
+                # a list page (all.html) has no per-row dates to check: its dates come from the
+                # product pages, and those carry this check themselves
+                claim_date = None
             if claim_date and (today - claim_date).days > 7:
                 msg = '%s: hub says its prices start at %s — older than 7 days' % (rel, claim_date.isoformat())
                 (faults if rel in touched else due).append(msg)

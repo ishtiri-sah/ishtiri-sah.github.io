@@ -233,6 +233,52 @@
     "page": "prices/furniture/tarabeeza-sufra-4-karasi.html",
     "shop": "raneen"
    }
+  ],
+  "5": [
+   {
+    "page": "prices/air-conditioners/lg-s4nw36r43ea-5hp-raneen.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/air-conditioners/sharp-ay-xp24uhe-3hp-raneen.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/audio/huawei-freebuds-6i-raneen.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/audio/redmi-buds-5-pro-raneen.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/kitchen/fresh-jampo-5b-90cm-raneen.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/kitchen/zanussi-zgh65414xa-raneen.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/laptops/hp-omnibook-5-flip-14-raneen.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/laptops/lenovo-loq-15iax9e-raneen.html",
+    "shop": "raneen"
+   },
+   {
+    "page": "prices/kitchen/airfryer-fresh-faf-m1800-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/kitchen/airfryer-kieslect-af800b-2b.html",
+    "shop": "2B"
+   },
+   {
+    "page": "prices/kitchen/airfryer-tefal-ey2458e2-2b.html",
+    "shop": "2B"
+   }
   ]
  }
 }

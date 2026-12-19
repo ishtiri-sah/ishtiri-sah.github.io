@@ -73,6 +73,7 @@ GATES = [
     ('page dates', ['build/check-dates.py']),
     # written copy goes on before the price gate, so a price that leaked into it is caught
     ('editorial', ['build/apply-editorial.py', '--apply']),
+    ('compare', ['build/apply-compare.py', '--apply']),
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),
     ('models', ['build/check-models.py']),

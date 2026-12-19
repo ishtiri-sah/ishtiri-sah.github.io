@@ -85,8 +85,12 @@ def latin_key(hub_dir, href, cache):
         cache[path] = ''
         return ''
     tokens = set()
+    STOP = {'com', 'www', 'en', 'ar', 'eg', 'html', 'raneen', 'samsung', 'shop', 'product',
+            'products', 'p', 'catalog', 'media', 'cache'}
     for slug in re.findall(r'https?://[^/"\']+/(?:en|ar)/([a-z0-9\-]{4,})', page):
-        tokens.add(slug.split('-')[0])
+        for tok in slug.split('-'):
+            if len(tok) > 1 and tok not in STOP and not tok.isdigit():
+                tokens.add(tok)
     for mdl in re.findall(r'class="mdl"[^>]*>(.*?)</span>', page):
         tokens.update(t.lower() for t in re.findall(r'[A-Za-z][A-Za-z0-9\-]{1,20}', re.sub(r'<[^>]+>', ' ', mdl)))
     h1 = re.search(r'<h1.*?</h1>', page, re.S)
@@ -116,7 +120,8 @@ def tag_rows(tbody, hub_dir='', cache=None):
             store.replace('"', '&quot;'), price, date)
         nl = ''
         if cache is not None:
-            link = re.search(r'href="([^"#:]+\.html)"', body)
+            # the row's own product link: a bare file name, never a nav link like ../../index.html
+            link = re.search(r'href="([a-z0-9][a-z0-9\-]*\.html)"', body)
             if link:
                 nl = latin_key(hub_dir, link.group(1), cache)
         out.append('<tr' + attrs + ' data-nl="%s">' % nl.replace('"', '&quot;') + body)

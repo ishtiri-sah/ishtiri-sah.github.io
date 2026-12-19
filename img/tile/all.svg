@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92" width="92" height="92" role="img" aria-label="كل الأسعار">
+<rect width="92" height="92" rx="14" fill="#0f3d3e"/>
+<g fill="#f4f7f6">
+<rect x="18" y="18" width="24" height="24" rx="4"/>
+<rect x="50" y="18" width="24" height="24" rx="4"/>
+<rect x="18" y="50" width="24" height="24" rx="4"/>
+<rect x="50" y="50" width="24" height="24" rx="4"/>
+</g>
+</svg>

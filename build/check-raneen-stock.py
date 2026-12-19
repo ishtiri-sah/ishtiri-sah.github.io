@@ -191,7 +191,22 @@ def main_urls(src, dst):
             continue
         label, _, url = line.partition('|')
         urls.append((label.strip(), url.strip() if url else label.strip()))
-    rows = [read_product(u, l) for l, u in urls]
+    fresh = [read_product(u, l) for l, u in urls]
+    # merge by URL: a new reading replaces the old one, EXCEPT an unread result never erases a
+    # reading that worked. Doubt does not outrank a fact.
+    existing = {}
+    if os.path.exists(dst):
+        try:
+            for r in json.load(open(dst, encoding='utf-8')):
+                existing[r.get('url', '')] = r
+        except Exception:
+            existing = {}
+    for r in fresh:
+        old = existing.get(r['url'])
+        if old and r['state'] == 'مش مقروء' and old.get('state') in ('متوفر', 'ناقص'):
+            continue
+        existing[r['url']] = r
+    rows = [existing[u] for u in sorted(existing)]
     json.dump(rows, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     c = {}
     for r in rows:

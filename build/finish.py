@@ -79,6 +79,7 @@ GATES = [
     # written copy goes on before the price gate, so a price that leaked into it is caught
     ('editorial', ['build/apply-editorial.py', '--apply']),
     ('compare', ['build/apply-compare.py', '--apply']),
+    ('seo boost', ['build/apply-seo-boost.py', '--apply']),
     # price history last of the writes: any read that reached a page this run is recorded here
     ('price history', ['build/record-price.py', '--apply']),
     ('price history block', ['build/apply-history-block.py', '--apply']),

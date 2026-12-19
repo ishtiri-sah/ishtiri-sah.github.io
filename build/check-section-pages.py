@@ -82,6 +82,9 @@ def check(page, rec, recs):
     # price box may not.
     prose = re.sub(r'<table.*?</table>', ' ', body, flags=re.S)
     prose = re.sub(r'<!-- note:start -->.*?<!-- note:end -->', ' ', prose, flags=re.S)
+    # the price-history block prints past prices on purpose (lowest ever, last change), so it
+    # is not a current-price claim and is excluded here. Only this block, nothing else.
+    prose = re.sub(r'<!--\s*history:start\s*-->.*?<!--\s*history:end\s*-->', ' ', prose, flags=re.S)
     for m in MONEY.finditer(prose.translate(AR)):
         v = int(m.group(1).replace(',', ''))
         if v not in allowed:

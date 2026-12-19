@@ -37,7 +37,11 @@ def main():
         # container's width and padding, so it goes before the closing divs
         j = s.rfind('</div></div>', 0, i)
         at = j if j >= 0 and i - j < 200 else i
-        s = s[:at] + START + block + END + s[at:]
+        # the block is its own section: a readable column, centred, with the page's side padding.
+        # Inline, so it does not depend on whatever container it lands in.
+        wrapped = ('<section class="ed-sec" style="max-width:812px;margin:26px auto;padding:0 16px;'
+                   'box-sizing:border-box">' + block + '</section>')
+        s = s[:at] + START + wrapped + END + s[at:]
         if APPLY:
             open(path, 'w', encoding='utf-8').write(s)
         changed += 1

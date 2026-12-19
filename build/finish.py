@@ -32,11 +32,13 @@ STEPS = [
     # 2. dates flow one way: page, then the card that quotes it
     ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
     ('home moved stubs', ['build/home-moved.py', '--apply']),
+    ('hub rows', ['build/check-hub-rows.py']),
+    # link checks run last: the steps above are what add the links they measure
     ('delisted pages', ['build/check-delisted.py']),
     ('orphans', ['build/check-orphans.py']),
     ('inbound links', ['build/check-inbound.py']),
     ('category cards', ['build/check-cat-cards.py']),
-    ('hub rows', ['build/check-hub-rows.py']),
+
     ('canonical', ['build/check-canonical.py']),
     ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),

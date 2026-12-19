@@ -34,7 +34,6 @@ SECTIONS = [
     ("prices/air-conditioners/", "تكييفات"),
     ("prices/kitchen/", "بوتاجازات"),
     ("prices/watches/", "ساعات ذكية"),
-    ("prices/home/", "أجهزة منزلية صغيرة"),
     ("prices/furniture/", "أثاث"),
 ]
 

@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 BASE = 'https://ishtiri-sah.github.io/prices/'
 MOVED = {
+    'prices/home/index.html': '../',
     'prices/home/ultra-steam-iron-2b.html': 'irons/ultra-ui1500-2b.html',
     'prices/home/bosch-series6-vacuum-2b.html': 'vacuums/bosch-series-6-2b.html',
     'prices/home/hyundai-vacuum-2400w-2b.html': 'vacuums/hyundai-2400-5l-2b.html',
@@ -49,7 +50,8 @@ def main():
     changed = 0
     for rel, target in MOVED.items():
         path = os.path.join(ROOT, rel)
-        want = STUB.format(target=BASE + target)
+        url = BASE + target if not target.startswith('..') else 'https://ishtiri-sah.github.io/prices/'
+        want = STUB.format(target=url)
         have = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
         if have == want:
             continue

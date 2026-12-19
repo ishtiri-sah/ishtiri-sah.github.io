@@ -34,7 +34,7 @@ STORES = {"2B": ("2B", "2b.com.eg"), "raneen": ("رنين", "raneen.com")}
 MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
           7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
 
-GUIDES = [("/prices/home/", "أسعار أجهزة المنزل الصغيرة"),
+GUIDES = [("/prices/", "كل الأسعار"),
           ("/prices/appliances/", "أسعار الأجهزة الكبيرة"),
           ("/prices/storage/", "أسعار وحدات التخزين")]
 
@@ -160,7 +160,7 @@ def hub_page(rows):
              "هم اللي بيفرقوا بعد كده. والأدلة دي بتشرح الفرق: "
              + " · ".join(f'<a href="{pre}{p.lstrip("/")}">{l}</a>' for p, l in GUIDES) + "</p>")
     h.append(f'<div class="pstrip"><a href="{pre}prices/">قسم الأسعار</a>'
-             f'<a href="{pre}prices/home/">أسعار أجهزة المنزل الصغيرة</a>'
+             f'<a href="{pre}prices/">كل الأسعار</a>'
              f'<a href="{pre}prices/storage/">أسعار وحدات التخزين</a></div>')
     h.append("</div></div>")
     h.append(footer(depth))

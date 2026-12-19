@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Show each product's price history on its page, or say honestly that it just started.
+
+    python3 build/apply-history-block.py [--apply]
+
+Reads build/data/price-history.jsonl and puts a block just above the page's update line:
+
+* two readings or more, on at least two different days -> lowest price with its date, highest
+  price with its date, and the last change;
+* anything less -> one line: «بنبدأ نسجّل سعر المنتج ده من <date>», no numbers at all.
+
+The block sits between markers, so a re-run replaces it instead of stacking another one.
+"""
+import json, os, re, sys
+from datetime import datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
+APPLY = '--apply' in sys.argv
+START, END = '<!--history:start-->', '<!--history:end-->'
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر',
+          'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def ar(d):
+    return '%d %s %d' % (d.day, MONTHS[d.month - 1], d.year)
+
+
+def money(n):
+    return '{:,}'.format(int(n))
+
+
+def load():
+    by_page = {}
+    if not os.path.exists(LOG):
+        return by_page
+    for line in open(LOG, encoding='utf-8'):
+        line = line.strip()
+        if not line:
+            continue
+        o = json.loads(line)
+        by_page.setdefault(o['page'], []).append(o)
+    for v in by_page.values():
+        v.sort(key=lambda o: o['read_at'])
+    return by_page
+
+
+def block(readings):
+    first = datetime.fromisoformat(readings[0]['read_at'])
+    days = {datetime.fromisoformat(r['read_at']).date() for r in readings}
+    if len(readings) < 2 or len(days) < 2:
+        return ('<div class="sec-h"><h2>تاريخ السعر</h2></div>'
+                '<p>بنبدأ نسجّل سعر المنتج ده من %s. أول ما يبقى عندنا قراءتين في يومين مختلفين، '
+                'هتلاقي هنا أقل سعر وأعلى سعر وآخر تغيير، وكل رقم جنبه تاريخه.</p>' % ar(first))
+    lo = min(readings, key=lambda r: r['price'])
+    hi = max(readings, key=lambda r: r['price'])
+    last, prev = readings[-1], readings[-2]
+    if last['price'] == prev['price']:
+        change = 'السعر ما اتغيّرش عن القراية اللي قبلها.'
+    else:
+        change = 'آخر تغيير: %s من %s لـ%s جنيه في %s.' % (
+            'نزل' if last['price'] < prev['price'] else 'طلع', money(prev['price']),
+            money(last['price']), ar(datetime.fromisoformat(last['read_at'])))
+    return ('<div class="sec-h"><h2>تاريخ السعر</h2></div>'
+            '<p>أقل سعر: <b>%s جنيه</b> (%s) · أعلى سعر: <b>%s جنيه</b> (%s) · عدد القراءات: %d.</p>'
+            '<p>%s</p>' % (money(lo['price']), ar(datetime.fromisoformat(lo['read_at'])),
+                           money(hi['price']), ar(datetime.fromisoformat(hi['read_at'])),
+                           len(readings), change))
+
+
+def main():
+    data = load()
+    n = 0
+    for page, readings in sorted(data.items()):
+        path = os.path.join(ROOT, page)
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding='utf-8').read()
+        s = re.sub(re.escape(START) + '.*?' + re.escape(END), '', s, flags=re.S)
+        m = re.search(r'<p class="updline">', s)
+        if not m:
+            continue
+        s = s[:m.start()] + START + block(readings) + END + s[m.start():]
+        if APPLY:
+            open(path, 'w', encoding='utf-8').write(s)
+        n += 1
+    print('history blocks %s: %d pages' % ('written' if APPLY else 'would write', n))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

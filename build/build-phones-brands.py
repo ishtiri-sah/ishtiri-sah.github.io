@@ -108,7 +108,7 @@ def build_page(rec, tpl):
     if old and old > rec.get('price', 0):
         pct = round((old - rec['price']) * 100.0 / old)
         old_html = (f' <span class="pold"><s>قبل الخصم {egp(old)} جنيه</s>'
-                    f' — خصم {pct}%</span>')
+                    f' · خصم {pct}%</span>')
     else:
         old_html = ''
     spec_html = ''.join(f'<tr><th>{html.escape(l)}</th><td>{html.escape(v)}</td></tr>'

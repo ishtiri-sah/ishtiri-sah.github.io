@@ -11,6 +11,7 @@ box, never typed in here.
 Idempotent: blocks carry markers and are rebuilt from the page's current data.
 Run from the repo root: python3 build/apply-seo-boost.py [--apply]
 """
+import datetime
 import json
 import re
 import sys
@@ -49,9 +50,21 @@ for path, cfg in PAGES.items():
     if not (price and read):
         print('no price/read on', path)
         continue
+    # «دلوقتي» is only honest when the reading is today; otherwise say «آخر قراية» with its date
+    today = datetime.date.today()
+    m = re.search(r'(\d{1,2})\s+(\S+)\s+(\d{4})', read)
+    MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6, 'يوليو': 7,
+              'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+    same_day = bool(m) and m.group(2) in MONTHS and datetime.date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1))) == today
+    if same_day:
+        text = ('سعر %s في مصر دلوقتي <b>%s جنيه</b> على %s، مقروء %s. '
+                'السعر ده للمتجر نفسه، مش أقل سعر في السوق.' % (cfg['name'], price, store, read))
+    else:
+        text = ('آخر قراية لسعر %s في مصر كانت <b>%s جنيه</b> على %s، بتاريخ %s. '
+                'مش بنكتب سعر من غير تاريخه، والسعر ممكن يتغيّر بعد كده.'
+                % (cfg['name'], price, store, read))
     lede = (OPEN + '<p class="lede" style="margin:14px 0;padding:12px 14px;background:#f2f7f4;'
-            'border-radius:12px;line-height:1.9">سعر %s في مصر دلوقتي <b>%s جنيه</b> على %s، مقروء %s. '
-            'السعر ده للمتجر نفسه، مش أقل سعر في السوق.</p>' % (cfg['name'], price, store, read) + CLOSE)
+            'border-radius:12px;line-height:1.9">' + text + '</p>' + CLOSE)
     faq_items = ''.join('<h3>%s</h3><p>%s</p>' % (q, a.format(price=price, read=read)) for q, a in cfg['faq'])
     faq = FOPEN + '<div class="sec-h"><h2>أسئلة بتتكرر عن سعر %s</h2></div>%s' % (cfg['name'], faq_items) + FCLOSE
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -60,7 +73,7 @@ for path, cfg in PAGES.items():
         for q, a in cfg['faq']]}
     # rebuild: drop old blocks, put the lede before the price box, the FAQ before the footer
     s = re.sub(re.escape(OPEN) + r'.*?' + re.escape(CLOSE), '', s, flags=re.S)
-    s = re.sub(re.escape(FOPEN) + r'.*?' + re.escape(FCLOSE), '', s, flags=re.S)
+    s = re.sub(re.escape(FOPEN) + r'.*?' + re.escape(FCLOSE) + r'\n?', '', s, flags=re.S)
     s = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>', '', s, flags=re.S)
     s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % cfg['title'], s, count=1)
     i = s.find('<div class="pbx">')
@@ -68,7 +81,7 @@ for path, cfg in PAGES.items():
         s = s[:i] + lede + s[i:]
     f = s.find('<footer')
     if f > 0:
-        s = s[:f] + faq + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n' + s[f:]
+        s = s[:f] + faq + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + s[f:]
     # the offer says nothing about availability; the page sells it, so say InStock
     s = s.replace('"@type": "Offer", "price":', '"@type": "Offer", "availability": "https://schema.org/InStock", "price":')
     before = open(path, encoding='utf-8').read()

@@ -17,9 +17,12 @@ STEPS = [
     # 1. text the pages already carry, normalised and made consistent
     ('model code direction', ['build/normalize-model-bidi.py']),
     ('guide price lines', ['build/add-guide-prices.py', '--apply']),
+    # hub rows first: the rows carry the newest read, and the blocks below quote those rows
+    ('hub rows', ['build/sync-hub-rows.py', '--apply']),
+    ('hub depth', ['build/add-hub-depth.py']),
+    ('product notes', ['build/apply-product-notes.py']),
     ('section depth', ['build/section-depth.py', '--apply']),
     ('index title claims', ['build/fix-index-claims.py', '--apply']),
-    ('hub rows', ['build/sync-hub-rows.py', '--apply']),
     ('row buy links', ['build/add-row-buy-links.py', '--apply']),
     ('index answers', ['build/add-index-answer.py', '--apply']),
     ('meta descriptions', ['build/sync-meta-descriptions.py', '--apply']),
@@ -34,7 +37,6 @@ STEPS = [
     ('inbound links', ['build/check-inbound.py']),
     ('category cards', ['build/check-cat-cards.py']),
     ('hub rows', ['build/check-hub-rows.py']),
-    ('hub tags', ['build/check-hub-tags.py']),
     ('canonical', ['build/check-canonical.py']),
     ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),
@@ -87,6 +89,9 @@ GATES = [
     ('price history', ['build/record-price.py', '--apply']),
     ('price history block', ['build/apply-history-block.py', '--apply']),
     ('hub filters', ['build/apply-hub-filters.py', '--apply']),
+    # after the filter pass: it is what tags the rows this gate reads
+    ('hub tags', ['build/check-hub-tags.py']),
+    ('price conflicts', ['build/check-price-conflicts.py']),
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),
     ('models', ['build/check-models.py']),

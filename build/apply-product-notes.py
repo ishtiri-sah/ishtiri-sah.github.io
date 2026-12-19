@@ -20,6 +20,12 @@ END = '<!-- note:end -->'
 
 
 def main():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'ps', os.path.join(ROOT, 'build', 'price-source.py'))
+    ps = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ps)
+    prices = ps.newest_by_page()
     notes = json.load(open(NOTES, encoding='utf-8'))
     # A mojibake character means the Arabic was damaged in transit: refuse to publish it.
     broken = [k for k, v in notes.items() if '\ufffd' in v]
@@ -29,12 +35,38 @@ def main():
         print('%d note(s) contain a replacement character; nothing was applied.' % len(broken))
         return 1
     done = 0
+    APPLY_WRITE = True
     for rel, html_block in notes.items():
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             print('missing page:', rel)
             continue
         page = open(path, encoding='utf-8').read()
+        # The note's "who is this for" line ends with the price. A note written on the day of an
+        # old read must not keep that number when the page carries a newer one.
+        hit = prices.get(rel)
+        if hit:
+            # The "who is this for" line always describes this page's own product, so the first
+            # price in it is this product's price: take the newest read, whatever separator or
+            # wording the note was written with ("أرخص سخان 50 لتر في القسم: 2,675 جنيه").
+            def fix(m):
+                para = m.group(0)
+                return re.sub(r'[\d,]+\.?\d*(\s*جنيه)', '{:,}'.format(hit['price']) + r'\1', para, count=1)
+            html_block = re.sub(r'<b>لمين الجهاز ده:</b>(?:(?!</p>).)*?</p>', fix, html_block, count=1)
+        # A page that is not showing a price right now must not carry one in its note either:
+        # a number with no read date next to it is exactly what the site's own rule forbids.
+        mp = re.search(r'class="pnum">\s*([\d,]+)', page)
+        if not mp:
+            # The note is built on this page's price: who it is for at that number, what to
+            # compare it with at that number. With no price on the page every figure in it is
+            # an undated number, so the note comes out instead of sitting there unsourced.
+            if START in page:
+                page = re.sub(re.escape(START) + '.*?' + re.escape(END), '', page, flags=re.S)
+                if APPLY_WRITE:
+                    open(path, 'w', encoding='utf-8').write(page)
+                done += 1
+                print('%s: note removed, the page shows no price' % rel)
+            continue
         block = START + html_block + END
         if START in page:
             page = re.sub(re.escape(START) + '.*?' + re.escape(END), block, page, flags=re.S)

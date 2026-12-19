@@ -23,7 +23,8 @@ APPLY = '--apply' in sys.argv
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
-ROW = re.compile(r'<tr>(.*?)</tr>', re.S)
+ROW = re.compile(r'<tr\b[^>]*>(.*?)</tr>', re.S)   # hub rows carry data-* attributes
+ROWATTR = re.compile(r'<tr\b([^>]*)>(.*?)</tr>', re.S)
 BLOCK = re.compile(r'<div class="depth">.*?</div>\s*', re.S)
 
 
@@ -39,32 +40,58 @@ def main():
         if '<table' not in text:
             continue
         items = []
-        for r in ROW.findall(text):
+        # A tagged row carries the price the table shows (data-p, written by the hub filter
+        # pass from the newest read); an untagged row is read from its own cells.
+        for attrs, r in ROWATTR.findall(text):
             c = cells(r)
             if len(c) < 3:
                 continue
-            # The price cell is the one that is only a number and "جنيه"; a spec cell
-            # ("46 مم", "5 سرعات") starts with a number too, so column order is not enough.
-            price = None
+            mp = re.search(r'data-p="(\d+)"', attrs)
+            price = int(mp.group(1)) if mp else None
             date = ''
             for cell in c:
                 t = cell.translate(AR)
                 if price is None:
-                    m = re.fullmatch(r'([\d,]+)\s*جنيه', t.strip())
+                    # a shop can quote a decimal ("53,998.92 جنيه"): read it, then round to pounds
+                    m = re.match(r'([\d,]+\.?\d*)\s*جنيه', t.strip())
                     if m:
-                        price = int(m.group(1).replace(',', ''))
+                        price = int(round(float(m.group(1).replace(',', ''))))
                         continue
                 if not date and re.search(r'\d{4}', t):
                     date = t
             if price is None:
                 continue
             items.append((price, c[0], c[1], date))
-        if len(items) < 5:
+        if not items:
+            for r in ROW.findall(text):
+                c = cells(r)
+                if len(c) < 3:
+                    continue
+                # The price cell is the one that starts with a number and "جنيه"; a spec cell
+                # ("46 مم", "5 سرعات") starts with a number too, so column order is not enough.
+                price = None
+                date = ''
+                for cell in c:
+                    t = cell.translate(AR)
+                    if price is None:
+                        # the price cell also carries the row's buy link text, so match the
+                        # number at the start of the cell rather than the whole cell
+                        m = re.match(r'([\d,]+)\s*جنيه', t.strip())
+                        if m:
+                            price = int(m.group(1).replace(',', ''))
+                            continue
+                    if not date and re.search(r'\d{4}', t):
+                        date = t
+                if price is None:
+                    continue
+                items.append((price, c[0], c[1], date))
+        if not items:
             continue
         prices = sorted(i[0] for i in items)
         cheap = min(items, key=lambda i: i[0])
         dear = max(items, key=lambda i: i[0])
-        mid = prices[len(prices) // 2]
+        n = len(prices)
+        mid = prices[n // 2] if n % 2 else (prices[n // 2 - 1] + prices[n // 2]) // 2
         dates = [i[3].translate(AR) for i in items if re.search(r'\d{4}', i[3].translate(AR))]
         newest = ''
         for d in dates:

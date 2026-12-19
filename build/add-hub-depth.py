@@ -42,7 +42,6 @@ SECTIONS = [
     ("prices/watches/index.html", "watch-prices-2b.json", "ساعة ذكية",
      ["الشاشة", "المقاس", "البطارية", "المزايا المنشورة", "الضمان"],
      "في الساعات الذكية الفرق الأكبر في المقاس وسعة البطارية المنشورة، والتوافق مع الموبايل اللي معاك."),
-     "في الأجهزة المنزلية الصغيرة القدرة بالوات وسعة الخزان هي اللي بتحدد الاستخدام، مش الشكل."),
     ("prices/furniture/index.html", "furniture-prices-raneen.json", "قطعة أثاث",
      ["النوع", "الخامة", "الأبعاد", "التنجيد", "الضمان", "مدة التوصيل المنشورة"],
      "في الأثاث المقاس الحقيقي بالسنتيمتر ومدة التوصيل المنشورة أهم من السعر، "
@@ -116,6 +115,9 @@ def build_block(rows, label, keys, advice, bp):
 
 def main():
     import importlib.util
+    spec = importlib.util.spec_from_file_location("ps", os.path.join(HERE, "price-source.py"))
+    ps = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ps)
     spec = importlib.util.spec_from_file_location("bp", os.path.join(HERE, "build-prices.py"))
     bp = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bp)
@@ -126,6 +128,16 @@ def main():
             print("missing hub:", hub)
             continue
         rows = json.load(open(os.path.join(HERE, "data", data_file), encoding="utf-8"))["rows"]
+        # The section JSON is a snapshot; price-history holds every read we made since. The
+        # newest read wins, so a hub never shows the snapshot's old number next to a fresh row.
+        hub_dir = os.path.dirname(hub) + "/"
+        for r in rows:
+            page = hub_dir + r["slug"] + ".html"
+            price, ts = ps.resolve(page, r["price"], r.get("ts"))
+            if price is not None:
+                r["price"] = price
+            if ts:
+                r["ts"] = ts
         block = build_block(rows, label, keys, advice, bp)
         s = open(path, encoding="utf-8").read()
         if START in s and END in s:

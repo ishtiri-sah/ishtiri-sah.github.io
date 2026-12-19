@@ -49,6 +49,8 @@ STEPS = [
     # 3b. internal links, after every builder that rewrites a page body, before the sitemap
     ('section more links', ['build/section-more-links.py', '--apply']),
     ('sibling links', ['build/sibling-links.py', '--apply']),
+    # 3c. last text pass: the long dash is gone from every page before the sitemap is written
+    ('dashes', ['build/normalize-dashes.py', '--apply']),
     # 4. the sitemap last, so its lastmod is the file's real mtime, then announce
     ('sitemaps', ['build/build-sitemaps.py']),
     ('indexnow ping', ['build/submit-indexnow.py']),
@@ -77,6 +79,7 @@ GATES = [
     # price history last of the writes: any read that reached a page this run is recorded here
     ('price history', ['build/record-price.py', '--apply']),
     ('price history block', ['build/apply-history-block.py', '--apply']),
+    ('hub filters', ['build/apply-hub-filters.py', '--apply']),
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),
     ('models', ['build/check-models.py']),

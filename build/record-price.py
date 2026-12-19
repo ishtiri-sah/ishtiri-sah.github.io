@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Append every price we can see on the site to the price history log.
+
+    python3 build/record-price.py [--apply]
+
+One JSON object per line in build/data/price-history.jsonl:
+
+    {"page", "store", "price", "was", "available", "read_at", "source", "logged_at"}
+
+The log is append-only. A reading is identified by (page, read_at): the same reading is never
+written twice, and an older reading is never overwritten. Nothing here reads the merchant: it
+records the price the page already carries, with the read date printed on that page.
+
+Availability comes from the page's own state, not from the wording of a notice: a page carrying
+the «المنتج اتشال من المتجر» headline is `delisted`, one carrying «غير متوفر حاليًا` is
+`out_of_stock`, and a page with neither is `in_stock`.
+"""
+import glob, json, os, re, sys
+from datetime import datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
+APPLY = '--apply' in sys.argv
+MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5, 'يونيو': 6,
+          'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+PRICE = re.compile(r'class="pnum">\s*([\d,]+)')
+WAS = re.compile(r'قبل الخصم\s*([\d,]+)')
+READ = re.compile(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})\s*الساعة\s*([\d:]+)\s*(صباح[ًا]+|مساء[ًا]+)')
+URL = re.compile(r'class="pbtn" href="([^"]+)"')
+
+
+def reading(path):
+    t = open(path, encoding='utf-8').read()
+    flat = t.translate(AR)
+    p, w, r = PRICE.search(flat), WAS.search(flat), READ.search(flat)
+    if not p or not r:
+        return None
+    day, month, year, clock, half = r.groups()
+    if month not in MONTHS:
+        return None
+    parts = [int(x) for x in clock.split(':')]
+    hh, mm = parts[0], parts[1]
+    ss = parts[2] if len(parts) > 2 else 0
+    if half.startswith('مساء') and hh != 12:
+        hh += 12
+    if half.startswith('صباح') and hh == 12:
+        hh = 0
+    read_at = datetime(int(year), MONTHS[month], int(day), hh, mm, ss).isoformat()
+    if 'المنتج اتشال من المتجر' in t:
+        avail = 'delisted'
+    elif 'unavailable-notice' in t:
+        avail = 'out_of_stock'
+    else:
+        avail = 'in_stock'
+    u = URL.search(t)
+    return {
+        'page': os.path.relpath(path, ROOT).replace(os.sep, '/'),
+        'store': 'raneen' if 'raneen.com' in t else ('2b' if '2b.com.eg' in t else
+                                                     ('samsung' if 'samsung.com' in t else 'other')),
+        'price': int(p.group(1).replace(',', '')),
+        'was': int(w.group(1).replace(',', '')) if w else None,
+        'available': avail,
+        'read_at': read_at,
+        'source': u.group(1) if u else None,
+    }
+
+
+def load_keys():
+    keys = set()
+    if os.path.exists(LOG):
+        for line in open(LOG, encoding='utf-8'):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            keys.add((o.get('page'), o.get('read_at')))
+    return keys
+
+
+def main():
+    keys = load_keys()
+    added, seen = 0, 0
+    now = datetime.now().replace(microsecond=0).isoformat()
+    out = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+        if path.endswith('index.html'):
+            continue
+        r = reading(path)
+        if not r:
+            continue
+        seen += 1
+        if (r['page'], r['read_at']) in keys:
+            continue
+        r['logged_at'] = now
+        out.append(json.dumps(r, ensure_ascii=False))
+        keys.add((r['page'], r['read_at']))
+        added += 1
+    if APPLY and out:
+        with open(LOG, 'a', encoding='utf-8') as f:
+            for line in out:
+                f.write(line + '\n')
+    print('price history: %d pages with a price, %d new readings%s' %
+          (seen, added, '' if APPLY else ' [dry]'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

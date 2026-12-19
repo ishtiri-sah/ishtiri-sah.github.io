@@ -10,6 +10,7 @@ the day the stock runs out.
 Data: build/data/unavailable-now.json  — {"slug": {"since": "2026-12-17", "note": "..."}}
 Run from the repo root: python3 build/mark-unavailable.py [--apply]
 """
+import glob
 import json
 import os
 import re
@@ -29,11 +30,35 @@ def notice(note):
             '. السعر اللي تحت هو آخر سعر مقروء من صفحة المنتج بتاريخه، مش سعر بيع دلوقتي.</div>')
 
 
+def strip(path):
+    """Take a notice out when the JSON no longer lists the page: the JSON is the one source.
+
+    Until 19 Dec this pass only added notices, so a page whose mark was withdrawn kept the
+    notice in its HTML for ever and the next build copied it forward. A pass that writes a
+    state has to be able to un-write it.
+    """
+    s = open(path, encoding='utf-8').read()
+    i = s.find(MARK)
+    if i < 0:
+        return False
+    j = s.find('</div>', i) + len('</div>')
+    if APPLY:
+        open(path, 'w', encoding='utf-8').write(s[:i] + s[j:].lstrip('\n'))
+    return True
+
+
 def main():
     if not os.path.exists(DATA):
         print('no data file:', os.path.relpath(DATA, ROOT))
         return
     data = json.load(open(DATA, encoding='utf-8'))
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        slug = rel[len('prices/'):-len('.html')]
+        if slug in data or rel.endswith('index.html'):
+            continue
+        if MARK in open(path, encoding='utf-8').read() and strip(path):
+            print('notice removed:', slug)
     for slug, meta in data.items():
         path = os.path.join(ROOT, 'prices', slug + '.html')
         if not os.path.exists(path):

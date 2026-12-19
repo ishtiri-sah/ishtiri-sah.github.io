@@ -1,0 +1,29 @@
+# Google site:ishtiri-sah.github.io — URLs returned, newest measurement first.
+# Format: YYYY-MM-DD | count | one URL per line after the header block.
+2026-12-19 | 26
+https://ishtiri-sah.github.io/
+https://ishtiri-sah.github.io/prices/
+https://ishtiri-sah.github.io/p87.html
+https://ishtiri-sah.github.io/p38.html
+https://ishtiri-sah.github.io/prices/mobiles/
+https://ishtiri-sah.github.io/prices/laptops/
+https://ishtiri-sah.github.io/prices/audio/
+https://ishtiri-sah.github.io/c08.html
+https://ishtiri-sah.github.io/c17.html
+https://ishtiri-sah.github.io/c20.html
+https://ishtiri-sah.github.io/prices/models/
+https://ishtiri-sah.github.io/c07.html
+https://ishtiri-sah.github.io/c06.html
+https://ishtiri-sah.github.io/c16.html
+https://ishtiri-sah.github.io/prices/kitchen/
+https://ishtiri-sah.github.io/prices/storage/
+https://ishtiri-sah.github.io/prices/camera.html
+https://ishtiri-sah.github.io/prices/all.html
+https://ishtiri-sah.github.io/prices/light.html
+https://ishtiri-sah.github.io/prices/air-conditioners/
+https://ishtiri-sah.github.io/prices/updates.html
+https://ishtiri-sah.github.io/prices/5g.html
+https://ishtiri-sah.github.io/prices/appliances/washers/
+https://ishtiri-sah.github.io/prices/20-30k.html
+https://ishtiri-sah.github.io/prices/under-15k.html
+https://ishtiri-sah.github.io/prices/mobiles/samsung-galaxy-a17.html

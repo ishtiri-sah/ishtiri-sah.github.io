@@ -51,4 +51,4 @@ prices/storage/microsd/index.html
 prices/storage/ssd/index.html
 prices/storage/usb/index.html
 prices/vacuums/index.html
-prices/watches/index.html
+prices/shoes/index.html

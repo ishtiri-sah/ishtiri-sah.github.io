@@ -35,15 +35,37 @@ def facts(path):
                 date=date.groups() if date else None)
 
 
+MONTHS = ('يناير', 'فبراير', 'مارس', 'أبريل', 'ابريل', 'مايو', 'يونيو', 'يوليو',
+          'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر')
+CELL = re.compile(r'(<td[^>]*>)(.*?)(</td>)', re.S)
+
+
 def sync_row(row, f):
+    """The price in the price cell, the date in the date cell — nowhere else.
+
+    A row-wide date substitution is what put «الدقة 1916 ديسمبر 2026» on a TV page: the pattern
+    matched «20 x 1080» inside the spec cell and wrote the read date over it. The date goes into
+    the one cell that already carries a month name, and the price into the cell that already
+    carries a price, and neither touches a cell that holds a specification.
+    """
     out = row
     if f['price']:
         out = re.sub(r'(class="num"[^>]*>\s*)[\d,]+', lambda m: m.group(1) + f['price'], out, count=1)
         if out == row:
             out = re.sub(r'(data-label="السعر"[^>]*>\s*)[\d,]+', lambda m: m.group(1) + f['price'], out, count=1)
-    if f['date']:
-        want = '%s %s %s' % f['date']
-        out = DATE.sub(lambda m: want, out, count=1)
+    if not f['date']:
+        return out
+    want = '%s %s %s' % f['date']
+    cells = list(CELL.finditer(out))
+    for i, m in enumerate(cells):
+        body = m.group(2)
+        if not any(mo in body for mo in MONTHS):
+            continue
+        if 'مقروء' not in body and i != len(cells) - 1:
+            continue  # a date cell is the read-date one, or the last cell of the row
+        new_body = DATE.sub(lambda x: want, body, count=1)
+        if new_body != body:
+            return out[:m.start(2)] + new_body + out[m.end(2):]
     return out
 
 

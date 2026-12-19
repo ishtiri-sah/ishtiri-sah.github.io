@@ -1,0 +1,973 @@
+{
+ "rows": [
+  {
+   "slug": "chicco-ch10607-00-toothpaste-with-fluoride-for-6-years-and-o",
+   "ar": "معجون أسنان شيكو، بالفلورايد، لسن 6 سنوات فيما فوق، CH10607-00 - متعدد الألوان",
+   "brand": "شيكو",
+   "kind": "معجون أسنان",
+   "url": "https://www.raneen.com/ar/chicco-ch10607-00-toothpaste-with-fluoride-for-6-years-and-over-multicolor",
+   "price": 769,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T11:54:04",
+   "img": {
+    "src": "img/beauty/chicco-ch10607-00-toothpaste-with-fluoride-for-6-years-and-o.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/chicco-ch10607-00-toothpaste-with-fluoride-for-6-years-and-o.jpg"
+  },
+  {
+   "slug": "eva-eva-skin-clinic-collagen-facial-cleanser-150ml",
+   "ar": "غسول الوجه بالكولاجين من إيفا سكين كلينيك، 150 مل",
+   "brand": "إيفا",
+   "kind": "غسول",
+   "url": "https://www.raneen.com/ar/eva-eva-skin-clinic-collagen-facial-cleanser-150ml",
+   "price": 149,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T11:54:10",
+   "img": {
+    "src": "img/beauty/eva-eva-skin-clinic-collagen-facial-cleanser-150ml.jpg",
+    "w": 680,
+    "h": 680
+   },
+   "img_src": "img/beauty/eva-eva-skin-clinic-collagen-facial-cleanser-150ml.jpg"
+  },
+  {
+   "slug": "nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black",
+   "ar": "مزيل تعرق بخاخ نيفيا، للرجال ، 150 مل - اسود",
+   "brand": "نيفيا",
+   "kind": "",
+   "url": "https://www.raneen.com/ar/nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black",
+   "price": 89,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T11:54:14",
+   "img": {
+    "src": "img/beauty/nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black.jpg"
+  },
+  {
+   "slug": "sairo-apres-shampooing-hair-conditioner-normal-hair-750-ml-m",
+   "ar": "شامبو شعر و بلسم سايرو، 750 مل - متعدد الالوان",
+   "brand": "",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/sairo-apres-shampooing-hair-conditioner-normal-hair-750-ml-multicolor",
+   "price": 109,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T11:54:15",
+   "img": {
+    "src": "img/beauty/sairo-apres-shampooing-hair-conditioner-normal-hair-750-ml-m.jpg",
+    "w": 500,
+    "h": 500
+   },
+   "img_src": "img/beauty/sairo-apres-shampooing-hair-conditioner-normal-hair-750-ml-m.jpg"
+  },
+  {
+   "slug": "3000551",
+   "ar": "فازلين مرطب شفاه وردي مع زيت الورد واللوز 20 جرام، للنساء",
+   "brand": "فازلين",
+   "kind": "زيت",
+   "url": "https://www.raneen.com/ar/3000551",
+   "price": 159,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:33",
+   "img": {
+    "src": "img/beauty/3000551.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/3000551.jpg"
+  },
+  {
+   "slug": "4005900908049",
+   "ar": "مزيل عرق ستيك نيفيا بلاك آند وايت غير مرئي 48 ساعة مضاد للتعرق للسيدات - 50 مل",
+   "brand": "نيفيا",
+   "kind": "مزيل عرق",
+   "url": "https://www.raneen.com/ar/4005900908049",
+   "price": 399,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:04:35",
+   "img": {
+    "src": "img/beauty/4005900908049.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/4005900908049.jpg"
+  },
+  {
+   "slug": "6624000181022",
+   "ar": "شامبو اطفال بندولين للاطفال، 450 مللى",
+   "brand": "",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/6624000181022",
+   "price": 159,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:37",
+   "img": {
+    "src": "img/beauty/6624000181022.jpg",
+    "w": 528,
+    "h": 528
+   },
+   "img_src": "img/beauty/6624000181022.jpg"
+  },
+  {
+   "slug": "adams-heaven-vaseline-medical-skin-moisturizer-with-cocoa-bu",
+   "ar": "فازلين طبي مرطب للبشرة بزبدة الكاكاو ادمز هيفين، 100 ملي - ابيض",
+   "brand": "فازلين",
+   "kind": "مرطب",
+   "url": "https://www.raneen.com/ar/adams-heaven-vaseline-medical-skin-moisturizer-with-cocoa-butter-100-ml-white",
+   "price": 89,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:04:39",
+   "img": {
+    "src": "img/beauty/adams-heaven-vaseline-medical-skin-moisturizer-with-cocoa-bu.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/adams-heaven-vaseline-medical-skin-moisturizer-with-cocoa-bu.jpg"
+  },
+  {
+   "slug": "asquare-2151",
+   "ar": "لوشن جسم Vaseline للسيدات، 400 مل، للعناية المركزة بالألوة المهدئة لمدة ٤٨ ساعة",
+   "brand": "",
+   "kind": "لوشن جسم",
+   "url": "https://www.raneen.com/ar/asquare-2151",
+   "price": 379,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:04:41",
+   "img": {
+    "src": "img/beauty/asquare-2151.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/asquare-2151.jpg"
+  },
+  {
+   "slug": "avon-care-nourishing-and-moisturizing-cream-400ml",
+   "ar": "كريم أفون كير، يغذى و يرطب البشرة ، 400 مل",
+   "brand": "",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/avon-care-nourishing-and-moisturizing-cream-400ml",
+   "price": 579,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:43",
+   "img": {
+    "src": "img/beauty/avon-care-nourishing-and-moisturizing-cream-400ml.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/avon-care-nourishing-and-moisturizing-cream-400ml.jpg"
+  },
+  {
+   "slug": "b-potato-banana-shampoo-for-kids-200ml",
+   "ar": "شامبو بي بوتيتو للشعر، برائحة الموز ، للأطفال 200 مل",
+   "brand": "",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/b-potato-banana-shampoo-for-kids-200ml",
+   "price": 59,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:45",
+   "img": {
+    "src": "img/beauty/b-potato-banana-shampoo-for-kids-200ml.jpg",
+    "w": 680,
+    "h": 680
+   },
+   "img_src": "img/beauty/b-potato-banana-shampoo-for-kids-200ml.jpg"
+  },
+  {
+   "slug": "beauty-of-joseon-dynasty-cream-50ml-for-women",
+   "ar": "كريم بيوتى سلالة جوسون، 50 مل، للنساء",
+   "brand": "",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/beauty-of-joseon-dynasty-cream-50ml-for-women",
+   "price": 59,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:47",
+   "img": {
+    "src": "img/beauty/beauty-of-joseon-dynasty-cream-50ml-for-women.jpg",
+    "w": 500,
+    "h": 500
+   },
+   "img_src": "img/beauty/beauty-of-joseon-dynasty-cream-50ml-for-women.jpg"
+  },
+  {
+   "slug": "beesline-apitherapy-instant-bright-moisturizing-radiating-an",
+   "ar": "كريم وجه نهاري بيزلاين أبيثيرابي المبيض الفوري والمرطب والمعزز للإشراق لجميع أنواع البشرة - 50 مل",
+   "brand": "",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/beesline-apitherapy-instant-bright-moisturizing-radiating-and-unifying-facial-day-cream-for-all-skin-types-50-ml",
+   "price": 709,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:50",
+   "img": {
+    "src": "img/beauty/beesline-apitherapy-instant-bright-moisturizing-radiating-an.jpg",
+    "w": 512,
+    "h": 512
+   },
+   "img_src": "img/beauty/beesline-apitherapy-instant-bright-moisturizing-radiating-an.jpg"
+  },
+  {
+   "slug": "betadine-intimate-moisturizing-wash-for-women-250-ml",
+   "ar": "غسول مرطب إنتيميت بيتادين، للسيدات، 250 مل",
+   "brand": "",
+   "kind": "غسول",
+   "url": "https://www.raneen.com/ar/betadine-intimate-moisturizing-wash-for-women-250-ml",
+   "price": 219,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:04:52",
+   "img": {
+    "src": "img/beauty/betadine-intimate-moisturizing-wash-for-women-250-ml.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/betadine-intimate-moisturizing-wash-for-women-250-ml.jpg"
+  },
+  {
+   "slug": "nivea-men-sensitive-shaving-cream-100-ml",
+   "ar": "كريم حلاقة نيفيا للرجال للبشرة الحساسة - 100 مل",
+   "brand": "نيفيا",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/nivea-men-sensitive-shaving-cream-100-ml",
+   "price": 120,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:54",
+   "img": {
+    "src": "img/beauty/nivea-men-sensitive-shaving-cream-100-ml.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/nivea-men-sensitive-shaving-cream-100-ml.jpg"
+  },
+  {
+   "slug": "nivea-soft-moisturizing-cream-with-berry-blossom-freshies-sc",
+   "ar": "كريم مرطب ناعم مع رائحة زهور التوت للوجه والجسم واليدين نيفيا سوفت - 100 مل",
+   "brand": "نيفيا",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/nivea-soft-moisturizing-cream-with-berry-blossom-freshies-scent-and-jojoba-oil-for-face-body-and-hands-100-ml",
+   "price": 99,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:56",
+   "img": {
+    "src": "img/beauty/nivea-soft-moisturizing-cream-with-berry-blossom-freshies-sc.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/nivea-soft-moisturizing-cream-with-berry-blossom-freshies-sc.jpg"
+  },
+  {
+   "slug": "sanosan-kids-2in1-shower-gel-and-shampoo-with-strawberry-sce",
+   "ar": "شاور جل وشامبو للأطفال 2 في 1 مع رائحة الفراولة ومستخلص الزيتون العضوي وبروتين الحليب سانوسان - 400 مل",
+   "brand": "",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/sanosan-kids-2in1-shower-gel-and-shampoo-with-strawberry-scent-and-organic-olive-extract-and-milk-protein-400-ml",
+   "price": 509,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:04:58",
+   "img": {
+    "src": "img/beauty/sanosan-kids-2in1-shower-gel-and-shampoo-with-strawberry-sce.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/sanosan-kids-2in1-shower-gel-and-shampoo-with-strawberry-sce.jpg"
+  },
+  {
+   "slug": "sensodyne-original-toothpaste-50-ml",
+   "ar": "معجون أسنان سينسوداين الأصلي - 50 مل",
+   "brand": "",
+   "kind": "معجون أسنان",
+   "url": "https://www.raneen.com/ar/sensodyne-original-toothpaste-50-ml",
+   "price": 70,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:05:00",
+   "img": {
+    "src": "img/beauty/sensodyne-original-toothpaste-50-ml.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/sensodyne-original-toothpaste-50-ml.jpg"
+  },
+  {
+   "slug": "signal-complete-8-nature-elements-clove-sensitive-toothpaste",
+   "ar": "معجون أسنان سيجنال كومبليت 8 بالعناصر الطبيعية بنكهة القرنفل للأسنان الحساسة - 100 مل",
+   "brand": "سيجنال",
+   "kind": "معجون أسنان",
+   "url": "https://www.raneen.com/ar/signal-complete-8-nature-elements-clove-sensitive-toothpaste-100-ml",
+   "price": 70,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:05:02",
+   "img": {
+    "src": "img/beauty/signal-complete-8-nature-elements-clove-sensitive-toothpaste.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/signal-complete-8-nature-elements-clove-sensitive-toothpaste.jpg"
+  },
+  {
+   "slug": "sky-iveen-baby-shampoo-250ml-for-women",
+   "ar": "شامبو سكاي إيفين للأطفال 250 مل، للنساء",
+   "brand": "",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/sky-iveen-baby-shampoo-250ml-for-women",
+   "price": 119,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:04",
+   "img": {
+    "src": "img/beauty/sky-iveen-baby-shampoo-250ml-for-women.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/sky-iveen-baby-shampoo-250ml-for-women.jpg"
+  },
+  {
+   "slug": "tola-baby-shampoo-250-ml-hair-oil-replacement-150-ml",
+   "ar": "شامبو تولا للأطفال 250 مل + بديل زيت الشعر 150 مل",
+   "brand": "",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/tola-baby-shampoo-250-ml-hair-oil-replacement-150-ml",
+   "price": 319,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:06",
+   "img": {
+    "src": "img/beauty/tola-baby-shampoo-250-ml-hair-oil-replacement-150-ml.jpg",
+    "w": 680,
+    "h": 680
+   },
+   "img_src": "img/beauty/tola-baby-shampoo-250-ml-hair-oil-replacement-150-ml.jpg"
+  },
+  {
+   "slug": "vaseline-blue-seal-nourishing-skin-jelly-with-vitamin-e-100-",
+   "ar": "جيلي فازلين الأزرق المغذي مع فيتامين إي - 100 مل",
+   "brand": "فازلين",
+   "kind": "",
+   "url": "https://www.raneen.com/ar/vaseline-blue-seal-nourishing-skin-jelly-with-vitamin-e-100-ml",
+   "price": 139,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:05:08",
+   "img": {
+    "src": "img/beauty/vaseline-blue-seal-nourishing-skin-jelly-with-vitamin-e-100-.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/vaseline-blue-seal-nourishing-skin-jelly-with-vitamin-e-100-.jpg"
+  },
+  {
+   "slug": "vaseline-intensive-care-aloe-soothe-non-greasy-lotion-for-dr",
+   "ar": "لوشن جسم فازلين إنترنسيف كير الألوفيرا المهدئ غير الدهني للبشرة الجافة - 400 مل",
+   "brand": "فازلين",
+   "kind": "لوشن جسم",
+   "url": "https://www.raneen.com/ar/vaseline-intensive-care-aloe-soothe-non-greasy-lotion-for-dry-skin-400-ml",
+   "price": 279,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:10",
+   "img": {
+    "src": "img/beauty/vaseline-intensive-care-aloe-soothe-non-greasy-lotion-for-dr.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/vaseline-intensive-care-aloe-soothe-non-greasy-lotion-for-dr.jpg"
+  },
+  {
+   "slug": "vaseline-lip-therapy-7g-for-women",
+   "ar": "مرطب شفاه فازلين، 7 جرام، للنساء",
+   "brand": "فازلين",
+   "kind": "مرطب",
+   "url": "https://www.raneen.com/ar/vaseline-lip-therapy-7g-for-women",
+   "price": 179,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:12",
+   "img": {
+    "src": "img/beauty/vaseline-lip-therapy-7g-for-women.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/vaseline-lip-therapy-7g-for-women.jpg"
+  },
+  {
+   "slug": "vaseline-tamara-jelly-pure-to-deeply-protect-and-maintain-sk",
+   "ar": "فازلين تامارا جيلي بيور، لحماية البشرة بعمق والحفاظ على رطوبتها ، 110 مل",
+   "brand": "فازلين",
+   "kind": "",
+   "url": "https://www.raneen.com/ar/vaseline-tamara-jelly-pure-to-deeply-protect-and-maintain-skin-moisture-110-ml",
+   "price": 71,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:15",
+   "img": {
+    "src": "img/beauty/vaseline-tamara-jelly-pure-to-deeply-protect-and-maintain-sk.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/vaseline-tamara-jelly-pure-to-deeply-protect-and-maintain-sk.jpg"
+  },
+  {
+   "slug": "wild-emoform-toothpaste-for-sensitive-teeth-50-ml",
+   "ar": "معجون أسنان وايلد إيموفورم للأسنان الحساسة - 50 مل",
+   "brand": "",
+   "kind": "معجون أسنان",
+   "url": "https://www.raneen.com/ar/wild-emoform-toothpaste-for-sensitive-teeth-50-ml",
+   "price": 90,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:05:19",
+   "img": {
+    "src": "img/beauty/wild-emoform-toothpaste-for-sensitive-teeth-50-ml.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/wild-emoform-toothpaste-for-sensitive-teeth-50-ml.jpg"
+  },
+  {
+   "slug": "xq-salicylic-acid-face-wash-for-oily-combination-skin-200ml",
+   "ar": "غسول الوجه XQ للبشرة الدهنية والمختلطة بحمض الساليسيليك، نياسيناميد، حمض الهيالورونيك، زيت شجرة الشاي للتحكم بالزيت، مكافحة حب الشباب، تر",
+   "brand": "",
+   "kind": "غسول",
+   "url": "https://www.raneen.com/ar/xq-salicylic-acid-face-wash-for-oily-combination-skin-200ml",
+   "price": 449,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:21",
+   "img": {
+    "src": "img/beauty/xq-salicylic-acid-face-wash-for-oily-combination-skin-200ml.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/xq-salicylic-acid-face-wash-for-oily-combination-skin-200ml.jpg"
+  },
+  {
+   "slug": "bobini-baby-shower-gel-shampoo-300ml-hypoallergenic-floral-s",
+   "ar": "شامبو وجل استحمام بوبيني للأطفال 300 مل - خالٍ من المواد المسببة للحساسية",
+   "brand": "",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/bobini-baby-shower-gel-shampoo-300ml-hypoallergenic-floral-scent",
+   "price": 199,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:36",
+   "img": {
+    "src": "img/beauty/bobini-baby-shower-gel-shampoo-300ml-hypoallergenic-floral-s.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/bobini-baby-shower-gel-shampoo-300ml-hypoallergenic-floral-s.jpg"
+  },
+  {
+   "slug": "cica-lab-life-soothing-cream-50-ml",
+   "ar": "كريم مهدئ حياة سيكا لاب ، 50 مل",
+   "brand": "",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/cica-lab-life-soothing-cream-50-ml",
+   "price": 409,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:05:39",
+   "img": {
+    "src": "img/beauty/cica-lab-life-soothing-cream-50-ml.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/cica-lab-life-soothing-cream-50-ml.jpg"
+  },
+  {
+   "slug": "cleo-cleo-vitamin-c-cleansing-gel-150ml",
+   "ar": "جل تنظيف كليو بفيتامين سي 150 مل",
+   "brand": "",
+   "kind": "",
+   "url": "https://www.raneen.com/ar/cleo-cleo-vitamin-c-cleansing-gel-150ml",
+   "price": 129,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:44",
+   "img": {
+    "src": "img/beauty/cleo-cleo-vitamin-c-cleansing-gel-150ml.jpg",
+    "w": 680,
+    "h": 680
+   },
+   "img_src": "img/beauty/cleo-cleo-vitamin-c-cleansing-gel-150ml.jpg"
+  },
+  {
+   "slug": "colgate-cavity-protection-fluoride-toothpaste-with-calcium-1",
+   "ar": "معجون أسنان كولجيت للحماية التسوس بالفلورايد والكالسيوم - 100 مل",
+   "brand": "كولجيت",
+   "kind": "معجون أسنان",
+   "url": "https://www.raneen.com/ar/colgate-cavity-protection-fluoride-toothpaste-with-calcium-100-ml",
+   "price": 389,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:05:47",
+   "img": {
+    "src": "img/beauty/colgate-cavity-protection-fluoride-toothpaste-with-calcium-1.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/colgate-cavity-protection-fluoride-toothpaste-with-calcium-1.jpg"
+  },
+  {
+   "slug": "dabur-original-miswak-antibacterial-herbal-toothpaste-with-a",
+   "ar": "معجون أسنان دابور مسواك الأصلي المضاد للبكتيريا بالأعشاب مع مستخلص الأراك - 170 جرام",
+   "brand": "",
+   "kind": "معجون أسنان",
+   "url": "https://www.raneen.com/ar/dabur-original-miswak-antibacterial-herbal-toothpaste-with-al-arak-extract-170-g",
+   "price": 49,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:05:55",
+   "img": {
+    "src": "img/beauty/dabur-original-miswak-antibacterial-herbal-toothpaste-with-a.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/dabur-original-miswak-antibacterial-herbal-toothpaste-with-a.jpg"
+  },
+  {
+   "slug": "dove-dove-intensive-repair-shampoo-1l",
+   "ar": "شامبو دوف المكثف لإصلاح البشرة 1 لتر",
+   "brand": "دوف",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/dove-dove-intensive-repair-shampoo-1l",
+   "price": 369,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:05:59",
+   "img": {
+    "src": "img/beauty/dove-dove-intensive-repair-shampoo-1l.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/dove-dove-intensive-repair-shampoo-1l.jpg"
+  },
+  {
+   "slug": "dove-go-fresh-48h-antiperspirant-deodorant-spray-with-apple-",
+   "ar": "بخاخ مزيل عرق دوف جو فرش مضاد للتعرق لمدة 48 ساعة برائحة التفاح والشاي الأبيض مع كريم مرطب - 250 مل",
+   "brand": "دوف",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/dove-go-fresh-48h-antiperspirant-deodorant-spray-with-apple-and-white-tea-scent-with-moisturizing-cream-250-ml",
+   "price": 279,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:03",
+   "img": {
+    "src": "img/beauty/dove-go-fresh-48h-antiperspirant-deodorant-spray-with-apple-.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/dove-go-fresh-48h-antiperspirant-deodorant-spray-with-apple-.jpg"
+  },
+  {
+   "slug": "dove-go-fresh-antiperspirant-and-anti-transpirant-deodorant-",
+   "ar": "بخاخ مزيل عرق مضاد للتعرق دوف جو فرش مع كريم مرطب - 250 مل",
+   "brand": "دوف",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/dove-go-fresh-antiperspirant-and-anti-transpirant-deodorant-spray-with-moisturizing-cream-250-ml",
+   "price": 280,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:06:06",
+   "img": {
+    "src": "img/beauty/dove-go-fresh-antiperspirant-and-anti-transpirant-deodorant-.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/dove-go-fresh-antiperspirant-and-anti-transpirant-deodorant-.jpg"
+  },
+  {
+   "slug": "dove-men-and-care-48h-antiperspirant-anti-yellow-stains-and-",
+   "ar": "بخاخ مزيل عرق دوف مين آند كير مضاد للتعرق لمدة 48 ساعة مضاد للبقع الصفراء والبيضاء برائحة الصندل ومسحوق المعادن - 250 مل",
+   "brand": "دوف",
+   "kind": "مزيل عرق",
+   "url": "https://www.raneen.com/ar/dove-men-and-care-48h-antiperspirant-anti-yellow-stains-and-anti-white-marks-deodorant-spray-with-sandalwood-scent-and-mineral-powder-250-ml",
+   "price": 280,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:09",
+   "img": {
+    "src": "img/beauty/dove-men-and-care-48h-antiperspirant-anti-yellow-stains-and-.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/dove-men-and-care-48h-antiperspirant-anti-yellow-stains-and-.jpg"
+  },
+  {
+   "slug": "dove-nourishing-secrets-restoring-ritual-body-lotion-with-co",
+   "ar": "لوشن الجسم المرمم مع زيت جوز الهند ومستخلص حليب اللوز لجميع أنواع البشرة دوف أسرار التغذية - 400 مل",
+   "brand": "دوف",
+   "kind": "لوشن جسم",
+   "url": "https://www.raneen.com/ar/dove-nourishing-secrets-restoring-ritual-body-lotion-with-coconut-oil-and-almond-milk-extract-for-all-skin-types-400-ml",
+   "price": 279,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:12",
+   "img": {
+    "src": "img/beauty/dove-nourishing-secrets-restoring-ritual-body-lotion-with-co.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/dove-nourishing-secrets-restoring-ritual-body-lotion-with-co.jpg"
+  },
+  {
+   "slug": "emami-miracle-almond-double-conditioning-shampoo-with-nouris",
+   "ar": "شامبو معجزة اللوز مزدوج التكييف مع 7 زيوت مغذية من إيمامي، 400 مل، بني",
+   "brand": "",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/emami-miracle-almond-double-conditioning-shampoo-with-nourishing-7-oils-400-ml-brown",
+   "price": 409,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:16",
+   "img": {
+    "src": "img/beauty/emami-miracle-almond-double-conditioning-shampoo-with-nouris.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/emami-miracle-almond-double-conditioning-shampoo-with-nouris.jpg"
+  },
+  {
+   "slug": "eva-skin-care-cream-with-glycerin-for-dryskin-170-gm",
+   "ar": "إيفا للعناية بالبشرة - كريم بالجلسرين للبشرة الجافة، 170 غرام",
+   "brand": "إيفا",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/eva-skin-care-cream-with-glycerin-for-dryskin-170-gm",
+   "price": 89,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:06:19",
+   "img": {
+    "src": "img/beauty/eva-skin-care-cream-with-glycerin-for-dryskin-170-gm.jpg",
+    "w": 680,
+    "h": 680
+   },
+   "img_src": "img/beauty/eva-skin-care-cream-with-glycerin-for-dryskin-170-gm.jpg"
+  },
+  {
+   "slug": "eva-smokers-cleansing-tooth-powder-with-clove-40g",
+   "ar": "بودرة تنظيف الاسنان إيفا للمدخنين بالقرنفل - 40 جرام",
+   "brand": "إيفا",
+   "kind": "بودرة",
+   "url": "https://www.raneen.com/ar/eva-smokers-cleansing-tooth-powder-with-clove-40g",
+   "price": 62,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:25",
+   "img": {
+    "src": "img/beauty/eva-smokers-cleansing-tooth-powder-with-clove-40g.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/eva-smokers-cleansing-tooth-powder-with-clove-40g.jpg"
+  },
+  {
+   "slug": "eva-smokers-cleansing-tooth-powder-with-miswak-40g",
+   "ar": "بودرة تنظيف الاسنان بالسواك إيفا للمدخنين - 40 جرام",
+   "brand": "إيفا",
+   "kind": "بودرة",
+   "url": "https://www.raneen.com/ar/eva-smokers-cleansing-tooth-powder-with-miswak-40g",
+   "price": 62,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:29",
+   "img": {
+    "src": "img/beauty/eva-smokers-cleansing-tooth-powder-with-miswak-40g.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/eva-smokers-cleansing-tooth-powder-with-miswak-40g.jpg"
+  },
+  {
+   "slug": "garnier-fast-clear-daily-exfoliating-face-wash-with-vitamin-",
+   "ar": "غسول وجه مقشر يومي سريع الوضوح مع فيتامين سي من غارنييه، 150 مللي، 421005402 - أبيض أزرق",
+   "brand": "غارنييه",
+   "kind": "غسول",
+   "url": "https://www.raneen.com/ar/garnier-fast-clear-daily-exfoliating-face-wash-with-vitamin-c-for-less-bacteria-and-skin-oils-150-ml-white-and-blue-421005402",
+   "price": 179,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:33",
+   "img": {
+    "src": "img/beauty/garnier-fast-clear-daily-exfoliating-face-wash-with-vitamin-.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/garnier-fast-clear-daily-exfoliating-face-wash-with-vitamin-.jpg"
+  },
+  {
+   "slug": "hepta-panthenol-face-body-cream-100ml",
+   "ar": "كريم هيبتا بانثينول للوجه والجسم، 100 مل",
+   "brand": "",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/hepta-panthenol-face-body-cream-100ml",
+   "price": 129,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:06:36",
+   "img": {
+    "src": "img/beauty/hepta-panthenol-face-body-cream-100ml.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/hepta-panthenol-face-body-cream-100ml.jpg"
+  },
+  {
+   "slug": "himalaya-hair-cream-210-ml",
+   "ar": "كريم شعر هيمالايا، 210 مل",
+   "brand": "هيمالايا",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/himalaya-hair-cream-210-ml",
+   "price": 59,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:41",
+   "img": {
+    "src": "img/beauty/himalaya-hair-cream-210-ml.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/himalaya-hair-cream-210-ml.jpg"
+  },
+  {
+   "slug": "himalaya-protein-hair-cream-extra-nourishment-140ml-unisex-a",
+   "ar": "كريم الشعر بالبروتين من هيمالايا، تغذية إضافية، 140 مل، للجنسين",
+   "brand": "هيمالايا",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/himalaya-protein-hair-cream-extra-nourishment-140ml-unisex-adult",
+   "price": 99,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:44",
+   "img": {
+    "src": "img/beauty/himalaya-protein-hair-cream-extra-nourishment-140ml-unisex-a.jpg",
+    "w": 500,
+    "h": 500
+   },
+   "img_src": "img/beauty/himalaya-protein-hair-cream-extra-nourishment-140ml-unisex-a.jpg"
+  },
+  {
+   "slug": "l-oreal-paris-smartbond-step-3-moisturizing-conditioner-afte",
+   "ar": "بلسم للترطيب سمارتبوند الخطوة 3 بعد الصبغة 250 مل لوريال باريس، للسيدات، 250 مل",
+   "brand": "لوريال",
+   "kind": "بلسم",
+   "url": "https://www.raneen.com/ar/l-oreal-paris-smartbond-step-3-moisturizing-conditioner-after-color-250ml-for-women-250ml",
+   "price": 369,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:06:47",
+   "img": {
+    "src": "img/beauty/l-oreal-paris-smartbond-step-3-moisturizing-conditioner-afte.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/l-oreal-paris-smartbond-step-3-moisturizing-conditioner-afte.jpg"
+  },
+  {
+   "slug": "l-oreal-professional-expert-mythic-oil-shampoo-for-women-100",
+   "ar": "شامبو بروفيشنال إكسبرت Mythic Oil لوريال، للسيدات، 1000 مل",
+   "brand": "لوريال",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/l-oreal-professional-expert-mythic-oil-shampoo-for-women-1000-ml",
+   "price": 409,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:06:51",
+   "img": {
+    "src": "img/beauty/l-oreal-professional-expert-mythic-oil-shampoo-for-women-100.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/l-oreal-professional-expert-mythic-oil-shampoo-for-women-100.jpg"
+  },
+  {
+   "slug": "l-oreal-professionnel-serie-expert-vitamino-color-shampoo-fo",
+   "ar": "شامبو فيتامينو كولور للشعر المصبوغ من لوريال بروفيسيونال، 300 مل - روز",
+   "brand": "لوريال",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/l-oreal-professionnel-serie-expert-vitamino-color-shampoo-for-colored-hair-300-ml-pink",
+   "price": 859,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:06:54",
+   "img": {
+    "src": "img/beauty/l-oreal-professionnel-serie-expert-vitamino-color-shampoo-fo.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/l-oreal-professionnel-serie-expert-vitamino-color-shampoo-fo.jpg"
+  },
+  {
+   "slug": "l-oreal-professionnel-smart-bond-step-1-additive-hair-streng",
+   "ar": "نظام تقوية الشعر سمارت بوند ستيب 1 اديتيف لوريال بروفيسيونال، للسيدات، 500 مل",
+   "brand": "لوريال",
+   "kind": "",
+   "url": "https://www.raneen.com/ar/l-oreal-professionnel-smart-bond-step-1-additive-hair-strengthening-system-for-women-500ml",
+   "price": 369,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:06:58",
+   "img": {
+    "src": "img/beauty/l-oreal-professionnel-smart-bond-step-1-additive-hair-streng.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/l-oreal-professionnel-smart-bond-step-1-additive-hair-streng.jpg"
+  },
+  {
+   "slug": "l-oreal-serre-expert-vitamino-colour-gentle-cleansing-shampo",
+   "ar": "سيريه إكسبرت فيتامينو كولور لتنظيف ناعم شامبو للشعر المصبوغ لوريال، الجنسين، 150 مل",
+   "brand": "لوريال",
+   "kind": "شامبو",
+   "url": "https://www.raneen.com/ar/l-oreal-serre-expert-vitamino-colour-gentle-cleansing-shampoo-for-colored-hair-unisex-150ml",
+   "price": 309,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:07:02",
+   "img": {
+    "src": "img/beauty/l-oreal-serre-expert-vitamino-colour-gentle-cleansing-shampo.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/l-oreal-serre-expert-vitamino-colour-gentle-cleansing-shampo.jpg"
+  },
+  {
+   "slug": "lavie-high-porosity-cream-100gram",
+   "ar": "كريم عالي المسامية لافي، 100جرام",
+   "brand": "",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/lavie-high-porosity-cream-100gram",
+   "price": 61,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:07:06",
+   "img": {
+    "src": "img/beauty/lavie-high-porosity-cream-100gram.jpg",
+    "w": 700,
+    "h": 700
+   },
+   "img_src": "img/beauty/lavie-high-porosity-cream-100gram.jpg"
+  },
+  {
+   "slug": "lavie-low-porosity-cream-100gram",
+   "ar": "كريم منخفض المسامية لافي، 100جرام",
+   "brand": "",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/lavie-low-porosity-cream-100gram",
+   "price": 92,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:07:10",
+   "img": {
+    "src": "img/beauty/lavie-low-porosity-cream-100gram.jpg",
+    "w": 472,
+    "h": 472
+   },
+   "img_src": "img/beauty/lavie-low-porosity-cream-100gram.jpg"
+  },
+  {
+   "slug": "moisturizing-cream-for-skin-with-panthenol-hair-oil-multi-co",
+   "ar": "كريم ترطيب للبشرة مع زيت شعر بانثينول - متعدد الالوان",
+   "brand": "",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/moisturizing-cream-for-skin-with-panthenol-hair-oil-multi-colored",
+   "price": 249,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:07:14",
+   "img": {
+    "src": "img/beauty/moisturizing-cream-for-skin-with-panthenol-hair-oil-multi-co.jpg",
+    "w": 680,
+    "h": 680
+   },
+   "img_src": "img/beauty/moisturizing-cream-for-skin-with-panthenol-hair-oil-multi-co.jpg"
+  },
+  {
+   "slug": "neutrogena-hydro-boost-water-gel-facial-cleanser-200-ml",
+   "ar": "غسول الوجه بالماء جل مرطب نيوتروجينا هيدرو بوست - 200 مل",
+   "brand": "",
+   "kind": "غسول",
+   "url": "https://www.raneen.com/ar/neutrogena-hydro-boost-water-gel-facial-cleanser-200-ml",
+   "price": 369,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:07:17",
+   "img": {
+    "src": "img/beauty/neutrogena-hydro-boost-water-gel-facial-cleanser-200-ml.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/neutrogena-hydro-boost-water-gel-facial-cleanser-200-ml.jpg"
+  },
+  {
+   "slug": "neutrogena-spot-controlling-and-cleansing-facial-wash-with-s",
+   "ar": "غسول وجه نيوتروجينا للتحكم في البقع والتنظيف مع حمض الساليسيليك - 200 مل",
+   "brand": "",
+   "kind": "غسول",
+   "url": "https://www.raneen.com/ar/neutrogena-spot-controlling-and-cleansing-facial-wash-with-salicylic-acid-200-ml",
+   "price": 459,
+   "state": "متوفر",
+   "why": "availability=InStock",
+   "ts": "2026-12-19T20:07:21",
+   "img": {
+    "src": "img/beauty/neutrogena-spot-controlling-and-cleansing-facial-wash-with-s.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/neutrogena-spot-controlling-and-cleansing-facial-wash-with-s.jpg"
+  },
+  {
+   "slug": "nivea-48h-smoothing-body-lotion-with-deep-moisture-serum-and",
+   "ar": "لوشن الجسم الملمس الناعم لمدة 48 ساعة مع سيروم الترطيب العميق وزبدة الشيا للبشرة الجافة نيفيا - 400 مل",
+   "brand": "نيفيا",
+   "kind": "لوشن جسم",
+   "url": "https://www.raneen.com/ar/nivea-48h-smoothing-body-lotion-with-deep-moisture-serum-and-shea-butter-for-dry-skin-400-ml",
+   "price": 379,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:07:25",
+   "img": {
+    "src": "img/beauty/nivea-48h-smoothing-body-lotion-with-deep-moisture-serum-and.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/nivea-48h-smoothing-body-lotion-with-deep-moisture-serum-and.jpg"
+  },
+  {
+   "slug": "nivea-cocoa-butter-body-cream-50-ml-gold",
+   "ar": "كريم نيفيا، 50 مل - ذهبى",
+   "brand": "نيفيا",
+   "kind": "كريم",
+   "url": "https://www.raneen.com/ar/nivea-cocoa-butter-body-cream-50-ml-gold",
+   "price": 41,
+   "state": "ناقص",
+   "why": "availability=OutOfStock في الـschema",
+   "ts": "2026-12-19T20:07:29",
+   "img": {
+    "src": "img/beauty/nivea-cocoa-butter-body-cream-50-ml-gold.jpg",
+    "w": 100,
+    "h": 30
+   },
+   "img_src": "img/beauty/nivea-cocoa-butter-body-cream-50-ml-gold.jpg"
+  }
+ ]
+}

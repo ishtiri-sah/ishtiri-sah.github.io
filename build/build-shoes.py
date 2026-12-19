@@ -38,15 +38,33 @@ def ts_parts(ts):
                 half="صباحاً" if hh < 12 else "مساءً")
 
 
+CODE = re.compile(r"\b[A-Z]{1,3}[- ]?\d{2,}[A-Za-z0-9\-]*\b")
+
+
+def clean_name(n):
+    """The store's own name without the model code: a code belongs in the specs table, not the title."""
+    out = re.sub(r'<span class="mdl"[^>]*>.*?</span>', '', n)
+    out = CODE.sub("", out)
+    out = re.sub(r"\s*[،,\-]\s*(?=[،,\-]|$)", "", out)
+    out = re.sub(r"\s{2,}", " ", out)
+    out = re.sub(r"\s*-\s*", " - ", out).strip(" ،,-")
+    return out or n
+
+
 def spec_table(specs):
     return ('<table class="cmp"><tbody>' + "".join(
         "<tr><th>%s</th><td>%s</td></tr>" % (bdi(k), bdi(v)) for k, v in specs) + "</tbody></table>")
 
 
 def specs_of(r):
-    s = [("الماركة", r["brand"]), ("التوفر", STATE.get(r["state"], r["state"])),
-         ("المقاسات", "متوفر بعدة مقاسات"),
-         ("المتجر", STORE)]
+    """Only rows we actually know. An unknown brand or size is left out, not labelled «غير منشورة»."""
+    s = []
+    if r.get("brand") and r["brand"] not in ("غير منشورة", "رنين"):
+        s.append(("الماركة", r["brand"]))
+    s.append(("التوفر", STATE.get(r["state"], r["state"])))
+    if r.get("size_line"):
+        s.append(("المقاسات", r["size_line"]))
+    s.append(("المتجر", STORE))
     return s
 
 
@@ -54,7 +72,7 @@ def device_page(r):
     t = ts_parts(r["ts"])
     depth, pre = 2, "../../"
     canon = "/prices/shoes/%s.html" % r["slug"]
-    title = bp.fit_title("سعر %s في مصر | اشتري صح" % r["ar"])
+    title = bp.fit_title("سعر %s في مصر | اشتري صح" % clean_name(r["ar"]))
     desc = ("سعر %s على %s %s جنيه، مقروء %s مع حالة التوفر وتاريخ قراءة السعر."
             % (r["ar"], STORE, egp(r["price"]), t["date"]))[:158]
     crumbs = [("الرئيسية", pre + "index.html", "/"), ("الأسعار", pre + "prices/", "/prices/"),
@@ -70,10 +88,11 @@ def device_page(r):
                                  ensure_ascii=False),
                     bp.ld_breadcrumb([(n, p) for n, _, p in crumbs]))
     img = r["img"]
+    h1_name = clean_name(r["ar"])
     h = [head(title, desc, canon, depth, extra_ld=ld), header(depth, "الأسعار"),
          '<div class="wrap"><div class="simple">',
          '<span class="meta">%s</span>' % trail,
-         "<h1>سعر %s في مصر</h1>" % r["ar"],
+         "<h1>سعر %s في مصر</h1>" % h1_name,
          '<div class="meta">بقلم محمود صلاح | آخر تحديث %s</div>' % t["date"],
          '<div class="pbx"><p class="plab">السعر على %s</p><p class="pnum">%s جنيه</p>'
          '<p class="psrc">مقروء %s الساعة %s %s بتوقيت القاهرة، من صفحة المنتج على %s. '
@@ -144,8 +163,8 @@ def hub_page(rows):
             tt = ts_parts(r["ts"])
             h.append('<tr><td><a href="%s.html">%s</a></td><td>%s</td><td>متوفر بعدة مقاسات</td>'
                      '<td class="num">%s جنيه</td><td>%s</td><td>%s، %s %s</td></tr>'
-                     % (r["slug"], bdi(r["ar"]), bdi(r["brand"]), egp(r["price"]),
-                        STATE.get(r["state"], r["state"]), tt["date"], tt["clock"], tt["half"]))
+                     % (r["slug"], bdi(r["ar"]), bdi("" if r["brand"] in ("غير منشورة", "رنين") else r["brand"]),
+                        egp(r["price"]), STATE.get(r["state"], r["state"]), tt["date"], tt["clock"], tt["half"]))
         h.append("</tbody></table>")
     h.append('<p class="updline">%d موديل في القايمة. السعر والتوفر من صفحة المنتج نفسها على رنين.</p>' % len(rows))
     h.append('<div class="sec-h"><h2>قبل ما تشتري حذاء</h2></div>')

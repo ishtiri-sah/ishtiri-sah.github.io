@@ -52,3 +52,4 @@ prices/storage/ssd/index.html
 prices/storage/usb/index.html
 prices/vacuums/index.html
 prices/shoes/index.html
+prices/toys/index.html

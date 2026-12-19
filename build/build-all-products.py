@@ -22,7 +22,7 @@ LABELS = [
     ('prices/laptops/', 'لابتوبات'),
     ('prices/audio/', 'سماعات وصوتيات'),
     ('prices/kitchen/', 'أجهزة المطبخ'),
-    ('prices/home/', 'أجهزة منزلية صغيرة'),
+    # prices/home/ is redirect stubs only since 19 Dec: those products live in their own sections
     ('prices/air-conditioners/', 'تكييفات'),
     ('prices/appliances/', 'أجهزة كبيرة'),
     ('prices/storage/', 'تخزين وفلاشات'),

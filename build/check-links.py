@@ -62,8 +62,17 @@ def main():
                 broken.append((rel_self, raw))
             else:
                 inbound[target] += 1
+    def _is_redirect(rel):
+        # a page that only forwards to the real one is not a product page: it does not need
+        # an inbound link, and it is not a sitemap entry either
+        try:
+            t = open(os.path.join(ROOT, rel), encoding="utf-8", errors="ignore").read()
+        except OSError:
+            return False
+        return 'http-equiv="refresh"' in t or 'location.replace(' in t
+
     price_pages = [p for p in existing if p.startswith("prices/") and p.endswith(".html")
-                   and not p.endswith("index.html")]
+                   and not p.endswith("index.html") and not _is_redirect(p)]
     orphans = sorted(p for p in price_pages if inbound[p] == 0)
     print("html files:", len(files))
     print("external links:", external)

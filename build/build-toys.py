@@ -27,6 +27,7 @@ MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5:
           7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
 GUIDES = [("/prices/", "كل الأسعار"), ("/prices/mobiles/", "أسعار الموبايلات"),
           ("/prices/watches/", "أسعار الساعات")]
+PLACEHOLDER_VALUES = ("", "غير منشورة", "غير منشور", "غير معروف", "مش منشور", "مش منشورة", "unknown")
 STATE = {"متوفر": "متوفر", "ناقص": "ناقص", "مش مقروء": "مش مقروء"}
 
 
@@ -73,15 +74,17 @@ def device_page(r):
     crumbs = [("الرئيسية", pre + "index.html", "/"), ("الأسعار", pre + "prices/", "/prices/"),
               ("ألعاب أطفال", "", "/prices/toys/"), (r["ar"], "", canon)]
     trail = " / ".join(('<a href="%s">%s</a>' % (h, n)) if h else n for n, h, _ in crumbs)
-    ld = bp.ld_blocks(json.dumps({"@context": "https://schema.org", "@type": "Product", "name": r["ar"],
-                                  "brand": {"@type": "Brand", "name": r["brand"]},
-                                  "image": "https://ishtiri-sah.github.io/" + r["img"]["src"],
-                                  "offers": {"@type": "Offer", "price": str(r["price"]),
-                                             "priceCurrency": "EGP", "url": r["url"],
-                                             "availability": "https://schema.org/InStock",
-                                             "seller": {"@type": "Organization", "name": STORE}}},
-                                 ensure_ascii=False),
-                    bp.ld_breadcrumb([(n, p) for n, _, p in crumbs]))
+    prod = {"@context": "https://schema.org", "@type": "Product", "name": r["ar"]}
+    # An unknown value means the key is absent, never a field whose text says "not published".
+    if str(r["brand"]).strip() not in PLACEHOLDER_VALUES:
+        prod["brand"] = {"@type": "Brand", "name": r["brand"]}
+    prod["image"] = "https://ishtiri-sah.github.io/" + r["img"]["src"]
+    prod["offers"] = {"@type": "Offer", "price": str(r["price"]),
+                      "priceCurrency": "EGP", "url": r["url"],
+                      "availability": "https://schema.org/InStock",
+                      "seller": {"@type": "Organization", "name": STORE}}
+    ld = bp.ld_blocks(json.dumps(prod, ensure_ascii=False),
+                      bp.ld_breadcrumb([(n, p) for n, _, p in crumbs]))
     img = r["img"]
     h1_name = clean_name(r["ar"])
     h = [head(title, desc, canon, depth, extra_ld=ld), header(depth, "الأسعار"),

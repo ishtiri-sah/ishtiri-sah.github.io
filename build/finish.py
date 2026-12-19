@@ -35,6 +35,7 @@ STEPS = [
     ('category cards', ['build/check-cat-cards.py']),
     ('hub rows', ['build/check-hub-rows.py']),
     ('canonical', ['build/check-canonical.py']),
+    ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),

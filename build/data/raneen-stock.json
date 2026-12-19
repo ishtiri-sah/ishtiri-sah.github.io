@@ -10,6 +10,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/252-homepro",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 349,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/5281018003916",
   "label": "beauty",
   "state": "ناقص",
@@ -20,6 +30,26 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/6224003525108",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 329,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/6224010564794",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 3829,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/6530pro-black",
   "label": "toys",
   "state": "ناقص",
@@ -27,6 +57,36 @@
   "price": 6029,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/8806179656862-hnf",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 3019,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/8809533009441-hnf",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 3529,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/al-rawey-1549-3",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 309,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:58+02:00",
   "sizes": []
  },
  {
@@ -120,6 +180,26 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/berghoff-aluminum-frying-pan-with-handle-20-cm-black",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 2509,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/berghoff-stainless-steel-knife-set-3-pieces-brown",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 3059,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:58+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/brandon-super-wood-building-block-set-54-pieces-multicolor",
   "label": "toys",
   "state": "متوفر",
@@ -157,6 +237,16 @@
   "price": 389,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:36+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el-dahan-strainer-26-cm-silver-dhahom0m108",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 154,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
   "sizes": []
  },
  {
@@ -220,6 +310,526 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/ho1020826dgy",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 50,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1035497lgr",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 120,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1039900slv",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1675,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1052748ma8",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 123,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1058015ol1",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1223,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1058206trq",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 58,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1058272ptr",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 179,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1062836brz",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 728,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1062837dr1",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 599,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1067128mc1",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 100,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1074530clr",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 200,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1078701gr3",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 73,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1079074drd",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 379,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1079600blk",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 6999,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1081349lbl",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 108,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1083468slv",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 237,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1090771red",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 2357,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1096249slv",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 1299,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1101573gry",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 147,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1102410mc2",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 230,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1104846drd",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 57,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1104846trq",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 57,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1106785pnk",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 8299,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1109383brn",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 7499,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1113433bg2",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 399,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1114210mc1",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 1849,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1116690red",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 9999,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1118414snb",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1213,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1119878slv",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 55,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1121586sl2",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 215,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1122332blk",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 549,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:01+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1125103bk1",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 5445,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:01+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1125916snr",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 150,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:01+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1126031sl1",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 65,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:01+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1126035sl1",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 129,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:01+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1127387sng",
+  "label": "kitchen",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 429: Too Many Requests)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:01+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1127846mc1",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1390,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:01+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1129144wit",
+  "label": "kitchen",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 429: Too Many Requests)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:03+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1135734rnw",
+  "label": "kitchen",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 429: Too Many Requests)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:46:03+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1136408brn",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 95,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1137018clr",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 849,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1137139or1",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 78,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1137538mc1",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 225,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1138332ol1",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 799,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1139384brn",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 2599,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1141091cl1",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 699,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1141688bnb",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 599,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1142264sng",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 142,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1145583sl1",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 798,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1147427slv",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 4199,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1148323clr",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 65,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1148366slv",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 3299,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/interactive-puzzle-blocks-multicolor",
   "label": "toys",
   "state": "متوفر",
@@ -230,6 +840,16 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/kenwood-6l-electric-pressure-cooker-1000w-16-in-1-multifunctional-programmable-multicooker-with-safety-feature-black",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 6549,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/la-roche-posay-toleriane-sensitive-moisturizer-40-ml",
   "label": "beauty",
   "state": "متوفر",
@@ -237,6 +857,26 @@
   "price": 939,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:13+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/lia24ys01db2350",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 3249,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/love-glass-cups-set-6-pieces-195-cc-clear-gold-hmdhom06928",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 330,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
   "sizes": []
  },
  {
@@ -257,6 +897,26 @@
   "price": 89,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:14+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/nouval-knife-set-6-pieces-silver-novhom04587",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 251,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/porcelain-dinnerware-set-7-pieces-dark-blue",
+  "label": "kitchen",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 1279,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
   "sizes": []
  },
  {
@@ -507,6 +1167,26 @@
   "price": 149,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:54+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/tefal-clipso-plus-pressure-cooker-12-liter-silver-ho1054080slv",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 9720,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/tobacco-stainless-steel-pressure-cooker-10-liter-silver-red-ho1074637svr",
+  "label": "kitchen",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 685,
+  "currency": "EGP",
+  "read_at": "2026-12-19T18:45:59+02:00",
   "sizes": []
  },
  {

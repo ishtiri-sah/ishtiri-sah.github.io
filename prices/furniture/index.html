@@ -53,45 +53,19 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <div class="sec-h"><h2>أقل من 2000 جنيه</h2></div>
 <style>.hubf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.hubf input,.hubf select{font:inherit;padding:8px 10px;border:1px solid #cfd8d3;border-radius:8px;background:#fff;color:#123}.hubf input{flex:1 1 220px;min-width:180px}.hubf .hfc{font-size:14px;opacity:.7}.cmp tr[hidden]{display:none}</style><!--hubfilters--><div class="hubf"><input id="hfq" type="search" placeholder="دوّر بالاسم أو الماركة" aria-label="بحث في الجدول"><select id="hfs" aria-label="المتجر"><option value="">كل المتاجر</option></select><select id="hfo" aria-label="الترتيب"><option value="">الترتيب الأصلي</option><option value="p-asc">السعر: الأقل الأول</option><option value="p-desc">السعر: الأعلى الأول</option><option value="d-desc">الأحدث قراية</option><option value="n-asc">الاسم</option></select><span id="hfc" class="hfc"></span></div><table class="cmp"><thead><tr><th>القطعة</th><th>المتجر</th><th>النوع والخامة والأبعاد</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
 <tr data-n="جزامة شيب بورد، درفتين، 60×30×90 سم · بني" data-s="رنين" data-p="999" data-d="2026-12-19T9:15:30" data-nl="60x30x90 brown chipboard cm doors furniture rack shoe"><td><a href="gazama-shib-board-60.html">جزامة شيب بورد، درفتين، 60×30×90 سم · بني</a></td><td>رنين</td><td>جزامة · 30x60x90 سم</td><td class="num">999 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/chipboard-shoe-rack-2-doors-60x30x90-cm-brown" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
-</tbody></table><script>(function(){
-var t=document.querySelector('table.cmp');if(!t)return;
-var tb=t.tBodies[0],q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
-    fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
-if(!tb||!q||!fs||!fo)return;
-var rows=[].slice.call(tb.rows),seen={};
-rows.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
-  var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
-function apply(){
-  var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
-  rows.forEach(function(r){
-    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
-    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
-    r.hidden=!ok;if(ok)n++;});
-  if(order){
-    var sorted=rows.slice().sort(function(a,b){
-      if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
-      var x=a.getAttribute('data-'+(order.charAt(0))),y=b.getAttribute('data-'+(order.charAt(0)));
-      if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
-      var d=order.slice(-3)==='asc'?1:-1;
-      return (parseFloat(x)-parseFloat(y))*d;});
-    sorted.forEach(function(r){tb.appendChild(r);});
-  }
-  fc.textContent=n===rows.length?'':('بيبان '+n+' من '+rows.length);
-}
-q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
-})();</script>
+</tbody></table>
 <div class="sec-h"><h2>من 2000 لـ5000 جنيه</h2></div>
 <table class="cmp"><thead><tr><th>القطعة</th><th>المتجر</th><th>النوع والخامة والأبعاد</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
-<tr><td><a href="dolab-shib-board-176.html">دولاب شيب بورد، 176×80×40 سم، بابين · أبيض</a></td><td>رنين</td><td>دولاب 2 باب · شيب بورد · 176×80×40 سم</td><td class="num">3,499 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/chipboard-wood-wardrobe-176-80-40-cm-white-1" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
+<tr data-n="دولاب شيب بورد، 176×80×40 سم، بابين · أبيض" data-s="رنين" data-p="3499" data-d="2026-12-19T9:15:30" data-nl="chipboard cm furniture wardrobe white wood"><td><a href="dolab-shib-board-176.html">دولاب شيب بورد، 176×80×40 سم، بابين · أبيض</a></td><td>رنين</td><td>دولاب 2 باب · شيب بورد · 176×80×40 سم</td><td class="num">3,499 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/chipboard-wood-wardrobe-176-80-40-cm-white-1" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
 </tbody></table>
 <div class="sec-h"><h2>من 5000 لـ8000 جنيه</h2></div>
 <table class="cmp"><thead><tr><th>القطعة</th><th>المتجر</th><th>النوع والخامة والأبعاد</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
-<tr><td><a href="serir-king-musky-120.html">سرير كينج خشب موسكي وكتان كويا، 120×160×195 سم · بيج</a></td><td>رنين</td><td>كينج · متعددة · <span dir="ltr" style="unicode-bidi:isolate">120×160×195 cm</span></td><td class="num">5,399 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/king-size-bed-musky-wood-and-linen-fabric-120-160-195-cm-beige" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
-<tr><td><a href="tarabeeza-sufra-4-karasi.html">ترابيزة طعام + 4 كراسي، هيكل معدني مطلي، 5 قطع · بني أسود</a></td><td>رنين</td><td>متعدد · مش منشورة على الصفحة</td><td class="num">6,669 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/dining-table-4-chairs" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
+<tr data-n="سرير كينج خشب موسكي وكتان كويا، 120×160×195 سم · بيج" data-s="رنين" data-p="5399" data-d="2026-12-19T9:15:30" data-nl="and bed beige cm fabric furniture king linen musky size wood"><td><a href="serir-king-musky-120.html">سرير كينج خشب موسكي وكتان كويا، 120×160×195 سم · بيج</a></td><td>رنين</td><td>كينج · متعددة · <span dir="ltr" style="unicode-bidi:isolate">120×160×195 cm</span></td><td class="num">5,399 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/king-size-bed-musky-wood-and-linen-fabric-120-160-195-cm-beige" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
+<tr data-n="ترابيزة طعام + 4 كراسي، هيكل معدني مطلي، 5 قطع · بني أسود" data-s="رنين" data-p="6669" data-d="2026-12-19T9:15:30" data-nl="chairs dining furniture table"><td><a href="tarabeeza-sufra-4-karasi.html">ترابيزة طعام + 4 كراسي، هيكل معدني مطلي، 5 قطع · بني أسود</a></td><td>رنين</td><td>متعدد · مش منشورة على الصفحة</td><td class="num">6,669 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/dining-table-4-chairs" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
 </tbody></table>
 <div class="sec-h"><h2>فوق 8000 جنيه</h2></div>
 <table class="cmp"><thead><tr><th>القطعة</th><th>المتجر</th><th>النوع والخامة والأبعاد</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
-<tr><td><a href="kneba-maqadin-zan-200.html">كنبة بمقعدين، خشب زان، قماش قطيفة، 200×75×85 سم · بيج</a></td><td>رنين</td><td>كنبة بمقعدين · خشب زان · <span dir="ltr" style="unicode-bidi:isolate">200×75×85</span></td><td class="num">12,849 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/2-seats-sofa-beech-wood-200-75-85-beige" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
+<tr data-n="كنبة بمقعدين، خشب زان، قماش قطيفة، 200×75×85 سم · بيج" data-s="رنين" data-p="12849" data-d="2026-12-19T9:15:30" data-nl="beech beige furniture seats sofa wood"><td><a href="kneba-maqadin-zan-200.html">كنبة بمقعدين، خشب زان، قماش قطيفة، 200×75×85 سم · بيج</a></td><td>رنين</td><td>كنبة بمقعدين · خشب زان · <span dir="ltr" style="unicode-bidi:isolate">200×75×85</span></td><td class="num">12,849 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/2-seats-sofa-beech-wood-200-75-85-beige" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:15:30 صباحًا</td></tr>
 </tbody></table>
 <p class="updline">5 منتج في القايمة. السعر والمواصفات من صفحة المنتج نفسها عند التاجر المكتوب جنبه.</p>
 <!-- hub-depth:start -->
@@ -100,13 +74,51 @@ q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEven
 <p>في الأثاث المقاس الحقيقي بالسنتيمتر ومدة التوصيل المنشورة أهم من السعر، لأن القطعة اللي مش على مقاس الأوضة مش هتفيدك مهما كان سعرها.</p>
 <div class="sec-h"><h2>الأرخص والأغلى، بند بند</h2></div>
 <table class="cmp"><thead><tr><th>البند</th><th>جزامة شيب بورد · 999 جنيه</th><th>كنبة بمقعدين · 12,849 جنيه</th></tr></thead><tbody>
-<tr><th>النوع</th><td>جزامة</td><td>كنبة بمقعدين</td></tr>
-<tr><th>الخامة</th><td>مش منشورة على الصفحة</td><td>خشب زان</td></tr>
-<tr><th>الأبعاد</th><td>30x60x90 سم</td><td><span dir="ltr" style="unicode-bidi:isolate">200×75×85</span></td></tr>
-<tr><th>التنجيد</th><td>مش منشورة على الصفحة</td><td>قطيفة</td></tr>
-<tr><th>الضمان</th><td>ضمان الوكيل</td><td>سنة</td></tr>
-<tr><th>مدة التوصيل المنشورة</th><td>16 أيام عمل</td><td>21 أيام عمل</td></tr>
-</tbody></table>
+<tr data-n="جزامة" data-s="كنبة بمقعدين" data-p="" data-d="" data-nl=""><th>النوع</th><td>جزامة</td><td>كنبة بمقعدين</td></tr>
+<tr data-n="مش منشورة على الصفحة" data-s="خشب زان" data-p="" data-d="" data-nl=""><th>الخامة</th><td>مش منشورة على الصفحة</td><td>خشب زان</td></tr>
+<tr data-n="30x60x90 سم" data-s="200×75×85" data-p="" data-d="" data-nl=""><th>الأبعاد</th><td>30x60x90 سم</td><td><span dir="ltr" style="unicode-bidi:isolate">200×75×85</span></td></tr>
+<tr data-n="مش منشورة على الصفحة" data-s="قطيفة" data-p="" data-d="" data-nl=""><th>التنجيد</th><td>مش منشورة على الصفحة</td><td>قطيفة</td></tr>
+<tr data-n="ضمان الوكيل" data-s="سنة" data-p="" data-d="" data-nl=""><th>الضمان</th><td>ضمان الوكيل</td><td>سنة</td></tr>
+<tr data-n="16 أيام عمل" data-s="21 أيام عمل" data-p="" data-d="" data-nl=""><th>مدة التوصيل المنشورة</th><td>16 أيام عمل</td><td>21 أيام عمل</td></tr>
+</tbody></table><script>(function(){
+var tables=[].slice.call(document.querySelectorAll('table.cmp'));
+if(!tables.length)return;
+var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
+    fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
+if(!q||!fs||!fo)return;
+var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
+var all=[].concat.apply([],groups),seen={};
+all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
+  var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
+function apply(){
+  var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
+  all.forEach(function(r){
+    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
+    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
+    r.hidden=!ok;if(ok)n++;});
+  if(order){
+    groups.forEach(function(rows){
+      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
+      rows.slice().sort(function(a,b){
+        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
+        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
+        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
+        var d=order.slice(-3)==='asc'?1:-1;
+        return (parseFloat(x)-parseFloat(y))*d;
+      }).forEach(function(r){tb.appendChild(r);});
+    });
+  }
+  tables.forEach(function(t){
+    var tb=t.tBodies[0];if(!tb)return;
+    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
+    t.hidden=!vis;
+    var prev=t.previousElementSibling;
+    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
+  });
+  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
+}
+q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
+})();</script>
 <div class="sec-h"><h2>أسئلة بتتكرر</h2></div>
 <p><b>إيه أرخص قطعة أثاث في القايمة؟</b> جزامة شيب بورد، درفتين، 60×30×90 سم · بني · 999 جنيه على رنين, مقروء 11 ديسمبر 2026، 7:18:24 مساءً بتوقيت القاهرة.</p>
 <p><b>وإيه أغلى واحد؟</b> كنبة بمقعدين، خشب زان، قماش قطيفة، 200×75×85 سم · بيج · 13,299 جنيه على رنين, مقروء 11 ديسمبر 2026، 7:18:24 مساءً.</p>

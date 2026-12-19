@@ -34,6 +34,7 @@ STEPS = [
     ('inbound links', ['build/check-inbound.py']),
     ('category cards', ['build/check-cat-cards.py']),
     ('hub rows', ['build/check-hub-rows.py']),
+    ('hub tags', ['build/check-hub-tags.py']),
     ('canonical', ['build/check-canonical.py']),
     ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),

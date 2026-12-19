@@ -43,29 +43,41 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <tr data-n="فريش فوري 11 كيلو وات" data-s="فوري بدون خزان (Tankless) · 11 كيلو وات · مش منشورة على صفحة المنتج · 5 سنين" data-p="7699" data-d="2026-12-18T9:36:35" data-nl="conf fresh heater instant kw water whiteel1079889wit"><td><a href="fresh-instant-11kw.html">فريش فوري 11 كيلو وات</a></td><td>فوري بدون خزان (Tankless) · 11 كيلو وات · مش منشورة على صفحة المنتج · 5 سنين</td><td class="num">7,699 جنيه <a class="rowbuy" href="https://www.raneen.com/en/fresh-instant-water-heater-11-kw-whiteel1079889wit-conf" target="_blank" rel="noopener">شوفه على رنين</a></td><td>18 ديسمبر 2026، 9:36:35 صباحًا بتوقيت القاهرة</td></tr>
 <tr data-n="فريش فاست fast 13.5، فوري كهربائي" data-s="فوري بدون خزان (Tankless) · 13.5 كيلو وات · مش منشورة على صفحة المنتج · 3 سنين" data-p="8299" data-d="2026-12-18T9:36:35" data-nl="el1116590wit fast fresh"><td><a href="fresh-fast-13-5.html">فريش فاست Fast 13.5، فوري كهربائي</a></td><td>فوري بدون خزان (Tankless) · 13.5 كيلو وات · مش منشورة على صفحة المنتج · 3 سنين</td><td class="num">8,299 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/el1116590wit-2" target="_blank" rel="noopener">شوفه على رنين</a></td><td>18 ديسمبر 2026، 9:36:35 صباحًا بتوقيت القاهرة</td></tr>
 </tbody></table><script>(function(){
-var t=document.querySelector('table.cmp');if(!t)return;
-var tb=t.tBodies[0],q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
+var tables=[].slice.call(document.querySelectorAll('table.cmp'));
+if(!tables.length)return;
+var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
     fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
-if(!tb||!q||!fs||!fo)return;
-var rows=[].slice.call(tb.rows),seen={};
-rows.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
+if(!q||!fs||!fo)return;
+var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
+var all=[].concat.apply([],groups),seen={};
+all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
   var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
 function apply(){
   var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
-  rows.forEach(function(r){
+  all.forEach(function(r){
     var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
     var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
     r.hidden=!ok;if(ok)n++;});
   if(order){
-    var sorted=rows.slice().sort(function(a,b){
-      if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
-      var x=a.getAttribute('data-'+(order.charAt(0))),y=b.getAttribute('data-'+(order.charAt(0)));
-      if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
-      var d=order.slice(-3)==='asc'?1:-1;
-      return (parseFloat(x)-parseFloat(y))*d;});
-    sorted.forEach(function(r){tb.appendChild(r);});
+    groups.forEach(function(rows){
+      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
+      rows.slice().sort(function(a,b){
+        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
+        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
+        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
+        var d=order.slice(-3)==='asc'?1:-1;
+        return (parseFloat(x)-parseFloat(y))*d;
+      }).forEach(function(r){tb.appendChild(r);});
+    });
   }
-  fc.textContent=n===rows.length?'':('بيبان '+n+' من '+rows.length);
+  tables.forEach(function(t){
+    var tb=t.tBodies[0];if(!tb)return;
+    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
+    t.hidden=!vis;
+    var prev=t.previousElementSibling;
+    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
+  });
+  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
 }
 q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
 })();</script>

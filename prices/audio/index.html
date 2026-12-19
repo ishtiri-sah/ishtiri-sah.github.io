@@ -53,47 +53,21 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <div class="sec-h"><h2>أقل من 1500 جنيه</h2></div>
 <style>.hubf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.hubf input,.hubf select{font:inherit;padding:8px 10px;border:1px solid #cfd8d3;border-radius:8px;background:#fff;color:#123}.hubf input{flex:1 1 220px;min-width:180px}.hubf .hfc{font-size:14px;opacity:.7}.cmp tr[hidden]{display:none}</style><!--hubfilters--><div class="hubf"><input id="hfq" type="search" placeholder="دوّر بالاسم أو الماركة" aria-label="بحث في الجدول"><select id="hfs" aria-label="المتجر"><option value="">كل المتاجر</option></select><select id="hfo" aria-label="الترتيب"><option value="">الترتيب الأصلي</option><option value="p-asc">السعر: الأقل الأول</option><option value="p-desc">السعر: الأعلى الأول</option><option value="d-desc">الأحدث قراية</option><option value="n-asc">الاسم</option></select><span id="hfc" class="hfc"></span></div><table class="cmp"><thead><tr><th>المنتج</th><th>المتجر</th><th>النوع والبطارية أو القدرة</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
 <tr data-n="أنكر ساوندكور r50i، سماعة بلوتوث، أزرق" data-s="2B" data-p="999" data-d="2026-12-18T6:24:37" data-nl="a3969d31 anker blue earphone r50i soundcore tws vi"><td><a href="anker-soundcore-r50i-vi-2b.html">أنكر ساوندكور R50i، سماعة بلوتوث، أزرق</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 30 ساعة</td><td class="num">999 جنيه <a class="rowbuy" href="https://2b.com.eg/en/anker-soundcore-r50i-vi-earphone-tws-a3969d31-blue.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:37 مساءً</td></tr>
-</tbody></table><script>(function(){
-var t=document.querySelector('table.cmp');if(!t)return;
-var tb=t.tBodies[0],q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
-    fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
-if(!tb||!q||!fs||!fo)return;
-var rows=[].slice.call(tb.rows),seen={};
-rows.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
-  var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
-function apply(){
-  var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
-  rows.forEach(function(r){
-    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
-    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
-    r.hidden=!ok;if(ok)n++;});
-  if(order){
-    var sorted=rows.slice().sort(function(a,b){
-      if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
-      var x=a.getAttribute('data-'+(order.charAt(0))),y=b.getAttribute('data-'+(order.charAt(0)));
-      if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
-      var d=order.slice(-3)==='asc'?1:-1;
-      return (parseFloat(x)-parseFloat(y))*d;});
-    sorted.forEach(function(r){tb.appendChild(r);});
-  }
-  fc.textContent=n===rows.length?'':('بيبان '+n+' من '+rows.length);
-}
-q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
-})();</script>
+</tbody></table>
 <div class="sec-h"><h2>من 1500 لـ3000 جنيه</h2></div>
 <table class="cmp"><thead><tr><th>المنتج</th><th>المتجر</th><th>النوع والبطارية أو القدرة</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
-<tr><td><a href="anker-soundcore-r50i-nc-2b.html">أنكر ساوندكور R50i NC، سماعة بلوتوث بعزل ضوضاء، أسود</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 45 ساعة</td><td class="num">1,449 جنيه <a class="rowbuy" href="https://2b.com.eg/en/anker-soundcore-r50i-earphone-tws-a3959h11-black.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:28 مساءً</td></tr>
+<tr data-n="أنكر ساوندكور r50i nc، سماعة بلوتوث بعزل ضوضاء، أسود" data-s="2B" data-p="1449" data-d="2026-12-18T6:24:28" data-nl="a3959h11 anker black earphone nc r50i soundcore tws"><td><a href="anker-soundcore-r50i-nc-2b.html">أنكر ساوندكور R50i NC، سماعة بلوتوث بعزل ضوضاء، أسود</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 45 ساعة</td><td class="num">1,449 جنيه <a class="rowbuy" href="https://2b.com.eg/en/anker-soundcore-r50i-earphone-tws-a3959h11-black.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:28 مساءً</td></tr>
 </tbody></table>
 <div class="sec-h"><h2>من 3000 لـ5000 جنيه</h2></div>
 <table class="cmp"><thead><tr><th>المنتج</th><th>المتجر</th><th>النوع والبطارية أو القدرة</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
-<tr><td><a href="huawei-freebuds-6i-raneen.html">هواوي فري بودز 6i، سماعة لاسلكية في الأذن · أبيض</a></td><td>رنين</td><td>في الاذن · <span dir="ltr" style="unicode-bidi:isolate">Freebuds 6i True</span></td><td class="num">3,499 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/huawei-freebuds-6i-true-wireless-earphones-white" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:40:00 صباحًا، 12:48:43 صباحاً</td></tr>
-<tr><td><a href="redmi-buds-5-pro-raneen.html">ريدمي بادز 5 برو، سماعة لاسلكية في الأذن · أبيض</a></td><td>رنين</td><td>في الاذن · <span dir="ltr" style="unicode-bidi:isolate">Buds 5 Pro</span></td><td class="num">4,199 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/redmi-buds-5-pro-wireless-earbuds-white" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:40:00 صباحًا، 12:48:43 صباحاً</td></tr>
-<tr><td><a href="huawei-freebuds-7i-2b.html">هواوي فري بادز 7i، سماعة بلوتوث، أسود</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 35 ساعة</td><td class="num">4,449 جنيه <a class="rowbuy" href="https://2b.com.eg/en/huawei-freebuds-7i-true-wireless-earphones-black.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:44 مساءً</td></tr>
+<tr data-n="هواوي فري بودز 6i، سماعة لاسلكية في الأذن · أبيض" data-s="رنين" data-p="3499" data-d="2026-12-19T9:40:00" data-nl="6i audio earphones freebuds huawei true white wireless"><td><a href="huawei-freebuds-6i-raneen.html">هواوي فري بودز 6i، سماعة لاسلكية في الأذن · أبيض</a></td><td>رنين</td><td>في الاذن · <span dir="ltr" style="unicode-bidi:isolate">Freebuds 6i True</span></td><td class="num">3,499 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/huawei-freebuds-6i-true-wireless-earphones-white" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:40:00 صباحًا، 12:48:43 صباحاً</td></tr>
+<tr data-n="ريدمي بادز 5 برو، سماعة لاسلكية في الأذن · أبيض" data-s="رنين" data-p="4199" data-d="2026-12-19T9:40:00" data-nl="audio buds earbuds pro redmi white wireless"><td><a href="redmi-buds-5-pro-raneen.html">ريدمي بادز 5 برو، سماعة لاسلكية في الأذن · أبيض</a></td><td>رنين</td><td>في الاذن · <span dir="ltr" style="unicode-bidi:isolate">Buds 5 Pro</span></td><td class="num">4,199 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/redmi-buds-5-pro-wireless-earbuds-white" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026، 9:40:00 صباحًا، 12:48:43 صباحاً</td></tr>
+<tr data-n="هواوي فري بادز 7i، سماعة بلوتوث، أسود" data-s="2B" data-p="4449" data-d="2026-12-18T6:24:44" data-nl="7i audio black earphones freebuds huawei true wireless"><td><a href="huawei-freebuds-7i-2b.html">هواوي فري بادز 7i، سماعة بلوتوث، أسود</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 35 ساعة</td><td class="num">4,449 جنيه <a class="rowbuy" href="https://2b.com.eg/en/huawei-freebuds-7i-true-wireless-earphones-black.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:44 مساءً</td></tr>
 </tbody></table>
 <div class="sec-h"><h2>فوق 5000 جنيه</h2></div>
 <table class="cmp"><thead><tr><th>المنتج</th><th>المتجر</th><th>النوع والبطارية أو القدرة</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
-<tr><td><a href="anker-soundcore-liberty-4-pro-2b.html">أنكر ساوندكور ليبرتي 4 برو، سماعة بلوتوث، أسود</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 40 ساعة</td><td class="num">5,199 جنيه <a class="rowbuy" href="https://2b.com.eg/en/anker-soundcore-liberty-4-pro-earbuds-black.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:09 مساءً</td></tr>
-<tr><td><a href="yango-yasmina-mini-3-2b.html">يانجو ياسمينة ميني 3، سبيكر بلوتوث ذكي، رمادي غامق</a></td><td>2B</td><td>سبيكر بلوتوث محمول</td><td class="num">4,999 جنيه <a class="rowbuy" href="https://2b.com.eg/en/yango-yasmina-mini-3-smart-speaker-y-eg-00027-dark-grey.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>15 ديسمبر 2026، 7:03:00 صباحًا</td></tr>
+<tr data-n="أنكر ساوندكور ليبرتي 4 برو، سماعة بلوتوث، أسود" data-s="2B" data-p="5199" data-d="2026-12-18T6:24:09" data-nl="anker black earbuds liberty pro soundcore"><td><a href="anker-soundcore-liberty-4-pro-2b.html">أنكر ساوندكور ليبرتي 4 برو، سماعة بلوتوث، أسود</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 40 ساعة</td><td class="num">5,199 جنيه <a class="rowbuy" href="https://2b.com.eg/en/anker-soundcore-liberty-4-pro-earbuds-black.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:09 مساءً</td></tr>
+<tr data-n="يانجو ياسمينة ميني 3، سبيكر بلوتوث ذكي، رمادي غامق" data-s="2B" data-p="4999" data-d="2026-12-15T7:03:00" data-nl="audio dark grey mini smart speaker yango yasmina"><td><a href="yango-yasmina-mini-3-2b.html">يانجو ياسمينة ميني 3، سبيكر بلوتوث ذكي، رمادي غامق</a></td><td>2B</td><td>سبيكر بلوتوث محمول</td><td class="num">4,999 جنيه <a class="rowbuy" href="https://2b.com.eg/en/yango-yasmina-mini-3-smart-speaker-y-eg-00027-dark-grey.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>15 ديسمبر 2026، 7:03:00 صباحًا</td></tr>
 </tbody></table>
 <p class="updline">7 منتج في القايمة. السعر والمواصفات من صفحة المنتج نفسها عند التاجر المكتوب جنبه.</p>
 <!-- hub-depth:start -->
@@ -102,12 +76,50 @@ q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEven
 <p>في السماعات الفرق الحقيقي في مدة البطارية المنشورة ونوع الوصلة، والضمان. مدة البطارية بتتكتب على صفحة المنتج بطريقة الشركة نفسها، فمش كل رقم بيتقاس بنفس الطريقة.</p>
 <div class="sec-h"><h2>الأرخص والأغلى، بند بند</h2></div>
 <table class="cmp"><thead><tr><th>البند</th><th>أنكر ساوندكور R50i · 999 جنيه</th><th>يانجو ياسمينة ميني 3 · 5,199 جنيه</th></tr></thead><tbody>
-<tr><th>النوع</th><td>سماعة بلوتوث لاسلكية</td><td>سبيكر بلوتوث محمول</td></tr>
-<tr><th>البطارية</th><td>حتى 30 ساعة</td><td>مش منشورة على الصفحة</td></tr>
-<tr><th>البلوتوث</th><td><span dir="ltr" style="unicode-bidi:isolate">5.3</span></td><td>مش منشورة على الصفحة</td></tr>
-<tr><th>الاتصال</th><td>مش منشورة على الصفحة</td><td>بلوتوث</td></tr>
-<tr><th>الضمان</th><td>18 شهر</td><td>مش منشورة على صفحة المنتج</td></tr>
-</tbody></table>
+<tr data-n="سماعة بلوتوث لاسلكية" data-s="سبيكر بلوتوث محمول" data-p="" data-d="" data-nl=""><th>النوع</th><td>سماعة بلوتوث لاسلكية</td><td>سبيكر بلوتوث محمول</td></tr>
+<tr data-n="حتى 30 ساعة" data-s="مش منشورة على الصفحة" data-p="" data-d="" data-nl=""><th>البطارية</th><td>حتى 30 ساعة</td><td>مش منشورة على الصفحة</td></tr>
+<tr data-n="5.3" data-s="مش منشورة على الصفحة" data-p="" data-d="" data-nl=""><th>البلوتوث</th><td><span dir="ltr" style="unicode-bidi:isolate">5.3</span></td><td>مش منشورة على الصفحة</td></tr>
+<tr data-n="مش منشورة على الصفحة" data-s="بلوتوث" data-p="" data-d="" data-nl=""><th>الاتصال</th><td>مش منشورة على الصفحة</td><td>بلوتوث</td></tr>
+<tr data-n="18 شهر" data-s="مش منشورة على صفحة المنتج" data-p="" data-d="" data-nl=""><th>الضمان</th><td>18 شهر</td><td>مش منشورة على صفحة المنتج</td></tr>
+</tbody></table><script>(function(){
+var tables=[].slice.call(document.querySelectorAll('table.cmp'));
+if(!tables.length)return;
+var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
+    fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
+if(!q||!fs||!fo)return;
+var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
+var all=[].concat.apply([],groups),seen={};
+all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
+  var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
+function apply(){
+  var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
+  all.forEach(function(r){
+    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
+    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
+    r.hidden=!ok;if(ok)n++;});
+  if(order){
+    groups.forEach(function(rows){
+      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
+      rows.slice().sort(function(a,b){
+        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
+        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
+        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
+        var d=order.slice(-3)==='asc'?1:-1;
+        return (parseFloat(x)-parseFloat(y))*d;
+      }).forEach(function(r){tb.appendChild(r);});
+    });
+  }
+  tables.forEach(function(t){
+    var tb=t.tBodies[0];if(!tb)return;
+    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
+    t.hidden=!vis;
+    var prev=t.previousElementSibling;
+    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
+  });
+  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
+}
+q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
+})();</script>
 <div class="sec-h"><h2>أسئلة بتتكرر</h2></div>
 <p><b>إيه أرخص سماعة في القايمة؟</b> أنكر ساوندكور R50i، سماعة بلوتوث، أزرق · 999 جنيه على 2B, مقروء 11 ديسمبر 2026، 6:53:55 مساءً بتوقيت القاهرة.</p>
 <p><b>وإيه أغلى واحد؟</b> يانجو ياسمينة ميني 3، سبيكر بلوتوث ذكي، رمادي غامق · 5,999 جنيه على 2B, مقروء 11 ديسمبر 2026، 6:56:51 مساءً.</p>

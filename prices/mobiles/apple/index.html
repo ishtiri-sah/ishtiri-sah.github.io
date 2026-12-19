@@ -58,29 +58,41 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <tr data-n="آيفون 16 بلس، 256 جيجا" data-s="2B" data-p="81999" data-d="2026-12-14T3:54:38" data-nl="256gb apple black iphone official plus warranty"><td><a href="../apple-iphone-16-plus-256-2b.html">آيفون 16 بلس، 256 جيجا</a></td><td>2B</td><td class="num">81,999 جنيه <a class="rowbuy" href="https://2b.com.eg/ar/apple-iphone-16-plus-256gb-black-official-warranty.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>14 ديسمبر 2026، 3:54:38 مساءً</td></tr>
 <tr data-n="آيفون 17، 512 جيجا" data-s="2B" data-p="99899" data-d="2026-12-14T3:54:42" data-nl="512gb apple black iphone official warranty"><td><a href="../apple-iphone-17-512-2b.html">آيفون 17، 512 جيجا</a></td><td>2B</td><td class="num">99,899 جنيه <a class="rowbuy" href="https://2b.com.eg/ar/apple-iphone-17-512gb-black-official-warranty.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>14 ديسمبر 2026، 3:54:42 مساءً</td></tr>
 </tbody></table><script>(function(){
-var t=document.querySelector('table.cmp');if(!t)return;
-var tb=t.tBodies[0],q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
+var tables=[].slice.call(document.querySelectorAll('table.cmp'));
+if(!tables.length)return;
+var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
     fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
-if(!tb||!q||!fs||!fo)return;
-var rows=[].slice.call(tb.rows),seen={};
-rows.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
+if(!q||!fs||!fo)return;
+var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
+var all=[].concat.apply([],groups),seen={};
+all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
   var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
 function apply(){
   var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
-  rows.forEach(function(r){
+  all.forEach(function(r){
     var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
     var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
     r.hidden=!ok;if(ok)n++;});
   if(order){
-    var sorted=rows.slice().sort(function(a,b){
-      if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
-      var x=a.getAttribute('data-'+(order.charAt(0))),y=b.getAttribute('data-'+(order.charAt(0)));
-      if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
-      var d=order.slice(-3)==='asc'?1:-1;
-      return (parseFloat(x)-parseFloat(y))*d;});
-    sorted.forEach(function(r){tb.appendChild(r);});
+    groups.forEach(function(rows){
+      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
+      rows.slice().sort(function(a,b){
+        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
+        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
+        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
+        var d=order.slice(-3)==='asc'?1:-1;
+        return (parseFloat(x)-parseFloat(y))*d;
+      }).forEach(function(r){tb.appendChild(r);});
+    });
   }
-  fc.textContent=n===rows.length?'':('بيبان '+n+' من '+rows.length);
+  tables.forEach(function(t){
+    var tb=t.tBodies[0];if(!tb)return;
+    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
+    t.hidden=!vis;
+    var prev=t.previousElementSibling;
+    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
+  });
+  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
 }
 q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
 })();</script>

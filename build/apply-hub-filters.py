@@ -38,29 +38,41 @@ STYLE = ('<style>.hubf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;ma
  '.cmp tr[hidden]{display:none}</style>')
 
 SCRIPT = """<script>(function(){
-var t=document.querySelector('table.cmp');if(!t)return;
-var tb=t.tBodies[0],q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
+var tables=[].slice.call(document.querySelectorAll('table.cmp'));
+if(!tables.length)return;
+var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
     fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
-if(!tb||!q||!fs||!fo)return;
-var rows=[].slice.call(tb.rows),seen={};
-rows.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
+if(!q||!fs||!fo)return;
+var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
+var all=[].concat.apply([],groups),seen={};
+all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
   var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
 function apply(){
   var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
-  rows.forEach(function(r){
+  all.forEach(function(r){
     var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
     var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
     r.hidden=!ok;if(ok)n++;});
   if(order){
-    var sorted=rows.slice().sort(function(a,b){
-      if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
-      var x=a.getAttribute('data-'+(order.charAt(0))),y=b.getAttribute('data-'+(order.charAt(0)));
-      if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
-      var d=order.slice(-3)==='asc'?1:-1;
-      return (parseFloat(x)-parseFloat(y))*d;});
-    sorted.forEach(function(r){tb.appendChild(r);});
+    groups.forEach(function(rows){
+      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
+      rows.slice().sort(function(a,b){
+        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
+        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
+        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
+        var d=order.slice(-3)==='asc'?1:-1;
+        return (parseFloat(x)-parseFloat(y))*d;
+      }).forEach(function(r){tb.appendChild(r);});
+    });
   }
-  fc.textContent=n===rows.length?'':('بيبان '+n+' من '+rows.length);
+  tables.forEach(function(t){
+    var tb=t.tBodies[0];if(!tb)return;
+    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
+    t.hidden=!vis;
+    var prev=t.previousElementSibling;
+    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
+  });
+  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
 }
 q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
 })();</script>"""
@@ -154,16 +166,20 @@ def main():
         s = open(path, encoding='utf-8').read()
         s = re.sub(re.escape(MARK) + r'.*?</div>', '', s, flags=re.S)
         s = s.replace(STYLE, '')
+        s = re.sub(r'<script>\(function\(\)\{\nvar tables=.*?</script>', '', s, flags=re.S)
         s = re.sub(r'<script>\(function\(\)\{\nvar t=document\.querySelector.*?</script>', '', s, flags=re.S)
-        m = re.search(r'<table class="cmp">.*?<tbody>(.*?)</tbody>', s, re.S)
-        if not m:
+
+        def repl(m):
+            rows, _ = tag_rows(m.group(2), os.path.dirname(page), cache)
+            return m.group(1) + '\n' + rows + '\n' + m.group(3)
+
+        s, count = re.subn(r'(<table class="cmp">.*?<tbody>)(.*?)(</tbody>)', repl, s, flags=re.S)
+        if not count:
             continue
-        rows, n = tag_rows(m.group(1), os.path.dirname(page), cache)
-        s = s[:m.start(1)] + '\n' + rows + '\n' + s[m.end(1):]
-        table_at = s.find('<table class="cmp">')
-        s = s[:table_at] + STYLE + TOOLBAR + s[table_at:]
-        end = s.find('</table>', table_at) + len('</table>')
-        s = s[:end] + SCRIPT + s[end:]
+        first = s.find('<table class="cmp">')
+        s = s[:first] + STYLE + TOOLBAR + s[first:]
+        last = s.rfind('</table>') + len('</table>')
+        s = s[:last] + SCRIPT + s[last:]
         if APPLY:
             open(path, 'w', encoding='utf-8').write(s)
         done += 1

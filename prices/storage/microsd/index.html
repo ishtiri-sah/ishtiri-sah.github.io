@@ -55,29 +55,41 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <tr data-n="كينجستون sdcs2 256 جيجا class 10 مع محول" data-s="رنين" data-p="2950" data-d="2026-12-18T9:36:35" data-nl="256gb class microsd plus sd sdcs2 select"><td><a href="kingston-sdcs2-256gb.html">كينجستون SDCS2 256 جيجا Class 10 مع محول</a></td><td>رنين</td><td>256 جيجابايت · 5 سنين</td><td class="num">2,950 جنيه <a class="rowbuy" href="https://www.raneen.com/en/256gb-class-10-select-plus-sd-sdcs2-256gb-2" target="_blank" rel="noopener">شوفه على رنين</a></td><td>18 ديسمبر 2026، 9:36:35 صباحًا</td></tr>
 <tr data-n="سان ديسك extreme pro 256 جيجا 200 ميجا/ث" data-s="رنين" data-p="3899" data-d="2026-12-18T6:23:03" data-nl="032g 100mb adapter black extreme gb gn6ma microsd microsdhc pro redist619659155414blr sandisk sd sdsqxcg"><td><a href="sandisk-extreme-pro-256gb.html">سان ديسك Extreme Pro 256 جيجا 200 ميجا/ث</a></td><td>رنين</td><td>256 جيجابايت · من غير ضمان (مكتوب على الصفحة)</td><td class="num">3,899 جنيه <a class="rowbuy" href="https://www.raneen.com/en/sandisk-sdsqxcg-032g-gn6ma-extreme-pro-microsdhc-32-gb-sd-adapter-100mb-s-black-redist619659155414blr-1" target="_blank" rel="noopener">شوفه على رنين</a></td><td>18 ديسمبر 2026، 6:23:03 مساءً</td></tr>
 </tbody></table><script>(function(){
-var t=document.querySelector('table.cmp');if(!t)return;
-var tb=t.tBodies[0],q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
+var tables=[].slice.call(document.querySelectorAll('table.cmp'));
+if(!tables.length)return;
+var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
     fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
-if(!tb||!q||!fs||!fo)return;
-var rows=[].slice.call(tb.rows),seen={};
-rows.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
+if(!q||!fs||!fo)return;
+var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
+var all=[].concat.apply([],groups),seen={};
+all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
   var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
 function apply(){
   var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
-  rows.forEach(function(r){
+  all.forEach(function(r){
     var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
     var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
     r.hidden=!ok;if(ok)n++;});
   if(order){
-    var sorted=rows.slice().sort(function(a,b){
-      if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
-      var x=a.getAttribute('data-'+(order.charAt(0))),y=b.getAttribute('data-'+(order.charAt(0)));
-      if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
-      var d=order.slice(-3)==='asc'?1:-1;
-      return (parseFloat(x)-parseFloat(y))*d;});
-    sorted.forEach(function(r){tb.appendChild(r);});
+    groups.forEach(function(rows){
+      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
+      rows.slice().sort(function(a,b){
+        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
+        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
+        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
+        var d=order.slice(-3)==='asc'?1:-1;
+        return (parseFloat(x)-parseFloat(y))*d;
+      }).forEach(function(r){tb.appendChild(r);});
+    });
   }
-  fc.textContent=n===rows.length?'':('بيبان '+n+' من '+rows.length);
+  tables.forEach(function(t){
+    var tb=t.tBodies[0];if(!tb)return;
+    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
+    t.hidden=!vis;
+    var prev=t.previousElementSibling;
+    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
+  });
+  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
 }
 q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
 })();</script>

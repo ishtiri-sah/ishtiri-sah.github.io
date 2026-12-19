@@ -10,6 +10,186 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/5281018003916",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 299,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:02+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/6530pro-black",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 6029,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-t-335-1-doll-toy-for-girls-pink",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 119,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:19+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-t-347-metal-car-toy-for-boys-multicolor",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 139,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:20+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-t-367-school-accessories-doll-toy-for-girls-multicolor",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 359,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:22+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-t-370-doll-with-accessories-toy-for-girls-pink",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 249,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:23+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-t-371-2-little-mermaid-doll-toy-for-girls-pink",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 219,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:24+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-w20-19-blocks-toy-54-pieces-multicolorw20-19",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 209,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:26+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-w21-39-shape-copy-toy-multicolorw21-39",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 249,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:28+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-w22-77-animals-and-shapes-puzzle-multicolor",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 79,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:30+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/alsafwa-w27-50-focus-maze-toy-for-unisex-children-red",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 219,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:31+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/brandon-super-wood-building-block-set-54-pieces-multicolor",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 139,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:33+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/c9-lgrey",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 4559,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:34+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/chicco-ch10607-00-toothpaste-with-fluoride-for-6-years-and-over-multicolor",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 769,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:04+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/crawling-design-baby-toy-multicolor",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 389,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:36+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/emami-hair-oil-200ml-for-women",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 229,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:06+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/emami-shampoo-200-ml-for-women",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 139,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:07+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/eva-eva-skin-clinic-collagen-facial-cleanser-150ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 149,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:10+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/go-men-filp-flop-slipper",
   "label": "https://www.raneen.com/ar/go-men-filp-flop-slipper",
   "state": "متوفر",
@@ -20,6 +200,116 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/h321grey",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 4209,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:38+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/hepta-panthenol-plus-carbamide-lotion-120g-for-women",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 189,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:11+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/interactive-puzzle-blocks-multicolor",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 279,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:40+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/la-roche-posay-toleriane-sensitive-moisturizer-40-ml",
+  "label": "beauty",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 939,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:13+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/metal-foldable-baby-stroller-wide-base-black-godsh-45b-x-blk",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 4449,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:42+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 89,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:14+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/r12-8-2",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 69,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:43+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/r45-1-12",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 229,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:45+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/r45-4-1",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 119,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:47+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/r53-3",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 80,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:48+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sairo-apres-shampooing-hair-conditioner-normal-hair-750-ml-multicolor",
+  "label": "beauty",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 109,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:15+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/sh1060642w17-1",
   "label": "https://www.raneen.com/ar/sh1060642w17-1",
   "state": "متوفر",
@@ -27,6 +317,36 @@
   "price": 259,
   "currency": "EGP",
   "read_at": "2026-12-19T11:38:20+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sh1064258b35-1",
+  "label": "shoes",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 119,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:41+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sh1085896b30-1",
+  "label": "shoes",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 275,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:43+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sh1088150b22-1",
+  "label": "shoes",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 249,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:45+02:00",
   "sizes": []
  },
  {
@@ -70,6 +390,36 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/sh1113558b41-conf",
+  "label": "shoes",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 185,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:46+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sh1117983b11-conf",
+  "label": "shoes",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 239,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:48+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sh1118644w21-conf",
+  "label": "shoes",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:50+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/sh1122864bk1-1",
   "label": "https://www.raneen.com/ar/sh1122864bk1-1",
   "state": "ناقص",
@@ -90,6 +440,26 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/sh1132278b26",
+  "label": "shoes",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 225,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:52+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/sh1137065b11-1",
+  "label": "shoes",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:54+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/sh1146901br1",
   "label": "https://www.raneen.com/ar/sh1146901br1",
   "state": "متوفر",
@@ -97,6 +467,156 @@
   "price": 229,
   "currency": "EGP",
   "read_at": "2026-12-19T11:38:39+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/shivaaro-educational-design-plastic-shape-sorting-blocks-set-16-pieces-multicolor",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 219,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:49+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/star-men",
+  "label": "shoes",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 239,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:56+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/t-211-1",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 160,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:52+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/t-211-5",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 149,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:54+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ty1103506gr5",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 843,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:56+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ty1103506rd6",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 843,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:57+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ty1115950mc1",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 132,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ty1117585mc1",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 67,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ty1135407mc1",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 616,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:02+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ty1135466bk1",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 530,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:04+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ty1139457mc1",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 316,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:06+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ty1141948wi1",
+  "label": "toys",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 498,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:07+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/wooden-beech-building-block-set-51-pieces-beige",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 149,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:09+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/xo-1278-conf-xostyle1",
+  "label": "shoes",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 719,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:53:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/xo-1310-conf",
+  "label": "shoes",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:54:01+02:00",
   "sizes": []
  },
  {
@@ -110,6 +630,26 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/zerodis-educational-design-wood-sorting-cube-multicolor",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 279,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:11+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/zl-x3pg-yuhg",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 99,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:12+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/en/38-pnk-1342-conf",
   "label": "https://www.raneen.com/en/38-pnk-1342-conf",
   "state": "متوفر",
@@ -117,6 +657,16 @@
   "price": 799,
   "currency": "EGP",
   "read_at": "2026-12-19T11:37:44+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/en/gts-tic-toys-2-5-ran-z2pesfz-ow418",
+  "label": "toys",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 809,
+  "currency": "EGP",
+  "read_at": "2026-12-19T11:55:14+02:00",
   "sizes": []
  },
  {

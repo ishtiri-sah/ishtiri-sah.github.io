@@ -34,6 +34,7 @@ END = '<!-- video:end -->'
 VIDEOS = {
     'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو', None),
     'c98.html': ('tynMRu9psDg', 'شوف المقارنة دي بالفيديو', None),
+    'prices/routers/index.html': ('lm5ET44Myl0', 'الواي فاي بيقطع في آخر أوضة؟ نصيحة المِش', None),
 }
 
 # Waiting for their publish time, with the page each one actually belongs on. A video goes only
@@ -88,6 +89,9 @@ def anchor_index(t):
     a = re.search(r'<p class="sub answer">.*?</p>', t, re.S)
     if a:
         return a.end()  # a section index: right under its own answer line
+    a = re.search(r'<p class="sub readline">.*?</p>', t, re.S)
+    if a:
+        return a.end()  # a price index: under the line that says what the prices are and when read
     m = re.search(r'<div class="verdict">', t)
     if not m:
         return None

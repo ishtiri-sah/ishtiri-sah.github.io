@@ -31,6 +31,7 @@ STEPS = [
     ('home moved stubs', ['build/home-moved.py', '--apply']),
     ('delisted pages', ['build/check-delisted.py']),
     ('orphans', ['build/check-orphans.py']),
+    ('inbound links', ['build/check-inbound.py']),
     ('page dates', ['build/page-dates.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),
@@ -45,6 +46,9 @@ STEPS = [
     # the read line is added to the hub pages including all.html and sitemap.html, so it has to
     # come after those two are built or the rebuild wipes it
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
+    # 3b. internal links, after every builder that rewrites a page body, before the sitemap
+    ('section more links', ['build/section-more-links.py', '--apply']),
+    ('sibling links', ['build/sibling-links.py', '--apply']),
     # 4. the sitemap last, so its lastmod is the file's real mtime, then announce
     ('sitemaps', ['build/build-sitemaps.py']),
     ('indexnow ping', ['build/submit-indexnow.py']),

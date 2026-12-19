@@ -52,7 +52,7 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <p>الأسعار دي سعر الصفحة في لحظة القراءة، مش أرخص سعر في السوق، والمتجر بيغيّر أسعاره من غير إشعار.</p>
 <div class="sec-h"><h2>أقل من 1500 جنيه</h2></div>
 <style>.hubf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.hubf input,.hubf select{font:inherit;padding:8px 10px;border:1px solid #cfd8d3;border-radius:8px;background:#fff;color:#123}.hubf input{flex:1 1 220px;min-width:180px}.hubf .hfc{font-size:14px;opacity:.7}.cmp tr[hidden]{display:none}</style><!--hubfilters--><div class="hubf"><input id="hfq" type="search" placeholder="دوّر بالاسم أو الماركة" aria-label="بحث في الجدول"><select id="hfs" aria-label="المتجر"><option value="">كل المتاجر</option></select><select id="hfo" aria-label="الترتيب"><option value="">الترتيب الأصلي</option><option value="p-asc">السعر: الأقل الأول</option><option value="p-desc">السعر: الأعلى الأول</option><option value="d-desc">الأحدث قراية</option><option value="n-asc">الاسم</option></select><span id="hfc" class="hfc"></span></div><table class="cmp"><thead><tr><th>المنتج</th><th>المتجر</th><th>النوع والبطارية أو القدرة</th><th>السعر</th><th>مقروء في</th></tr></thead><tbody>
-<tr data-n="أنكر ساوندكور r50i، سماعة بلوتوث، أزرق" data-s="2B" data-p="999" data-d="2026-12-18T6:24:37"><td><a href="anker-soundcore-r50i-vi-2b.html">أنكر ساوندكور R50i، سماعة بلوتوث، أزرق</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 30 ساعة</td><td class="num">999 جنيه <a class="rowbuy" href="https://2b.com.eg/en/anker-soundcore-r50i-vi-earphone-tws-a3969d31-blue.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:37 مساءً</td></tr>
+<tr data-n="أنكر ساوندكور r50i، سماعة بلوتوث، أزرق" data-s="2B" data-p="999" data-d="2026-12-18T6:24:37" data-nl="anker com eg r50i"><td><a href="anker-soundcore-r50i-vi-2b.html">أنكر ساوندكور R50i، سماعة بلوتوث، أزرق</a></td><td>2B</td><td>سماعة بلوتوث لاسلكية · حتى 30 ساعة</td><td class="num">999 جنيه <a class="rowbuy" href="https://2b.com.eg/en/anker-soundcore-r50i-vi-earphone-tws-a3969d31-blue.html" target="_blank" rel="noopener">شوفه على 2B</a></td><td>18 ديسمبر 2026، 6:24:37 مساءً</td></tr>
 </tbody></table><script>(function(){
 var t=document.querySelector('table.cmp');if(!t)return;
 var tb=t.tBodies[0],q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
@@ -64,7 +64,8 @@ rows.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen
 function apply(){
   var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
   rows.forEach(function(r){
-    var ok=(!term||(r.getAttribute('data-n')||'').indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
+    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
+    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
     r.hidden=!ok;if(ok)n++;});
   if(order){
     var sorted=rows.slice().sort(function(a,b){

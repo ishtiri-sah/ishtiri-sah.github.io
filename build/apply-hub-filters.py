@@ -48,7 +48,8 @@ rows.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen
 function apply(){
   var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
   rows.forEach(function(r){
-    var ok=(!term||(r.getAttribute('data-n')||'').indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
+    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
+    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
     r.hidden=!ok;if(ok)n++;});
   if(order){
     var sorted=rows.slice().sort(function(a,b){
@@ -68,7 +69,36 @@ PRICE = re.compile(r'<td class="num">\s*([\d,]+)\s*جنيه')
 DATE = re.compile(r'<td>\s*(\d{1,2})\s+(\S+)\s+(\d{4})،\s*([\d:]+)\s*(صباح|مساء)')
 
 
-def tag_rows(tbody):
+def latin_key(hub_dir, href, cache):
+    """Latin brand/model tokens from the merchant's own slug and the page's model spans.
+
+    Nothing is transliterated: the tokens come from the store URL and from the Latin text the
+    product page already shows, so a shopper typing "anker" or "bosch" finds the row.
+    """
+    path = os.path.normpath(os.path.join(hub_dir, href))
+    if path in cache:
+        return cache[path]
+    key = ''
+    try:
+        page = open(os.path.join(ROOT, path), encoding='utf-8').read()
+    except OSError:
+        cache[path] = ''
+        return ''
+    tokens = set()
+    for slug in re.findall(r'https?://[^/"\']+/(?:en|ar)/([a-z0-9\-]{4,})', page):
+        tokens.add(slug.split('-')[0])
+    for mdl in re.findall(r'class="mdl"[^>]*>(.*?)</span>', page):
+        tokens.update(t.lower() for t in re.findall(r'[A-Za-z][A-Za-z0-9\-]{1,20}', re.sub(r'<[^>]+>', ' ', mdl)))
+    h1 = re.search(r'<h1.*?</h1>', page, re.S)
+    if h1:
+        tokens.update(t.lower() for t in re.findall(r'[A-Za-z][A-Za-z0-9\-]{1,20}',
+                                                    re.sub(r'<[^>]+>', ' ', h1.group(0))))
+    key = ' '.join(sorted(t for t in tokens if len(t) > 1))
+    cache[path] = key
+    return key
+
+
+def tag_rows(tbody, hub_dir='', cache=None):
     out, n = [], 0
     for row in re.findall(r'<tr\b[^>]*>.*?</tr>', tbody, re.S):
         body = re.sub(r'^<tr\b[^>]*>', '', row, count=1)
@@ -84,13 +114,19 @@ def tag_rows(tbody):
         attrs = ' data-n="%s" data-s="%s" data-p="%s" data-d="%s"' % (
             re.sub(r'\s+', ' ', name).strip().replace('"', '&quot;').lower(),
             store.replace('"', '&quot;'), price, date)
-        out.append('<tr' + attrs + '>' + body)
+        nl = ''
+        if cache is not None:
+            link = re.search(r'href="([^"#:]+\.html)"', body)
+            if link:
+                nl = latin_key(hub_dir, link.group(1), cache)
+        out.append('<tr' + attrs + ' data-nl="%s">' % nl.replace('"', '&quot;') + body)
         n += 1
     return '\n'.join(out), n
 
 
 def main():
     done = 0
+    cache = {}
     for page in PAGES:
         path = os.path.join(ROOT, page)
         s = open(path, encoding='utf-8').read()
@@ -100,7 +136,7 @@ def main():
         m = re.search(r'<table class="cmp">.*?<tbody>(.*?)</tbody>', s, re.S)
         if not m:
             continue
-        rows, n = tag_rows(m.group(1))
+        rows, n = tag_rows(m.group(1), os.path.dirname(page), cache)
         s = s[:m.start(1)] + '\n' + rows + '\n' + s[m.end(1):]
         table_at = s.find('<table class="cmp">')
         s = s[:table_at] + STYLE + TOOLBAR + s[table_at:]

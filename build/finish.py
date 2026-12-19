@@ -32,6 +32,7 @@ STEPS = [
     ('delisted pages', ['build/check-delisted.py']),
     ('orphans', ['build/check-orphans.py']),
     ('inbound links', ['build/check-inbound.py']),
+    ('category cards', ['build/check-cat-cards.py']),
     ('page dates', ['build/page-dates.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),
@@ -47,6 +48,7 @@ STEPS = [
     # come after those two are built or the rebuild wipes it
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
     # 3b. internal links, after every builder that rewrites a page body, before the sitemap
+    ('category card links', ['build/cat-card-links.py', '--apply']),
     ('section more links', ['build/section-more-links.py', '--apply']),
     ('sibling links', ['build/sibling-links.py', '--apply']),
     # 3c. last text pass: the long dash is gone from every page before the sitemap is written

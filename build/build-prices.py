@@ -650,12 +650,17 @@ def hub_page(prices_all):
         ('furniture', 'أثاث', 'أسعار الأثاث', 'أثاث بسعره المقروء من صفحة المنتج.', 'بتتراجع كل شهر'),
         ('shoes', 'أحذية', 'أحذية وسنيكرز', 'سنيكرز وشباشب رجالي ونسائي بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
         ('toys', 'ألعاب', 'ألعاب أطفال', 'ألعاب أطفال وعربيات ومكعبات بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
+        ('kitchen-tools', 'أدوات مطبخ', 'أسعار مستلزمات المطبخ', 'أدوات ومستلزمات مطبخ بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
+        ('beauty', 'تجميل', 'أسعار التجميل والعناية', 'مستحضرات عناية وتجميل بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
+        ('sport', 'رياضة', 'أسعار الرياضة واللياقة', 'أدوات رياضة ولياقة بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
     ]
     # mobiles and appliances already have their own cards above
     for slug, lab, title_s, blurb, cadence in SECTIONS:
         idx = os.path.join(ROOT, "prices", slug, "index.html")
         if not os.path.exists(idx):
             continue
+        if 'href="%s/"' % slug in ''.join(h):
+            continue   # already has a card above: one link per section, never two
         pages = [x for x in glob.glob(os.path.join(ROOT, "prices", slug, "**", "*.html"), recursive=True)
                  if os.path.basename(x) != "index.html"]
         if not pages:

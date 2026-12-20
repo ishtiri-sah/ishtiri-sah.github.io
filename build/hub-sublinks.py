@@ -26,6 +26,12 @@ def main():
         rel = os.path.relpath(hub, ROOT).replace(os.sep, '/')
         folder = os.path.dirname(hub)
         text = open(hub, encoding='utf-8').read()
+        if rel == 'prices/index.html':
+            # the front index lists sections as cards; a second list under them is the wall
+            if BLOCK.search(text) and APPLY:
+                open(hub, 'w', encoding='utf-8').write(BLOCK.sub('', text, count=1))
+                changed += 1
+            continue
         links = set()
         for h in re.findall(r'href="([^"]+)"', text):
             links.add(os.path.normpath(os.path.join(folder, h.split('#')[0].split('?')[0])))
@@ -37,8 +43,16 @@ def main():
             page = open(d, encoding='utf-8').read()
             mh = re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S)
             name = re.sub(r'<[^>]+>', '', mh.group(1)).strip() if mh else os.path.basename(os.path.dirname(d))
-            n = len([x for x in glob.glob(os.path.join(os.path.dirname(d), '*.html'))
-                     if not x.endswith('index.html')])
+            # a brand hub keeps its models in the parent folder, so count the product pages it
+            # links to rather than the files beside it
+            n = 0
+            for h in set(re.findall(r'href="([^"]+\.html)"', page)):
+                if h.endswith('index.html'):
+                    continue
+                if os.path.exists(os.path.normpath(os.path.join(os.path.dirname(d), h.split('#')[0]))):
+                    n += 1
+            if not n:
+                continue  # a branch that leads to no product page is not a section to offer
             subs.append('<li><a href="%s/">%s</a> — %d صفحة</li>' % (os.path.basename(os.path.dirname(d)), name, n))
         for href, label in EXTRA.get(rel, []):
             if os.path.normpath(os.path.join(folder, href.split('#')[0])) not in links:

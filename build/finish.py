@@ -52,6 +52,7 @@ STEPS = [
     ('inbound links', ['build/check-inbound.py']),
     ('category cards', ['build/check-cat-cards.py']),
 
+    ('sitemap urls', ['build/check-sitemap-urls.py']),
     ('canonical', ['build/check-canonical.py']),
     ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),

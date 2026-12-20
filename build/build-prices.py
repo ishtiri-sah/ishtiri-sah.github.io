@@ -42,11 +42,18 @@ def load_prices():
     f = sorted(x for x in glob.glob(os.path.join(DATA, "prices", "*.tsv"))
                 if "appliances" not in os.path.basename(x))[-1]
     target = os.path.join(ROOT, "prices", "index.html")
-    if os.path.exists(target) and os.path.getmtime(f) < os.path.getmtime(target) \
-            and not os.environ.get("PRICES_TSV_OK"):
-        sys.exit(GUARD + "\ntsv: %s (%s)\npage: %s (%s)" % (
-            f, time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(f))),
-            target, time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(target)))))
+    # The guard asks a content question, not a clock question: does the page state a newer
+    # read than this TSV carries? A page touched later by a card or a section step is not
+    # stale data, so mtime alone must not stop the build.
+    if os.path.exists(target) and not os.environ.get("PRICES_TSV_OK"):
+        newest_tsv = max((ln.split("\t")[4].strip() for ln in open(f, encoding="utf-8")
+                          if len(ln.rstrip("\n").split("\t")) >= 6), default="")
+        page = open(target, encoding="utf-8").read()
+        m = re.search(r"آخر مراجعة للأسعار:\s*(\d{1,2})\s+(\S+)\s+(\d{4})", page)
+        if m and m.group(2) in MONTHS:
+            page_date = "%s-%02d-%02d" % (m.group(3), MONTHS[m.group(2)], int(m.group(1)))
+            if newest_tsv[:10] < page_date:
+                sys.exit(GUARD + "\ntsv newest read: %s\npage states: %s" % (newest_tsv, page_date))
     rows = {}
     for line in open(f, encoding="utf-8"):
         p = line.rstrip("\n").split("\t")
@@ -650,6 +657,7 @@ def hub_page(prices_all):
         ('furniture', 'أثاث', 'أسعار الأثاث', 'أثاث بسعره المقروء من صفحة المنتج.', 'بتتراجع كل شهر'),
         ('shoes', 'أحذية', 'أحذية وسنيكرز', 'سنيكرز وشباشب رجالي ونسائي بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
         ('toys', 'ألعاب', 'ألعاب أطفال', 'ألعاب أطفال وعربيات ومكعبات بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
+        ('baby', 'أطفال', 'أسعار مستلزمات الأطفال', 'عربيات أطفال وأسرّة وأدوات رعاية بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
         ('kitchen-tools', 'أدوات مطبخ', 'أسعار مستلزمات المطبخ', 'أدوات ومستلزمات مطبخ بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
         ('beauty', 'تجميل', 'أسعار التجميل والعناية', 'مستحضرات عناية وتجميل بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
         ('sport', 'رياضة', 'أسعار الرياضة واللياقة', 'أدوات رياضة ولياقة بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),

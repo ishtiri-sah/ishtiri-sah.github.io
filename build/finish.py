@@ -94,6 +94,7 @@ GATES = [
     # after the filter pass: it is what tags the rows this gate reads
     ('hub tags', ['build/check-hub-tags.py']),
     ('price conflicts', ['build/check-price-conflicts.py']),
+    ('availability', ['build/check-availability.py']),
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),
     ('models', ['build/check-models.py']),

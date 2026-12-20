@@ -56,3 +56,4 @@ prices/toys/index.html
 prices/kitchen-tools/index.html
 prices/beauty/index.html
 prices/sport/index.html
+prices/baby/index.html

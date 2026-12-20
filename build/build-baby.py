@@ -99,6 +99,13 @@ def device_page(r):
          '<span class="meta">%s</span>' % trail,
          "<h1>سعر %s في مصر</h1>" % h1_name,
          '<div class="meta">بقلم محمود صلاح | آخر تحديث %s</div>' % t["date"],
+         # A page for something the store is not selling must say so before the price,
+         # otherwise the price box reads as a live offer. Same wording as mark-unavailable.py.
+         ('<div class="unavail" style="border:2px solid #b45309;background:#fff7ed;border-radius:12px;'
+          'padding:12px 14px;margin:10px 0 14px"><b style="color:#b45309">غير متوفر حاليًا</b> — '
+          'المتجر مش عارضه للبيع. آخر سعر مقروء %s جنيه بتاريخ %s، الساعة %s %s بتوقيت القاهرة، '
+          'ومش سعر بيع دلوقتي.</div>' % (egp(r["price"]), t["date"], t["clock"], t["half"]))
+         if r["state"] != "متوفر" else "",
          '<div class="pbx"><p class="plab">السعر على %s</p><p class="pnum">%s جنيه</p>'
          '<p class="psrc">مقروء %s الساعة %s %s بتوقيت القاهرة، من صفحة المنتج على %s. '
          'ده السعر المعروض على الصفحة في اللحظة دي، وممكن يتغيّر بعدها بدقايق.</p>'

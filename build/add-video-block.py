@@ -28,13 +28,16 @@ END = '<!-- video:end -->'
 # Only a public video goes on a page: a private one renders «This video is private» to the
 # reader. Checked with oEmbed on 18 Dec 2026 — 200 means public, 403 means private:
 #   public  c9kO7bquV6Q, tynMRu9psDg
-#   private lm5ET44Myl0 (WiFi/mesh), FC10nUy4-dM (duplex), 84-_5msUtRA (camera),
+#   public  lm5ET44Myl0 (checked 20 Dec), FC10nUy4-dM (oEmbed 200, 20 Dec 14:44)
+#   private 84-_5msUtRA (camera),
 #           NAQWs598oqQ (coffee grinder), kmywEATlR5M (UPS)
 # The five private ones go in as soon as they are published — same block, nothing else to change.
 VIDEOS = {
     'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو', None),
     'c98.html': ('tynMRu9psDg', 'شوف المقارنة دي بالفيديو', None),
     'prices/routers/index.html': ('lm5ET44Myl0', 'الواي فاي بيقطع في آخر أوضة؟ نصيحة المِش', None),
+    'prices/printers/index.html': ('FC10nUy4-dM', 'دوبلكس طباعة مش دوبلكس سكان: شوف الفيديو',
+                                   'الفيديو بيشرح الفرق بمثال من براذر، والقاعدة تنطبق على أي طابعة.'),
 }
 
 # Waiting for their publish time, with the page each one actually belongs on. A video goes only

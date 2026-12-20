@@ -106,6 +106,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/512-16-find-x9-pro-4",
+  "label": "mobile",
+  "name": "موبايل سمارت اوبو، شريحتين اتصال، 512 جيجابايت، 16 جيجابايت رام، شبكة الجيل الخامس، Find X9 Pro - ابيض",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:38:59+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/5281018003916",
   "label": "beauty",
   "state": "ناقص",
@@ -867,6 +878,281 @@
   "price": 154,
   "currency": "EGP",
   "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1095183lbl",
+  "label": "mobile",
+  "name": "موبايل سمارت فيفو ، 4 جيجا رام ، 64 جيجا، Y21A - ازرق فاتح",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 4750,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:02+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1126996wit-2",
+  "label": "mobile",
+  "name": "موبايل سمارت فيفو Y29، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - ابيض",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:05+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1129437pnk-3",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج جلاكسي A26، شريحتين اتصال، 128 جيجابايت، 6 جيجا رام، شبكة الجيل الخامس - بينك",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:08+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1130038gld-13",
+  "label": "mobile",
+  "name": "موبايل سمارت فيفو V50 Lite ، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ذهبي",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:11+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1132794gld-1",
+  "label": "mobile",
+  "name": "موبايل شاومي ريدمي A5، ١٢٨ جيجابايت، ٤ جيجابايت رام، شبكة الجيل الرابع - ذهبي",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:14+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1135813blk-1",
+  "label": "mobile",
+  "name": "موبايل سمارت تكنو Spark 30C، شريحتين، شبكة الجيل الرابع، 8 جيجا رام، 256 جيجابايت - اسود",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1135867gry-2",
+  "label": "mobile",
+  "name": "موبايل سمارت رينو 14 برو اوبو، 512 جيجابايت، 12 جيجابايت رام، شبكة الجيل الخامس - رمادي",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:20+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1135868wit-1",
+  "label": "mobile",
+  "name": "موبايل سمارت رينو 14 اوبو، مساحة تخزين 256 جيجا، 12 جيجا رام، شبكة الجيل الخامس - ابيض",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:23+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1139435blk",
+  "label": "mobile",
+  "name": "موبايل سمارت انفينكس هوت 60i، ٢٥٦ جيجابايت، ٨ جيجا بايت رام، شبكة الجيل الرابع + ايربودز انفينكس XE30S بلوتوث هدية - اسود",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 9649,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:26+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1139525red",
+  "label": "mobile",
+  "name": "موبايل سمارت A6 برو اوبو، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الخامس - احمر وردي",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 20049,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:29+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1139689blk",
+  "label": "mobile",
+  "name": "موبايل سامسونج جالاكسى M55 5G ، شريحتين ، سعة 256 جيجابايت ، 8 جيجابايت رام ، شبكة الجيل الخامس - اسود",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 15349,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:31+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1140399blk",
+  "label": "mobile",
+  "name": "موبايل سمارت هونر، X9d، شريحتين اتصال، 256 جيجابايت، 12جيجابايت رام، شبكة اتصال الجيل الخامس - اسود",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 27878,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:34+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1140402brn",
+  "label": "mobile",
+  "name": "موبايل سمارت هونر، X9d، شريحتين اتصال، 256 جيجابايت، 12 جيجابايت رام، شبكة الجيل الخامس - بني",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 27878,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:37+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1140932gry",
+  "label": "mobile",
+  "name": "موبايل سمارت هونر، 400 لايت، شريحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الخامس - رمادي",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 14049,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:39+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1141790wit-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج جلاكسى S25FE، شريحتين، شبكة الجيل الخامس، 512 جيجا بايت، 8 جيجا رام - بيض",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:42+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1142364red-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت فيفو، شريحتين اتصال، 256 جيجابايت، 6 جيجابايت رام، شبكة الجيل الرابع، Y21D - احمر",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:46+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1143262ppr-2",
+  "label": "mobile",
+  "name": "موبايل سمارت اوبو، شريحتين اتصال، 128 جيجابايت، 4 جيجابايت رام، شبكة الجيل الرابع، A6X - بنفسجي",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 12399,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:49+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1143270blu-2",
+  "label": "mobile",
+  "name": "موبايل اوبو رينو 15 ثنائي الشريحة ،12 جيجا رام ، 256 جيجا بايت ، شبكة الجيل الخامس - ازرق",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 36300,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:52+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1144097blk",
+  "label": "mobile",
+  "name": "موبايل سمارت شاومي ريدمي نوت 15 برو ، رام 12 جيجا ، 256 جيجا بايت ، شبكة الجيل الخامس ، شريحتين - اسود",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 20049,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:55+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1144098gry",
+  "label": "mobile",
+  "name": "موبايل سمارت شاومي ريدمي نوت 15 برو ، رام 12 جيجا ، 512 جيجا بايت ، شبكة الجيل الخامس ، شريحتين - رمادي",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 22649,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:39:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1144099blk",
+  "label": "mobile",
+  "name": "موبايل سمارت شاومي ريدمي نوت 15 برو ، رام 12 جيجا ، 512 جيجا بايت ، شبكة الجيل الخامس ، شريحتين - اسود",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 22649,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1144102blu",
+  "label": "mobile",
+  "name": "موبايل سمارت شاومي ريدمي نوت 15 برو بلس ، رام 12 جيجا ، 256 جيجا بايت ، شبكة الجيل الخامس ، شريحتين - ازرق",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 25049,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:03+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1145193ppr",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج جلاكسى S26، شريحتين، شبكة الجيل الخامس، 256 جيجا بايت، 12 جيجا - بنفسجي كوبالت",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 53600,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:06+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1147195blu",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج جلاكسي، A57، شريحتين اتصال، 8 جيجا رام، 256 جيجابايت، شبكة الجيل الخامس - ازرق داكن",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 36449,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:10+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1160336blk",
+  "label": "mobile",
+  "name": "موبايل سمارت جلاكسي A18 سامسونج، 6 جيجا رام، 128 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - اسود",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 13999,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:13+02:00",
   "sizes": []
  },
  {
@@ -1703,6 +1989,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/honor-400-pro-smart-phone-512gb-12gb-ram-dual-sim-5g-lunar-grey-2",
+  "label": "mobile",
+  "name": "موبايل سمارت هونر 400 برو، 512 جيجابايت، 12 جيجابايت رام، شبكة الجيل الخامس - رمادي",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:16+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/interactive-puzzle-blocks-multicolor",
   "label": "toys",
   "state": "متوفر",
@@ -1907,6 +2204,149 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/mobiles",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:18+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/honor",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:22+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:25+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/mobile",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:29+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/mobile/honor",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:33+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/mobile/oppo",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:37+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/mobile/samsung",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:40+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/mobile/tecno",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:43+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/mobile/vivo",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:46+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/mobile/xiaomi",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:49+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/samsung",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:53+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/mobiles-tablets/xiaomi",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:56+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mobiles/samsung",
+  "label": "mobile",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "مفيش availability في الـschema (فاضي)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:40:59+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/moisturizing-cream-for-skin-with-panthenol-hair-oil-multi-colored",
   "label": "beauty",
   "state": "متوفر",
@@ -1914,6 +2354,17 @@
   "price": 249,
   "currency": "EGP",
   "read_at": "2026-12-19T20:07:14+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/mpxrcph2579g-conf",
+  "label": "mobile",
+  "name": "موبايل اوبو A38، شبكة الجيل الرابع، 4 جيجا رام، 128 جيجا بايت، ثنائى الشريحة - ذهبى",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:41:02+02:00",
   "sizes": []
  },
  {
@@ -2141,6 +2592,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/realme-15t-dual-sim-256gb-12gb-ram-5g-flowing-silver",
+  "label": "mobile",
+  "name": "موبايل سمارت ريلمى 15T ثنائي الشريحة، سعة تخزين 256 جيجابايت، ذاكرة وصول عشوائي 12 جيجابايت، يدعم شبكات الجيل الخامس (لون فضي متدفق)",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 19183,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:41:06+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/rubber-band-with-handle-for-training-yellow-black",
   "label": "sport",
   "state": "ناقص",
@@ -2169,6 +2631,17 @@
   "price": 109,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:15+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/samsung-galaxy-s25-plus-dual-sim-256gb-12gb-ram-5g-blue",
+  "label": "mobile",
+  "name": "موبايل سامسونج جالكسي S25 بلس ، مزدوج الشريحة ، 256 جيجابايت، 12 جيجا رام، شبكة الجيل الخامس - ازرق",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 49999,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:41:08+02:00",
   "sizes": []
  },
  {
@@ -2464,6 +2937,28 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/tecno-camon-40-pro-dual-sim-5g-smartphone-256gb-12gb-ram-emerald-lake-green-middle-east-version-2",
+  "label": "mobile",
+  "name": "موبايل سمارت تكنو كامون 40 برو، شريحتين، شبكة الجيل الخامس، 256 جيجا بايت، 12 جيجا رام - أخضر زمردي \" نسخة الشرق الاوسط\"",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 21330,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:41:11+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/tecno-spark-go-3-smart-mobile-dual-sim-aurora-purple-4gb-ram-128gb-4g-middle-east-version",
+  "label": "mobile",
+  "name": "موبايل سمارت تكنو سبارك جو 3، ثنائي الشريحة، ذاكرة وصول عشوائي 4 جيجابايت، سعة تخزين 128 جيجابايت، يدعم شبكة الجيل الرابع - نسخة الشرق الأوسط - بنفسجي أورورا",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 8520,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:41:14+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/tefal-clipso-plus-pressure-cooker-12-liter-silver-ho1054080slv",
   "label": "kitchen",
   "state": "ناقص",
@@ -2698,6 +3193,28 @@
   "price": 1149,
   "currency": "EGP",
   "read_at": "2026-12-19T20:05:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/vivo-v60-ai-dual-sim-5g-mobile-phone-256gb-12gb-ram-gold-2",
+  "label": "mobile",
+  "name": "موبايل فيفو V60 AI ، شريحتين، شبكة الجيل الخامس، 256 جيجا بايت ، 12 جيجا رام - ذهبى",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:41:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/vivo-y19s-pro-dual-sim-mobile-phone-256gb-ram-6gb-ram-4g-silver-3",
+  "label": "mobile",
+  "name": "موبايل فيفو Y19s برو ثنائي الشريحة، 256 جيجا رام، 6 جيجا بايت، شبكة الجيل الرابع",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:41:20+02:00",
   "sizes": []
  },
  {

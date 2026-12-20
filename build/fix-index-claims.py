@@ -32,9 +32,34 @@ DEAREST = re.compile(r'(أغلاهم\s*)([\d,]+)(\s*جنيه)')
 THPRICE = re.compile(r'(</th>|<th[^>]*>[^<]*?—\s*)([\d,]+)(\s*جنيه</th>)')
 
 
+ROW = re.compile(r'<tr\b[^>]*>(.*?)</tr>', re.S)
+LINK = re.compile(r'<a href="([^"#]+\.html)"')
+
+
 def prices_of(text):
+    """One price per product, not per row.
+
+    A hub can show the same watch in the «متوفر» table and again under its price band: nine
+    rows for five watches. The rows are the evidence, the product is the count.
+    """
     flat = text.translate(AR).replace('\u066c', ',')
-    return [int(v.replace(',', '')) for v in NUMCELL.findall(flat)]
+    seen, order, out = set(), [], []
+    for row in ROW.findall(flat):
+        lk = LINK.search(row)
+        if not lk:
+            continue          # a comparison row is not a product
+        key = lk.group(1)
+        if key in seen:
+            continue
+        seen.add(key)
+        order.append(key)
+        m = NUMCELL.search(row)
+        if m:
+            out.append(int(m.group(1).replace(',', '')))
+    if order:
+        return order, out
+    vals = [int(v.replace(',', '')) for v in NUMCELL.findall(flat)]
+    return vals, vals
 
 
 def counted(n, word):
@@ -58,10 +83,11 @@ def fix_text(t, n, lo, hi=None):
 
 def fix_page(path):
     text = open(path, encoding='utf-8').read()
-    prices = prices_of(text)
+    products, prices = prices_of(text)
     if not prices:
         return None
-    n, lo, hi = len(prices), min(prices), max(prices)
+    # the count is the products the page lists; the prices are the ones it can prove
+    n, lo, hi = len(products), min(prices), max(prices)
     out = text
 
     # <title>, <meta description>, social tags — the lines a search result shows

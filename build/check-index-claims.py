@@ -39,11 +39,28 @@ def main():
         if rel.startswith('prices/brands') or rel == 'prices/models/index.html':
             continue
         t = open(path, encoding='utf-8').read()
-        prices = [int(v.replace(',', '')) for v in NUMCELL.findall(t.translate(AR))]
+        flat_all = t.translate(AR).replace('\u066c', ',')
+        # one price per product: a hub that repeats a model in two tables is still one model
+        seen, order, prices = set(), [], []
+        for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', flat_all, re.S):
+            lk = re.search(r'<a href="([^"#]+\.html)"', row)
+            if not lk:
+                continue          # a comparison row is not a product
+            key = lk.group(1)
+            if key in seen:
+                continue
+            seen.add(key)
+            order.append(key)
+            m = NUMCELL.search(row)
+            if m:
+                prices.append(int(m.group(1).replace(',', '')))
+        if not order:
+            prices = [int(v.replace(',', '')) for v in NUMCELL.findall(flat_all)]
+            order = prices
         if not prices:
             continue
         checked += 1
-        models = len(prices)
+        models = len(order)
         n, lo, hi = models or len(prices), min(prices), max(prices)
         for label, pattern in (('title', r'<title>(.*?)</title>'),
                                ('description', r'<meta name="description" content="([^"]*)"'),
@@ -64,6 +81,10 @@ def main():
                 if q and int(q.group(1).replace(',', '')) != want:
                     faults.append('%s %s: says %s %s جنيه، the table says %s'
                                   % (rel, label, what, q.group(1), format(want, ',')))
+        # the number the page prints about itself must be the number of products it lists
+        md = re.search(r'عدد الموديلات المعروضة:\s*([\d,]+)', t)
+        if md and int(md.group(1).replace(',', '')) != n:
+            faults.append('%s summary: says %s موديل، the page lists %d' % (rel, md.group(1), n))
     for f in faults:
         print(f)
     print('%d section indexes checked · %d faults' % (checked, len(faults)))

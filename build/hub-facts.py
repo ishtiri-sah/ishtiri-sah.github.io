@@ -25,25 +25,31 @@ def models(n):
 
 
 def rows_of(text):
-    vals, seen = [], set()
+    """Every product the hub lists, and the price of the ones whose row carries one."""
+    vals, order, seen = [], [], set()
     for attrs, body in re.findall(r'<tr\b([^>]*)>(.*?)</tr>', text, re.S):
         m = re.search(r'data-p="(\d+)"', attrs)
         lk = re.search(r'<a href="([^"#]+\.html)"', body)
-        key = lk.group(1) if lk else body[:60]
-        if m and key not in seen:
-            seen.add(key)
+        if not lk:
+            continue          # a comparison row is not a product
+        key = lk.group(1)
+        if key in seen:
+            continue
+        seen.add(key)
+        order.append(key)
+        if m:
             vals.append(int(m.group(1)))
-    return vals
+    return order, vals
 
 
 def main():
     changed = 0
     for hub in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
         text = open(hub, encoding='utf-8').read()
-        vals = rows_of(text)
+        order, vals = rows_of(text)
         if len(vals) < 3:
             continue
-        n, lo, hi = len(vals), min(vals), max(vals)
+        n, lo, hi = len(order), min(vals), max(vals)
 
         def fix_count(m):
             return ('%d%s%s' % (n, m.group(2), models(n))) if int(m.group(1).replace(',', '')) != n else m.group(0)

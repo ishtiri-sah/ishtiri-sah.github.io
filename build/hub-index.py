@@ -82,9 +82,44 @@ def main():
             f = page_facts(p)
             if f:
                 facts.append(f)
+        text = open(hub, encoding='utf-8').read()
+        # one product per page: a hub can show the same model in the «متوفر» table and again
+        # under its price band, and the row price is the newest read for that product
+        by_path = {os.path.normpath(f['path']): f for f in facts}
+        prod, seen_rows = [], set()
+        for attrs, body in re.findall(r'<tr\b([^>]*)>(.*?)</tr>', text, re.S):
+            lk = re.search(r'<a href="([^"#]+\.html)"', body)
+            if not lk:
+                continue
+            p = os.path.normpath(os.path.join(folder, lk.group(1)))
+            if p in seen_rows:
+                continue
+            seen_rows.add(p)
+            dp = re.search(r'data-p="(\d+)"', attrs)
+            f = by_path.get(p)
+            if f is None:
+                # a product page whose price block this reader cannot parse still counts as a
+                # product when its row carries the price
+                if not dp or not os.path.exists(p):
+                    continue
+                page_text = open(p, encoding='utf-8').read()
+                mh = H1.search(page_text)
+                nm = plain(mh.group(1)) if mh else os.path.basename(p)
+                nm = re.sub(r'^سعر\s+', '', re.sub(r'\s+في مصر$', '', nm)).strip()
+                md2 = READ.search(plain(page_text))
+                dt = '%d %s %s' % (int(md2.group(1)), md2.group(2), md2.group(3)) if md2 and md2.group(2) in M else ''
+                f = {'path': p, 'name': nm, 'price': int(dp.group(1)), 'date': dt, 'sort': None}
+            elif dp:
+                f = dict(f, price=int(dp.group(1)))
+            prod.append(f)
+        for f in facts:
+            if os.path.normpath(f['path']) not in seen_rows:
+                prod.append(f)
+        facts = prod
+        # the products the hub lists, including one whose page shows no price right now
+        n_products = len(seen_rows) if seen_rows else len(facts)
         if len(facts) < 3:          # not a section hub: nothing to index
             continue
-        text = open(hub, encoding='utf-8').read()
         linked = set()
         for h in re.findall(r'href="([^"]+)"', text):
             h = h.split('#')[0].split('?')[0]
@@ -99,11 +134,27 @@ def main():
         else:
             linked_total += len(facts)
 
-        # the number the hub prints must be the number of models it has
+        # the number the hub prints must be the number of products it lists, and a product
+        # repeated in a second table (متوفر + its price band) is still one product
+        uniq = set()
+        for attrs, body in re.findall(r'<tr\b([^>]*)>(.*?)</tr>', text, re.S):
+            lk = re.search(r'<a href="([^"#]+\.html)"', body)
+            if lk:
+                uniq.add(os.path.normpath(os.path.join(folder, lk.group(1))))
+        n_products = len(uniq) if uniq else len(facts)
         mc = COUNT.search(text)
-        if mc and int(mc.group(2).replace(',', '')) != len(facts):
-            faults.append('%s: hub says %s models, the folder holds %d'
-                          % (rel, mc.group(2), len(facts)))
+        if mc and int(mc.group(2).replace(',', '')) != n_products:
+            faults.append('%s: hub says %s models, it lists %d'
+                          % (rel, mc.group(2), n_products))
+        for label, pat in (('title', r'<title>(.*?)</title>'),
+                           ('description', r'<meta name="description" content="([^"]*)"')):
+            m = re.search(pat, text, re.S)
+            if not m:
+                continue
+            c = re.search(r'(\d+)\s*(موديلات|موديل|منتج)', m.group(1).translate(AR))
+            if c and int(c.group(1)) != n_products:
+                faults.append('%s %s: says %s موديل، the page lists %d'
+                              % (rel, label, c.group(1), n_products))
 
         if not APPLY:
             continue
@@ -137,7 +188,7 @@ def main():
             dear = max(facts, key=lambda f: f['price'])
             dated = [f for f in facts if f['sort']]
             lines = ['<div class="depth">', '<h2>الصورة الكبيرة</h2>', '<ul>',
-                     '<li>عدد الموديلات المعروضة: %d</li>' % n,
+                     '<li>عدد الموديلات المعروضة: %d</li>' % n_products,
                      '<li>أرخص موديل: %s بسعر %s جنيه</li>' % (iso(cheap['name']), '{:,}'.format(cheap['price'])),
                      '<li>أغلى موديل: %s بسعر %s جنيه</li>' % (iso(dear['name']), '{:,}'.format(dear['price'])),
                      '<li>نص المدى: %s جنيه — يعني نص الموديلات تحت الرقم ده ونصها فوقه</li>'

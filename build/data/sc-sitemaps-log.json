@@ -1,0 +1,11 @@
+{
+ "2026-12-20T09:13Z": {
+  "action": "resubmit",
+  "sitemaps": ["sitemap-main.xml", "sitemap-2026.xml"],
+  "result": "Sitemap submitted successfully (both)",
+  "submitted_shown": {"sitemap-main.xml": "20 Dec 2026", "sitemap-2026.xml": "20 Dec 2026", "sitemap.xml": "18 Dec 2026", "sitemap-test.xml": "17 Dec 2026"},
+  "status_shown": "Couldn't fetch · 0 discovered pages · 0 videos (all four rows)",
+  "site_query_page1_distinct_urls": 10,
+  "read_by": "task agent, config-h, signed in as the property owner"
+ }
+}

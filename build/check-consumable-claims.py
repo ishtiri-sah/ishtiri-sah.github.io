@@ -32,9 +32,16 @@ UNCERTAIN = re.compile(r'مش منشور|مش معروف|مش بنقوله|مش 
 
 
 def paragraphs(t):
+    # split while the tags are still there: stripping them first left the split patterns
+    # matching nothing, so a whole grid of cards arrived as one paragraph
     body = re.sub(r'<(script|style).*?</\1>', '', t, flags=re.S)
-    body = re.sub(r'<[^>]+>', ' ', body)
-    return [re.sub(r'\s+', ' ', p) for p in re.split(r'\n\s*\n|</p>|</li>|</div>', body) if p.strip()]
+    out = []
+    for p in re.split(r'\n\s*\n|</p>|</li>|</div>', body):
+        p = re.sub(r'<[^>]+>', ' ', p)
+        p = re.sub(r'\s+', ' ', p).strip()
+        if p:
+            out.append(p)
+    return out
 
 
 def main():

@@ -638,6 +638,11 @@ def hub_page(prices_all):
          f'<p>{n} موديل في جدول واحد: أهم مواصفاته، وسعره، والتاريخ اللي اتقرأ فيه. ابدأ من هنا لو عارف اسم الموديل.</p>'
          f'<div class="tier">آخر مراجعة: {latest["date"]}</div></div></article>',
          ]
+    # the phone cards are one group; everything else gets its own heading, so the index reads
+    # as two rows of sections instead of one long wall of cards
+    h += ['</div>',
+          '<div class="sec-h"><h2>أقسام المنتجات</h2></div>',
+          '<div class="grid">']
     if os.path.exists(os.path.join(ROOT, "prices", "appliances", "index.html")):
         h.append('<article class="card"><div class="b"><span class="lab">أجهزة منزلية</span>'
                  '<h3><a href="appliances/">أسعار الأجهزة المنزلية</a></h3>'
@@ -662,6 +667,18 @@ def hub_page(prices_all):
         ('beauty', 'تجميل', 'أسعار التجميل والعناية', 'مستحضرات عناية وتجميل بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
         ('sport', 'رياضة', 'أسعار الرياضة واللياقة', 'أدوات رياضة ولياقة بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
         ('cases', 'جرابات', 'أسعار جرابات وأغطية الموبايل', 'جرابات وكفرات موبايل بسعرها وتوفرها من صفحة المتجر.', 'بتتراجع كل شهر'),
+        # sections that had no card: the title and the blurb are read off the section's own
+        # page, so the card cannot describe something the section does not say
+        ('blenders', 'خلاطات', None, None, 'بتتراجع كل شهر'),
+        ('chargers', 'شواحن', None, None, 'بتتراجع كل شهر'),
+        ('dispensers', 'مبردات مياه', None, None, 'بتتراجع كل شهر'),
+        ('fans', 'مراوح', None, None, 'بتتراجع كل شهر'),
+        ('irons', 'مكاوي', None, None, 'بتتراجع كل شهر'),
+        ('microwaves', 'ميكروويف', None, None, 'بتتراجع كل شهر'),
+        ('monitors', 'شاشات', None, None, 'بتتراجع كل شهر'),
+        ('printers', 'طابعات', None, None, 'بتتراجع كل شهر'),
+        ('routers', 'راوترات', None, None, 'بتتراجع كل شهر'),
+        ('vacuums', 'مكانس', None, None, 'بتتراجع كل شهر'),
     ]
     # mobiles and appliances already have their own cards above
     for slug, lab, title_s, blurb, cadence in SECTIONS:
@@ -674,6 +691,14 @@ def hub_page(prices_all):
                  if os.path.basename(x) != "index.html"]
         if not pages:
             continue
+        if not title_s or not blurb:
+            own = open(idx, encoding="utf-8").read()
+            mh = re.search(r"<h1[^>]*>(.*?)</h1>", own, re.S)
+            md = re.search(r'<meta name="description" content="([^"]*)"', own)
+            title_s = title_s or (re.sub(r"<[^>]+>", "", mh.group(1)).strip() if mh else lab)
+            if not blurb and md:
+                blurb = re.sub(r"[،,]\s*كل سعر مقروء[^.]*\.?\s*$", "", md.group(1)).strip()
+            blurb = blurb or title_s
         h.append('<article class="card"><div class="b"><span class="lab">%s</span>'
                  '<h3><a href="%s/">%s</a></h3>'
                  '<p>%s</p>'

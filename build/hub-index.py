@@ -152,6 +152,27 @@ def main():
             open(hub, 'w', encoding='utf-8').write(new)
             written += 1
 
+    # a section hub is itself a page of its parent: an unlinked one is an orphan one level up
+    for hub in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
+        folder = os.path.dirname(hub)
+        if os.path.normpath(folder) == os.path.normpath(os.path.join(ROOT, 'prices')):
+            continue
+        pages = [p for p in glob.glob(os.path.join(folder, '*.html')) if os.path.basename(p) != 'index.html']
+        parent = os.path.join(os.path.dirname(folder), 'index.html')
+        rel = os.path.relpath(hub, ROOT).replace(os.sep, '/')
+        if not os.path.exists(parent):
+            faults.append('%s: its parent folder has no index.html' % rel)
+            continue
+        ptext = open(parent, encoding='utf-8').read()
+        plinks = set()
+        for h in re.findall(r'href="([^"]+)"', ptext):
+            plinks.add(os.path.normpath(os.path.join(os.path.dirname(folder), h.split('#')[0].split('?')[0])))
+        if os.path.normpath(hub) in plinks or os.path.normpath(folder) in plinks:
+            continue
+        # a hub with no pages of its own is not a section yet, unless something links it as one
+        if pages:
+            faults.append('%s: not linked from %s' % (rel, os.path.relpath(parent, ROOT).replace(os.sep, '/')))
+
     if CHECK:
         for f in faults:
             print(f)

@@ -69,6 +69,7 @@ STEPS = [
     # every page in a section folder is reachable from that section's hub, and the hub's
     # count is the folder's count, not the rows its table happened to carry
     ('hub link list', ['build/hub-index.py', '--apply']),
+    ('hub sub links', ['build/hub-sublinks.py', '--apply']),
     # 3c. last text pass: the long dash is gone from every page before the sitemap is written
     ('dashes', ['build/normalize-dashes.py', '--apply']),
     # 4. the sitemap last, so its lastmod is the file's real mtime, then announce

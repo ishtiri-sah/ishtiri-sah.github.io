@@ -18,8 +18,12 @@ STEPS = [
     ('model code direction', ['build/normalize-model-bidi.py']),
     ('guide price lines', ['build/add-guide-prices.py', '--apply']),
     # hub rows first: the rows carry the newest read, and the blocks below quote those rows
+    # a hub needs a row for every page in its folder before anything quotes those rows
+    ('hub rows filled', ['build/hub-rows-fill.py', '--apply']),
     ('hub rows', ['build/sync-hub-rows.py', '--apply']),
     ('hub depth', ['build/add-hub-depth.py']),
+    # the written numbers on a hub (title, description, opening sentence) follow its rows
+    ('hub facts', ['build/hub-facts.py', '--apply']),
     ('product notes', ['build/apply-product-notes.py']),
     ('availability row', ['build/add-availability-row.py', '--apply']),
     ('availability fix', ['build/fix-availability.py', '--apply']),
@@ -62,6 +66,9 @@ STEPS = [
     ('category card links', ['build/cat-card-links.py', '--apply']),
     ('section more links', ['build/section-more-links.py', '--apply']),
     ('sibling links', ['build/sibling-links.py', '--apply']),
+    # every page in a section folder is reachable from that section's hub, and the hub's
+    # count is the folder's count, not the rows its table happened to carry
+    ('hub link list', ['build/hub-index.py', '--apply']),
     # 3c. last text pass: the long dash is gone from every page before the sitemap is written
     ('dashes', ['build/normalize-dashes.py', '--apply']),
     # 4. the sitemap last, so its lastmod is the file's real mtime, then announce
@@ -95,6 +102,7 @@ GATES = [
     ('price history block', ['build/apply-history-block.py', '--apply']),
     ('hub filters', ['build/apply-hub-filters.py', '--apply']),
     # after the filter pass: it is what tags the rows this gate reads
+    ('hub links', ['build/hub-index.py', '--check']),
     ('hub tags', ['build/check-hub-tags.py']),
     ('price conflicts', ['build/check-price-conflicts.py']),
     ('availability', ['build/check-availability.py']),

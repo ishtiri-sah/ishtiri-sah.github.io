@@ -57,3 +57,4 @@ prices/kitchen-tools/index.html
 prices/beauty/index.html
 prices/sport/index.html
 prices/baby/index.html
+prices/cases/index.html

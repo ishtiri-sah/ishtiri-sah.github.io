@@ -65,11 +65,12 @@ def check(page, rec, recs):
     # 2. prices
     box = re.search(r'<p class="pnum">(.*?)</p>', s, re.S)
     if box:
-        m = re.search(r'([\d,]+) جنيه', box.group(1).translate(AR))
+        # a shop can quote a decimal ("1,499.99 جنيه"); read the whole number, not its tail
+        m = re.search(r'([\d,]+\.?\d*)\s*جنيه', box.group(1).translate(AR))
         if not m:
             if 'راجع المتجر' not in box.group(1):
                 faults.append('price box prints no price and does not say why')
-        elif int(m.group(1).replace(',', '')) != int(float(rec['price'])):
+        elif abs(float(m.group(1).replace(',', '')) - float(rec['price'])) > 0.005:
             faults.append('price box %s is not the record price %s' % (m.group(1), rec['price']))
     else:
         faults.append('no price box')
@@ -86,7 +87,7 @@ def check(page, rec, recs):
     # is not a current-price claim and is excluded here. Only this block, nothing else.
     prose = re.sub(r'<!--\s*history:start\s*-->.*?<!--\s*history:end\s*-->', ' ', prose, flags=re.S)
     for m in MONEY.finditer(prose.translate(AR)):
-        v = int(m.group(1).replace(',', ''))
+        v = int(round(float(m.group(1).replace(',', ''))))
         if v not in allowed:
             faults.append('prints %d جنيه, which is no price in this section\'s data' % v)
             break

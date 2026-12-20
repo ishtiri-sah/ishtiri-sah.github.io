@@ -67,8 +67,15 @@ def main():
             for got in rx.findall(s):
                 if num(got) != want:
                     faults.append((page, "%s says %s, the newest read is %s" % (what, got, "{:,}".format(want))))
-        rows = []
+        rows, seen = [], set()
         for attrs, body in TRFULL.findall(s):
+            # a hub can carry the same model in two tables; it is still one model, and counting
+            # it twice moves the middle of the range (183 baby models read as 259 rows)
+            href = re.search(r'<a href="([^"#]+\.html)"', body)
+            key = href.group(1) if href else body[:80]
+            if key in seen:
+                continue
+            seen.add(key)
             mp, mn = DP.search(attrs), DN.search(attrs)
             if mp and mn:
                 rows.append((int(mp.group(1)), html.unescape(mn.group(1))))

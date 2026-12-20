@@ -41,8 +41,12 @@ STEPS = [
     # 2. dates flow one way: page, then the card that quotes it
     ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
     ('home moved stubs', ['build/home-moved.py', '--apply']),
+    # two URLs for one SKU: the loser is a noindex stub pointing at the page that stays
+    ('merged pages', ['build/merge-pages.py', '--apply']),
     ('hub rows', ['build/check-hub-rows.py']),
     # link checks run last: the steps above are what add the links they measure
+    # a link that resolves to nothing but whose tail exists is rewritten to a root path
+    ('relative links', ['build/fix-relative-links.py', '--apply']),
     ('delisted pages', ['build/check-delisted.py']),
     ('orphans', ['build/check-orphans.py']),
     ('inbound links', ['build/check-inbound.py']),

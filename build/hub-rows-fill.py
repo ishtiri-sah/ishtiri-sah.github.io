@@ -74,6 +74,8 @@ def main():
         for p in sorted(glob.glob(os.path.join(folder, '*.html'))):
             if os.path.basename(p) == 'index.html' or os.path.normpath(p) in have:
                 continue
+            if 'noindex' in open(p, encoding='utf-8', errors='replace').read()[:600]:
+                continue      # a redirect stub is not a product
             f = facts(p)
             if f:
                 new_rows.append(row(f, os.path.basename(p)))

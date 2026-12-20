@@ -79,6 +79,8 @@ def main():
                  if os.path.basename(p) != 'index.html']
         facts = []
         for p in pages:
+            if 'noindex' in open(p, encoding='utf-8', errors='replace').read()[:600]:
+                continue      # a redirect stub is not a product
             f = page_facts(p)
             if f:
                 facts.append(f)

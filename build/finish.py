@@ -33,6 +33,8 @@ STEPS = [
     ('row buy links', ['build/add-row-buy-links.py', '--apply']),
     ('index answers', ['build/add-index-answer.py', '--apply']),
     ('meta descriptions', ['build/sync-meta-descriptions.py', '--apply']),
+    # one page, one title: rebuilt from the full h1, then the search index reads the new ones
+    ('unique titles', ['build/fix-dup-meta.py', '--apply']),
     ('video blocks', ['build/add-video-block.py', '--apply']),
     ('amazon on product pages', ['build/add-amazon-all.py', '--apply']),
     ('amazon on comparison cards', ['build/add-amazon-cards.py', '--apply']),
@@ -103,6 +105,7 @@ GATES = [
     ('price history block', ['build/apply-history-block.py', '--apply']),
     ('hub filters', ['build/apply-hub-filters.py', '--apply']),
     # after the filter pass: it is what tags the rows this gate reads
+    ('unique titles', ['build/check-dup-meta.py']),
     ('hub links', ['build/hub-index.py', '--check']),
     ('hub tags', ['build/check-hub-tags.py']),
     ('price conflicts', ['build/check-price-conflicts.py']),

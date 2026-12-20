@@ -48,6 +48,25 @@ def our_price(page):
     return (int(m.group(1).replace(',', '')) if m else None, url.group(1) if url else None)
 
 
+def product_name(html):
+    """The product's own name from its JSON-LD Product block, for the page builders."""
+    for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
+        try:
+            data = json.loads(block)
+        except Exception:
+            continue
+        stack = [data]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if node.get('@type') == 'Product' and node.get('name'):
+                    return node['name']
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
+    return ''
+
+
 def offers(html):
     out = []
     for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
@@ -76,6 +95,7 @@ def verdict(page):
     except Exception as exc:
         return 'مش مقروء', 'الصفحة مااتفتحتش (%s)' % str(exc)[:40]
     is_avail = re.search(r'isAvailable:\s*"?(\d)"?', html)
+    out['name'] = product_name(html)
     off = offers(html)
     match = None
     for o in off:
@@ -125,7 +145,7 @@ def fetch(url):
 
 def read_product(url, label=''):
     """One merchant URL -> state, price and the per-size availability."""
-    out = {'url': url, 'label': label, 'state': 'مش مقروء', 'why': '', 'price': None,
+    out = {'url': url, 'label': label, 'name': '', 'state': 'مش مقروء', 'why': '', 'price': None,
            'currency': 'EGP', 'read_at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
            'sizes': []}
     try:
@@ -133,6 +153,7 @@ def read_product(url, label=''):
     except Exception as exc:
         out['why'] = 'الصفحة مااتفتحتش (%s)' % str(exc)[:60]
         return out
+    out['name'] = product_name(html)
     off = offers(html)
     price = None
     for o in off:

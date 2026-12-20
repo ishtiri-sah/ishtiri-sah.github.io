@@ -21,6 +21,8 @@ STEPS = [
     ('hub rows', ['build/sync-hub-rows.py', '--apply']),
     ('hub depth', ['build/add-hub-depth.py']),
     ('product notes', ['build/apply-product-notes.py']),
+    ('availability row', ['build/add-availability-row.py', '--apply']),
+    ('availability fix', ['build/fix-availability.py', '--apply']),
     ('section depth', ['build/section-depth.py', '--apply']),
     ('index title claims', ['build/fix-index-claims.py', '--apply']),
     ('row buy links', ['build/add-row-buy-links.py', '--apply']),

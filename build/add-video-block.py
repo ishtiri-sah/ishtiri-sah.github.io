@@ -15,7 +15,7 @@ table of new prices is a contradiction the reader sees before any caption.
 
     python3 build/add-video-block.py [--apply]
 """
-import os
+import glob, os
 import re
 import sys
 
@@ -34,7 +34,8 @@ END = '<!-- video:end -->'
 # The five private ones go in as soon as they are published — same block, nothing else to change.
 VIDEOS = {
     'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو', None),
-    'c98.html': ('tynMRu9psDg', 'شوف المقارنة دي بالفيديو', None),
+    # c98.html: the monitors Short (tynMRu9psDg) was pulled on 20 Dec — it shows 8,849 read
+    # 17 Dec while the page moved to 8,999 read 20 Dec. The new long goes here once it is out.
     'prices/routers/index.html': ('lm5ET44Myl0', 'الواي فاي بيقطع في آخر أوضة؟ نصيحة المِش', None),
     'prices/printers/index.html': ('FC10nUy4-dM', 'دوبلكس طباعة مش دوبلكس سكان: شوف الفيديو',
                                    'الفيديو بيشرح الفرق بمثال من براذر، والقاعدة تنطبق على أي طابعة.'),
@@ -106,7 +107,16 @@ def main():
     done = 0
     # a page that is no longer assigned a video loses its block, so the page never keeps a
     # player for a video that was pulled or made private
-    for rel in ('c70.html', 'c69.html', 'c80.html', 'c76.html', 'prices/laptops/index.html'):
+    # every page that carries a block and is no longer assigned a video, not a hand-kept list:
+    # c98.html kept the monitors Short after its figures stopped matching the page
+    holders = []
+    for path in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if rel.startswith(('build/', 'img/')):
+            continue
+        if START in open(path, encoding='utf-8', errors='replace').read():
+            holders.append(rel)
+    for rel in holders:
         path = os.path.join(ROOT, rel)
         if rel in VIDEOS or not os.path.exists(path):
             continue

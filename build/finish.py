@@ -109,6 +109,8 @@ GATES = [
     ('price history', ['build/record-price.py', '--apply']),
     ('price history block', ['build/apply-history-block.py', '--apply']),
     ('hub filters', ['build/apply-hub-filters.py', '--apply']),
+    # the pages Google already shows get a direct answer to the query it shows them for
+    ('query answers', ['build/apply-query-answers.py', '--apply']),
     # after the filter pass: it is what tags the rows this gate reads
     ('unique titles', ['build/check-dup-meta.py']),
     ('hub links', ['build/hub-index.py', '--check']),

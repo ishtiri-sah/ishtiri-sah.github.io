@@ -78,51 +78,13 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <p>في الأثاث المقاس الحقيقي بالسنتيمتر ومدة التوصيل المنشورة أهم من السعر، لأن القطعة اللي مش على مقاس الأوضة مش هتفيدك مهما كان سعرها.</p>
 <div class="sec-h"><h2>الأرخص والأغلى، بند بند</h2></div>
 <table class="cmp"><thead><tr><th>البند</th><th>جزامة شيب بورد · 999 جنيه</th><th>كنبة بمقعدين · 12,849 جنيه</th></tr></thead><tbody>
-<tr data-n="جزامة" data-s="كنبة بمقعدين" data-p="" data-d="" data-nl=""><th>النوع</th><td>جزامة</td><td>كنبة بمقعدين</td></tr>
-<tr data-n="مش منشورة على الصفحة" data-s="خشب زان" data-p="" data-d="" data-nl=""><th>الخامة</th><td>مش منشورة على الصفحة</td><td>خشب زان</td></tr>
-<tr data-n="30x60x90 سم" data-s="200×75×85" data-p="" data-d="" data-nl=""><th>الأبعاد</th><td>30x60x90 سم</td><td><span dir="ltr" style="unicode-bidi:isolate">200×75×85</span></td></tr>
-<tr data-n="مش منشورة على الصفحة" data-s="قطيفة" data-p="" data-d="" data-nl=""><th>التنجيد</th><td>مش منشورة على الصفحة</td><td>قطيفة</td></tr>
-<tr data-n="ضمان الوكيل" data-s="سنة" data-p="" data-d="" data-nl=""><th>الضمان</th><td>ضمان الوكيل</td><td>سنة</td></tr>
-<tr data-n="16 أيام عمل" data-s="21 أيام عمل" data-p="" data-d="" data-nl=""><th>مدة التوصيل المنشورة</th><td>16 أيام عمل</td><td>21 أيام عمل</td></tr>
-</tbody></table><script>(function(){
-var tables=[].slice.call(document.querySelectorAll('table.cmp'));
-if(!tables.length)return;
-var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
-    fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
-if(!q||!fs||!fo)return;
-var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
-var all=[].concat.apply([],groups),seen={};
-all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
-  var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
-function apply(){
-  var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
-  all.forEach(function(r){
-    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
-    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
-    r.hidden=!ok;if(ok)n++;});
-  if(order){
-    groups.forEach(function(rows){
-      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
-      rows.slice().sort(function(a,b){
-        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
-        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
-        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
-        var d=order.slice(-3)==='asc'?1:-1;
-        return (parseFloat(x)-parseFloat(y))*d;
-      }).forEach(function(r){tb.appendChild(r);});
-    });
-  }
-  tables.forEach(function(t){
-    var tb=t.tBodies[0];if(!tb)return;
-    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
-    t.hidden=!vis;
-    var prev=t.previousElementSibling;
-    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
-  });
-  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
-}
-q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
-})();</script>
+<tr><th>النوع</th><td>جزامة</td><td>كنبة بمقعدين</td></tr>
+<tr><th>الخامة</th><td>مش منشورة على الصفحة</td><td>خشب زان</td></tr>
+<tr><th>الأبعاد</th><td>30x60x90 سم</td><td><span dir="ltr" style="unicode-bidi:isolate">200×75×85</span></td></tr>
+<tr><th>التنجيد</th><td>مش منشورة على الصفحة</td><td>قطيفة</td></tr>
+<tr><th>الضمان</th><td>ضمان الوكيل</td><td>سنة</td></tr>
+<tr><th>مدة التوصيل المنشورة</th><td>16 أيام عمل</td><td>21 أيام عمل</td></tr>
+</tbody></table>
 <div class="sec-h"><h2>أسئلة بتتكرر</h2></div>
 <p><b>إيه أرخص قطعة أثاث في القايمة؟</b> جزامة شيب بورد، درفتين، 60×30×90 سم · بني · 999 جنيه على رنين, مقروء 19 ديسمبر 2026، 9:15:30 صباحاً بتوقيت القاهرة.</p>
 <p><b>وإيه أغلى واحد؟</b> كنبة بمقعدين، خشب زان، قماش قطيفة، 200×75×85 سم · بيج · 12,849 جنيه على رنين, مقروء 19 ديسمبر 2026، 9:15:30 صباحاً.</p>

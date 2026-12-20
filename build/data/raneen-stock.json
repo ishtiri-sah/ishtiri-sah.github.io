@@ -222,6 +222,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/8806099449582-conf",
+  "label": "mobile",
+  "name": "موبايل سامسونج A07s، رام 4 جيجابايت، 64 جيجابايت، 4G - أسود",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 8780,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:14+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/8806179656862-hnf",
   "label": "kitchen",
   "state": "ناقص",
@@ -795,6 +806,39 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/dp007502-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت سبارك جو 3 تكنو ، 128جيجابايت، 4 جيجابايت رام، شبكة الجيل الرابع - اسود",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 7990,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:32+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dp008331-conf",
+  "label": "mobile",
+  "name": "موبايل سامسونج A08، ثنائي الشريحة، 64 جيجابايت، رام 4 جيجابايت، 4G - أزرق داكن",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 9999,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:35+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/dp008332-conf",
+  "label": "mobile",
+  "name": "موبايل سامسونج A08، ثنائي الشريحة، 64 جيجابايت، رام 4 جيجابايت، 4G - أخضر",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 9999,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:21+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/dp008376-conf",
   "label": "mobile",
   "name": "موبايل ريلمي C100x، ثنائي الشريحة، 128 جيجابايت، رام 6 جيجابايت، 4G - ذهبي",
@@ -947,6 +991,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/el1122778gry-2",
+  "label": "mobile",
+  "name": "موبايل سامسونج جالاكسى A16، جيجا بايت 128، 4  جيجا رام- رمادي",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 12100,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:29+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/el1126996wit-2",
   "label": "mobile",
   "name": "موبايل سمارت فيفو Y29، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - ابيض",
@@ -1024,6 +1079,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/el1138490blk-6",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج A17 جلاكسى ، 256 جيجا بايت، 8 جيجا رام ، شبكة الرابع - اسود",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 17950,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:50:55+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/el1139435blk",
   "label": "mobile",
   "name": "موبايل سمارت انفينكس هوت 60i، ٢٥٦ جيجابايت، ٨ جيجا بايت رام، شبكة الجيل الرابع + ايربودز انفينكس XE30S بلوتوث هدية - اسود",
@@ -1054,6 +1120,17 @@
   "price": 15349,
   "currency": "EGP",
   "read_at": "2026-12-20T07:39:31+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1140394lbl-2",
+  "label": "mobile",
+  "name": "موبايل سمارت هونر X5c بلس ، 128 جيجابايت، 4 جيجابايت رام ، شبكة الجيل الرابع - ازرق",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 9050,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:23+02:00",
   "sizes": []
  },
  {
@@ -1153,6 +1230,17 @@
   "price": 22649,
   "currency": "EGP",
   "read_at": "2026-12-20T07:39:58+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1144098gry-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت شاومي ريدمي نوت 15 برو ، رام 12 جيجا ، 512 جيجا بايت ، شبكة الجيل الخامس ، شريحتين - رمادي",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 27500,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:37+02:00",
   "sizes": []
  },
  {
@@ -1266,6 +1354,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/el1157212blu-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت هونر بلاي 20A، رامات 4 جيجا ، 64 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - ازرق فاتح",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 7999,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:05+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/el1158058slv-conf",
   "label": "mobile",
   "name": "موبايل سمارت هونر Choice T10، شبكة الجيل الرابع، شريحتين، 64 جيجا بايت، 4 جيجا بايت - فضي",
@@ -1299,6 +1398,28 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/el1158749grn-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج A08، رامات 4 جيجا ، 128 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - اخضر",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 13569,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:50:46+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1158751dbl",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج جلاكسى A08، شريحتين اتصال، 6 جيجا رام، 128 جيجا بايت - كحلي",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 13299,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:50:49+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/el1159654blk",
   "label": "mobile",
   "name": "موبايل سمارت هونر X6E، شبكة الجيل الرابع، شريحتين، 128 جيجا بايت، 4 جيجا رام - اسود",
@@ -1321,6 +1442,28 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/el1160333blk",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج جالاكسي A18، رام 4 جيجا، ذاكرة 128 جيجا، شاشة 6.7 بوصة، 4G - أسود",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 12999,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:50:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1160335blu",
+  "label": "mobile",
+  "name": "موبايل سمارت جلاكسي A18 سامسونج، 4 جيجا رام، 128 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - ازرق فاتح",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 12999,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:02+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/el1160336blk",
   "label": "mobile",
   "name": "موبايل سمارت جلاكسي A18 سامسونج، 6 جيجا رام، 128 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - اسود",
@@ -1329,6 +1472,28 @@
   "price": 13999,
   "currency": "EGP",
   "read_at": "2026-12-20T07:40:13+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1160339blk",
+  "label": "mobile",
+  "name": "موبايل سمارت جلاكسي A18 سامسونج، 8 جيجا رام، 256 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - اسود",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 20499,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:08+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/el1160340slv",
+  "label": "mobile",
+  "name": "موبايل سمارت جلاكسي A18 سامسونج، 8 جيجا رام، 256 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - فضي",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 20399,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:11+02:00",
   "sizes": []
  },
  {
@@ -1362,6 +1527,17 @@
   "price": 9349,
   "currency": "EGP",
   "read_at": "2026-12-20T07:44:28+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/elswedymbiles-25229-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت تكنو سبارك 40 برو، رامات 8 جيجا , 128 جيجا بايت - أسود",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 11909,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:44+02:00",
   "sizes": []
  },
  {
@@ -2209,6 +2385,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/honor-600-5gblack-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت هونر 600، شبكة الجيل الخامس، شريحتين، 256 جيجا بايت، 8 جيجا بايت - اسود \"نسخة الشرق الاوسط\"",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 30699,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:50:51+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/interactive-puzzle-blocks-multicolor",
   "label": "toys",
   "state": "متوفر",
@@ -2843,6 +3030,28 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/samsung-galaxy-a56-smartphone-dual-sim-5g-256gb-8gb-ram-graphite-2",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج جلاكسي A56، شريحتين اتصال، شبكة الجيل الخامس، 256 جيجابايت، 8 جيجا رام",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 25869,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/samsung-galaxy-a56-smartphone-dual-sim-5g-256gb-8gb-ram-light-grey-2",
+  "label": "mobile",
+  "name": "موبايل سمارت سامسونج جلاكسي A56، شريحتين اتصال، شبكة الجيل الخامس، 256 جيجابايت، 8 جيجا رام - رمادي فاتح",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 26950,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:25+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/samsung-galaxy-s25-plus-dual-sim-256gb-12gb-ram-5g-blue",
   "label": "mobile",
   "name": "موبايل سامسونج جالكسي S25 بلس ، مزدوج الشريحة ، 256 جيجابايت، 12 جيجا رام، شبكة الجيل الخامس - ازرق",
@@ -3176,6 +3385,17 @@
   "price": 8520,
   "currency": "EGP",
   "read_at": "2026-12-20T07:41:14+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/tecnoss-256-8-5g-wh-conf",
+  "label": "mobile",
+  "name": "موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 13999,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:51:41+02:00",
   "sizes": []
  },
  {

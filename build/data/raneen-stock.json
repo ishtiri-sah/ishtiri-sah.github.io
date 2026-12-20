@@ -21,6 +21,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/15-57-grey",
+  "label": "baby",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 404: Not Found)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:14+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/16-bed-jpg",
   "label": "baby",
   "name": "مجموعة سرير اطفال خشب موسكى ، 120x125x200 سم، قطعتين - كافيه",
@@ -153,6 +164,28 @@
   "price": 4299,
   "currency": "EGP",
   "read_at": "2026-12-20T07:23:43+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/7910",
+  "label": "baby",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 404: Not Found)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:17+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/8039",
+  "label": "baby",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 404: Not Found)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:18+02:00",
   "sizes": []
  },
  {
@@ -459,6 +492,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/bny-8826-blue-without",
+  "label": "baby",
+  "name": "بانيو أطفال سيليكون محمول وقابل للطي - أزرق",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 989,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:20+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/bobini-baby-shower-gel-shampoo-300ml-hypoallergenic-floral-scent",
   "label": "beauty",
   "state": "متوفر",
@@ -498,6 +542,28 @@
   "price": 75,
   "currency": "EGP",
   "read_at": "2026-12-20T07:23:56+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/bubbles-ordinary-pacifier-with-chain-for-babies-pink-ho1081216lbl",
+  "label": "baby",
+  "name": "سكاتة بابلز مع سلسلة للاطفال - ازرق فاتح",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 147,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:23+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/c006-beige",
+  "label": "baby",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 404: Not Found)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:26+02:00",
   "sizes": []
  },
  {
@@ -590,6 +656,17 @@
   "price": 389,
   "currency": "EGP",
   "read_at": "2026-12-19T11:54:36+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/d900-blue",
+  "label": "baby",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 404: Not Found)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:28+02:00",
   "sizes": []
  },
  {
@@ -1086,6 +1163,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/ho1063279of1",
+  "label": "baby",
+  "name": "طقم حمام بلاستيك الوطنية، 7 قطع - اوف وايت",
+  "state": "متوفر",
+  "why": "availability=InStock",
+  "price": 1099,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:30+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/ho1067128mc1",
   "label": "kitchen",
   "state": "ناقص",
@@ -1093,6 +1181,17 @@
   "price": 100,
   "currency": "EGP",
   "read_at": "2026-12-19T18:46:00+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/ho1074045ros-2",
+  "label": "baby",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 404: Not Found)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:33+02:00",
   "sizes": []
  },
  {
@@ -1450,6 +1549,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/ho1137027trq",
+  "label": "baby",
+  "name": "زمزمية اطفال بلاستيك بالغطاء والشاليموه فالمر، 570 مل - تركواز اصفر",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 112,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:36+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/ho1137139or1",
   "label": "kitchen",
   "state": "ناقص",
@@ -1620,6 +1730,17 @@
   "price": 6549,
   "currency": "EGP",
   "read_at": "2026-12-19T18:45:59+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/kidilo-1-1a-green",
+  "label": "baby",
+  "name": "",
+  "state": "مش مقروء",
+  "why": "الصفحة مااتفتحتش (HTTP Error 404: Not Found)",
+  "price": null,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:39+02:00",
   "sizes": []
  },
  {
@@ -1817,6 +1938,17 @@
   "sizes": []
  },
  {
+  "url": "https://www.raneen.com/ar/n43275307a",
+  "label": "baby",
+  "name": "سرير اطفال ماستيلا راقي 3*1 وظائف متعدده - اخضر ابيض ",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 3799,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:41+02:00",
+  "sizes": []
+ },
+ {
   "url": "https://www.raneen.com/ar/neutrogena-hydro-boost-water-gel-facial-cleanser-200-ml",
   "label": "beauty",
   "state": "متوفر",
@@ -1925,6 +2057,17 @@
   "price": 3049,
   "currency": "EGP",
   "read_at": "2026-12-20T07:24:15+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/plasma-care-plastic-baby-stroller-blue-orange-jphomeqblueorange",
+  "label": "baby",
+  "name": "عربة اطفال بلاستيك بلازما كير -ازرق برتقالى",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 1219,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:44+02:00",
   "sizes": []
  },
  {
@@ -2403,6 +2546,17 @@
   "price": 332,
   "currency": "EGP",
   "read_at": "2026-12-20T07:23:49+02:00",
+  "sizes": []
+ },
+ {
+  "url": "https://www.raneen.com/ar/tx1138128ks3",
+  "label": "baby",
+  "name": "بشكير قطن ساده، 70×140 سم، 580 جرام تقريبا - كشمير",
+  "state": "ناقص",
+  "why": "availability=OutOfStock في الـschema",
+  "price": 222,
+  "currency": "EGP",
+  "read_at": "2026-12-20T07:37:47+02:00",
   "sizes": []
  },
  {
@@ -2887,446 +3041,6 @@
   "price": 439,
   "currency": "EGP",
   "read_at": "2026-12-19T11:38:17+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/13pcs-baby-care-kithealth-care-accessories-set-for-home-travel-health-care-acces",
-  "label": "https://www.raneen.com/ar/13pcs-baby-care-kithealth-care-accessories-set-for-home-travel-health-care-acces",
-  "name": "مجموعة أدوات رعاية الطفل 13 قطعة/ مجموعة ملحقات الرعاية الصحية للمنزل والسفر بحقيبة حمل (أزرق)",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 249,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:28+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/16-bed-jpg",
-  "label": "https://www.raneen.com/ar/16-bed-jpg",
-  "name": "مجموعة سرير اطفال خشب موسكى ، 120x125x200 سم، قطعتين - كافيه",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 11819,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:29+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/311-grey",
-  "label": "https://www.raneen.com/ar/311-grey",
-  "name": "عربة أطفال بيليكو قابلة للطي بيد واحدة من ، خفيفة ومناسبة للسفر مع نظام أمان متكامل - رمادي",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 3799,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:40+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/427-7-pink",
-  "label": "https://www.raneen.com/ar/427-7-pink",
-  "name": "قبعة استحمام ناعمة وآمنة وقابلة للتعديل، قبعة استحمام الطفل لغسل الشعر لحماية عيون الطفل - بينك",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 89,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:41+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/511-black",
-  "label": "https://www.raneen.com/ar/511-black",
-  "name": "عربة أطفال بيليكو عالية الجودة، قابلة للطي بيد واحدة، مع مساحة تخزين كبيرة - أسود",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 4739,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:42+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/702a-khaki",
-  "label": "https://www.raneen.com/ar/702a-khaki",
-  "name": "كرسى سيارة بوبي بابا مرحلة تانية وتالته يتحمل من9 الي 36 كيلو كاكى - كاكي",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 4299,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:43+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/baby-stroller-40x80x90-cm-multicolorb09svn6svxmcl-3",
-  "label": "https://www.raneen.com/ar/baby-stroller-40x80x90-cm-multicolorb09svn6svxmcl-3",
-  "name": "عربية اطفال، 40x80x90 سم - متعدد الالوان",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 5409,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:44+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/bdc-5-move",
-  "label": "https://www.raneen.com/ar/bdc-5-move",
-  "name": "مريلة أطفال مقاومة للماء مع جيب - متعدد الالوان",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 112,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:46+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/beech-wood-children-bed-70x120x90-cm-off-white-beige",
-  "label": "https://www.raneen.com/ar/beech-wood-children-bed-70x120x90-cm-off-white-beige",
-  "name": "سرير بيبي خشب زان، 70x120x90 سم - اوف وايت بيج",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 12669,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:54+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/bubbles-baby-bottle-260-ml-rose-ho1081243ros",
-  "label": "https://www.raneen.com/ar/bubbles-baby-bottle-260-ml-rose-ho1081243ros",
-  "name": "ببرونة كلاسيك بابلز، 260 مل - روز",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 123,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:55+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/bubbles-baby-bottle-with-silicone-teat-40-ml-orange-ho1081212org",
-  "label": "https://www.raneen.com/ar/bubbles-baby-bottle-with-silicone-teat-40-ml-orange-ho1081212org",
-  "name": "ببرونة بابلز، مع حلمة سيليكون، 40 مل - برتقالي",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 75,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:56+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/cloth-diapers-washable-7-pieces-multicolor-mplhb019z0mzye-confx23x",
-  "label": "https://www.raneen.com/ar/cloth-diapers-washable-7-pieces-multicolor-mplhb019z0mzye-confx23x",
-  "name": "حفاضات اطفال قماش، قابلة للغسل، 7 قطع - متعدد الالوان",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 339,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:57+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/counter-wood-children-bed-80x150x65-cm-beige",
-  "label": "https://www.raneen.com/ar/counter-wood-children-bed-80x150x65-cm-beige",
-  "name": "سرير بيبي خشب كونتر، 80x150x65 سم - بيج",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 25839,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:58+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/fiona-wet-wipes-40-pieces-unisex",
-  "label": "https://www.raneen.com/ar/fiona-wet-wipes-40-pieces-unisex",
-  "name": "مناديل مبللة فيونا، 40 قطعة، للجنسين",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 31,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:00+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/hiet-fresh-baby-wet-wipes-soft-gentle-160-wipes-multicolor",
-  "label": "https://www.raneen.com/ar/hiet-fresh-baby-wet-wipes-soft-gentle-160-wipes-multicolor",
-  "name": "مناديل هييت فريش المبللة للأطفال، ناعمة ولطيفة، 160 منديل مبلل - متعدد الألوان",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 79,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:01+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/hiet-wet-wipes-with-lemon-72-pieces-yellow",
-  "label": "https://www.raneen.com/ar/hiet-wet-wipes-with-lemon-72-pieces-yellow",
-  "name": "مناديل مبللة بالليمون هيت، 72 قطعة - أصفر",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 50,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:02+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/ho1081214fc1-1",
-  "label": "https://www.raneen.com/ar/ho1081214fc1-1",
-  "name": "ببرونة بلاستيك نايس بيبي، 280 مل - فوشيا شفاف",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": null,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:04+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/ho1105737rs1-1",
-  "label": "https://www.raneen.com/ar/ho1105737rs1-1",
-  "name": "بيبرونة بلاستيك كلاسيك بابلز، 180 مل",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": null,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:05+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/ho1109776gr1",
-  "label": "https://www.raneen.com/ar/ho1109776gr1",
-  "name": "عبوة مناديل مبلله للاطفال ماكس تاتش، 3 قطع، 40 منديل لكل عبوة - اخضر",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 109,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:06+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/ho1114850lbl",
-  "label": "https://www.raneen.com/ar/ho1114850lbl",
-  "name": "ببرونه بولى بروبلين دائريه جابلو، مزودة بمدرج رقمي، 140 مل - شفاف ازرق فاتح",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 125,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:07+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/ho1141069or1",
-  "label": "https://www.raneen.com/ar/ho1141069or1",
-  "name": "طقم لوفة أطفال، 3 قطع - برتقالي",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 49,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:08+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/ho1143966wi1",
-  "label": "https://www.raneen.com/ar/ho1143966wi1",
-  "name": "مناديل مبللة لتنظيف الملابس، 80 ورقة - ابيض",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 36,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:09+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/ho1150842wit",
-  "label": "https://www.raneen.com/ar/ho1150842wit",
-  "name": "عبوة مناديل مبلله، 80 قطعه - ابيض",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 59,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:10+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/kidilo-bxs-223a-car-seat-360-black",
-  "label": "https://www.raneen.com/ar/kidilo-bxs-223a-car-seat-360-black",
-  "name": "كرسي سيارة كايديلو 360°, BXS-223A - أسود",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 6179,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:11+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/kids-car-seat-62-x-54-x-47-cm-multicolor-2",
-  "label": "https://www.raneen.com/ar/kids-car-seat-62-x-54-x-47-cm-multicolor-2",
-  "name": "مقعد سيارة للاطفال، ‎62 x 54 x 47 سم - متعدد الالوان",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": null,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:12+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/lara-care-makeup-remover-wet-wipes-20-wipes",
-  "label": "https://www.raneen.com/ar/lara-care-makeup-remover-wet-wipes-20-wipes",
-  "name": "مناديل لارا كير المبللة لإزالة المكياج - 20 منديل",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 29,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:13+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/music-baby-bottle-white",
-  "label": "https://www.raneen.com/ar/music-baby-bottle-white",
-  "name": "ببرونة أطفال موسيقية - أبيض",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 180,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:14+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/philips-scd287-avent-baby-bottle-set-with-2-pacifier-chains-260ml-multicolor",
-  "label": "https://www.raneen.com/ar/philips-scd287-avent-baby-bottle-set-with-2-pacifier-chains-260ml-multicolor",
-  "name": "طقم زجاجة للرضع فيليبس أفنت مع سلسلتين لهاية، 260 مل، SCD287 - متعددة الألوان",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 3049,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:15+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/s800-black",
-  "label": "https://www.raneen.com/ar/s800-black",
-  "name": "عربة أطفال ومقعد سيارة 2 في 1، الحل الأمثل للتنقل مع طفلك - أسود",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 9369,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:16+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/shatoora-silicone-baby-food-bib-waterproof-green",
-  "label": "https://www.raneen.com/ar/shatoora-silicone-baby-food-bib-waterproof-green",
-  "name": "مريلة طعام للاطفال سيليكون شاتورا، مقاومة للماء- أخضر",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 149,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:17+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/shower-bathing-protect-soft-cap-blue",
-  "label": "https://www.raneen.com/ar/shower-bathing-protect-soft-cap-blue",
-  "name": "غطاء حمايه ناعم اثناء الاستحمام للاطفال - ازرق",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 92,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:18+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/twinkel-baby-bath-sponge-1-pack-blue",
-  "label": "https://www.raneen.com/ar/twinkel-baby-bath-sponge-1-pack-blue",
-  "name": "اسفنجة استحمام للاطفال توينكل، عبوة قطعة واحدة - ازرق",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 39,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:19+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/two-piece-children-s-bed-made-of-musky-wood-soft-upholstery-velvet-fabric-200-x-120-x-125-cm-off-white",
-  "label": "https://www.raneen.com/ar/two-piece-children-s-bed-made-of-musky-wood-soft-upholstery-velvet-fabric-200-x-120-x-125-cm-off-white",
-  "name": "سرير اطفال قطعتين خشب موسكى، تنجيد سوفت، قماش قطيفه، 200×120×125 سم - اوف وايت",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 11509,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:24:20+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/tx1132706mc4",
-  "label": "https://www.raneen.com/ar/tx1132706mc4",
-  "name": "طقم فوط أطفال قطن بانوتيكس، 4 قطع، 50×70 سم، 175 جرام تقريبا - متعدد الالوان",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 529,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:47+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/tx1134841mc5",
-  "label": "https://www.raneen.com/ar/tx1134841mc5",
-  "name": "طقم فوط أطفال قطن مطبوع اسيل، 3 قطع، بالاضافة الي دبدوب، 55×75 سم، 155 جرام تقريبا - متعدد الالوان",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 332,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:48+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/tx1134841mc7",
-  "label": "https://www.raneen.com/ar/tx1134841mc7",
-  "name": "طقم فوط أطفال اسيل مطبوع اسيل، 3 قطع، بالاضافة الي دبدوب، 55×75 سم، 155 جرام تقريبا - متعدد الالوان",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 332,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:49+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/ty1104249mc2",
-  "label": "https://www.raneen.com/ar/ty1104249mc2",
-  "name": "سرير اطفال معدن هزاز قابل للطي، 2 عجلة، 123×72×60 سم - متعدد الالوان",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 2270,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:50+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/vox-kiddy-3-in-1-wet-wipes-120-pieces-pink",
-  "label": "https://www.raneen.com/ar/vox-kiddy-3-in-1-wet-wipes-120-pieces-pink",
-  "name": "مناديل مبللة 3 في 1 فوكس كيدي، 120 قطعة - بينك",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 59,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:51+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/yarlin-children-s-fitted-sheet-set-cotton-blend-2-pieces-200x120cm-stitch-2-design-multicolor",
-  "label": "https://www.raneen.com/ar/yarlin-children-s-fitted-sheet-set-cotton-blend-2-pieces-200x120cm-stitch-2-design-multicolor",
-  "name": "طقم ملاية سرير اطفال بأستيك يارلن قطن مخلوط، قطعتين، 200×120 سم، تصميم ستيتش 2 - متعدد الألوان",
-  "state": "متوفر",
-  "why": "availability=InStock",
-  "price": 519,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:52+02:00",
-  "sizes": []
- },
- {
-  "url": "https://www.raneen.com/ar/yhdb-2-moimoln",
-  "label": "https://www.raneen.com/ar/yhdb-2-moimoln",
-  "name": "مريلة أطفال ضد الماء - تصميم مويمولون",
-  "state": "ناقص",
-  "why": "availability=OutOfStock في الـschema",
-  "price": 121,
-  "currency": "EGP",
-  "read_at": "2026-12-20T07:23:53+02:00",
   "sizes": []
  }
 ]

@@ -212,7 +212,8 @@ def main_urls(src, dst, delay=0.0):
         if not line or line.startswith('#'):
             continue
         label, _, url = line.partition('|')
-        urls.append((label.strip(), url.strip() if url else label.strip()))
+        # a bare URL line has no label; never let the URL become the label
+        urls.append((label.strip() if url else '', url.strip() if url else label.strip()))
     fresh = []
     for l, u in urls:
         if delay:

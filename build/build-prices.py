@@ -653,6 +653,11 @@ def hub_page(prices_all):
                  '<h3><a href="../best-gaming-monitors-under-10k.html">أفضل ٥ شاشات تحت ١٠ آلاف</a></h3>'
                  '<p>خمس شاشات للجيمنج والشغل، من 100 لـ320 هرتز، كل واحدة بسعرها وتاريخ قرايته.</p>'
                  '<div class="tier">بيتحدّث مع كل قراية سعر</div></div></article>')
+    if os.path.exists(os.path.join(ROOT, "best-student-laptops-under-45k.html")):
+        h.append('<article class="card"><div class="b"><span class="lab">دليل شراء</span>'
+                 '<h3><a href="../best-student-laptops-under-45k.html">أفضل ٥ لابتوبات للطلبة تحت ٤٥ ألف</a></h3>'
+                 '<p>خمس لابتوبات، مين بييجي بويندوز ومين لأ، والسعر بتاريخ قرايته.</p>'
+                 '<div class="tier">بيتحدّث مع كل قراية سعر</div></div></article>')
     if os.path.exists(os.path.join(ROOT, "prices", "brands", "index.html")):
         h.append('<article class="card"><div class="b"><span class="lab">فهرس</span>'
                  '<h3><a href="brands/">كل البراندات</a></h3>'

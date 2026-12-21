@@ -101,8 +101,17 @@ def main():
         page = re.sub(r'"name": "[^"]*"', lambda m: '"name": "%s"' % label, page, count=1)
         page = re.sub(r'"price": "[^"]*"', lambda m: '"price": "%d"' % rec['price'], page, count=1)
         page = re.sub(r'"url": "https://2b\.com\.eg[^"]*"', lambda m: '"url": "%s"' % rec['url'], page, count=1)
-        # no photo yet: the figure would point at an image we do not have
-        page = re.sub(r'<figure.*?</figure>\s*', '', page, count=1, flags=re.S)
+        # the photo: same markup, size and ratio as every other laptop page. A model whose
+        # image we could not read keeps no figure at all rather than a broken one.
+        img_rel = 'img/laptops/%s.jpg' % rec['slug'].replace('-2b', '')
+        if os.path.exists(os.path.join(ROOT, img_rel)):
+            fig = ('<figure style="margin:18px 0;text-align:center"><img src="../../%s" width="1000" '
+                   'height="1000" alt="صورة %s" loading="lazy" style="max-width:100%%;height:auto;'
+                   'max-height:420px;background:#fff;border:1px solid #e3e3e3;border-radius:12px;'
+                   'padding:10px"></figure>' % (img_rel, label))
+            page = re.sub(r'<figure.*?</figure>', fig, page, count=1, flags=re.S)
+        else:
+            page = re.sub(r'<figure.*?</figure>\s*', '', page, count=1, flags=re.S)
         page = page.replace('</body>', MARK + '</body>', 1) if MARK not in page else page
         out = os.path.join(ROOT, 'prices', 'laptops', rec['slug'] + '.html')
         if APPLY:

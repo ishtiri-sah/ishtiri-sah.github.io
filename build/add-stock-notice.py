@@ -12,7 +12,8 @@ import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
-SECTIONS = ['shoes', 'toys', 'sport', 'beauty', 'baby', 'kitchen', 'kitchen-tools', 'furniture']
+# every section: the whitelist left out-of-stock pages in other sections without a notice
+SECTIONS = None
 STATE = re.compile(r'<th>التوفر</th><td>\s*([^<]+?)\s*</td>')
 PRICE = re.compile(r'class="pnum">\s*([\d,]+)')
 READ = re.compile(r'مقروء\s*(\d{1,2}\s+\S+\s+\d{4})\s*،?\s*الساعة\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*(صباحاً|مساءً)')
@@ -25,8 +26,10 @@ NOTE = ('<div class="unavail" style="border:2px solid #b45309;background:#fff7ed
 
 def main():
     done = 0
-    for sec in SECTIONS:
-        for path in sorted(glob.glob(os.path.join(ROOT, 'prices', sec, '*.html'))):
+    paths = sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)) \
+        if SECTIONS is None else [p for sec in SECTIONS
+                                  for p in sorted(glob.glob(os.path.join(ROOT, 'prices', sec, '*.html')))]
+    for path in paths:
             if os.path.basename(path) == 'index.html':
                 continue
             s = open(path, encoding='utf-8').read()

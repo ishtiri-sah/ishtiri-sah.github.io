@@ -19,6 +19,11 @@ M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ماي
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
 DATE = re.compile(r'(مقروء(?:ة)?\s*)(\d{1,2})\s+(\S+)\s+(\d{4})')
 PNUM = re.compile(r'<p class="pnum"')
+# the clock of the newest read, taken from the source line the price sits on
+SRC_CLOCK = re.compile(r'<p class="psrc">[^<]*الساعة\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*'
+                       r'(صباحاً|صباحًا|مساءً|مساء)')
+CLOCK = re.compile(r'(مقروء[^<]{0,60}?الساعة\s*)\d{1,2}:\d{2}(?::\d{2})?\s*'
+                   r'(صباحاً|صباحًا|مساءً|مساء)')
 
 
 def main():
@@ -45,6 +50,9 @@ def main():
             old = '%s %s %s' % (m.group(2), m.group(3), m.group(4))
             new = '%d %s %d' % (newest[0], m.group(3), newest[2])
             out = out.replace(old, new)
+        sc = SRC_CLOCK.search(t)
+        if sc:
+            out = CLOCK.sub(lambda m: m.group(1) + sc.group(1) + ' ' + sc.group(2), out)
         if out != t:
             changed += 1
             if apply:

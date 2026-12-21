@@ -63,11 +63,19 @@ def main():
             left = r.get('left')
             state = ('باقي %s فقط وقت القراءة' % left) if left else 'متوفر وقت القراءة'
             shop = r.get('shop') or 'رنين'
-            who = '%s · البايع %s' % (shop, seller) if seller else shop
+            who = shop
+            by = ' · البايع %s' % seller if seller else ''
+            # the store's own strikethrough price, quoted as theirs and read at the same moment;
+            # the percentage is computed from the two numbers, never copied from the store
+            disc = ''
+            was = r.get('was')
+            if was and was > r['price'] and (shop != '2B'):
+                pct = int(round((was - r['price']) * 100.0 / was))
+                disc = ' · قبل الخصم %s جنيه (خصم %d%%)' % ('{:,}'.format(was), pct)
             new = re.sub(
                 r'<p class="psrc">[^<]*(?:<span[^>]*>[^<]*</span>[^<]*)*',
-                '<p class="psrc">%s · %s جنيه · %s · مقروء %s الساعة %s %s بتوقيت القاهرة، '
-                % (who, price, state, date, r['clock'], r['half']),
+                '<p class="psrc">%s · %s جنيه%s%s · %s · مقروء %s الساعة %s %s بتوقيت القاهرة، '
+                % (who, price, disc, by, state, date, r['clock'], r['half']),
                 new, count=1)
         if new != t:
             done += 1

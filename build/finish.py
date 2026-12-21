@@ -19,6 +19,8 @@ STEPS = [
     ('guide price lines', ['build/add-guide-prices.py', '--apply']),
     # hub rows first: the rows carry the newest read, and the blocks below quote those rows
     # a hub needs a row for every page in its folder before anything quotes those rows
+    # the home page is the page Google crawls most: it has to link every section hub
+    ('home sections', ['build/home-sections.py', '--apply']),
     ('hub rows filled', ['build/hub-rows-fill.py', '--apply']),
     # a filler can only guess which table a new row belongs in; this puts every row of a
     # price-band hub back under its own band before anything quotes those rows

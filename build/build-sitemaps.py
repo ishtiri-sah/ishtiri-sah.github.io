@@ -112,10 +112,22 @@ def urlset(entries):
 def main():
     front, rest = collect()
     assert not (set(front) & set(rest)), 'a URL may not be in both child sitemaps'
-    files = {}
-    for name, rels in (('sitemap-main.xml', front), ('sitemap-2026.xml', rest)):
-        files[name] = [(r, lastmod(os.path.join(ROOT, r))) for r in rels]
-        open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(urlset(files[name]))
+    # Google has never read this sitemap: its "last read" is empty while the file answers 200
+    # with a valid urlset. One 1,438-URL child is the only shape it has ever been offered, so
+    # the site is served as several smaller children instead: a different request, a different
+    # chance of getting through. 300 URLs each keeps every file small and quick to fetch.
+    CHUNK = 300
+    files = {'sitemap-main.xml': [(r, lastmod(os.path.join(ROOT, r))) for r in front]}
+    for i in range(0, len(rest), CHUNK):
+        name = 'sitemap-2026-%d.xml' % (i // CHUNK + 1)
+        files[name] = [(r, lastmod(os.path.join(ROOT, r))) for r in rest[i:i + CHUNK]]
+    # a child from an older run must not linger in the folder and get listed or checked
+    keep = set(files)
+    for old in glob.glob(os.path.join(ROOT, 'sitemap-2026*.xml')):
+        if os.path.basename(old) not in keep:
+            os.remove(old)
+    for name, rows in files.items():
+        open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(urlset(rows))
     stamp = datetime.date.today().isoformat()
     idx = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -123,9 +135,9 @@ def main():
         idx.append('<sitemap><loc>%s%s</loc><lastmod>%s</lastmod></sitemap>' % (BASE, name, stamp))
     idx.append('</sitemapindex>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
-    print('main %d · 2026 %d · total %d' % (len(files['sitemap-main.xml']),
-                                           len(files['sitemap-2026.xml']),
-                                           sum(len(v) for v in files.values())))
+    print('main %d · %d children · total %d URLs'
+          % (len(files['sitemap-main.xml']), len(files),
+             sum(len(v) for v in files.values())))
 
 
 if __name__ == '__main__':

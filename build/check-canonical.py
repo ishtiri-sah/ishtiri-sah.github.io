@@ -13,7 +13,11 @@ import sys
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = 'https://ishtiri-sah.github.io/'
-loc = re.findall(r'<loc>([^<]+)</loc>', open('sitemap-2026.xml', encoding='utf-8').read())
+import glob as _glob
+loc = []
+for _f in sorted(_glob.glob('sitemap-*.xml')):
+    loc += re.findall(r'<loc>([^<]+)</loc>', open(_f, encoding='utf-8').read())
+loc = [u for u in loc if not u.endswith('.xml')]
 bad = []
 for url in loc:
     rel = url[len(BASE):] if url.startswith(BASE) else None

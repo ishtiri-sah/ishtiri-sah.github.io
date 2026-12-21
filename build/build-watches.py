@@ -115,7 +115,9 @@ def rows_table(items):
 
 
 def sub_hub(folder, label, items):
-    depth, pre = 2, "../../"
+    # a sub-hub lives at prices/watches/<folder>/index.html: three levels below the root,
+    # so the shared stylesheet and the nav need "../../../" not "../../"
+    depth, pre = 3, "../../../"
     canon = "/prices/watches/%s/" % folder
     t = ts_parts(max(items, key=lambda r: r["ts"])["ts"])
     lo = min(items, key=lambda r: r["price"])

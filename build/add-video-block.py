@@ -62,6 +62,11 @@ VIDEOS = {
 # page. If a price moved, the block comes out instead of sitting next to a contradiction.
 FIGURES = {
     'c26.html': ['14,760', '14,240'],
+    # the numbers the long monitors video says out loud, sent by main on 21 Dec and checked
+    # against each page: 8,449 / 8,849 / 9,099
+    'prices/monitors/samsung-odyssey-g55c-27-2b.html': ['8,449'],
+    'prices/monitors/lenovo-legion-27-10-2b.html': ['8,849'],
+    'prices/monitors/lenovo-legion-25-10-2b.html': ['9,099'],
 }
 
 CSS = ('<style>.vblock{margin:22px 0}.vblock h2{font-size:1.05rem;margin:0 0 10px}'

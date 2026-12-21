@@ -127,6 +127,7 @@ GATES = [
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
     ('old prices hidden', ['build/strip-old-prices.py', '--apply']),
+    ('out-of-stock prices put back', ['build/revert-oos-prices.py', '--apply']),
     ('cheapest numbers', ['build/check-cheapest-numbers.py']),
     ('discounts', ['build/check-discounts.py']),
     ('old prices', ['build/check-old-prices.py']),

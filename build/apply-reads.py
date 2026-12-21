@@ -57,6 +57,17 @@ def main():
             print('missing page', r['page'])
             continue
         t = open(p, encoding='utf-8').read()
+        # an out-of-stock read changes the state, not the price: a price for something the store
+        # has stopped selling is not a price (last unit at any number, a different offer, a page
+        # error). The dated price already on the page stays, and only the availability line moves.
+        if r.get('available') == 'out':
+            new = re.sub(r'(?:باقي [^·<]{1,20}وقت القراءة|متوفر وقت القراءة|مش متوفر وقت القراءة)',
+                         'مش متوفر وقت القراءة', t, count=1)
+            if new != t:
+                done += 1
+                if APPLY:
+                    open(p, 'w', encoding='utf-8').write(new)
+            continue
         price = '{:,}'.format(r['price'])
         # storage stays on the browser: the fetcher sees Raneen's own single-unit offer there, so a
         # row that does not say it came from a browser read is refused rather than published

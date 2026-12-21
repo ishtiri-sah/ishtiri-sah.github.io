@@ -19,6 +19,10 @@ M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ماي
 BACK = {v: k for k, v in M.items()}
 PUB = re.compile(r'(نُ?شر\s+)(\d{1,2})(\s+)(' + '|'.join(M) + r')(\s+)(\d{4})')
 UPD = re.compile(r'(آخر تحديث:?\s*)(\d{1,2})(\s+)(' + '|'.join(M) + r')(\s+)(\d{4})')
+# the second page-level date line, «آخر تحديث للصفحة: 18 ديسمبر 2026، 6:25:32»: it carries a
+# time, so it never matched UPD and stayed behind when a price was read again
+UPD2T = re.compile(r'(آخر تحديث للصفحة:\s*)(\d{1,2})\s+(\S+)\s+(\d{4})،\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(صباح[اًً]|مساء[اًً])')
+UPD2 = re.compile(r'(آخر تحديث للصفحة:\s*)(\d{1,2})(\s+)(' + '|'.join(M) + r')(\s+)(\d{4})')
 READ = re.compile(r'(?:مقروء|مقروءة)[^0-9٠-٩]{0,40}(\d{1,2})\s+(' + '|'.join(M) + r')\s+(\d{4})')
 DPUB = re.compile(r'"datePublished":\s*"(\d{4})-(\d{2})-(\d{2})"')
 DMOD = re.compile(r'"dateModified":\s*"(\d{4})-(\d{2})-(\d{2})"')
@@ -58,6 +62,23 @@ def main():
         if pub:
             out = PUB.sub(lambda m: m.group(1) + iso_to_ar(pub), out)
         out = UPD.sub(lambda m: m.group(1) + iso_to_ar(upd), out)
+        out = UPD2.sub(lambda m: m.group(1) + iso_to_ar(upd) + '، ' + m.group(0).split('، ', 1)[1]
+                       if '، ' in m.group(0) else m.group(1) + iso_to_ar(upd), out)
+        # a date moved to today keeps its old clock time, which can be ahead of now: a page that
+        # says it was updated at 6:25 PM while it is 4:34 PM is the same lie as a future read
+        now = datetime.datetime.now()
+
+        def _fix(m):
+            d = datetime.date(int(m.group(4)), M[m.group(3)], int(m.group(2)))
+            hh, mm = int(m.group(5)), int(m.group(6))
+            ss = int(m.group(7) or 0)
+            if m.group(8).startswith('مساء') and hh < 12:
+                hh += 12
+            if d == now.date() and datetime.datetime(d.year, d.month, d.day, hh, mm, ss) > now:
+                hh2, ap = (now.hour % 12 or 12), ('مساءً' if now.hour >= 12 else 'صباحاً')
+                return '%s%s، %d:%02d:%02d %s' % (m.group(1), iso_to_ar(d), hh2, now.minute, now.second, ap)
+            return m.group(0)
+        out = UPD2T.sub(_fix, out)
         if out != text:
             changed += 1
             if apply:

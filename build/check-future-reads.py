@@ -16,6 +16,9 @@ M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ماي
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
 READ = re.compile(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})\s*الساعة\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*'
                   r'(صباحاً|صباحًا|صباحا|مساءً|مساء|مساءا)')
+# the page's own update line carries a clock too, and a date moved to today keeps an old time
+UPD = re.compile(r'آخر تحديث للصفحة:\s*(\d{1,2})\s+(\S+)\s+(\d{4})،\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*'
+                 r'(صباحاً|صباحًا|صباحا|مساءً|مساء|مساءا)')
 
 
 def main():
@@ -28,7 +31,7 @@ def main():
             continue
         checked += 1
         t = open(path, encoding='utf-8').read().translate(AR)
-        for m in READ.finditer(t):
+        for m in list(READ.finditer(t)) + list(UPD.finditer(t)):
             d, mon, y, h, mi, half = m.groups()
             if mon not in M:
                 continue

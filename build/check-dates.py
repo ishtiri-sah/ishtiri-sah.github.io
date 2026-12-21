@@ -36,6 +36,12 @@ def main():
             pub_d = datetime.date(int(publine.group(6)), pd.M[publine.group(4)], int(publine.group(2)))
             if pub_d != pub:
                 faults.append('%s: نُشر says %s, JSON-LD says %s' % (rel, pub_d, pub))
+        u2 = pd.UPD2.search(flat)
+        if u2 and reads:
+            u2_d = datetime.date(int(u2.group(6)), pd.M[u2.group(4)], int(u2.group(2)))
+            if u2_d < max(reads):
+                faults.append('%s: آخر تحديث للصفحة %s is before the price read %s'
+                              % (rel, u2_d, max(reads)))
         if pub and upd_d < pub:
             faults.append('%s: آخر تحديث %s is before نُشر %s' % (rel, upd_d, pub))
         if reads and max(reads) > upd_d:

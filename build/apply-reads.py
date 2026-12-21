@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """Put a set of reads taken in one sitting onto their pages, field by field.
 
-Reads arrive as JSON: [{page, price, was, clock, half, date}]. Only three things are touched:
+Reads arrive as JSON: [{page, price, was, clock, half, date, seller, left, shop}].
+seller/left are optional and only used on a marketplace, where the price belongs to a seller. Only three things are touched:
 the price number, the «قبل الخصم» number with its percentage, and the line that says when we read
 it. A page-wide substitution once wrote dates over capacities, so nothing else is rewritten.
 
@@ -54,6 +55,18 @@ def main():
         # the same claim inside the meta description, scoped to the number+date pair only
         new = re.sub(r'[\d,]+(\s*جنيه،\s*مقروء\s*)\d{1,2}\s+\S+\s+\d{4}',
                      lambda m: price + m.group(1) + date, new)
+        # a marketplace price without its seller cannot be checked: the same product is sold by
+        # more than one seller at more than one price, so the line names the shop, the seller,
+        # the price once, and how many were left at the moment of the read.
+        seller = r.get('seller')
+        if seller:
+            left = r.get('left')
+            state = ('باقي %s فقط وقت القراءة' % left) if left else 'وقت القراءة'
+            shop = r.get('shop', 'رنين')
+            new = re.sub(
+                r'<p class="psrc">[^<]*(?:<span[^>]*>[^<]*</span>[^<]*)*',
+                '<p class="psrc">%s · البايع %s · %s جنيه · %s · ' % (shop, seller, price, state),
+                new, count=1)
         if new != t:
             done += 1
             if APPLY:

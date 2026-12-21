@@ -1,114 +1,115 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""AUDIT, not a gate: it lists every «الأرخص» claim it can tie to a price, for a human to read.
+"""Fail the build when a page's «أرخص» sentence does not match the cheapest price on that page.
 
-It is deliberately NOT wired into finish.py: attributing a claim to a product by text distance
-is wrong on real pages. c09 says «الأغلى: 1,549 جنيه … نفس سعة الأرخص» (the number after the
-claim is a capacity), and c16 says «الأرخص 26,999 جنيه» about the cheapest column while the
-nearest other column name is a different phone. Both pages are correct and the checker was
-wrong. The fix is to scope a claim to its own card, not to a text window.
+A claim of being cheapest is a number, not a sentence: it has to be read off the same table the
+reader sees. When a price changes and the sentence stays, the page starts lying — the reader
+cannot tell, and the site's whole promise is that every number carries its read date.
 
-The claim is a promise about numbers. So on every table that carries a price row, the cheapest
-column is computed, and any visible «الأرخص» that names a different column is a fault. Claims
-that cannot be tied to a priced table are printed with their page, so nothing hides.
+What is checked: every «أرخص … N جنيه» on a page whose tables we can read must quote the lowest
+price in those tables. Pages where the sentence has no price next to it, or where no price can be
+read, are reported as unchecked rather than passed.
 
-    python3 build/check-cheapest-claims.py
+    python3 build/check-cheapest-claims.py [--verbose]
 """
-import glob, html, os, re, sys
+import glob
+import os
+import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERBOSE = '--verbose' in sys.argv
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
-CLAIM = re.compile(r'الأرخص|أرخص')
-PRICE = re.compile(r'(\d[\d,\.\u066C\u066B]{2,})\s*(?:جنيه|ج\.م)')
+
+PRICE_ATTR = re.compile(r'data-p="([0-9]+(?:\.[0-9]+)?)"')
+PRICE_CELL = re.compile(r'<td[^>]*class="[^"]*\bnum\b[^"]*"[^>]*>\s*([\d,]+(?:\.\d+)?)\s*جنيه')
+PRICE_LABEL = re.compile(r'<td[^>]*data-label="[^"]*السعر[^"]*"[^>]*>\s*([\d,]+(?:\.\d+)?)\s*جنيه')
+PRICE_PNUM = re.compile(r'<p class="pnum">\s*([\d,]+(?:\.\d+)?)')
+PRICE_BLOCK = re.compile(r'class="priceline"><b>([\d,]+)')
+
+# a claim about the whole market is not something this site can know: it holds prices read off
+# the merchant pages it follows, which is not the market. Without a named outside source it is a
+# fault, and with one the source has to be on the page.
+MARKET = re.compile(r'(?:الأرخص|أرخص سعر|أفضل سعر|الأفضل سعرا|الأقل سعرا)[^<>{}]{0,20}?(?:في السوق|في مصر كلها|في السوق المصري)')
 
 
-def text(s):
-    s = html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))
-    return re.sub(r'\s+', ' ', s).strip()
+# the three shapes the generators already compute from the page's own table. They are checked
+# here by their exact wording, because a regex that guesses at prose is what made the first
+# version cry wolf: 40 claims covered without touching a generator.
+SHAPE_ANSWER = re.compile(r'أرخص اللي في القايمة دي[^.]{0,140}?بـ\s*(\d[\d,]*)\s*جنيه')
+SHAPE_GAP = re.compile(r'أرخص واحد وأغلى واحد\s*(\d[\d,]*)')
+SHAPE_RANGE = re.compile(r'أرخصهم\s*(\d[\d,]*)\s*جنيه وأغلاهم\s*(\d[\d,]*)')
 
-
-def norm(s):
-    s = text(s).translate(AR).lower()
-    s = re.sub(r'[^\w\u0600-\u06FF]+', ' ', s)
-    return re.sub(r'\s+', ' ', s).strip()
+CLAIM = re.compile(r'أرخص سعر\s*:?\s*([\d][\d,]*(?:\.\d+)?)\s*جنيه')
 
 
 def num(s):
-    m = PRICE.search(s.translate(AR))
-    if not m:
-        return None
     try:
-        return float(re.sub(r'[^\d.]', '', m.group(1)))
+        return float(s.replace(',', ''))
     except ValueError:
         return None
 
 
-def tables(t):
-    for m in re.finditer(r'<table.*?</table>', t, re.S):
-        block = m.group(0)
-        head = re.search(r'<thead><tr>(.*?)</tr>', block, re.S)
-        if not head:
-            continue
-        cols = [norm(c) for c in re.findall(r'<th[^>]*>(.*?)</th>', head.group(1), re.S)]
-        prices = {}
-        for tr in re.findall(r'<tr>(.*?)</tr>', block, re.S):
-            cells = re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, re.S)
-            if not cells:
-                continue
-            label = norm(cells[0])
-            if 'السعر' not in label:
-                continue
-            for i, c in enumerate(cells[1:], start=1):
-                v = num(c)
-                if v and i < len(cols):
-                    prices[cols[i]] = v
-        if len(prices) >= 2:
-            yield cols, prices
-
-
 def main():
-    checked = 0
-    claim_tables = 0
-    claims_checked = 0
-    unchecked = 0
-    faults = []
-    loose = []
-    for path in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
-        if '/.git/' in path:
+    faults, unchecked, checked = [], [], 0
+    for p in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if rel.startswith(('build/', 'downloads/')):
+            continue
+        t = open(p, encoding='utf-8', errors='replace').read()
+        if 'أرخص' not in t:
+            continue
+        plain = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))
+        for m in MARKET.finditer(plain):
+            before = plain[max(0, m.start() - 14):m.start()]
+            # «مش أرخص سعر في السوق» is the site saying it is NOT the market price: a disclaimer,
+            # not a claim, and it is the honest sentence we want to keep
+            if re.search(r'(مش|ليس|مش معناها)\s*$', before):
+                continue
+            faults.append('%s: ادعاء عن السوق كله بلا مصدر خارجي — «%s»' % (rel, m.group(0)[:60]))
+        plain = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).translate(AR)
+        claims = [num(m.group(1)) for m in CLAIM.finditer(t.translate(AR))]
+        claims = [c for c in claims if c]
+        shaped = (SHAPE_ANSWER.search(plain) or SHAPE_GAP.search(plain)
+                  or SHAPE_RANGE.search(plain))
+        if not claims and not shaped:
+            continue
+        prices = [num(m.group(1)) for m in PRICE_ATTR.finditer(t)]
+        prices += [num(m.group(1)) for m in PRICE_CELL.finditer(t.translate(AR))]
+        prices += [num(m.group(1)) for m in PRICE_LABEL.finditer(t.translate(AR))]
+        prices += [num(m.group(1)) for m in PRICE_PNUM.finditer(t.translate(AR))]
+        prices += [num(m.group(1)) for m in PRICE_BLOCK.finditer(t.translate(AR))]
+        prices = [x for x in prices if x]
+        if not prices:
+            unchecked.append(rel)
             continue
         checked += 1
-        t = open(path, encoding='utf-8').read()
-        if not CLAIM.search(t):
-            continue
-        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-        body = re.sub(r'<script.*?</script>|<style.*?</style>', '', t, flags=re.S)
-        flat = norm(body)
-        for cols, prices in tables(t):
-            claim_tables += 1
-            cheapest = min(prices, key=prices.get)
-            for m in CLAIM.finditer(flat):
-                # the claim usually states its own price: «الأرخص: 1,499 جنيه». That number is
-                # the claim, and it is what gets compared with the table's real minimum. Naming
-                # the product from the text alone mis-attributes claims that sit between two
-                # cards, so a claim with no number of its own is counted as unchecked, not guessed.
-                tail = flat[m.end():m.end() + 40]
-                stated = num(tail)
-                if stated is None:
-                    unchecked += 1
-                    continue
-                claims_checked += 1
-                if abs(stated - prices[cheapest]) > 1:
-                    faults.append('%s: claims «الأرخص» at %s, the cheapest in the table is %s (%s)'
-                                  % (rel, ('%d' % stated), ('%d' % prices[cheapest]), cheapest[:30]))
-                    break
-        if not list(tables(t)) and CLAIM.search(flat):
-            loose.append(rel)
-    for f in faults[:15]:
+        low, high = min(prices), max(prices)
+        for m in SHAPE_ANSWER.finditer(plain):
+            v = num(m.group(1))
+            if v and abs(v - low) > 1:
+                faults.append('%s: «أرخص اللي في القايمة دي … %g جنيه» وأرخص سعر %g' % (rel, v, low))
+        for m in SHAPE_GAP.finditer(plain):
+            v = num(m.group(1))
+            if v and abs(v - (high - low)) > 1:
+                faults.append('%s: «أرخص واحد وأغلى واحد %g» والفرق الفعلي %g' % (rel, v, high - low))
+        for m in SHAPE_RANGE.finditer(plain):
+            a, b = num(m.group(1)), num(m.group(2))
+            if a and abs(a - low) > 1:
+                faults.append('%s: «أرخصهم %g جنيه» وأرخص سعر %g' % (rel, a, low))
+            if b and abs(b - high) > 1:
+                faults.append('%s: «أغلاهم %g جنيه» وأغلى سعر %g' % (rel, b, high))
+        bad = [c for c in claims if abs(c - low) > 0.01]
+        if bad:
+            faults.append('%s: «أرخص سعر» بيقول %s جنيه وأرخص سعر في الصفحة %s' %
+                          (rel, ', '.join('%g' % b for b in bad[:3]), '%g' % low))
+    for f in faults:
         print(f)
-    print('cheapest claims: %d pages checked · %d priced tables · %d claims carry their own price '
-          'and were checked · %d claims with no number of their own · %d wrong · %d pages with a '
-          'claim and no priced table'
-          % (checked, claim_tables, claims_checked, unchecked, len(faults), len(loose)))
+    if VERBOSE:
+        for u in unchecked:
+            print('مش متحقق (مفيش سعر مقروء): %s' % u)
+    print('cheapest claims: %d pages checked, %d faults, %d unchecked'
+          % (checked, len(faults), len(unchecked)))
     return 1 if faults else 0
 
 

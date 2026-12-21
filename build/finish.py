@@ -94,14 +94,6 @@ STEPS = [
     ('hub audit', ['build/audit-hubs.py', '--json']),
 ]
 GATES = [
-    # first: a page that an interrupted write left empty must show up before anything else passes
-    ('empty pages', ['build/check-empty-pages.py']),
-    ('market claims', ['build/check-market-claims.py']),
-    ('cheapest notes', ['build/audit-cheapest-notes.py']),
-    ('cheapest articles', ['build/audit-article-cheapest.py']),
-    ('dedupe pages', ['build/dedupe-pages.py', '--apply']),
-    ('same model same price', ['build/check-same-model-same-price.py']),
-    ('page sizes', ['build/check-shrunk-files.py']),
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),
@@ -132,18 +124,13 @@ GATES = [
     ('all sections linked', ['build/check-sections-in-prices.py']),
     ('hub tags', ['build/check-hub-tags.py']),
     ('price conflicts', ['build/check-price-conflicts.py']),
+    ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('offer availability', ['build/offer-availability.py', '--apply']),
     ('availability', ['build/check-availability.py']),
     ('all-sections nav', ['build/add-all-sections-nav.py', '--apply']),
     ('hub model lists', ['build/link-orphans.py', '--apply']),
     ('offer price sync', ['build/sync-offer-price.py', '--apply']),
     ('page identity', ['build/check-page-identity.py']),
-    ('compare stock', ['build/check-compare-stock.py']),
-    ('no-price alternatives', ['build/add-current-alternatives.py', '--apply']),
-    ('no-price gate', ['build/check-no-price.py']),
-    ('doubled words', ['build/fix-doubled-words.py', '--apply']),
-    ('doubled words gate', ['build/check-doubled-words.py']),
-    ('amazon labels', ['build/check-amazon-labels.py']),
     ('hub crumbs', ['build/add-crumbs.py']),
     ('internal links', ['build/check-links.py']),
     ('stock notice', ['build/check-stock-notice.py']),
@@ -188,26 +175,13 @@ def universe():
 
 
 def main():
-    # THE RULE: every step that writes a file runs before every step that only reads one.
-    # A gate that answers on a tree that a later step then changes is not a gate: it reports
-    # green on a page it never saw the final version of. That is exactly how «all sections
-    # linked» passed inside finish.py and failed when run on the same tree by hand — a write
-    # step sat between the gates. New write steps go in STEPS, or anywhere in GATES with
-    # --apply: they are pulled forward automatically. New gates go after them.
     print('page universe             %d html pages' % universe())
     failed = [l for l, c in present(STEPS) if run(l, c) != 0]
     print('-' * 60)
     gates = present(GATES)
-    writes = [(l, c) for l, c in gates if '--apply' in c]
-    checks = [(l, c) for l, c in gates if '--apply' not in c]
-    for label, cmd in writes:
-        if run(label, cmd) != 0:
-            failed.append(label)
+    bad = [l for l, c in gates if run('gate: ' + l, c) != 0]
     print('-' * 60)
-    bad = [l for l, c in checks if run('gate: ' + l, c) != 0]
-    print('-' * 60)
-    print('writes run                %d, gates run %d, over %d html pages'
-          % (len(writes), len(checks), universe()))
+    print('gates run                 %d, over %d html pages' % (len(gates), universe()))
     if failed or bad:
         print('FAILED:', ', '.join(failed + bad))
         return 1

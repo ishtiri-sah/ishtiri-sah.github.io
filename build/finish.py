@@ -94,6 +94,9 @@ STEPS = [
     ('hub audit', ['build/audit-hubs.py', '--json']),
 ]
 GATES = [
+    # first: a page that an interrupted write left empty must show up before anything else passes
+    ('empty pages', ['build/check-empty-pages.py']),
+    ('market claims', ['build/check-market-claims.py']),
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),
@@ -136,7 +139,6 @@ GATES = [
     ('doubled words', ['build/fix-doubled-words.py', '--apply']),
     ('doubled words gate', ['build/check-doubled-words.py']),
     ('amazon labels', ['build/check-amazon-labels.py']),
-    ('empty pages', ['build/check-empty-pages.py']),
     ('hub crumbs', ['build/add-crumbs.py']),
     ('internal links', ['build/check-links.py']),
     ('stock notice', ['build/check-stock-notice.py']),

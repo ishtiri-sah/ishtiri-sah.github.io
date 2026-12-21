@@ -18,11 +18,36 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+def cheapest(section):
+    """The cheapest price actually on a live page in that section, computed at build time.
+
+    The meta description is what Google shows; a number typed there goes stale and the site
+    starts lying inside the search result. So it is read from the pages themselves, and an
+    unavailable product is skipped: it is not for sale, so it cannot be the cheapest.
+    """
+    import glob as _glob
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    best = None
+    for path in _glob.glob(os.path.join(root, 'prices', section, '**', '*.html'), recursive=True):
+        if os.path.basename(path) == 'index.html':
+            continue
+        t = open(path, encoding='utf-8').read()
+        if '<div class="unavail"' in t:
+            continue
+        m = re.search(r'class="pnum"[^>]*>\s*([\d,]+)', t)
+        if not m:
+            continue
+        v = int(m.group(1).replace(',', ''))
+        if best is None or v < best:
+            best = v
+    return best
+
+
 PAGES = {
     'index.html': (
         'اشتري صح: أسعار موبايلات ولابتوبات وأجهزة في مصر',
         'أسعار موبايلات سامسونج ولابتوبات وأجهزة منزلية في مصر، كل سعر مقروء من صفحة المتجر '
-        'بتاريخه. أرخص موبايل من 9,270 جنيه، وأرخص لابتوب من 22,999 جنيه.',
+        'بتاريخه. أرخص موبايل من {m:,} جنيه، وأرخص لابتوب من {l:,} جنيه.',
     ),
     'c08.html': (
         'A17 5G بـ20,499 ولا A56 بـ29,999؟ فرق 9,500 جنيه',
@@ -68,7 +93,10 @@ def esc(s):
 
 def main():
     changed = []
+    m_price, l_price = cheapest('mobiles'), cheapest('laptops')
     for rel, (title, desc) in PAGES.items():
+        if '{m:' in desc or '{l:' in desc:
+            desc = desc.format(m=m_price or 0, l=l_price or 0)
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             print('MISSING', rel)
@@ -90,7 +118,8 @@ def main():
             open(path, 'w', encoding='utf-8').write(new)
             changed.append(rel)
         print('%-42s %3d chars | %s' % (rel, len(title), title))
-    print('\n%d pages rewritten' % len(changed))
+    print('\ncheapest mobile %s · cheapest laptop %s' % (m_price, l_price))
+    print('%d pages rewritten' % len(changed))
 
 
 if __name__ == '__main__':

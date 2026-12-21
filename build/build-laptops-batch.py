@@ -55,7 +55,8 @@ def ar_name(rec):
         elif not ram and re.match(r'^\d+\s*GB$', x.strip()):
             ram = x.strip().replace('GB', ' جيجا رام')
         elif not disk and re.match(r'^\d+\s*(GB|TB)\s*(SSD|HDD)?$', x.strip()):
-            disk = x.strip().replace('GB', ' جيجا').replace('TB', ' تيرا').replace('SSD', 'SSD')
+            disk = re.sub(r'(\d+)\s*GB', r'\1 جيجا', x.strip())
+            disk = re.sub(r'(\d+)\s*TB', r'\1 تيرا', disk)
     label = ('%s %s' % (brand, model)).strip()
     specs = '، '.join(s for s in (cpu, ram, disk) if s)
     return label, specs
@@ -82,6 +83,15 @@ def main():
         page = re.sub(r'(rel="canonical" href=")[^"]*(")',
                       lambda m: m.group(1) + 'https://ishtiri-sah.github.io/prices/laptops/%s.html' % rec['slug'] + m.group(2), page, count=1)
         page = re.sub(r'(<h1[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + title_txt + m.group(2), page, count=1)
+        # the breadcrumb and its structured data carry the model name too: leaving the base
+        # page's name there puts two different products in one page
+        crumb = title_txt.replace('سعر ', '').replace(' في مصر', '')
+        page = re.sub(r'(الأسعار</a> / لابتوبات / )[^<]*(</span>)',
+                      lambda m: m.group(1) + crumb + m.group(2), page, count=1)
+        page = re.sub(r'("position": 4, "name": ")[^"]*(")',
+                      lambda m: m.group(1) + crumb + m.group(2), page, count=1)
+        page = re.sub(r'("position": 4, "name": "[^"]*", "item": ")[^"]*(")',
+                      lambda m: m.group(1) + 'https://ishtiri-sah.github.io/prices/laptops/%s.html' % rec['slug'] + m.group(2), page, count=1)
         # price box
         page = re.sub(r'(class="pnum">\s*)[\d,]+', lambda m: m.group(1) + price, page, count=1)
         if was:

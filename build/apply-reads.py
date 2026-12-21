@@ -48,6 +48,9 @@ def main():
         line = 'مقروء %s الساعة %s %s' % (date, r['clock'], r['half'])
         new = re.sub(r'مقروء\s*\d{1,2}\s+\S+\s+\d{4}\s*الساعة\s*[\d:]+\s*(?:صباحًا|مساءً)',
                      line, new, count=1)
+        # the structured data's price moves with the visible one: two numbers for one product is
+        # the defect the identity gate exists for
+        new = re.sub(r'"price":\s*"?[\d.]+"?', '"price": "%d"' % r['price'], new, count=1)
         # the same claim inside the meta description, scoped to the number+date pair only
         new = re.sub(r'[\d,]+(\s*جنيه،\s*مقروء\s*)\d{1,2}\s+\S+\s+\d{4}',
                      lambda m: price + m.group(1) + date, new)

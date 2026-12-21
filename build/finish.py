@@ -128,6 +128,8 @@ GATES = [
     ('availability', ['build/check-availability.py']),
     ('all-sections nav', ['build/add-all-sections-nav.py', '--apply']),
     ('hub model lists', ['build/link-orphans.py', '--apply']),
+    ('offer price sync', ['build/sync-offer-price.py', '--apply']),
+    ('page identity', ['build/check-page-identity.py']),
     ('internal links', ['build/check-links.py']),
     ('stock notice', ['build/check-stock-notice.py']),
     ('price dates', ['build/check-prices.py']),

@@ -99,6 +99,7 @@ GATES = [
     ('market claims', ['build/check-market-claims.py']),
     ('cheapest notes', ['build/audit-cheapest-notes.py']),
     ('cheapest articles', ['build/audit-article-cheapest.py']),
+    ('same model same price', ['build/check-same-model-same-price.py']),
     ('page sizes', ['build/check-shrunk-files.py']),
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),

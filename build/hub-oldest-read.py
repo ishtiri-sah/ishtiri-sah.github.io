@@ -60,8 +60,16 @@ def main():
         if not PH.search(t):
             continue
         pages += 1
+        # the products the page itself lists, resolved through its own links: a section index
+        # that lists only its direct children must not inherit a date from a deeper folder
         base = os.path.dirname(path)
-        scope = [p for p in products if p.startswith(base + os.sep)]
+        scope = []
+        for href in re.findall(r'href="([^"#]+)"', t):
+            if not href.endswith('.html') or href.startswith(('http', '//')):
+                continue
+            target = os.path.normpath(os.path.join(base, href))
+            if target in products:
+                scope.append(target)
         if not scope:                      # the site-wide indexes cover every section
             scope = list(products)
         if not scope:

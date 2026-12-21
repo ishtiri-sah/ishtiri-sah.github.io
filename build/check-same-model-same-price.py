@@ -14,7 +14,7 @@ it claims.
 
     python3 build/check-same-model-same-price.py
 """
-import collections, difflib, glob, os, re, sys
+import collections, difflib, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -66,6 +66,19 @@ def main():
         print('one store URL, two different models, and neither page says it is a family link: %s' % k[1])
         for rel, _, name in v:
             print('   %-70s %s' % (rel, name[:50]))
+    declared = set()
+    dpath = os.path.join(ROOT, 'build', 'data', 'duplicate-pages.json')
+    if os.path.exists(dpath):
+        declared = set(json.load(open(dpath, encoding='utf-8')))
+    undeclared = []
+    for k, v in dupes.items():
+        if len({p for _, p, _ in v}) == 1:          # same price: a duplicate pair
+            rels = [rel for rel, _, _ in v]
+            if not any(rel in declared for rel in rels):
+                undeclared.append(rels)
+    for rels in undeclared:
+        print('same product, same price, on %d pages and none is declared a duplicate: %s'
+              % (len(rels), ', '.join(rels)))
     print('same model same price: %d pages with a price and a store link · %d store products on '
           'more than one page · %d conflicting prices'
           % (len(pages), len(dupes), len(conflicts)))
@@ -73,7 +86,7 @@ def main():
           'not a price conflict)' % (len(dupes) - len(conflicts)))
     # only a price conflict fails the build: two pages for one product at the same price is a
     # duplicate-page job for another gate, and calling it a fault here would make this gate noisy
-    return 1 if conflicts else 0
+    return 1 if (conflicts or undeclared) else 0
 
 
 if __name__ == '__main__':

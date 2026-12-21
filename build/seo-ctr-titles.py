@@ -81,9 +81,11 @@ PAGES = {
         'بأسعار متجر سامسونج مصر المقروءة 14 ديسمبر 2026، والفرق في الشاشة والكاميرا.',
     ),
     'prices/models/index.html': (
-        '48 موبايل سامسونج بسعره: من 6,999 لـ144,999 جنيه',
-        '48 موديل موبايل، كل واحد بسعره وتاريخ قراءته من صفحة المتجر: أرخصهم 6,999 جنيه وأغلاهم '
-        '144,999 جنيه، مقروءة من متجر سامسونج مصر وصفحات 2B.',
+        # the number describes what the site actually holds, computed from the mobiles section:
+        # 48 was typed once and stopped being true
+        '{sm} موبايل سامسونج بسعره: من {smin:,} لـ{smax:,} جنيه',
+        '{sm} موبايل سامسونج على الموقع، كل واحد بسعره وتاريخ قراءته من صفحة المتجر: '
+        'أرخصهم {smin:,} جنيه وأغلاهم {smax:,} جنيه، و{sm_cmp} منهم مقارنة بين أكتر من متجر.',
     ),
     'c20.html': (
         'A56 ولا هونر 600 ولا Reno16 F: مقارنة المواصفات',
@@ -95,6 +97,25 @@ PAGES = {
 
 def esc(s):
     return html.escape(s, quote=True)
+
+
+def samsung_mobiles():
+    """How many Samsung phones the site actually prices, and their cheapest and dearest."""
+    import glob as _glob
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    vals = []
+    for path in _glob.glob(os.path.join(root, 'prices', 'mobiles', '**', '*.html'), recursive=True):
+        if os.path.basename(path) == 'index.html':
+            continue
+        t = open(path, encoding='utf-8').read()
+        if '<div class="unavail"' in t:
+            continue
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+        m = re.search(r'class="pnum"[^>]*>\s*([\d,]+)', t)
+        if not (h1 and m) or 'سامسونج' not in re.sub('<[^>]+>', '', h1.group(1)):
+            continue
+        vals.append(int(m.group(1).replace(',', '')))
+    return len(vals), (min(vals) if vals else 0), (max(vals) if vals else 0)
 
 
 def cheapest_5g():
@@ -129,9 +150,15 @@ def main():
     # handset, so the line names the cheapest smartphone and uses the word the pages use.
     m_price, l_price = cheapest('mobiles', must_say='سمارت'), cheapest('laptops')
     g5_price, g5_model = cheapest_5g()
+    sm_count, sm_min, sm_max = samsung_mobiles()
+    sm_cmp = len([x for x in __import__('glob').glob(os.path.join(ROOT, 'prices', 'models', '*.html'))
+                  if not x.endswith('index.html')])
     for rel, (title, desc) in PAGES.items():
         if '{m:' in desc or '{l:' in desc:
             desc = desc.format(m=m_price or 0, l=l_price or 0)
+        if '{sm' in title or '{sm' in desc:
+            title = title.format(sm=sm_count, smin=sm_min, smax=sm_max, sm_cmp=sm_cmp)
+            desc = desc.format(sm=sm_count, smin=sm_min, smax=sm_max, sm_cmp=sm_cmp)
         if '{g5_' in title:
             title = title.format(g5_model=g5_model, g5_price=g5_price)
         if '{g5_' in desc:

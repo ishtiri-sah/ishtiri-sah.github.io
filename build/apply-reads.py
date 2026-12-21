@@ -6,7 +6,7 @@ Reads arrive as JSON: [{page, price, was, clock, half, date}]. Only three things
 the price number, the «قبل الخصم» number with its percentage, and the line that says when we read
 it. A page-wide substitution once wrote dates over capacities, so nothing else is rewritten.
 
-    python3 build/apply-reads.py --file /tmp/reads.json [--apply]
+    python3 build/apply-reads.py --file build/data/reads.json [--apply]
 """
 import json
 import os

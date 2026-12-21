@@ -130,6 +130,8 @@ GATES = [
     ('out-of-stock prices put back', ['build/revert-oos-prices.py', '--apply']),
     ('cheapest numbers', ['build/check-cheapest-numbers.py']),
     ('discounts', ['build/check-discounts.py']),
+    ('canonical price', ['build/check-canonical-price.py']),
+    ('out-of-stock placeholder', ['build/check-oos-placeholder.py']),
     ('old prices', ['build/check-old-prices.py']),
     ('offer availability', ['build/offer-availability.py', '--apply']),
     ('availability', ['build/check-availability.py']),

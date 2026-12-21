@@ -74,6 +74,21 @@ def strip(path):
     return True
 
 
+def out_of_stock_schema(s):
+    """Structured data must agree with the page: an unavailable product is OutOfStock.
+
+    The Offer carried a price and no availability, so a search engine read a live offer at that
+    price while the page said the store had stopped selling it.
+    """
+    def add(m):
+        block = m.group(0)
+        if '"availability"' in block:
+            return block
+        return block.replace('"price"', '"availability": "https://schema.org/OutOfStock", "price"', 1)
+
+    return re.sub(r'"@type"\s*:\s*"Offer".{0,400}?\}', add, s, flags=re.S)
+
+
 def main():
     if not os.path.exists(DATA):
         print('no data file:', os.path.relpath(DATA, ROOT))
@@ -105,6 +120,8 @@ def main():
         s = s[:box] + notice(meta) + '\n' + s[box:]
         if meta.get('headline'):
             s = delisted_schema(s)
+        else:
+            s = out_of_stock_schema(s)
         if APPLY:
             open(path, 'w', encoding='utf-8').write(s)
         print(('marked ' if APPLY else 'would mark ') + slug)

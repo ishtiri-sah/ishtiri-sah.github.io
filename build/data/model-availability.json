@@ -245,13 +245,14 @@
   },
   "realme C75": {
    "status": "available",
-   "checked_at": "2026-12-21T07:48:00+02:00",
-   "note": "مقروء من صفحة نتائج B.TECH النهاردة: نسخة 128 جيجا / رام 8 جيجا",
+   "checked_at": "2026-12-21T07:51:00+02:00",
+   "note": "سعر صفحة المنتج على B.TECH (128 جيجا / 8 رام)، الـOffer و الرقم المعروض متطابقين",
    "price": 15506,
    "currency": "EGP",
    "store": "B.TECH",
-   "read_at": "2026-12-21T07:48:00+02:00",
-   "source": "https://btech.com/ar/s?q=realme+C75"
+   "read_at": "2026-12-21T07:51:00+02:00",
+   "source": "https://btech.com/ar/p/realme-c75-128gb-8gb-4g-lte-dual-sim-black?offering_id=e7a9fb26-236b-49bc-b251-9e355575c8a5",
+   "product_name": "ريلمي C75، 128 جيجا، رام 8 - أسود"
   },
   "realme Note 60": {
    "status": "unavailable",
@@ -260,23 +261,25 @@
   },
   "A36 5G": {
    "status": "available",
-   "checked_at": "2026-12-21T07:48:00+02:00",
-   "note": "مقروء من صفحة نتائج B.TECH النهاردة: نسخة 128 جيجا / رام 8 جيجا / 5G",
+   "checked_at": "2026-12-21T07:51:00+02:00",
+   "note": "سعر صفحة المنتج على B.TECH (128 جيجا / 8 رام / 5G)، الـOffer و الرقم المعروض متطابقين",
    "price": 20800,
    "currency": "EGP",
    "store": "B.TECH",
-   "read_at": "2026-12-21T07:48:00+02:00",
-   "source": "https://btech.com/ar/s?q=A36+5G"
+   "read_at": "2026-12-21T07:51:00+02:00",
+   "source": "https://btech.com/ar/p/samsung-galaxy-a36-128gb-8gb-5g-dual-sim-awesome-lavender?offering_id=ec4bb0ab-fcc8-4340-bf06-9e4843d2e79e",
+   "product_name": "سامسونج جالكسي A36، 128 جيجا، رام 8، 5G - لافندر"
   },
   "A36": {
    "status": "available",
-   "checked_at": "2026-12-21T07:48:00+02:00",
-   "note": "مقروء من صفحة نتائج B.TECH النهاردة: نسخة 256 جيجا / رام 8 جيجا / 4G",
+   "checked_at": "2026-12-21T07:51:00+02:00",
+   "note": "سعر صفحة المنتج على B.TECH (256 جيجا / 8 رام / 4G)، الـOffer و الرقم المعروض متطابقين",
    "price": 22820,
    "currency": "EGP",
    "store": "B.TECH",
-   "read_at": "2026-12-21T07:48:00+02:00",
-   "source": "https://btech.com/ar/s?q=A36"
+   "read_at": "2026-12-21T07:51:00+02:00",
+   "source": "https://btech.com/ar/p/samsung-galaxy-a36-256gb-8gb-ram-4g-dual-sim-awesome-black?offering_id=18416f0d-04f2-436c-9270-74ee98dc948c",
+   "product_name": "سامسونج جالكسي A36، 256 جيجا، رام 8، 4G - أسود"
   },
   "Redmi Note 14": {
    "status": "unavailable",
@@ -290,13 +293,14 @@
   },
   "Galaxy Tab A9+": {
    "status": "available",
-   "checked_at": "2026-12-21T07:48:00+02:00",
-   "note": "مقروء من صفحة نتائج B.TECH النهاردة: نسخة 11 بوصة / رام 8 جيجا / 5G",
+   "checked_at": "2026-12-21T07:51:00+02:00",
+   "note": "سعر صفحة المنتج على B.TECH (11 بوصة / 128 جيجا / 8 رام / 5G)، الـOffer و الرقم المعروض متطابقين",
    "price": 17499,
    "currency": "EGP",
    "store": "B.TECH",
-   "read_at": "2026-12-21T07:48:00+02:00",
-   "source": "https://btech.com/ar/s?q=Galaxy+Tab+A9+"
+   "read_at": "2026-12-21T07:51:00+02:00",
+   "source": "https://btech.com/ar/p/samsung-galaxytaba9plus-11in-128gb-8gb-5g-graphite-middleast?offering_id=91d43a57-bf88-4102-bfee-ed13af7c2024",
+   "product_name": "تابلت سامسونج جالكسي تاب A9 بلس، 11 بوصة، 128 جيجا، رام 8، 5G"
   },
   "Galaxy Tab S9 FE": {
    "status": "unavailable",

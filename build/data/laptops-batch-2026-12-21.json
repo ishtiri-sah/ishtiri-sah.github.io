@@ -1,0 +1,215 @@
+[
+ {
+  "slug": "acer-aspire-lite-al15-45p-2b",
+  "url": "https://2b.com.eg/en/acer-aspire-lite-al15-45p-r077-laptop-amd-ryzentm-7-5825u-8gb-512gb-ssd-amd-radeontm-graphics-15-6-fhd-ips-silver.html",
+  "name": "Acer Aspire Lite AL15-45P-R077 Laptop - AMD Ryzen™ 7-5825U - 8GB - 512GB SSD - AMD Radeon™ Graphics - 15.6\" FHD IPS - Silver",
+  "price": 31899,
+  "old": 44299,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/n/e/new_project_47_.png",
+  "rows": {
+   "Processor": "AMD Ryzen™ 7-5825U up to 2 GHz Octa-core (8 Core™)",
+   "RAM": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "AMD Radeon™ Graphics"
+  },
+  "imgfile": "img/laptops/acer-aspire-lite-al15-45p.jpg"
+ },
+ {
+  "slug": "asus-expertbook-b1-i382b0d-2b",
+  "url": "https://2b.com.eg/en/asus-expertbook-b1-p1503cva-i382b0d-laptop-intelr-coretm-3-100u-8gb-256gb-ssd-intelr-uhd-graphics-15-6-fhd-gentle-grey.html",
+  "name": "ASUS ExpertBook B1 P1503CVA-I382B0D Laptop - Intel® Core™ 3-100U - 8GB - 256GB SSD - Intel® UHD Graphics - 15.6\" FHD - Gentle Grey",
+  "price": 26199,
+  "old": 36399,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/u/zu636.jpg",
+  "rows": {
+   "Processor": "Intel® Core™ 3 100U 6 cores - 8 threads Up to 4.7 GHz",
+   "Ram": "8GB",
+   "Hard Disk": "256GB SSD",
+   "Graphics Card": "Intel® UHD Graphics"
+  },
+  "imgfile": "img/laptops/asus-expertbook-b1-i382b0d.jpg"
+ },
+ {
+  "slug": "asus-expertbook-b1-s72825-2b",
+  "url": "https://2b.com.eg/en/asus-expertbook-b1-p1503cva-s72825-laptop-intelr-coretm-5-210u-8gb-512gb-ssd-intelr-uhd-graphics-15-6-fhd-gentle-grey.html",
+  "name": "ASUS ExpertBook B1 P1503CVA-S72825 Laptop - Intel® Core™ 5-210U - 8GB - 512GB SSD - Intel® UHD Graphics - 15.6\" FHD - Gentle Grey",
+  "price": 33999,
+  "old": 46999,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/u/zu637.jpg",
+  "rows": {
+   "Processor": "Intel® Core™ 5 Processor 210H 2.2 GHz (12MB Cache, up to 4.8 GHz, 8 Cores, 12 Threads)",
+   "Ram": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel® UHD Graphics"
+  },
+  "imgfile": "img/laptops/asus-expertbook-b1-s72825.jpg"
+ },
+ {
+  "slug": "asus-vivobook-15-x1504ma-bq855w-2b",
+  "url": "https://2b.com.eg/en/asus-vivobook-15-x1504ma-bq855w-laptop-intelr-coretm-5-320-8gb-512gb-ssd-intelr-graphics-15-6-fhd-60hz-win11-cool-silver.html",
+  "name": "ASUS Vivobook 15 X1504MA-BQ855W Laptop - Intel® Core™ 5-320 - 8GB - 512GB SSD - Intel® Graphics - 15.6\" FHD 60Hz - Win11 - Cool silver",
+  "price": 35999,
+  "old": 50299,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/u/zu650.jpg",
+  "rows": {
+   "Processor": "Intel® Core™ 5 Processor 320 1.5 GHz (6MB Cache, up to 4.6 GHz, 6 cores, 6 Threads); Intel® NPU",
+   "Ram": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel® Graphics",
+   "Warranty": "1 year ASUS Perfect warranty Pro To activate the warranty, you must register within 90 days for activation click here"
+  },
+  "imgfile": "img/laptops/asus-vivobook-15-x1504ma-bq855w.jpg"
+ },
+ {
+  "slug": "asus-vivobook-15-x1504va-bl823w-2b",
+  "url": "https://2b.com.eg/en/asus-vivobook-15-x1504va-bl823w-laptop-intelr-coretm-i3-1315u-8gb-256gb-ssd-intelr-uhd-graphics-15-6-fhd-win11-blue.html",
+  "name": "ASUS Vivobook 15 X1504VA-BL823W Laptop - Intel® Core™ i3-1315U - 8GB - 256GB SSD - Intel® UHD Graphics - 15.6\" FHD - Win11 - Blue",
+  "price": 30599,
+  "old": 42399,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/u/zu010.jpg",
+  "rows": {
+   "Processor": "13 Gen. Intel® Core™ i3-1315U, up to 4.5 GHz, 6 cores",
+   "RAM": "8GB",
+   "Hard Disk": "256GB SSD",
+   "Graphics Card": "Intel® UHD Graphics",
+   "Warranty": "1 year ASUS Perfect warranty Pro To activate the warranty, you must register within 90 days for activation click here"
+  },
+  "imgfile": "img/laptops/asus-vivobook-15-x1504va-bl823w.jpg"
+ },
+ {
+  "slug": "asus-vivobook-16-x1607qa-2b",
+  "url": "https://2b.com.eg/en/asus-vivobook-16-x1607qa-mb155w-laptop-snapdragon-x-x1-26-100-16gb-512gb-ssd-qualcomm-adreno-16-wuxga-win11-silver.html",
+  "name": "ASUS Vivobook 16 X1607QA-MB155W Laptop - Snapdragon X X1 26-100 - 16GB - 512GB SSD - Qualcomm Adreno - 16\" WUXGA - Win11 - Silver",
+  "price": 40799,
+  "old": 56599,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/u/zu582-1_1.jpg",
+  "rows": {
+   "Processor": "Qualcomm Snapdragon X X1-26-100 8 Cores / 8 Threads Up to 2.97GHz 30MB Cache",
+   "RAM": "16GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Qualcomm Adreno",
+   "Warranty": "1 year ASUS Perfect warranty Pro To activate the warranty, you must register within 90 days for activation click here"
+  },
+  "imgfile": "img/laptops/asus-vivobook-16-x1607qa.jpg"
+ },
+ {
+  "slug": "dell-latitude-3450-2b",
+  "url": "https://2b.com.eg/en/dell-latitude-3450-laptop-intelr-coretm-i5-1335u-8gb-512gb-ssd-intel-graphics-14-fhd-silver.html",
+  "name": "Dell Latitude 3450 Laptop -Intel® Core™ i5-1335U - 8GB - 512GB SSD - Intel Graphics - 14\" FHD - Silver",
+  "price": 33199,
+  "old": 45999,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/n/e/new_project_7__1.png",
+  "rows": {
+   "Processor": "13th Gen Intel® Core™ i5-1335U",
+   "RAM": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel Graphics"
+  },
+  "imgfile": "img/laptops/dell-latitude-3450.jpg"
+ },
+ {
+  "slug": "dell-pro-15-e003-2b",
+  "url": "https://2b.com.eg/en/dell-pro-15-essential-e003-laptop-intelr-coretm-i7-1355u-8gb-512gb-ssd-intelr-graphics-15-6-fhd-black.html",
+  "name": "Dell Pro 15 Essential E003 Laptop - Intel® Core™ i7-1355U - 8GB - 512GB SSD - Intel® Graphics - 15.6\" FHD - Black",
+  "price": 37599,
+  "old": 50199,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/d/zd649-1.jpg",
+  "rows": {
+   "Processor": "13th Gen. Intel® Core™ i7-1355U Processor",
+   "Ram": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel® Graphics"
+  },
+  "imgfile": "img/laptops/dell-pro-15-e003.jpg"
+ },
+ {
+  "slug": "dell-pro-15-pv15250-2b",
+  "url": "https://2b.com.eg/en/dell-pro-15-essential-pv15250-laptop-intelr-coretm-i7-1355u-8gb-512gb-ssd-intelr-uhd-graphics-15-6-fhd-120hz-carbon-black.html",
+  "name": "Dell Pro 15 Essential PV15250 Laptop - Intel® Core™ i7-1355U - 8GB - 512GB SSD - Intel® UHD Graphics - 15.6\" FHD 120Hz - Carbon Black",
+  "price": 34799,
+  "old": 48299,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/n/e/new_project_6__2.png",
+  "rows": {
+   "Processor": "13th Gen Intel® Core™ i7-1355U (10 cores, up to 5.00 GHz)",
+   "Ram": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel® UHD Graphics"
+  },
+  "imgfile": "img/laptops/dell-pro-15-pv15250.jpg"
+ },
+ {
+  "slug": "hp-15-fd0015ne-2b",
+  "url": "https://2b.com.eg/en/hp-15-fd0015ne-laptop-intelr-coretm-i5-1334u-8gb-512gb-ssd-intelr-irisr-xe-graphics-15-6-fhd-win11-natural-silver.html",
+  "name": "HP 15-fd0015ne Laptop - Intel® Core™ i5-1334U - 8GB - 512GB SSD - Intel® Iris® Xe Graphics - 15.6 FHD - Win11 - Natural silver",
+  "price": 40399,
+  "old": 56699,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/h/zh608_1.jpg",
+  "rows": {
+   "Processor": "13 Gen. Intel® Core™ i5-1334U (up to 4.6 GHz with Intel® Turbo Boost Technology, 12 MB L3 cache, 10 cores, 12 threads)",
+   "RAM": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel® Iris® Xe Graphics"
+  },
+  "imgfile": "img/laptops/hp-15-fd0015ne.jpg"
+ },
+ {
+  "slug": "hp-15-fd0086-2b",
+  "url": "https://2b.com.eg/en/hp-15-fd0086-laptop-intelr-coretm-i5-1334u-8gb-512gb-ssd-intelr-graphics-15-6-fhd-silver.html",
+  "name": "HP 15-fd0086 Laptop - Intel® Core™ i5-1334U - 8GB - 512GB SSD - Intel® Graphics - 15.6 FHD - Silver",
+  "price": 30999,
+  "old": 43399,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/h/zh608_1_1.jpg",
+  "rows": {
+   "Processor": "13 Gen. Intel® Core™ i5-1334U (up to 4.6 GHz with Intel® Turbo Boost Technology, 12 MB L3 cache, 10 cores, 12 threads)",
+   "RAM": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel® Graphics"
+  },
+  "imgfile": "img/laptops/hp-15-fd0086.jpg"
+ },
+ {
+  "slug": "hp-240-g9-2b",
+  "url": "https://2b.com.eg/en/hp-240g9-laptop-intelr-coretm-i5-1235u-8gb-512gb-ssd-intelr-irisr-xe-graphics-14-hd-black.html",
+  "name": "HP 240 G9 Laptop - Intel® Core™ i5-1235U - 8GB - 512GB SSD - Intel® Iris® Xe Graphics - 14\" HD - Black",
+  "price": 28999,
+  "old": 40199,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/h/zh690-1.jpg",
+  "rows": {
+   "Processor": "12th Gen. Intel® Core™ i5-1235U Processor",
+   "RAM": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel® Iris® Xe Graphics"
+  },
+  "imgfile": "img/laptops/hp-240-g9.jpg"
+ },
+ {
+  "slug": "lenovo-ideapad-slim-3-15iru8-2b",
+  "url": "https://2b.com.eg/en/lenovo-ideapad-slim-3-15iru8-laptop-intelr-coretm-i3-1315u-8gb-256gb-ssd-intelr-uhd-graphics-15-6-fhd-arctic-grey.html",
+  "name": "Lenovo IdeaPad Slim 3 15IRU8 Laptop - Intel® Core™ i3-1315U - 8GB - 256GB SSD - Intel® UHD Graphics - 15.6\" FHD - Arctic Grey",
+  "price": 25399,
+  "old": 35199,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/l/zl830-1_1_1.jpg",
+  "rows": {
+   "Processor": "13th Gen Intel® Core i3-1315U, 6C (2P + 4E) / 8T, P-core 1.2 / 4.5GHz, E-core 0.9 / 3.3GHz, 10MB",
+   "RAM": "8GB",
+   "Hard Disk": "256GB SSD",
+   "Graphics Card": "Intel® UHD Graphics"
+  },
+  "imgfile": "img/laptops/lenovo-ideapad-slim-3-15iru8.jpg"
+ },
+ {
+  "slug": "msi-modern-14-h13m-2b",
+  "url": "https://2b.com.eg/en/msi-modern-14-h13m-laptop-intelr-coretm-i5-1334u-8gb-512gb-ssd-intelr-graphics-14-fhd-60hz-silver.html",
+  "name": "MSI Modern 14 H13M Laptop - Intel® Core™ i5-1334U - 8GB - 512GB SSD - Intel® Graphics - 14\" FHD+ 60Hz - Silver",
+  "price": 33899,
+  "old": 45499,
+  "img": "https://2b.com.eg/media/catalog/product/cache/f22a67c1e1c6203c3f1828db7928c0d1/z/m/zm004-1.jpg",
+  "rows": {
+   "Processor": "13th Gen Intel® Core™ i5-1334U (10 cores, up to 4.6 GHz max turbo)",
+   "RAM": "8GB",
+   "Hard Disk": "512GB SSD",
+   "Graphics Card": "Intel® Graphics"
+  },
+  "imgfile": "img/laptops/msi-modern-14-h13m.jpg"
+ }
+]

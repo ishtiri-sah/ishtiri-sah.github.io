@@ -85,7 +85,10 @@ def main():
             continue
         flat = open(path, encoding='utf-8').read().translate(AR)
         reads = [datetime.date(int(c), M[b], int(a)) for a, b, c in READ.findall(flat)]
-        if not PRICE.search(flat):
+        # a price inside a link's own text is a label, not a claim: sitemap.html lists the
+        # comparison «فرق 9,500 جنيه» in a link title and owes nobody a read date for it
+        claim_text = re.sub(r'<a\b[^>]*>.*?</a>', ' ', flat, flags=re.S)
+        if not PRICE.search(claim_text):
             continue
         if rel in frozen:
             continue

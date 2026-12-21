@@ -25,6 +25,23 @@ MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5:
           7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
 GUIDES = [("/prices/", "كل الأسعار"), ("/prices/mobiles/", "أسعار الموبايلات"),
           ("/prices/chargers/", "أسعار الشواحن"), ("/prices/cases/", "أسعار الجرابات")]
+ASIN = re.compile(r'\bB0[A-Z0-9]{6,9}\b', re.I)
+
+
+def clean_name(n):
+    """اسم معروض من غير أكواد المتجر (ASIN) ومن غير شرايط ومسافات زايدة.
+
+    الكود بيفضل في البيانات وفي اللينك، بس الزائر مش محتاج يشوفه في نص اسم المنتج.
+    """
+    out = ASIN.sub('', n)
+    out = re.sub(r'^[\s\-–،,]+', '', out)
+    out = re.sub(r'\s*[،,]\s*(?=[،,\-])', '', out)
+    out = re.sub(r'[\s\-–،,]+$', '', out)
+    out = re.sub(r'\s*-\s*', ' - ', out)
+    out = re.sub(r'\s{2,}', ' ', out)
+    return out.strip() or n
+
+
 STATE = {"متوفر": "متوفر", "ناقص": "ناقص", "مش موجود": "مش موجود"}
 
 
@@ -143,6 +160,8 @@ def hub_page(rows):
 
 def main():
     rows = json.load(open(DATA, encoding="utf-8"))["rows"]
+    for r in rows:
+        r["ar"] = clean_name(r["ar"])
     os.makedirs(OUT, exist_ok=True)
     for r in rows:
         path = os.path.join(OUT, r["slug"] + ".html")

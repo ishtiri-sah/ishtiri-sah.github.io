@@ -40,6 +40,9 @@ def main():
     if '--days' in sys.argv:
         days = int(sys.argv[sys.argv.index('--days') + 1])
     apply = '--apply' in sys.argv
+    only = None
+    if '--only' in sys.argv:
+        only = set(sys.argv[sys.argv.index('--only') + 1].split(','))
     today = datetime.date.today()
     data = json.load(open(DATA, encoding='utf-8'))
     # every page that shows a price and is not out of stock is a candidate alternative
@@ -62,6 +65,8 @@ def main():
                          read=(READ.search(t).group(1) if READ.search(t) else ''))
     blocks = noindex = cleared = 0
     for key, meta in data.items():
+        if only and key not in only:
+            continue
         rel = 'prices/%s.html' % key
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):

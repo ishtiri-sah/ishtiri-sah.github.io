@@ -359,6 +359,231 @@
    "url": "https://www.raneen.com/ar/iconz-converter-adapter-micro-b-to-type-c-black",
    "slug": "iconz-converter-adapter-micro-b-to-type-c-black",
    "source": "jsonld"
+  },
+  {
+   "ar": "كابل ايكونز، يو اس بي سي، 1 متر، XBC04K - اسود",
+   "price": 140,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:34:23+02:00",
+   "url": "https://www.raneen.com/ar/iconz-xbc04k-cable-usb-c-1-meter-black",
+   "slug": "iconz-xbc04k-cable-usb-c-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ايكونز، يو اس بي إلى تايب سي، الومونيوم، 1 متر، XBC05G - ذهبي",
+   "price": 171,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:37:14+02:00",
+   "url": "https://www.raneen.com/ar/iconz-xbc05g-cable-usb-to-type-c-aluminum-1-meter-gold",
+   "slug": "iconz-xbc05g-cable-usb-to-type-c-aluminum-1-meter-gold",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ايكونز، يو اس بي إلى مايكرو يو اس بي، 1 متر، XBR04R - احمر",
+   "price": 119,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:38:24+02:00",
+   "url": "https://www.raneen.com/ar/iconz-xbr04r-cable-usb-to-micro-usb-1-meter-red",
+   "slug": "iconz-xbr04r-cable-usb-to-micro-usb-1-meter-red",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ايكونز، يو اس بي إلى مايكرو يو اس بي، 1 متر، XBR08T - اسود",
+   "price": 309,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:39:50+02:00",
+   "url": "https://www.raneen.com/ar/iconz-xbr08t-cable-usb-to-micro-usb-1-meter-black",
+   "slug": "iconz-xbr08t-cable-usb-to-micro-usb-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ريفرسونج، بيتا لايتنينج، 1 متر، CL20 - اسود",
+   "price": 142,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:40:55+02:00",
+   "url": "https://www.raneen.com/ar/riversong-cl20-cable-beta-lightning-1-meter-black",
+   "slug": "riversong-cl20-cable-beta-lightning-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ريفرسونج، بيتا مايكرو يو اس بي، 1 متر، CM20 - اسود",
+   "price": 110,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:41:54+02:00",
+   "url": "https://www.raneen.com/ar/riversong-cm20-cable-beta-micro-usb-1-meter-black",
+   "slug": "riversong-cm20-cable-beta-micro-usb-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ريفرسونج، الفا اس، مايكرو يو اس بي، 1 متر، CM32 - اسود",
+   "price": 159,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:42:37+02:00",
+   "url": "https://www.raneen.com/ar/riversong-cm32-alpha-s-cable-micro-usb-1-meter-black",
+   "slug": "riversong-cm32-alpha-s-cable-micro-usb-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ريفرسونج، لوتس، مايكرو يو اس بي، 1 متر، CM37 - اسود",
+   "price": 219,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:44:06+02:00",
+   "url": "https://www.raneen.com/ar/riversong-cm37-lotus-cable-micro-usb-1-meter-black",
+   "slug": "riversong-cm37-lotus-cable-micro-usb-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ريفرسونج، بيتا يو اس بي تايب سي، 1 متر، CT20 - اسود",
+   "price": 123,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:45:31+02:00",
+   "url": "https://www.raneen.com/ar/riversong-ct20-cable-beta-type-c-usb-1-meter-black",
+   "slug": "riversong-ct20-cable-beta-type-c-usb-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ريفرسونج،هركليز يو اس بي تايب سي، 1 متر، CT31 - اسود",
+   "price": 219,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:46:22+02:00",
+   "url": "https://www.raneen.com/ar/riversong-ct31-cable-hercules-type-c-usb-1-meter-black",
+   "slug": "riversong-ct31-cable-hercules-type-c-usb-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل ريفرسونج، الفا اس، تايب سي، 1 متر، CT32 - اسود",
+   "price": 179,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:47:39+02:00",
+   "url": "https://www.raneen.com/ar/riversong-ct32-alpha-s-cable-type-c-1-meter-black",
+   "slug": "riversong-ct32-alpha-s-cable-type-c-1-meter-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل HDMI ايكونز، 5 متر، IMN-HC35KS - اسود",
+   "price": 409,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:48:46+02:00",
+   "url": "https://www.raneen.com/ar/1bsaastvhc35ks00l000-conf",
+   "slug": "1bsaastvhc35ks00l000-conf",
+   "source": "jsonld"
+  },
+  {
+   "ar": "محول سماعة رأس، لايتنينج إلى 3.5 ملم - ابيض",
+   "price": 179,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:51:01+02:00",
+   "url": "https://www.raneen.com/ar/headphone-adapter-lightning-to-3-5-mm-white",
+   "slug": "headphone-adapter-lightning-to-3-5-mm-white",
+   "source": "jsonld"
+  },
+  {
+   "ar": "محول صوت، 2 في 1، متوافق مع هاتف آيفون X Xs ماكس 7 8 XR - اسود فضى",
+   "price": 199,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:53:37+02:00",
+   "url": "https://www.raneen.com/ar/audio-adapter-2-in-1-compatible-with-iphone-x",
+   "slug": "audio-adapter-2-in-1-compatible-with-iphone-x",
+   "source": "jsonld"
+  },
+  {
+   "ar": "محول متعدد المنافذ شويتك، اتصال USB 3.0، دقة عرض مرآة تصل إلى 1080 بكسل - رمادي",
+   "price": 569,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:55:05+02:00",
+   "url": "https://www.raneen.com/ar/choitech-multiport-adapter-usb-3-0-connectivity-mirror-display-resolution-up-to-1080p-gray",
+   "slug": "choitech-multiport-adapter-usb-3-0-connectivity-mirror-display-resolution-up-to-1080p-gray",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل يو اس بى، 1.2 متر، شحن بيانات، يو اس بى تايب سى - ابيض",
+   "price": 159,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:56:39+02:00",
+   "url": "https://www.raneen.com/ar/usb-cable-1-2-meters-data-charging-usb-type-c-white",
+   "slug": "usb-cable-1-2-meters-data-charging-usb-type-c-white",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل يو اس بى، 20 سم، ذكر إلى ذكر - اسود",
+   "price": 119,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:57:38+02:00",
+   "url": "https://www.raneen.com/ar/usb-cable-20-cm-male-to-male-black",
+   "slug": "usb-cable-20-cm-male-to-male-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل HDMI، 3 م، عالي السرعة 48 جيجابت / الثانية - اسود ازرق",
+   "price": 550,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:58:35+02:00",
+   "url": "https://www.raneen.com/ar/hdmi-cable-3m-high-speed-48-gb-s-black-blue",
+   "slug": "hdmi-cable-3m-high-speed-48-gb-s-black-blue",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل اتش دي ام اي 9H، 3 م، زاوية 90 درجة - اسود",
+   "price": 279,
+   "state": "متوفر",
+   "ts": "2026-12-21T08:59:44+02:00",
+   "url": "https://www.raneen.com/ar/hdmi-9h-cable-3-m-90-degree-angle-black",
+   "slug": "hdmi-9h-cable-3-m-90-degree-angle-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل اتش دي ام اي، 3.5 متر، ذكر / ذكر، عالي السرعة- اسود",
+   "price": 199,
+   "state": "متوفر",
+   "ts": "2026-12-21T09:01:07+02:00",
+   "url": "https://www.raneen.com/ar/hdmi-cable-3-5-metres-male-male-high-speed-black",
+   "slug": "hdmi-cable-3-5-metres-male-male-high-speed-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل شحن و بيانات، 1 متر، يو اس بي 2 في 1 - رمادي",
+   "price": 119,
+   "state": "متوفر",
+   "ts": "2026-12-21T09:02:21+02:00",
+   "url": "https://www.raneen.com/ar/charging-data-cable-1-meter-usb-2-in-1-gray",
+   "slug": "charging-data-cable-1-meter-usb-2-in-1-gray",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل اتش دي ام اي، ذكر إلى كابل اتش دي ام اي ذكر، 2 م - اسود",
+   "price": 169,
+   "state": "متوفر",
+   "ts": "2026-12-21T09:03:29+02:00",
+   "url": "https://www.raneen.com/ar/hdmi-cable-male-to-hdmi-male-cable-2-m-black",
+   "slug": "hdmi-cable-male-to-hdmi-male-cable-2-m-black",
+   "source": "visible"
+  },
+  {
+   "ar": "كابل اتش دي ام اي، ذكر إلى كابل اتش دي ام اي ذكر، 1.5 متر - اسود",
+   "price": 139,
+   "state": "متوفر",
+   "ts": "2026-12-21T09:04:05+02:00",
+   "url": "https://www.raneen.com/ar/hdmi-cable-male-to-hdmi-male-cable-1-5-meters-black",
+   "slug": "hdmi-cable-male-to-hdmi-male-cable-1-5-meters-black",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل اتش دي ام اي نايلون، 1.2 متر، عالي السرعة - اسود احمر",
+   "price": 119,
+   "state": "متوفر",
+   "ts": "2026-12-21T09:04:41+02:00",
+   "url": "https://www.raneen.com/ar/hdmi-nylon-cable-1-2-meters-high-speed-black-red",
+   "slug": "hdmi-nylon-cable-1-2-meters-high-speed-black-red",
+   "source": "jsonld"
+  },
+  {
+   "ar": "كابل مايكرو توراس، 1.5 متر، شحن ومزامنة البيانات - بينك",
+   "price": 119,
+   "state": "متوفر",
+   "ts": "2026-12-21T09:05:19+02:00",
+   "url": "https://www.raneen.com/ar/micro-torras-cable-1-5m-data-charging-and-sync-pink",
+   "slug": "micro-torras-cable-1-5m-data-charging-and-sync-pink",
+   "source": "jsonld"
   }
  ]
 }

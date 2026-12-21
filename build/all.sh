@@ -10,5 +10,11 @@ for step in build-prices.py build-watches.py build-model-pages.py build-accessor
     echo "== $step"
     python3 "build/$step" --apply
 done
+# a new Raneen batch lands as JSON: MERGE_BATCH=<file> build/all.sh merges it first, and the
+# generator below writes the pages from the merged data (no duplicates, key is the link)
+if [ -n "$MERGE_BATCH" ]; then
+    echo "== merge-raneen-batch.py ($MERGE_BATCH)"
+    python3 build/merge-raneen-batch.py --batch "$MERGE_BATCH" --data build/data/accessories-raneen.json --apply
+fi
 echo "== finish.py"
 python3 build/finish.py

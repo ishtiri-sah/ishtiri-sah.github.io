@@ -99,7 +99,7 @@ def hub_page(rows):
     t = ts_parts(max(rows, key=lambda r: r["ts"])["ts"])
     lo = min(rows, key=lambda r: r["price"])
     hi = max(rows, key=lambda r: r["price"])
-    title = bp.fit_title("أسعار إكسسوارات الموبايل في مصر: %d إكسسوار من %s جنيه | اشتري صح"
+    title = bp.fit_title("أسعار إكسسوارات الموبايل: %d إكسسوار من %s جنيه | اشتري صح"
                          % (len(rows), egp(lo["price"])))
     desc = ("أسعار %d إكسسوار موبايل في مصر، من %s جنيه لـ%s جنيه، كل سعر مقروء من صفحة المنتج "
             "على رنين بتاريخه وحالة توفره." % (len(rows), egp(lo["price"]), egp(hi["price"])))[:158]

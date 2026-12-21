@@ -1,0 +1,2905 @@
+{
+ "checked": "2026-12-21",
+ "pairs": [
+  {
+   "a": "prices/air-conditioners/haier-1-5hp-inverter-2b.html",
+   "store_a": "2b",
+   "price_a": 24499,
+   "name_a": "سعر هاير تكييف سبليت 1.5 حصان إنفرتر، تبريد فقط، HSU-12KCRIC في مصر",
+   "b": "prices/kitchen-tools/ho1062836brz.html",
+   "store_b": "raneen",
+   "price_b": 728,
+   "name_b": "سعر براد شاى جرانيت بونيتى، 1.5 لتر - نحاسى في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/haier-1-5hp-inverter-2b.html",
+   "store_a": "2b",
+   "price_a": 24499,
+   "name_a": "سعر هاير تكييف سبليت 1.5 حصان إنفرتر، تبريد فقط، HSU-12KCRIC في مصر",
+   "b": "prices/baby/mplfunb0922zwxc2-2.html",
+   "store_b": "raneen",
+   "price_b": 3209,
+   "name_b": "سعر كرسى هزاز للأطفال، 5 فى 1، تبديل من وضع اللعب إلى النوم بخطوة واحدة - رمادي ابيض في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/hisense-1-5hp-cooling-heating-2b.html",
+   "store_a": "2b",
+   "price_a": 23999,
+   "name_a": "سعر هايسنس تكييف سبليت 1.5 حصان، تبريد وتسخين، AS-12HW4SWUHA00 في مصر",
+   "b": "prices/furniture/tarabeeza-sufra-4-karasi.html",
+   "store_b": "raneen",
+   "price_b": 6669,
+   "name_b": "سعر ترابيزة طعام + 4 كراسي، هيكل معدني مطلي، 5 قطع · بني أسود في مصر",
+   "shared": [
+    "4",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/hisense-1-5hp-cooling-heating-2b.html",
+   "store_a": "2b",
+   "price_a": 23999,
+   "name_a": "سعر هايسنس تكييف سبليت 1.5 حصان، تبريد وتسخين، AS-12HW4SWUHA00 في مصر",
+   "b": "prices/kitchen-tools/ho1062836brz.html",
+   "store_b": "raneen",
+   "price_b": 728,
+   "name_b": "سعر براد شاى جرانيت بونيتى، 1.5 لتر - نحاسى في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/hisense-1-5hp-cooling-heating-2b.html",
+   "store_a": "2b",
+   "price_a": 23999,
+   "name_a": "سعر هايسنس تكييف سبليت 1.5 حصان، تبريد وتسخين، AS-12HW4SWUHA00 في مصر",
+   "b": "prices/baby/mplfunb0922zwxc2-2.html",
+   "store_b": "raneen",
+   "price_b": 3209,
+   "name_b": "سعر كرسى هزاز للأطفال، 5 فى 1، تبديل من وضع اللعب إلى النوم بخطوة واحدة - رمادي ابيض في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/hisense-1-5hp-cooling-only-2b.html",
+   "store_a": "2b",
+   "price_a": 21999,
+   "name_a": "سعر هايسنس تكييف سبليت 1.5 حصان، تبريد فقط، AS-12CW4SWUHA00 في مصر",
+   "b": "prices/furniture/tarabeeza-sufra-4-karasi.html",
+   "store_b": "raneen",
+   "price_b": 6669,
+   "name_b": "سعر ترابيزة طعام + 4 كراسي، هيكل معدني مطلي، 5 قطع · بني أسود في مصر",
+   "shared": [
+    "4",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/hisense-1-5hp-cooling-only-2b.html",
+   "store_a": "2b",
+   "price_a": 21999,
+   "name_a": "سعر هايسنس تكييف سبليت 1.5 حصان، تبريد فقط، AS-12CW4SWUHA00 في مصر",
+   "b": "prices/kitchen-tools/ho1062836brz.html",
+   "store_b": "raneen",
+   "price_b": 728,
+   "name_b": "سعر براد شاى جرانيت بونيتى، 1.5 لتر - نحاسى في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/hisense-1-5hp-cooling-only-2b.html",
+   "store_a": "2b",
+   "price_a": 21999,
+   "name_a": "سعر هايسنس تكييف سبليت 1.5 حصان، تبريد فقط، AS-12CW4SWUHA00 في مصر",
+   "b": "prices/baby/mplfunb0922zwxc2-2.html",
+   "store_b": "raneen",
+   "price_b": 3209,
+   "name_b": "سعر كرسى هزاز للأطفال، 5 فى 1، تبديل من وضع اللعب إلى النوم بخطوة واحدة - رمادي ابيض في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/lg-dualcool-2-25hp-2b.html",
+   "store_a": "2b",
+   "price_a": 52259,
+   "name_a": "سعر إل جي AI DUALCOOL سبليت 2.25 حصان إنفرتر، تبريد وتسخين، S3-W182L1CA في مصر",
+   "b": "prices/storage/ssd/trendsend-25-m3-1tb.html",
+   "store_b": "raneen",
+   "price_b": 5219,
+   "name_b": "سعر ترندسند 25 M3 1 تيرا هارد خارجي في مصر",
+   "shared": [
+    "1",
+    "25",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/lg-dualcool-2-25hp-2b.html",
+   "store_a": "2b",
+   "price_a": 52259,
+   "name_a": "سعر إل جي AI DUALCOOL سبليت 2.25 حصان إنفرتر، تبريد وتسخين، S3-W182L1CA في مصر",
+   "b": "prices/baby/s800-black.html",
+   "store_b": "raneen",
+   "price_b": 9369,
+   "name_b": "سعر عربة أطفال ومقعد سيارة 2 في 1، الحل الأمثل للتنقل مع طفلك - أسود في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/lg-dualcool-2-25hp-2b.html",
+   "store_a": "2b",
+   "price_a": 52259,
+   "name_a": "سعر إل جي AI DUALCOOL سبليت 2.25 حصان إنفرتر، تبريد وتسخين، S3-W182L1CA في مصر",
+   "b": "prices/baby/n43275307a.html",
+   "store_b": "raneen",
+   "price_b": 3799,
+   "name_b": "سعر سرير اطفال ماستيلا راقي 3*1 وظائف متعدده - اخضر ابيض في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/lg-dualcool-2-25hp-2b.html",
+   "store_a": "2b",
+   "price_a": 52259,
+   "name_a": "سعر إل جي AI DUALCOOL سبليت 2.25 حصان إنفرتر، تبريد وتسخين، S3-W182L1CA في مصر",
+   "b": "prices/baby/ho1114862clr.html",
+   "store_b": "raneen",
+   "price_b": 139,
+   "name_b": "سعر طقم حلمات سيليكون جابلو، 3 قطع، مقاس S - شفاف في مصر",
+   "shared": [
+    "3",
+    "S"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/lg-dualcool-2-25hp-2b.html",
+   "store_a": "2b",
+   "price_a": 52259,
+   "name_a": "سعر إل جي AI DUALCOOL سبليت 2.25 حصان إنفرتر، تبريد وتسخين، S3-W182L1CA في مصر",
+   "b": "prices/baby/ho1114864clr.html",
+   "store_b": "raneen",
+   "price_b": 139,
+   "name_b": "سعر طقم حلمات سيليكون جابلو، 3 قطع، مقاس L - شفاف في مصر",
+   "shared": [
+    "3",
+    "L"
+   ]
+  },
+  {
+   "a": "prices/air-conditioners/lg-dualcool-2-25hp-2b.html",
+   "store_a": "2b",
+   "price_a": 52259,
+   "name_a": "سعر إل جي AI DUALCOOL سبليت 2.25 حصان إنفرتر، تبريد وتسخين، S3-W182L1CA في مصر",
+   "b": "prices/accessories/cable-rca-3-3-1-2m-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 150,
+   "name_b": "سعر كابل 1.2 متر، RCA 3×3 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/kenwood-blp16-2b.html",
+   "store_a": "2b",
+   "price_a": 2249,
+   "name_a": "سعر كينوود 500 وات 1.5 لتر بمطحنتين في مصر",
+   "b": "prices/kitchen-tools/ho1062836brz.html",
+   "store_b": "raneen",
+   "price_b": 728,
+   "name_b": "سعر براد شاى جرانيت بونيتى، 1.5 لتر - نحاسى في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/blenders/kenwood-blp16-2b.html",
+   "store_a": "2b",
+   "price_a": 2249,
+   "name_a": "سعر كينوود 500 وات 1.5 لتر بمطحنتين في مصر",
+   "b": "prices/beauty/l-oreal-professionnel-smart-bond-step-1-additive-hair-streng.html",
+   "store_b": "raneen",
+   "price_b": 369,
+   "name_b": "سعر نظام تقوية الشعر سمارت بوند ستيب 1 اديتيف لوريال بروفيسيونال، للسيدات، 500 مل في مصر",
+   "shared": [
+    "1",
+    "500"
+   ]
+  },
+  {
+   "a": "prices/blenders/kenwood-blp16-2b.html",
+   "store_a": "2b",
+   "price_a": 2249,
+   "name_a": "سعر كينوود 500 وات 1.5 لتر بمطحنتين في مصر",
+   "b": "prices/baby/mplfunb0922zwxc2-2.html",
+   "store_b": "raneen",
+   "price_b": 3209,
+   "name_b": "سعر كرسى هزاز للأطفال، 5 فى 1، تبديل من وضع اللعب إلى النوم بخطوة واحدة - رمادي ابيض في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/storage/ssd/gigabyte-gp-vsd1tb.html",
+   "store_b": "raneen",
+   "price_b": 3999,
+   "name_b": "سعر جيجابايت GP-VSD1TB هارد SSD خارجي 1 تيرا USB 3.2 في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/storage/ssd/trendsend-25-m3-1tb.html",
+   "store_b": "raneen",
+   "price_b": 5219,
+   "name_b": "سعر ترندسند 25 M3 1 تيرا هارد خارجي في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/baby/vox-kiddy-3-in-1-wet-wipes-120-pieces-pink.html",
+   "store_b": "raneen",
+   "price_b": 59,
+   "name_b": "سعر مناديل مبللة 3 في 1 فوكس كيدي، 120 قطعة - بينك في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/baby/n43275307a.html",
+   "store_b": "raneen",
+   "price_b": 3799,
+   "name_b": "سعر سرير اطفال ماستيلا راقي 3*1 وظائف متعدده - اخضر ابيض في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/watches/smart/el1120667blk-2.html",
+   "store_b": "raneen",
+   "price_b": 1799,
+   "name_b": "سعر ساعة ذكية اوريمو 3 برو، دقة 240×284 بيكسل ، 1.83 بوصة، OSW-34 - اسود في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/accessories/cable-rca-2x1-3-5-meter-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 149,
+   "name_b": "سعر كابل 3.5 متر، RCA 2X1 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/accessories/cable-rca-3-1-5-meter-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 120,
+   "name_b": "سعر كابل 1.5 متر، RCA 3×3 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/accessories/cable-rca-3-3-1-2m-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 150,
+   "name_b": "سعر كابل 1.2 متر، RCA 3×3 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/accessories/cable-rca-3-3-1-5-meter-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 150,
+   "name_b": "سعر كابل 1.5 متر، RCA 3×3 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/sokany-sk3333-2b.html",
+   "store_a": "2b",
+   "price_a": 3149,
+   "name_a": "سعر سوكاني استانلس 3 في 1 سعة 3 لتر في مصر",
+   "b": "prices/accessories/electronics-televisions-accessories-cable-rca-2x1-3-5-meter-multicolor-rt70294mc.html",
+   "store_b": "raneen",
+   "price_b": 200,
+   "name_b": "سعر كابل 3.5 متر ، RCA 2X1 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/blenders/tornado-bl400-1-5l-2b.html",
+   "store_a": "2b",
+   "price_a": 1549,
+   "name_a": "سعر تورنيدو 400 وات 1.5 لتر بمطحنتين في مصر",
+   "b": "prices/kitchen-tools/ho1062836brz.html",
+   "store_b": "raneen",
+   "price_b": 728,
+   "name_b": "سعر براد شاى جرانيت بونيتى، 1.5 لتر - نحاسى في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/blenders/tornado-bl400-1-5l-2b.html",
+   "store_a": "2b",
+   "price_a": 1549,
+   "name_a": "سعر تورنيدو 400 وات 1.5 لتر بمطحنتين في مصر",
+   "b": "prices/baby/mplfunb0922zwxc2-2.html",
+   "store_b": "raneen",
+   "price_b": 3209,
+   "name_b": "سعر كرسى هزاز للأطفال، 5 فى 1، تبديل من وضع اللعب إلى النوم بخطوة واحدة - رمادي ابيض في مصر",
+   "shared": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/dispensers/koldair-kwd-a2-1-2b.html",
+   "store_a": "2b",
+   "price_a": 6999,
+   "name_a": "سعر كولدير KWD-A2.1 ساخن وبارد حنفيتين في مصر",
+   "b": "prices/baby/s800-black.html",
+   "store_b": "raneen",
+   "price_b": 9369,
+   "name_b": "سعر عربة أطفال ومقعد سيارة 2 في 1، الحل الأمثل للتنقل مع طفلك - أسود في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/dispensers/koldair-kwd-a2-1-2b.html",
+   "store_a": "2b",
+   "price_a": 6999,
+   "name_a": "سعر كولدير KWD-A2.1 ساخن وبارد حنفيتين في مصر",
+   "b": "prices/watches/women/4971850446040slv-conf.html",
+   "store_b": "raneen",
+   "price_b": 3619,
+   "name_b": "سعر ساعة رسمية أنالوج للنساء كاسيو، سوار ستانلس ستيل، LTP-1302D-1A2VDF - فضي في مصر",
+   "shared": [
+    "1",
+    "2",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/fans/mediatech-mtsf48r-2b.html",
+   "store_a": "2b",
+   "price_a": 2899,
+   "name_a": "سعر ميديا تيك ستاند 18 بوصة 6 ريشة في مصر",
+   "b": "prices/mobiles/raneen-el1160333blk.html",
+   "store_b": "raneen",
+   "price_b": 12999,
+   "name_b": "سعر موبايل سمارت سامسونج جالاكسي A18، رام 4 جيجا، ذاكرة 128 جيجا، شاشة 6.7 بوصة، 4G - أسود في مصر",
+   "shared": [
+    "18",
+    "6"
+   ]
+  },
+  {
+   "a": "prices/fans/mienta-sf351338a-2b.html",
+   "store_a": "2b",
+   "price_a": 2049,
+   "name_a": "سعر ميانتا ستاند 18 بوصة 7 ريشة في مصر",
+   "b": "prices/mobiles/raneen-el1160333blk.html",
+   "store_b": "raneen",
+   "price_b": 12999,
+   "name_b": "سعر موبايل سمارت سامسونج جالاكسي A18، رام 4 جيجا، ذاكرة 128 جيجا، شاشة 6.7 بوصة، 4G - أسود في مصر",
+   "shared": [
+    "18",
+    "7"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/storage/ssd/gigabyte-gp-vsd1tb.html",
+   "store_b": "raneen",
+   "price_b": 3999,
+   "name_b": "سعر جيجابايت GP-VSD1TB هارد SSD خارجي 1 تيرا USB 3.2 في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/beauty/sanosan-kids-2in1-shower-gel-and-shampoo-with-strawberry-sce.html",
+   "store_b": "raneen",
+   "price_b": 509,
+   "name_b": "سعر شاور جل وشامبو للأطفال 2 في 1 مع رائحة الفراولة ومستخلص الزيتون العضوي وبروتين الحليب سانوسان - 400 مل في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/baby/s800-black.html",
+   "store_b": "raneen",
+   "price_b": 9369,
+   "name_b": "سعر عربة أطفال ومقعد سيارة 2 في 1، الحل الأمثل للتنقل مع طفلك - أسود في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/chargers/raneen-amws-fbou-5gm6.html",
+   "store_b": "raneen",
+   "price_b": 99,
+   "name_b": "سعر كابل شحن لدنيو، USB الى مايكرو، 2.4 امبير، 1 متر، LS441 - كحلى في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/chargers/raneen-el1141228gry.html",
+   "store_b": "raneen",
+   "price_b": 499,
+   "name_b": "سعر كابل شحن سريع 4 في 1 انفنكس، سرعة نقل البيانات 480 ميجابت في الثانية، 1.2 متر، XDX15 - رمادي في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/chargers/raneen-joyroom-jr-t012-fast-power-bank-10000mah-2-1a-black.html",
+   "store_b": "raneen",
+   "price_b": 499,
+   "name_b": "سعر باور بنك جويروم سريع، 10000 مللي أمبير، 2.1 أمبير، JR-T012 - أسود في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/watches/smart/cardoo-2-orbit-smartwatch-1-43mm-amoled-display-black.html",
+   "store_b": "raneen",
+   "price_b": 2499,
+   "name_b": "سعر ساعة سمارت كاردو 2 أوربت ، شاشة AMOLED مقاس 1.43 مم - اسود في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/watches/women/4549526221545slv-conf.html",
+   "store_b": "raneen",
+   "price_b": 2199,
+   "name_b": "سعر ساعة رسمية أنالوج للنساء كاسيو، سوار ستانلس ستيل، LTP-V005D-1B2UDF - فضي في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/watches/women/4971850446040slv-conf.html",
+   "store_b": "raneen",
+   "price_b": 3619,
+   "name_b": "سعر ساعة رسمية أنالوج للنساء كاسيو، سوار ستانلس ستيل، LTP-1302D-1A2VDF - فضي في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/accessories/cable-rca-2x1-3-5-meter-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 149,
+   "name_b": "سعر كابل 3.5 متر، RCA 2X1 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/accessories/cable-rca-3-3-1-2m-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 150,
+   "name_b": "سعر كابل 1.2 متر، RCA 3×3 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/irons/tefal-dt8722-2b.html",
+   "store_a": "2b",
+   "price_a": 4049,
+   "name_a": "سعر تيفال بيور فورس 2 في 1 محمولة في مصر",
+   "b": "prices/accessories/electronics-televisions-accessories-cable-rca-2x1-3-5-meter-multicolor-rt70294mc.html",
+   "store_b": "raneen",
+   "price_b": 200,
+   "name_b": "سعر كابل 3.5 متر ، RCA 2X1 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/laptops/lenovo-ideapad-slim-3-14iwc11-2b.html",
+   "store_a": "2b",
+   "price_a": 37699,
+   "name_a": "سعر لينوفو آيديا باد سليم 3 14IWC11، كور 5، 8 جيجا رام، 512 جيجا SSD في مصر",
+   "b": "prices/kitchen-tools/tefal-clipso-plus-pressure-cooker-12-liter-silver-ho1054080s.html",
+   "store_b": "raneen",
+   "price_b": 9720,
+   "name_b": "سعر حلة ضغط كليبسو بلاس تيفال، 11.8 لتر - فضي في مصر",
+   "shared": [
+    "11",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/laptops/lenovo-ideapad-slim-3-14iwc11-2b.html",
+   "store_a": "2b",
+   "price_a": 37699,
+   "name_a": "سعر لينوفو آيديا باد سليم 3 14IWC11، كور 5، 8 جيجا رام، 512 جيجا SSD في مصر",
+   "b": "prices/accessories/mobile-cable-aux-music-stereo-pure-sound-3-5mm-black-elprof-ym5-blk.html",
+   "store_b": "raneen",
+   "price_b": 150,
+   "name_b": "سعر كابل موبايل، ايه يو اكس ميوزيك ستيريو صوت نقى 3.5 مللى - اسود في مصر",
+   "shared": [
+    "3",
+    "5"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-15-128-2b.html",
+   "store_a": "2b",
+   "price_a": 63299,
+   "name_a": "سعر آيفون 15، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-apple-iphone-15-6gb-ram-a16-bionic-128-gb-bluetab15sirilk-25-conf.html",
+   "store_b": "raneen",
+   "price_b": 54999,
+   "name_b": "سعر ايفون 15 ابل، رام 6 جيجا، 128 جيجابايت - ازرق في مصر",
+   "shared": [
+    "128",
+    "15"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-15-128-2b.html",
+   "store_a": "2b",
+   "price_a": 63299,
+   "name_a": "سعر آيفون 15، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-redmi-15c-smart-phone-6gb-ram-128gb-4g-lte-moonlight-black-2.html",
+   "store_b": "raneen",
+   "price_b": 12550,
+   "name_b": "سعر موبايل سمارت 15 سي ريدمي، 6 جيجابايت رام، 128 جيجابايت، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "128",
+    "15"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-15-128-2b.html",
+   "store_a": "2b",
+   "price_a": 63299,
+   "name_a": "سعر آيفون 15، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-redmi-15c-smart-phone-6gb-ram-128gb-4g-lte-moonlight-blue-2.html",
+   "store_b": "raneen",
+   "price_b": 12550,
+   "name_b": "سعر موبايل سمارت 15 سي ريدمي، 6 جيجابايت رام، 128 جيجابايت، شبكة الجيل الرابع - ازرق في مصر",
+   "shared": [
+    "128",
+    "15"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-128-2b.html",
+   "store_a": "2b",
+   "price_a": 73299,
+   "name_a": "سعر آيفون 16، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-16-8-132.html",
+   "store_b": "raneen",
+   "price_b": 69999,
+   "name_b": "سعر ابل ايفون 16، 8 جيجا رام، 128 جيجابايت، شبكة الجيل الخامس - اخضر في مصر",
+   "shared": [
+    "128",
+    "16"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-128-2b.html",
+   "store_a": "2b",
+   "price_a": 73299,
+   "name_a": "سعر آيفون 16، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-16-8-134.html",
+   "store_b": "raneen",
+   "price_b": 69999,
+   "name_b": "سعر ابل ايفون 16، 8 جيجا رام، 128 جيجابايت، شبكة الجيل الخامس - بينك في مصر",
+   "shared": [
+    "128",
+    "16"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-128-2b.html",
+   "store_a": "2b",
+   "price_a": 73299,
+   "name_a": "سعر آيفون 16، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-16-8-136.html",
+   "store_b": "raneen",
+   "price_b": 69999,
+   "name_b": "سعر ابل ايفون 16، 8 جيجا رام، 128 جيجابايت، شبكة الجيل الخامس - ابيض في مصر",
+   "shared": [
+    "128",
+    "16"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-128-2b.html",
+   "store_a": "2b",
+   "price_a": 73299,
+   "name_a": "سعر آيفون 16، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-16-8-138.html",
+   "store_b": "raneen",
+   "price_b": 69999,
+   "name_b": "سعر ابل ايفون 16، 8 جيجا رام، 128 جيجابايت، شبكة الجيل الخامس - اسود في مصر",
+   "shared": [
+    "128",
+    "16"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-128-2b.html",
+   "store_a": "2b",
+   "price_a": 73299,
+   "name_a": "سعر آيفون 16، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1122777blk-2.html",
+   "store_b": "raneen",
+   "price_b": 12100,
+   "name_b": "سعر موبايل سامسونج جلاكسى A16، شبكة الجيل الرابع، 128 جيجا بايت، 4 جيجا بايت رام - اسود في مصر",
+   "shared": [
+    "128",
+    "16"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-128-2b.html",
+   "store_a": "2b",
+   "price_a": 73299,
+   "name_a": "سعر آيفون 16، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1122778gry-2.html",
+   "store_b": "raneen",
+   "price_b": 12100,
+   "name_b": "سعر موبايل سامسونج جالاكسى A16، جيجا بايت 128، 4 جيجا رام- رمادي في مصر",
+   "shared": [
+    "128",
+    "16"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-128-2b.html",
+   "store_a": "2b",
+   "price_a": 73299,
+   "name_a": "سعر آيفون 16، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1122782grn-5.html",
+   "store_b": "raneen",
+   "price_b": 12100,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسي A16، شريحتين اتصال، شبكة الجيل الرابع، 128 جيجا بايت، رام 4 جيجا- اخضر في مصر",
+   "shared": [
+    "128",
+    "16"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-plus-256-2b.html",
+   "store_a": "2b",
+   "price_a": 81999,
+   "name_a": "سعر آيفون 16 بلس، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-6942675411030-conf.html",
+   "store_b": "raneen",
+   "price_b": 30690,
+   "name_b": "سعر موبايل سمارت اوبو رينو 16 اف ، شريحتين اتصال ، 256 جيجابايت ، 8 جيجابايت رام ، شبكة الجيل الخامس - بنفسجي داكن في مصر",
+   "shared": [
+    "16",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-16-plus-256-2b.html",
+   "store_a": "2b",
+   "price_a": 81999,
+   "name_a": "سعر آيفون 16 بلس، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1150037blk-mobileplus-conf.html",
+   "store_b": "raneen",
+   "price_b": 22200,
+   "name_b": "سعر موبايل سمارت ريلمي، 16، شريحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الخامس - اسود في مصر",
+   "shared": [
+    "16",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-512-2b.html",
+   "store_a": "2b",
+   "price_a": 99899,
+   "name_a": "سعر آيفون 17، 512 جيجا في مصر",
+   "b": "prices/mobiles/raneen-apple-iphone-17-512gb-black-official-warranty-4.html",
+   "store_b": "raneen",
+   "price_b": 99899,
+   "name_b": "سعر ابل ايفون 17 ،512 جيجا بايت - اسود في مصر",
+   "shared": [
+    "17",
+    "512"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-512-2b.html",
+   "store_a": "2b",
+   "price_a": 99899,
+   "name_a": "سعر آيفون 17، 512 جيجا في مصر",
+   "b": "prices/mobiles/raneen-apple-iphone-17-pro-512gb-cosmic-orange-official-warranty-4.html",
+   "store_b": "raneen",
+   "price_b": 109899,
+   "name_b": "سعر ابل ايفون 17 برو، 512 جيجابايت - برتقالى في مصر",
+   "shared": [
+    "17",
+    "512"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-512-2b.html",
+   "store_a": "2b",
+   "price_a": 99899,
+   "name_a": "سعر آيفون 17، 512 جيجا في مصر",
+   "b": "prices/mobiles/raneen-apple-iphone-17-pro-512gb-silver-official-warranty-4.html",
+   "store_b": "raneen",
+   "price_b": 112999,
+   "name_b": "سعر ابل ايفون 17 برو، 512 جيجابايت - فضى في مصر",
+   "shared": [
+    "17",
+    "512"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-choice-t10-2b.html",
+   "store_a": "2b",
+   "price_a": 7499,
+   "name_a": "سعر هونر Choice T10، 4 جيجا رام، 64 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1158058slv-conf.html",
+   "store_b": "raneen",
+   "price_b": 7170,
+   "name_b": "سعر موبايل سمارت هونر Choice T10، شبكة الجيل الرابع، شريحتين، 64 جيجا بايت، 4 جيجا بايت - فضي في مصر",
+   "shared": [
+    "10",
+    "4",
+    "64",
+    "CHOICE",
+    "T"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-x6e-2b.html",
+   "store_a": "2b",
+   "price_a": 11899,
+   "name_a": "سعر هونر X6E، 4 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-dp008376-conf.html",
+   "store_b": "raneen",
+   "price_b": 12499,
+   "name_b": "سعر موبايل ريلمي C100x، ثنائي الشريحة، 128 جيجابايت، رام 6 جيجابايت، 4G - ذهبي في مصر",
+   "shared": [
+    "128",
+    "4",
+    "6",
+    "X"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-x6e-2b.html",
+   "store_a": "2b",
+   "price_a": 11899,
+   "name_a": "سعر هونر X6E، 4 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1143261blu-1.html",
+   "store_b": "raneen",
+   "price_b": 12100,
+   "name_b": "سعر موبايل سمارت اوبو، شريحتين اتصال، 128 جيجابايت، 4 جيجابايت رام، شبكة الجيل الرابع، A6X - ازرق في مصر",
+   "shared": [
+    "128",
+    "4",
+    "6",
+    "X"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-x6e-2b.html",
+   "store_a": "2b",
+   "price_a": 11899,
+   "name_a": "سعر هونر X6E، 4 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1143262ppr-2.html",
+   "store_b": "raneen",
+   "price_b": 12399,
+   "name_b": "سعر موبايل سمارت اوبو، شريحتين اتصال، 128 جيجابايت، 4 جيجابايت رام، شبكة الجيل الرابع، A6X - بنفسجي في مصر",
+   "shared": [
+    "128",
+    "4",
+    "6",
+    "X"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-x6e-2b.html",
+   "store_a": "2b",
+   "price_a": 11899,
+   "name_a": "سعر هونر X6E، 4 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1159654blk.html",
+   "store_b": "raneen",
+   "price_b": 10599,
+   "name_b": "سعر موبايل سمارت هونر X6E، شبكة الجيل الرابع، شريحتين، 128 جيجا بايت، 4 جيجا رام - اسود في مصر",
+   "shared": [
+    "128",
+    "4",
+    "6",
+    "E",
+    "X"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-x6e-2b.html",
+   "store_a": "2b",
+   "price_a": 11899,
+   "name_a": "سعر هونر X6E، 4 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1159655gld.html",
+   "store_b": "raneen",
+   "price_b": 10599,
+   "name_b": "سعر موبايل سمارت هونر X6E، شبكة الجيل الرابع، شريحتين، 128 جيجا بايت، 4 جيجا رام - ذهبى في مصر",
+   "shared": [
+    "128",
+    "4",
+    "6",
+    "E",
+    "X"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-x7e-128-2b.html",
+   "store_a": "2b",
+   "price_a": 13299,
+   "name_a": "سعر هونر X7E، 6 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1159654blk.html",
+   "store_b": "raneen",
+   "price_b": 10599,
+   "name_b": "سعر موبايل سمارت هونر X6E، شبكة الجيل الرابع، شريحتين، 128 جيجا بايت، 4 جيجا رام - اسود في مصر",
+   "shared": [
+    "128",
+    "6",
+    "E",
+    "X"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-x7e-128-2b.html",
+   "store_a": "2b",
+   "price_a": 13299,
+   "name_a": "سعر هونر X7E، 6 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1159655gld.html",
+   "store_b": "raneen",
+   "price_b": 10599,
+   "name_b": "سعر موبايل سمارت هونر X6E، شبكة الجيل الرابع، شريحتين، 128 جيجا بايت، 4 جيجا رام - ذهبى في مصر",
+   "shared": [
+    "128",
+    "6",
+    "E",
+    "X"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-60-2b.html",
+   "store_a": "2b",
+   "price_a": 22399,
+   "name_a": "سعر انفنيكس نوت 60، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138499slv-1.html",
+   "store_b": "raneen",
+   "price_b": 15899,
+   "name_b": "سعر موبايل سمارت انفنكس هوت 60 برو بلس، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - فضى في مصر",
+   "shared": [
+    "256",
+    "60",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-60-2b.html",
+   "store_a": "2b",
+   "price_a": 22399,
+   "name_a": "سعر انفنيكس نوت 60، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-15f-8-256.html",
+   "store_b": "raneen",
+   "price_b": 28450,
+   "name_b": "سعر موبايل سمارت اوبو، رينو 15f، شريحتين اتصال، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الخامس - ازرق في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-6942103196683-dp-conf.html",
+   "store_b": "raneen",
+   "price_b": 20999,
+   "name_b": "سعر موبايل سمارت هواوي ، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع، Nova 15 Max - أسود في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-6942675411030-conf.html",
+   "store_b": "raneen",
+   "price_b": 30690,
+   "name_b": "سعر موبايل سمارت اوبو رينو 16 اف ، شريحتين اتصال ، 256 جيجابايت ، 8 جيجابايت رام ، شبكة الجيل الخامس - بنفسجي داكن في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-6942785113329-conf.html",
+   "store_b": "raneen",
+   "price_b": 26479,
+   "name_b": "سعر موبايل هونر X9e Pro، رام 8 جيجابايت، 256 جيجابايت، 5G - أسود في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-6942785113343-conf.html",
+   "store_b": "raneen",
+   "price_b": 27500,
+   "name_b": "سعر موبايل هونر X9e Pro، رام 8 جيجابايت، 256 جيجابايت، 5G - بنفسجي في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-c85pro-256-8-conf.html",
+   "store_b": "raneen",
+   "price_b": 17319,
+   "name_b": "سعر موبايل سمارت ريلمى سى 85 برو، 256 جيجا، 8 جيجا رام، شبكة الجيل الرابع في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138490blk-6.html",
+   "store_b": "raneen",
+   "price_b": 17950,
+   "name_b": "سعر موبايل سمارت سامسونج A17 جلاكسى ، 256 جيجا بايت، 8 جيجا رام ، شبكة الرابع - اسود في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138499slv-1.html",
+   "store_b": "raneen",
+   "price_b": 15899,
+   "name_b": "سعر موبايل سمارت انفنكس هوت 60 برو بلس، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - فضى في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138503gry-9.html",
+   "store_b": "raneen",
+   "price_b": 17599,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A17، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - رمادي في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138504blu-6.html",
+   "store_b": "raneen",
+   "price_b": 17599,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A17، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - ازرق فاتح في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1142782mov-1.html",
+   "store_b": "raneen",
+   "price_b": 14550,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A07، مساحة تخزين 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1144089ppr-conf.html",
+   "store_b": "raneen",
+   "price_b": 19999,
+   "name_b": "سعر موبايل سمارت ريدمى نوت 15، شبكة الجيل الخامس، شريحتين، 256 جيجا بايت، 8 جيجا رام - بنفسجى ضبابى في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1150037blk-mobileplus-conf.html",
+   "store_b": "raneen",
+   "price_b": 22200,
+   "name_b": "سعر موبايل سمارت ريلمي، 16، شريحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الخامس - اسود في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1160339blk.html",
+   "store_b": "raneen",
+   "price_b": 20499,
+   "name_b": "سعر موبايل سمارت جلاكسي A18 سامسونج، 8 جيجا رام، 256 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1160340slv.html",
+   "store_b": "raneen",
+   "price_b": 20399,
+   "name_b": "سعر موبايل سمارت جلاكسي A18 سامسونج، 8 جيجا رام، 256 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - فضي في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-honor-600-5gblack-conf.html",
+   "store_b": "raneen",
+   "price_b": 30699,
+   "name_b": "سعر موبايل سمارت هونر 600، شبكة الجيل الخامس، شريحتين، 256 جيجا بايت، 8 جيجا بايت - اسود \"نسخة الشرق الاوسط\" في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-realme-c75-8-256-black-vooc-2.html",
+   "store_b": "raneen",
+   "price_b": 15800,
+   "name_b": "سعر موبايل سمارت ريلمى سى 75، 256 جيجا، 8 جيجارام - اسود في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-realme-c75-8-256-gold-vooc-2.html",
+   "store_b": "raneen",
+   "price_b": 15800,
+   "name_b": "سعر موبايل سمارت ريلمى سى 75، 256 جيجا، 8 جيجارام - ذهبي في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-redmi-15c-smart-phone-8gb-ram-256gb-4g-lte-moonlight-black-2.html",
+   "store_b": "raneen",
+   "price_b": 13300,
+   "name_b": "سعر موبايل سمارت 15 سي ريدمي، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-redmi-15c-smart-phone-8gb-ram-256gb-4g-lte-moonlight-blue-2.html",
+   "store_b": "raneen",
+   "price_b": 12899,
+   "name_b": "سعر موبايل سمارت 15 سي ريدمي، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الرابع - ازرق في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-redmi15c-256gb-8gbram-orange-3.html",
+   "store_b": "raneen",
+   "price_b": 12829,
+   "name_b": "سعر موبايل سمارت 15 سي ريدمي، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الرابع - برتقالي في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-samsung-galaxy-a56-smartphone-dual-sim-5g-256gb-8gb-ram-graphite-2.html",
+   "store_b": "raneen",
+   "price_b": 25869,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسي A56، شريحتين اتصال، شبكة الجيل الخامس، 256 جيجابايت، 8 جيجا رام في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-samsung-galaxy-a56-smartphone-dual-sim-5g-256gb-8gb-ram-light-grey-2.html",
+   "store_b": "raneen",
+   "price_b": 26950,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسي A56، شريحتين اتصال، شبكة الجيل الخامس، 256 جيجابايت، 8 جيجا رام - رمادي فاتح في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecno-spark-20-pro-smart-mobile-dual-sim-4g-lte-network-8-8-gb-ram-256-gb-middle-east-version-green.html",
+   "store_b": "raneen",
+   "price_b": 13199,
+   "name_b": "سعر موبايل سمارت تكنو Spark 20 Pro+، شريحتين، شبكة الجيل الرابع، 8+8 جيجا رام، 256 جيجابايت، نسخة الشرق الاوسط - أخضر في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecno-spark-20-pro-smart-mobile-dual-sim-4g-lte-network-8-8-gb-ram-256-gb-middle-east-version-lunar-frost.html",
+   "store_b": "raneen",
+   "price_b": 13800,
+   "name_b": "سعر موبايل سمارت تكنو Spark 20 Pro+، شريحتين، شبكة الجيل الرابع، 8+8 جيجا رام، 256 جيجابايت، نسخة الشرق الاوسط - ثلجى في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-note-edge-2b.html",
+   "store_a": "2b",
+   "price_a": 17999,
+   "name_a": "سعر انفنيكس نوت إيدج، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-6-2b.html",
+   "store_a": "2b",
+   "price_a": 26999,
+   "name_a": "سعر أوبو A7 برو 5G، 6 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a17-5g.html",
+   "store_b": "samsung",
+   "price_b": 23850,
+   "name_b": "سعر سامسونج جالاكسي A17 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-6-2b.html",
+   "store_a": "2b",
+   "price_a": 26999,
+   "name_a": "سعر أوبو A7 برو 5G، 6 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a26-5g.html",
+   "store_b": "samsung",
+   "price_b": 20140,
+   "name_b": "سعر سامسونج جالاكسي A26 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-6-2b.html",
+   "store_a": "2b",
+   "price_a": 26999,
+   "name_a": "سعر أوبو A7 برو 5G، 6 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a27-5g.html",
+   "store_b": "samsung",
+   "price_b": 26800,
+   "name_b": "سعر سامسونج جالاكسي A27 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-6-2b.html",
+   "store_a": "2b",
+   "price_a": 26999,
+   "name_a": "سعر أوبو A7 برو 5G، 6 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a37-5g.html",
+   "store_b": "samsung",
+   "price_b": 35815,
+   "name_b": "سعر سامسونج جالاكسي A37 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-6-2b.html",
+   "store_a": "2b",
+   "price_a": 26999,
+   "name_a": "سعر أوبو A7 برو 5G، 6 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a57-5g.html",
+   "store_b": "samsung",
+   "price_b": 48360,
+   "name_b": "سعر سامسونج جالاكسي A57 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-6-2b.html",
+   "store_a": "2b",
+   "price_a": 26999,
+   "name_a": "سعر أوبو A7 برو 5G، 6 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a17-5g.html",
+   "store_b": "samsung",
+   "price_b": 23850,
+   "name_b": "سعر سامسونج جالاكسي A17 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a26-5g.html",
+   "store_b": "samsung",
+   "price_b": 20140,
+   "name_b": "سعر سامسونج جالاكسي A26 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a27-5g.html",
+   "store_b": "samsung",
+   "price_b": 26800,
+   "name_b": "سعر سامسونج جالاكسي A27 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a37-5g.html",
+   "store_b": "samsung",
+   "price_b": 35815,
+   "name_b": "سعر سامسونج جالاكسي A37 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/samsung-galaxy-a57-5g.html",
+   "store_b": "samsung",
+   "price_b": 48360,
+   "name_b": "سعر سامسونج جالاكسي A57 5G في مصر",
+   "shared": [
+    "5",
+    "A",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138490blk-6.html",
+   "store_b": "raneen",
+   "price_b": 17950,
+   "name_b": "سعر موبايل سمارت سامسونج A17 جلاكسى ، 256 جيجا بايت، 8 جيجا رام ، شبكة الرابع - اسود في مصر",
+   "shared": [
+    "256",
+    "8",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138503gry-9.html",
+   "store_b": "raneen",
+   "price_b": 17599,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A17، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - رمادي في مصر",
+   "shared": [
+    "256",
+    "8",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138504blu-6.html",
+   "store_b": "raneen",
+   "price_b": 17599,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A17، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - ازرق فاتح في مصر",
+   "shared": [
+    "256",
+    "8",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1142782mov-1.html",
+   "store_b": "raneen",
+   "price_b": 14550,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A07، مساحة تخزين 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع في مصر",
+   "shared": [
+    "256",
+    "8",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1160339blk.html",
+   "store_b": "raneen",
+   "price_b": 20499,
+   "name_b": "سعر موبايل سمارت جلاكسي A18 سامسونج، 8 جيجا رام، 256 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "256",
+    "8",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1160340slv.html",
+   "store_b": "raneen",
+   "price_b": 20399,
+   "name_b": "سعر موبايل سمارت جلاكسي A18 سامسونج، 8 جيجا رام، 256 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - فضي في مصر",
+   "shared": [
+    "256",
+    "8",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-samsung-galaxy-a56-smartphone-dual-sim-5g-256gb-8gb-ram-graphite-2.html",
+   "store_b": "raneen",
+   "price_b": 25869,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسي A56، شريحتين اتصال، شبكة الجيل الخامس، 256 جيجابايت، 8 جيجا رام في مصر",
+   "shared": [
+    "256",
+    "8",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-samsung-galaxy-a56-smartphone-dual-sim-5g-256gb-8gb-ram-light-grey-2.html",
+   "store_b": "raneen",
+   "price_b": 26950,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسي A56، شريحتين اتصال، شبكة الجيل الخامس، 256 جيجابايت، 8 جيجا رام - رمادي فاتح في مصر",
+   "shared": [
+    "256",
+    "8",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "store_a": "2b",
+   "price_a": 29999,
+   "name_a": "سعر أوبو A7 برو 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno15f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 31999,
+   "name_a": "سعر أوبو رينو 15F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-15f-8-256.html",
+   "store_b": "raneen",
+   "price_b": 28450,
+   "name_b": "سعر موبايل سمارت اوبو، رينو 15f، شريحتين اتصال، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الخامس - ازرق في مصر",
+   "shared": [
+    "15",
+    "256",
+    "8",
+    "F"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno15f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 31999,
+   "name_a": "سعر أوبو رينو 15F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1143265blu-conf.html",
+   "store_b": "raneen",
+   "price_b": 32500,
+   "name_b": "سعر موبايل اوبو رينو 15 F ثنائي الشريحة ، 256 جيجا، 12 جيجا بايت رام، شبكة الجيل الخامس - ازرق في مصر",
+   "shared": [
+    "15",
+    "256",
+    "F"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno15f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 31999,
+   "name_a": "سعر أوبو رينو 15F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1144089ppr-conf.html",
+   "store_b": "raneen",
+   "price_b": 19999,
+   "name_b": "سعر موبايل سمارت ريدمى نوت 15، شبكة الجيل الخامس، شريحتين، 256 جيجا بايت، 8 جيجا رام - بنفسجى ضبابى في مصر",
+   "shared": [
+    "15",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno15f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 31999,
+   "name_a": "سعر أوبو رينو 15F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-redmi-15c-smart-phone-8gb-ram-256gb-4g-lte-moonlight-black-2.html",
+   "store_b": "raneen",
+   "price_b": 13300,
+   "name_b": "سعر موبايل سمارت 15 سي ريدمي، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "15",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno15f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 31999,
+   "name_a": "سعر أوبو رينو 15F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-redmi-15c-smart-phone-8gb-ram-256gb-4g-lte-moonlight-blue-2.html",
+   "store_b": "raneen",
+   "price_b": 12899,
+   "name_b": "سعر موبايل سمارت 15 سي ريدمي، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الرابع - ازرق في مصر",
+   "shared": [
+    "15",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno15f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 31999,
+   "name_a": "سعر أوبو رينو 15F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-redmi15c-256gb-8gbram-orange-3.html",
+   "store_b": "raneen",
+   "price_b": 12829,
+   "name_b": "سعر موبايل سمارت 15 سي ريدمي، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الرابع - برتقالي في مصر",
+   "shared": [
+    "15",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno15f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 31999,
+   "name_a": "سعر أوبو رينو 15F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno15f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 31999,
+   "name_a": "سعر أوبو رينو 15F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno16f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 32999,
+   "name_a": "سعر أوبو رينو 16F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-15f-8-256.html",
+   "store_b": "raneen",
+   "price_b": 28450,
+   "name_b": "سعر موبايل سمارت اوبو، رينو 15f، شريحتين اتصال، 8 جيجابايت رام، 256 جيجابايت، شبكة الجيل الخامس - ازرق في مصر",
+   "shared": [
+    "256",
+    "8",
+    "F"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno16f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 32999,
+   "name_a": "سعر أوبو رينو 16F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-6942675411030-conf.html",
+   "store_b": "raneen",
+   "price_b": 30690,
+   "name_b": "سعر موبايل سمارت اوبو رينو 16 اف ، شريحتين اتصال ، 256 جيجابايت ، 8 جيجابايت رام ، شبكة الجيل الخامس - بنفسجي داكن في مصر",
+   "shared": [
+    "16",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno16f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 32999,
+   "name_a": "سعر أوبو رينو 16F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1150037blk-mobileplus-conf.html",
+   "store_b": "raneen",
+   "price_b": 22200,
+   "name_b": "سعر موبايل سمارت ريلمي، 16، شريحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الخامس - اسود في مصر",
+   "shared": [
+    "16",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno16f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 32999,
+   "name_a": "سعر أوبو رينو 16F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/oppo-reno16f-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 32999,
+   "name_a": "سعر أوبو رينو 16F 5G، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/realme-16-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 24999,
+   "name_a": "سعر ريلمي 16 الجيل الخامس، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-6942675411030-conf.html",
+   "store_b": "raneen",
+   "price_b": 30690,
+   "name_b": "سعر موبايل سمارت اوبو رينو 16 اف ، شريحتين اتصال ، 256 جيجابايت ، 8 جيجابايت رام ، شبكة الجيل الخامس - بنفسجي داكن في مصر",
+   "shared": [
+    "16",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/realme-16-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 24999,
+   "name_a": "سعر ريلمي 16 الجيل الخامس، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1150037blk-mobileplus-conf.html",
+   "store_b": "raneen",
+   "price_b": 22200,
+   "name_b": "سعر موبايل سمارت ريلمي، 16، شريحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الخامس - اسود في مصر",
+   "shared": [
+    "16",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/realme-16-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 24999,
+   "name_a": "سعر ريلمي 16 الجيل الخامس، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/tecno-camon-50-pro-2b.html",
+   "store_a": "2b",
+   "price_a": 22549,
+   "name_a": "سعر تكنو كامون 50 برو، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/tecno-spark-go-3-128-2b.html",
+   "store_a": "2b",
+   "price_a": 7999,
+   "name_a": "سعر تكنو سبارك جو 3، 4 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-dp007502-conf.html",
+   "store_b": "raneen",
+   "price_b": 7990,
+   "name_b": "سعر موبايل سمارت سبارك جو 3 تكنو ، 128جيجابايت، 4 جيجابايت رام، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "128",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "a": "prices/mobiles/tecno-spark-go-3-128-2b.html",
+   "store_a": "2b",
+   "price_a": 7999,
+   "name_a": "سعر تكنو سبارك جو 3، 4 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1150330gry-conf.html",
+   "store_b": "raneen",
+   "price_b": 7990,
+   "name_b": "سعر موبايل سمارت تكنو سبارك جو 3 ، ثنائي الشريحة ، 4 جيجا رام ، سعة تخزين 128 جيجابايت ، شبكة الجيل الرابع - رمادي تيتانيوم في مصر",
+   "shared": [
+    "128",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "a": "prices/mobiles/tecno-spark-go-3-128-2b.html",
+   "store_a": "2b",
+   "price_a": 7999,
+   "name_a": "سعر تكنو سبارك جو 3، 4 جيجا رام، 128 جيجا في مصر",
+   "b": "prices/baby/ty1141684mc1.html",
+   "store_b": "raneen",
+   "price_b": 2299,
+   "name_b": "سعر مشاية بشاسية بلاستيك مودرن للأطفال المصطفى، 3 مستويات، 4 عجلات، صوت موسيقى - متعدد الالوان في مصر",
+   "shared": [
+    "3",
+    "4"
+   ]
+  },
+  {
+   "a": "prices/mobiles/tecno-spark-go-3-64-2b.html",
+   "store_a": "2b",
+   "price_a": 6999,
+   "name_a": "سعر تكنو سبارك جو 3، 4 جيجا رام، 64 جيجا في مصر",
+   "b": "prices/baby/ty1141684mc1.html",
+   "store_b": "raneen",
+   "price_b": 2299,
+   "name_b": "سعر مشاية بشاسية بلاستيك مودرن للأطفال المصطفى، 3 مستويات، 4 عجلات، صوت موسيقى - متعدد الالوان في مصر",
+   "shared": [
+    "3",
+    "4"
+   ]
+  },
+  {
+   "a": "prices/mobiles/xiaomi-redmi-a7-2b.html",
+   "store_a": "2b",
+   "price_a": 8499,
+   "name_a": "سعر شياومي ريدمي A7، 3 جيجا رام، 64 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1148182blk-conf.html",
+   "store_b": "raneen",
+   "price_b": 8999,
+   "name_b": "سعر موبايل سمارت ريدمي A7 برو، 4 جيجا رام، 64 جيجا، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "64",
+    "7",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/xiaomi-redmi-a7-2b.html",
+   "store_a": "2b",
+   "price_a": 8499,
+   "name_a": "سعر شياومي ريدمي A7، 3 جيجا رام، 64 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1152369blk.html",
+   "store_b": "raneen",
+   "price_b": 8299,
+   "name_b": "سعر موبايل سمارت ريدمي، A7، شريحتين اتصال، 64 جيجابايت، 3 جيجابايت رام، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "3",
+    "64",
+    "7",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/xiaomi-redmi-note-15-pro-plus-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 28999,
+   "name_a": "سعر شياومي ريدمي نوت 15 برو بلس الجيل الخامس، 12 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-20318.html",
+   "store_b": "raneen",
+   "price_b": 29099,
+   "name_b": "سعر موبايل سمارت ريلمي 15 برو ، 256 جيجابايت، 12 جيجابايت رام ، شبكة الجيل الخامس - فضي في مصر",
+   "shared": [
+    "12",
+    "15",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/xiaomi-redmi-note-15-pro-plus-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 28999,
+   "name_a": "سعر شياومي ريدمي نوت 15 برو بلس الجيل الخامس، 12 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1143265blu-conf.html",
+   "store_b": "raneen",
+   "price_b": 32500,
+   "name_b": "سعر موبايل اوبو رينو 15 F ثنائي الشريحة ، 256 جيجا، 12 جيجا بايت رام، شبكة الجيل الخامس - ازرق في مصر",
+   "shared": [
+    "12",
+    "15",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/xiaomi-redmi-note-15-pro-plus-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 28999,
+   "name_a": "سعر شياومي ريدمي نوت 15 برو بلس الجيل الخامس، 12 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1143269wit-4.html",
+   "store_b": "raneen",
+   "price_b": 35949,
+   "name_b": "سعر موبايل اوبو رينو 15 ثنائي الشريحة ، 256 جيجا، 12 جيجا بايت رام ، شبكة الجيل الخامس - ابيض في مصر",
+   "shared": [
+    "12",
+    "15",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/xiaomi-redmi-note-15-pro-plus-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 28999,
+   "name_a": "سعر شياومي ريدمي نوت 15 برو بلس الجيل الخامس، 12 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1143270blu-2.html",
+   "store_b": "raneen",
+   "price_b": 36300,
+   "name_b": "سعر موبايل اوبو رينو 15 ثنائي الشريحة ،12 جيجا رام ، 256 جيجا بايت ، شبكة الجيل الخامس - ازرق في مصر",
+   "shared": [
+    "12",
+    "15",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/xiaomi-redmi-note-15-pro-plus-5g-2b.html",
+   "store_a": "2b",
+   "price_a": 28999,
+   "name_a": "سعر شياومي ريدمي نوت 15 برو بلس الجيل الخامس، 12 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-realme-15-pro-smart-mobile-phone-256gb-12gb-ram-5g-network-green-3.html",
+   "store_b": "raneen",
+   "price_b": 29099,
+   "name_b": "سعر موبايل سمارت ريلمي 15 برو ، 256 جيجابايت، 12 جيجابايت رام ، شبكة الجيل الخامس - اخضر في مصر",
+   "shared": [
+    "12",
+    "15",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/crucial-x9-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 7599,
+   "name_a": "سعر كروشال X9 SSD خارجي، 1 تيرا، USB 3.2 Gen 2 في مصر",
+   "b": "prices/baby/s800-black.html",
+   "store_b": "raneen",
+   "price_b": 9369,
+   "name_b": "سعر عربة أطفال ومقعد سيارة 2 في 1، الحل الأمثل للتنقل مع طفلك - أسود في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/crucial-x9-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 7599,
+   "name_a": "سعر كروشال X9 SSD خارجي، 1 تيرا، USB 3.2 Gen 2 في مصر",
+   "b": "prices/baby/n43275307a.html",
+   "store_b": "raneen",
+   "price_b": 3799,
+   "name_b": "سعر سرير اطفال ماستيلا راقي 3*1 وظائف متعدده - اخضر ابيض في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/crucial-x9-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 7599,
+   "name_a": "سعر كروشال X9 SSD خارجي، 1 تيرا، USB 3.2 Gen 2 في مصر",
+   "b": "prices/baby/tikhome-portable-electric-breast-milk-pump-wearable-hands-free-3-modes-9-suction-levels.html",
+   "store_b": "raneen",
+   "price_b": 869,
+   "name_b": "سعر مضخة الثدي الكهربائية المحمولة تيك هوم - 3 أوضاع و9 مستويات شفط، بطارية تدوم طويلاً في مصر",
+   "shared": [
+    "3",
+    "9"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/crucial-x9-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 7599,
+   "name_a": "سعر كروشال X9 SSD خارجي، 1 تيرا، USB 3.2 Gen 2 في مصر",
+   "b": "prices/accessories/cable-rca-3-3-1-2m-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 150,
+   "name_b": "سعر كابل 1.2 متر، RCA 3×3 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/kingston-xs1000-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 7299,
+   "name_a": "سعر كينجستون XS1000 SSD خارجي، 1 تيرا، USB 3.2 Gen 2 في مصر",
+   "b": "prices/baby/s800-black.html",
+   "store_b": "raneen",
+   "price_b": 9369,
+   "name_b": "سعر عربة أطفال ومقعد سيارة 2 في 1، الحل الأمثل للتنقل مع طفلك - أسود في مصر",
+   "shared": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/kingston-xs1000-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 7299,
+   "name_a": "سعر كينجستون XS1000 SSD خارجي، 1 تيرا، USB 3.2 Gen 2 في مصر",
+   "b": "prices/baby/n43275307a.html",
+   "store_b": "raneen",
+   "price_b": 3799,
+   "name_b": "سعر سرير اطفال ماستيلا راقي 3*1 وظائف متعدده - اخضر ابيض في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/kingston-xs1000-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 7299,
+   "name_a": "سعر كينجستون XS1000 SSD خارجي، 1 تيرا، USB 3.2 Gen 2 في مصر",
+   "b": "prices/accessories/cable-rca-3-3-1-2m-multicolor.html",
+   "store_b": "raneen",
+   "price_b": 150,
+   "name_b": "سعر كابل 1.2 متر، RCA 3×3 - متعدد الالوان في مصر",
+   "shared": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/transcend-storejet-25m3-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 5189,
+   "name_a": "سعر ترانسند ستور جيت 25M3 هارد خارجي، 1 تيرا، USB 3.1 في مصر",
+   "b": "prices/storage/ssd/trendsend-25-m3-1tb.html",
+   "store_b": "raneen",
+   "price_b": 5219,
+   "name_b": "سعر ترندسند 25 M3 1 تيرا هارد خارجي في مصر",
+   "shared": [
+    "1",
+    "25",
+    "3",
+    "M"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/transcend-storejet-25m3-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 5189,
+   "name_a": "سعر ترانسند ستور جيت 25M3 هارد خارجي، 1 تيرا، USB 3.1 في مصر",
+   "b": "prices/baby/n43275307a.html",
+   "store_b": "raneen",
+   "price_b": 3799,
+   "name_b": "سعر سرير اطفال ماستيلا راقي 3*1 وظائف متعدده - اخضر ابيض في مصر",
+   "shared": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "a": "prices/storage/ssd/transcend-storejet-25m3-1tb-2b.html",
+   "store_a": "2b",
+   "price_a": 5189,
+   "name_a": "سعر ترانسند ستور جيت 25M3 هارد خارجي، 1 تيرا، USB 3.1 في مصر",
+   "b": "prices/baby/ho1114863clr.html",
+   "store_b": "raneen",
+   "price_b": 139,
+   "name_b": "سعر طقم حلمات سيليكون للاطفال جابلو، 3 قطع، مقاس M - شفاف في مصر",
+   "shared": [
+    "3",
+    "M"
+   ]
+  },
+  {
+   "a": "prices/storage/usb/kingston-dtx-128gb.html",
+   "store_a": "raneen",
+   "price_a": 969,
+   "name_a": "سعر كينجستون DTX 128 جيجا USB 3.2 في مصر",
+   "b": "prices/storage/usb/kingston-dtxs-128gb-2b.html",
+   "store_b": "2b",
+   "price_b": 609,
+   "name_b": "سعر كينجستون داتا ترافلر إكسوديا DTXS، 128 جيجا، USB 3.2 في مصر",
+   "shared": [
+    "128",
+    "2",
+    "3",
+    "USB"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a07.html",
+   "store_a": "samsung",
+   "price_a": 11700,
+   "name_a": "سعر سامسونج جالاكسي A07 في مصر",
+   "b": "prices/mobiles/raneen-106082-10.html",
+   "store_b": "raneen",
+   "price_b": 10300,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A07، ٦٤ جيجابايت، ٤ جيجابايت رام، شبكة الجيل الرابع - اخضر داكن في مصر",
+   "shared": [
+    "07",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a07.html",
+   "store_a": "samsung",
+   "price_a": 11700,
+   "name_a": "سعر سامسونج جالاكسي A07 في مصر",
+   "b": "prices/mobiles/raneen-8806099449582-conf.html",
+   "store_b": "raneen",
+   "price_b": 8780,
+   "name_b": "سعر موبايل سامسونج A07s، رام 4 جيجابايت، 64 جيجابايت، 4G - أسود في مصر",
+   "shared": [
+    "07",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a07.html",
+   "store_a": "samsung",
+   "price_a": 11700,
+   "name_a": "سعر سامسونج جالاكسي A07 في مصر",
+   "b": "prices/mobiles/raneen-el1137613blk-5.html",
+   "store_b": "raneen",
+   "price_b": 12300,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A07، ١٢٨ جيجابايت، ٤ جيجابايت رام، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "07",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a07.html",
+   "store_a": "samsung",
+   "price_a": 11700,
+   "name_a": "سعر سامسونج جالاكسي A07 في مصر",
+   "b": "prices/mobiles/raneen-el1137614blk-5.html",
+   "store_b": "raneen",
+   "price_b": 12710,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A07، ١٢٨ جيجابايت، ٦ جيجابايت رام، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "07",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a07.html",
+   "store_a": "samsung",
+   "price_a": 11700,
+   "name_a": "سعر سامسونج جالاكسي A07 في مصر",
+   "b": "prices/mobiles/raneen-el1139854mov-1.html",
+   "store_b": "raneen",
+   "price_b": 11890,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A07، ١٢٨ جيجابايت، ٤ جيجابايت رام، شبكة الجيل الرابع - بنفسجي فاتح في مصر",
+   "shared": [
+    "07",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a07.html",
+   "store_a": "samsung",
+   "price_a": 11700,
+   "name_a": "سعر سامسونج جالاكسي A07 في مصر",
+   "b": "prices/mobiles/raneen-el1142782mov-1.html",
+   "store_b": "raneen",
+   "price_b": 14550,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A07، مساحة تخزين 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع في مصر",
+   "shared": [
+    "07",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a07s.html",
+   "store_a": "samsung",
+   "price_a": 9270,
+   "name_a": "سعر سامسونج جالاكسي A07s في مصر",
+   "b": "prices/mobiles/raneen-8806099449582-conf.html",
+   "store_b": "raneen",
+   "price_b": 8780,
+   "name_b": "سعر موبايل سامسونج A07s، رام 4 جيجابايت، 64 جيجابايت، 4G - أسود في مصر",
+   "shared": [
+    "07",
+    "A",
+    "S"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a08.html",
+   "store_a": "samsung",
+   "price_a": 14760,
+   "name_a": "سعر سامسونج جالاكسي A08 في مصر",
+   "b": "prices/mobiles/raneen-dp008331-conf.html",
+   "store_b": "raneen",
+   "price_b": 9999,
+   "name_b": "سعر موبايل سامسونج A08، ثنائي الشريحة، 64 جيجابايت، رام 4 جيجابايت، 4G - أزرق داكن في مصر",
+   "shared": [
+    "08",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a08.html",
+   "store_a": "samsung",
+   "price_a": 14760,
+   "name_a": "سعر سامسونج جالاكسي A08 في مصر",
+   "b": "prices/mobiles/raneen-dp008332-conf.html",
+   "store_b": "raneen",
+   "price_b": 9999,
+   "name_b": "سعر موبايل سامسونج A08، ثنائي الشريحة، 64 جيجابايت، رام 4 جيجابايت، 4G - أخضر في مصر",
+   "shared": [
+    "08",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a08.html",
+   "store_a": "samsung",
+   "price_a": 14760,
+   "name_a": "سعر سامسونج جالاكسي A08 في مصر",
+   "b": "prices/mobiles/raneen-el1158746dbl.html",
+   "store_b": "raneen",
+   "price_b": 8999,
+   "name_b": "سعر موبايل سمارت سامسونج A08، رامات 4 جيجا ، 64 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - ازرق داكن في مصر",
+   "shared": [
+    "08",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a08.html",
+   "store_a": "samsung",
+   "price_a": 14760,
+   "name_a": "سعر سامسونج جالاكسي A08 في مصر",
+   "b": "prices/mobiles/raneen-el1158749grn-conf.html",
+   "store_b": "raneen",
+   "price_b": 13569,
+   "name_b": "سعر موبايل سمارت سامسونج A08، رامات 4 جيجا ، 128 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - اخضر في مصر",
+   "shared": [
+    "08",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a08.html",
+   "store_a": "samsung",
+   "price_a": 14760,
+   "name_a": "سعر سامسونج جالاكسي A08 في مصر",
+   "b": "prices/mobiles/raneen-el1158751dbl.html",
+   "store_b": "raneen",
+   "price_b": 13299,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A08، شريحتين اتصال، 6 جيجا رام، 128 جيجا بايت - كحلي في مصر",
+   "shared": [
+    "08",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17-5g.html",
+   "store_a": "samsung",
+   "price_a": 23850,
+   "name_a": "سعر سامسونج جالاكسي A17 5G في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1138488blk-7.html",
+   "store_b": "raneen",
+   "price_b": 14100,
+   "name_b": "سعر موبايل سمارت سامسونج، جلاكسي، شريحتين اتصال، 4 جيجا رام، 128 جيجابايت، شبكة الجيل الرابع، A17 - اسود ازرق في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1138489blk-7.html",
+   "store_b": "raneen",
+   "price_b": 15400,
+   "name_b": "سعر موبايل سمارت سامسونج، جلاكسي، شريحتين اتصال، 6 جيجا رام، 128 جيجابايت، شبكة الجيل الرابع، A17 - اسود في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1138490blk-6.html",
+   "store_b": "raneen",
+   "price_b": 17950,
+   "name_b": "سعر موبايل سمارت سامسونج A17 جلاكسى ، 256 جيجا بايت، 8 جيجا رام ، شبكة الرابع - اسود في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1138500gry-7.html",
+   "store_b": "raneen",
+   "price_b": 14100,
+   "name_b": "سعر موبايل سمارت سامسونج، جلاكسي، شريحتين اتصال، 4 جيجا رام، 128 جيجابايت، شبكة الجيل الرابع، A17 - رمادي في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1138501blu-7.html",
+   "store_b": "raneen",
+   "price_b": 15400,
+   "name_b": "سعر موبايل سمارت سامسونج A17 جلاكسى ، 128 جيجا بايت، 6 جيجا رام ، شبكة الجيل الرابع - ازرق في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1138502gry-7.html",
+   "store_b": "raneen",
+   "price_b": 15400,
+   "name_b": "سعر موبايل سمارت سامسونج A17 جلاكسى ، 128 جيجا بايت، 6 جيجا رام ، شبكة الجيل الرابع - رمادي في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1138503gry-9.html",
+   "store_b": "raneen",
+   "price_b": 17599,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A17، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - رمادي في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1138504blu-6.html",
+   "store_b": "raneen",
+   "price_b": 17599,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A17، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - ازرق فاتح في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-el1139858blu-2.html",
+   "store_b": "raneen",
+   "price_b": 14200,
+   "name_b": "سعر موبايل سمارت سامسونج، جلاكسي، شريحتين اتصال، 4 جيجا رام، 128 جيجابايت، شبكة الجيل الرابع ، A17 - ازرق في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a17.html",
+   "store_a": "samsung",
+   "price_a": 18350,
+   "name_a": "سعر سامسونج جالاكسي A17 في مصر",
+   "b": "prices/mobiles/raneen-samsunga1761285gblack-conf.html",
+   "store_b": "raneen",
+   "price_b": 15549,
+   "name_b": "سعر موبايل سمارت A17 سامسونج، 6 جيجا رام، 128 جيجا بايت، شبكة الجيل الخامس، A17 - أسود في مصر",
+   "shared": [
+    "17",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a18.html",
+   "store_a": "samsung",
+   "price_a": 14240,
+   "name_a": "سعر سامسونج جالاكسي A18 في مصر",
+   "b": "prices/mobiles/raneen-el1160333blk.html",
+   "store_b": "raneen",
+   "price_b": 12999,
+   "name_b": "سعر موبايل سمارت سامسونج جالاكسي A18، رام 4 جيجا، ذاكرة 128 جيجا، شاشة 6.7 بوصة، 4G - أسود في مصر",
+   "shared": [
+    "18",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a18.html",
+   "store_a": "samsung",
+   "price_a": 14240,
+   "name_a": "سعر سامسونج جالاكسي A18 في مصر",
+   "b": "prices/mobiles/raneen-el1160335blu.html",
+   "store_b": "raneen",
+   "price_b": 12999,
+   "name_b": "سعر موبايل سمارت جلاكسي A18 سامسونج، 4 جيجا رام، 128 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - ازرق فاتح في مصر",
+   "shared": [
+    "18",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a18.html",
+   "store_a": "samsung",
+   "price_a": 14240,
+   "name_a": "سعر سامسونج جالاكسي A18 في مصر",
+   "b": "prices/mobiles/raneen-el1160339blk.html",
+   "store_b": "raneen",
+   "price_b": 20499,
+   "name_b": "سعر موبايل سمارت جلاكسي A18 سامسونج، 8 جيجا رام، 256 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - اسود في مصر",
+   "shared": [
+    "18",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a18.html",
+   "store_a": "samsung",
+   "price_a": 14240,
+   "name_a": "سعر سامسونج جالاكسي A18 في مصر",
+   "b": "prices/mobiles/raneen-el1160340slv.html",
+   "store_b": "raneen",
+   "price_b": 20399,
+   "name_b": "سعر موبايل سمارت جلاكسي A18 سامسونج، 8 جيجا رام، 256 جيجا بايت، ثنائى الشريحة، شبكة الجيل الرابع - فضي في مصر",
+   "shared": [
+    "18",
+    "A"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a26-5g.html",
+   "store_a": "samsung",
+   "price_a": 20140,
+   "name_a": "سعر سامسونج جالاكسي A26 5G في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a27-5g.html",
+   "store_a": "samsung",
+   "price_a": 26800,
+   "name_a": "سعر سامسونج جالاكسي A27 5G في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a37-5g.html",
+   "store_a": "samsung",
+   "price_a": 35815,
+   "name_a": "سعر سامسونج جالاكسي A37 5G في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/samsung-galaxy-a57-5g.html",
+   "store_a": "samsung",
+   "price_a": 48360,
+   "name_a": "سعر سامسونج جالاكسي A57 5G في مصر",
+   "b": "prices/cases/slim-fit-transparent-hard-pc-protective-phone-cover-for-samsung-fold-5-5g-clear-n9-pcj8-g7jzx23x.html",
+   "store_b": "raneen",
+   "price_b": 790,
+   "name_b": "سعر جراب حماية صلب شفاف من البولي كربونات لهاتف سامسونج فولد 5 5G - شفاف في مصر",
+   "shared": [
+    "5",
+    "G"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-apple-iphone-17-pro-512gb-cosmic-orange-official-warranty-5.html",
+   "store_b": "raneen",
+   "price_b": 88500,
+   "name_b": "سعر ابل ايفون 17 برو، 256 جيجابايت - برتقالى في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-apple-iphone-17-pro-max-256gb-cosmic-orange-official-warranty-4-conf.html",
+   "store_b": "raneen",
+   "price_b": 89899,
+   "name_b": "سعر ابل ايفون 17 برو ماكس، 256 جيجابايت - برتقالى في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-dp008297-conf.html",
+   "store_b": "raneen",
+   "price_b": 14999,
+   "name_b": "سعر موبايل سمارت شاومي ريدمي 17، 256 جيجابايت، 6 جيجا رام، شبكة الجيل الخامس - أزرق في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-dp008299-conf.html",
+   "store_b": "raneen",
+   "price_b": 13350,
+   "name_b": "سعر موبايل سمارت شاومي ريدمي 17، 256 جيجابايت، 4 جيجا رام، شبكة الجيل الخامس - أسود في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138490blk-6.html",
+   "store_b": "raneen",
+   "price_b": 17950,
+   "name_b": "سعر موبايل سمارت سامسونج A17 جلاكسى ، 256 جيجا بايت، 8 جيجا رام ، شبكة الرابع - اسود في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138503gry-9.html",
+   "store_b": "raneen",
+   "price_b": 17599,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A17، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - رمادي في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1138504blu-6.html",
+   "store_b": "raneen",
+   "price_b": 17599,
+   "name_b": "سعر موبايل سمارت سامسونج جلاكسى A17، شريحتين، شبكة الجيل الرابع، 256 جيجا بايت، 8 جيجا رام - ازرق فاتح في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1141274org-1.html",
+   "store_b": "raneen",
+   "price_b": 89500,
+   "name_b": "سعر ابل ايفون 17 برو ماكس، 256 جيجابايت، eSIM & SIM - برتقالى في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "store_a": "2b",
+   "price_a": 79989,
+   "name_a": "سعر آيفون 17، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-el1156552blk-conf.html",
+   "store_b": "raneen",
+   "price_b": 13250,
+   "name_b": "سعر موبايل سمارت ريدمي 17، شبكة الجيل الرابع، شريحتين، 256 جيجا بايت، 6 جيجا رام - اسود في مصر",
+   "shared": [
+    "17",
+    "256"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-600-lite-2b.html",
+   "store_a": "2b",
+   "price_a": 23499,
+   "name_a": "سعر هونر 600 لايت، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-honor-600-5gblack-conf.html",
+   "store_b": "raneen",
+   "price_b": 30699,
+   "name_b": "سعر موبايل سمارت هونر 600، شبكة الجيل الخامس، شريحتين، 256 جيجا بايت، 8 جيجا بايت - اسود \"نسخة الشرق الاوسط\" في مصر",
+   "shared": [
+    "256",
+    "600",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/honor-600-lite-2b.html",
+   "store_a": "2b",
+   "price_a": 23499,
+   "name_a": "سعر هونر 600 لايت، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/infinix-hot-70-2b.html",
+   "store_a": "2b",
+   "price_a": 13999,
+   "name_a": "سعر انفنيكس Hot 70، 8 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecnoss-256-8-5g-wh-conf.html",
+   "store_b": "raneen",
+   "price_b": 13999,
+   "name_b": "سعر موبايل سمارت تكنو، سبارك سليم، شرحتين اتصال، 256 جيجابايت، 8 جيجابايت رام، شبكة الجيل الرابع - ابيض في مصر",
+   "shared": [
+    "256",
+    "8"
+   ]
+  },
+  {
+   "a": "prices/mobiles/tecno-camon-40-pro-2b.html",
+   "store_a": "2b",
+   "price_a": 21999,
+   "name_a": "سعر تكنو كامون 40 برو، 12 جيجا رام، 256 جيجا في مصر",
+   "b": "prices/mobiles/raneen-tecno-camon-40-pro-dual-sim-5g-smartphone-256gb-12gb-ram-emerald-lake-green-middle-east-version-2.html",
+   "store_b": "raneen",
+   "price_b": 21330,
+   "name_b": "سعر موبايل سمارت تكنو كامون 40 برو، شريحتين، شبكة الجيل الخامس، 256 جيجا بايت، 12 جيجا رام - أخضر زمردي \" نسخة الشرق الاوسط\" في مصر",
+   "shared": [
+    "12",
+    "256",
+    "40"
+   ]
+  }
+ ]
+}

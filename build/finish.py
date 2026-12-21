@@ -123,6 +123,10 @@ GATES = [
     ('models', ['build/check-models.py']),
     # a dp/ASIN is a promise about one exact model: it needs a read on amazon.eg behind it
     ('amazon asins', ['build/check-asins.py']),
+    # a row under a price-band heading has to be inside that band, and a product may not
+    # appear twice in one table: «أقل من 500 جنيه» over a 25,839 EGP cot is a broken page
+    ('hub price bands', ['build/check-hub-bands.py']),
+    ('duplicate rows', ['build/check-dup-rows.py']),
 ]
 
 

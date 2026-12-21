@@ -60,6 +60,56 @@ def row(f, slug):
                '{:,}'.format(f['price']), html.escape(f['date'], quote=True), slug))
 
 
+
+BAND_H = re.compile(r'<h2[^>]*>(.*?)</h2>\s*(?:<[^>]+>\s*)*?(<table class="cmp".*?</table>)', re.S)
+NUM = re.compile(r'([\d,]+)\s*(ألف)?')
+
+
+def band_bounds(label):
+    """The price range a band heading names, or None when the heading is not a price band."""
+    t = label.translate(AR)
+    nums = []
+    t = t.replace('٬', ',')
+    thousand = 'ألف' in t
+    for m in NUM.finditer(t):
+        digits = m.group(1).replace(',', '')
+        if not digits:
+            continue
+        v = float(digits)
+        if m.group(2) or 'ألف' in t:
+            v *= 1000
+        nums.append(v)
+    if not nums:
+        return None
+    lo, hi = None, None
+    if re.search(r'أقل من|تحت|أرخص من', t):
+        lo, hi = 0, nums[0]
+    elif re.search(r'فوق|أكثر من|أعلى من', t):
+        lo, hi = nums[0], float('inf')
+    elif re.search(r'من|لـ|إلى', t):
+        lo, hi = nums[0], (nums[1] if len(nums) > 1 else float('inf'))
+    if lo is None:
+        return None
+    return lo, hi
+
+
+def band_tables(text):
+    """[(lo, hi, table_html)] for every price band heading that owns a table."""
+    out = []
+    for m in BAND_H.finditer(text):
+        label = plain(m.group(1))
+        b = band_bounds(label)
+        if b:
+            out.append((b[0], b[1], m.group(2)))
+    return out
+
+
+def table_for_price(bands, price, fallback):
+    for lo, hi, tbl in bands:
+        if lo <= price < hi:
+            return tbl
+    return fallback
+
 def main():
     added = hubs = 0
     for hub in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
@@ -84,9 +134,24 @@ def main():
         hubs += 1
         added += len(new_rows)
         if APPLY:
-            new_table = table.replace('</tbody>', '\n'.join(new_rows) + '\n</tbody>', 1) \
-                if '</tbody>' in table else table.replace('</table>', '\n'.join(new_rows) + '\n</table>', 1)
-            open(hub, 'w', encoding='utf-8').write(text.replace(table, new_table, 1))
+            # a hub split into price bands must keep every row in its own band: dropping the
+            # missing rows into the first table put a 25,839 EGP cot under "أقل من 500 جنيه"
+            bands = band_tables(text)
+            if bands:
+                for r in new_rows:
+                    m = re.search(r'data-p="(\d+)"', r)
+                    price = int(m.group(1)) if m else 0
+                    tbl = table_for_price(bands, price, table)
+                    if tbl not in text:
+                        continue
+                    text = text.replace(tbl, tbl.replace('</tbody>', r + '\n</tbody>', 1), 1)
+                    bands = band_tables(text)     # the table changed; re-read the bands
+                    table = bands[0][2] if bands else table
+            else:
+                new_table = table.replace('</tbody>', '\n'.join(new_rows) + '\n</tbody>', 1) \
+                    if '</tbody>' in table else table.replace('</table>', '\n'.join(new_rows) + '\n</table>', 1)
+                text = text.replace(table, new_table, 1)
+            open(hub, 'w', encoding='utf-8').write(text)
     print('%d rows added across %d hubs%s' % (added, hubs, '' if APPLY else ' (dry run)'))
 
 

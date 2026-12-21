@@ -10,7 +10,7 @@
 
     python3 build/build-model-pages.py [--apply]
 """
-import json, os, re, sys, html
+import json, re, os, re, sys, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
@@ -128,8 +128,13 @@ def hub_block(models):
     def first_store(m):
         hit = next((s for s in m['stores'] if s['status'] == 'price'), None)
         return hit['store'] if hit else '—'
-    rows = ''.join('<tr><td><a href="./%s.html">%s</a></td><td>%s</td><td>%s</td></tr>'
-                   % (slug, esc(m['name']), esc(m['config']), esc(first_store(m)))
+    # the hub gate wants a search key and a store on every row: a row a reader can filter
+    # is a row that carries the same attributes as the rest of the hub tables
+    rows = ''.join('<tr data-n="%s" data-s="%s" data-nl="%s"><td><a href="./%s.html">%s</a></td>'
+                   '<td>%s</td><td>%s</td></tr>'
+                   % (esc(m['name']).lower(), esc(first_store(m)),
+                      esc(re.sub(r'[^\w\u0600-\u06FF]+', ' ', m['name']).lower()),
+                      slug, esc(m['name']), esc(m['config']), esc(first_store(m)))
                    for slug, m in models.items())
     return ('<!-- model-stores:start --><div class="sec-h"><h2>موديلات بسعرها في أكتر من متجر</h2></div>'
             '<p>الجدول ده للموديلات اللي بنقارن سعرها بين المتاجر. كل سطر فيه لينك لصفحة الموديل '

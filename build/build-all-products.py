@@ -49,6 +49,8 @@ LABELS = [
     ('prices/sport/', 'رياضة'),
     ('prices/shoes/', 'أحذية'),
     ('prices/toys/', 'ألعاب أطفال'),
+    ('prices/accessories/', 'إكسسوارات الموبايل'),
+    ('prices/watches/', 'ساعات'),
 ]
 
 

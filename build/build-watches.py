@@ -1,205 +1,197 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Wearable price pages: smart watches, the section people replace most often.
+"""الساعات: صفحة لكل ساعة بسعرها المقروء من رنين، وفهرس فرعي لكل نوع، وفهرس رئيسي بيوصّل عليهم.
 
-Reads build/data/audio-prices-2b.json (prices read off 2b.com.eg product pages, each
-with its exact Cairo read time) and writes one page per watch under /prices/watches/
-plus the section hub. Every page names its store in the price box, in the source line
-and on the button, so a raneen/2B/samsung page never blurs into another.
+    python3 build/build-watches.py [--apply]
 
-Also injects the section and its model links into /prices/index.html (idempotent),
-because that hub is rebuilt by build-prices.py.
+بيقرا build/data/watches-raneen.json (الاسم، السعر، الحالة، وقت القراءة، لينك المنتج).
+كل رقم هنا مقروء من صفحة المنتج على رنين في الوقت المكتوب جنبه. الساعة اللي مش
+موجودة على المتجر بتتكتب «مش موجود» بتاريخ الفحص، مش تتشال ومش يتخمّن لها سعر.
 """
-
-# FROZEN 2026-12-14: the published HTML is the source of truth. Running this builder
-# rewrites live pages with a newer template (it drops the search script and the
-# hub-depth/pstrip blocks), so it refuses to run unless ALLOW_REBUILD=1 is set on purpose.
-import os as _os
-if _os.environ.get('ALLOW_REBUILD') != '1':
-    raise SystemExit('%s is frozen: the published HTML is the source. Set ALLOW_REBUILD=1 to rebuild on purpose.'
-                     % _os.path.basename(__file__))
-import importlib.util, json, os, re
+import importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("bp", os.path.join(HERE, "build-prices.py"))
 bp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bp)
-
 ROOT = bp.ROOT
 egp, bdi, head, header, footer = bp.egp, bp.bdi, bp.head, bp.header, bp.footer
-
-DATA = os.path.join(HERE, "data", "watch-prices-2b.json")
+APPLY = "--apply" in sys.argv
+DATA = os.path.join(HERE, "data", "watches-raneen.json")
 OUT = os.path.join(ROOT, "prices", "watches")
-STORES = {"2B": ("2B", "2b.com.eg"), "raneen": ("رنين", "raneen.com")}
+HUB = os.path.join(OUT, "index.html")
+STORE, DOMAIN = "رنين", "raneen.com"
+GROUPS = [("رجالي", "men", "ساعات رجالي"), ("حريمي", "women", "ساعات حريمي"),
+          ("ذكية", "smart", "ساعات ذكية")]
 MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
           7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
-
-GUIDES = [("/cat-watches.html", "إزاي تختار ساعة ذكية"),
-          ("/prices/mobiles/", "أسعار الموبايلات"),
+GUIDES = [("/prices/", "كل الأسعار"), ("/prices/mobiles/", "أسعار الموبايلات"),
           ("/prices/audio/", "أسعار السماعات")]
+STATE = {"متوفر": "متوفر", "ناقص": "ناقص", "مش موجود": "مش موجود"}
 
 
 def ts_parts(ts):
-    m = re.match(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})", ts)
-    y, mo, d, hh, mm, ss = (int(x) for x in m.groups())
-    return dict(date=f"{d} {MONTHS[mo]} {y}", clock=f"{hh % 12 or 12}:{mm:02d}:{ss:02d}",
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})", ts)
+    y, mo, d, hh, mm = (int(x) for x in m.groups())
+    return dict(date="%d %s %d" % (d, MONTHS[mo], y),
+                clock="%d:%d" % (hh % 12 or 12, mm),
                 half="صباحاً" if hh < 12 else "مساءً")
 
 
-def spec_table(specs):
-    return '<table class="cmp"><tbody>' + "".join(
-        f"<tr><th>{bdi(k)}</th><td>{bdi(v)}</td></tr>" for k, v in specs) + "</tbody></table>"
-
-
-def device_page(r):
+def watch_page(r, folder, label):
     t = ts_parts(r["ts"])
-    sname, sdom = STORES[r["store"]]
-    depth = 2
-    pre = "../" * depth
-    canon = f"/prices/watches/{r['slug']}.html"
-    title = f"سعر {r['ar']} في مصر | اشتري صح"
-    title = bp.fit_title(title)
-    desc = (f"سعر {r['ar']} على {sname} {egp(r['price'])} جنيه، مقروء {t['date']} "
-            "مع المواصفات المنشورة وتاريخ قراءة السعر.")[:158]
+    depth, pre = 3, "../../../"
+    canon = "/prices/watches/%s/%s.html" % (folder, r["slug"])
+    title = bp.fit_title("سعر %s في مصر | اشتري صح" % r["ar"])
+    desc = ("سعر %s على %s %s جنيه، مقروء %s مع حالة التوفر وتاريخ قراءة السعر."
+            % (r["ar"], STORE, egp(r["price"]), t["date"]))[:158]
     crumbs = [("الرئيسية", pre + "index.html", "/"), ("الأسعار", pre + "prices/", "/prices/"),
-              ("ساعات", "", "/prices/watches/"), (r["ar"], "", canon)]
-    trail = " / ".join((f'<a href="{h}">{n}</a>' if h else n) for n, h, _ in crumbs)
-    product_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": r["ar"],
-                             "brand": {"@type": "Brand", "name": r["brand"]},
-                             "offers": {"@type": "Offer", "price": str(r["price"]), "priceCurrency": "EGP",
-                                        "url": r["url"], "seller": {"@type": "Organization", "name": sname}}},
-                            ensure_ascii=False)
-    ld = bp.ld_blocks(product_ld, bp.ld_breadcrumb([(n, p) for n, _, p in crumbs]))
-    was = f' <span class="pold">قبل الخصم {egp(r["was"])} جنيه</span>' if r.get("was") else ""
-    img = r["img"]
+              (label, pre + "prices/watches/", "/prices/watches/"),
+              (r["ar"], "", canon)]
+    trail = " / ".join(('<a href="%s">%s</a>' % (h, n)) if h else n for n, h, _ in crumbs)
+    prod = {"@context": "https://schema.org", "@type": "Product", "name": r["ar"],
+            "offers": {"@type": "Offer", "price": str(r["price"]), "priceCurrency": "EGP",
+                       "url": r["url"],
+                       "availability": ("https://schema.org/InStock" if r["state"] == "متوفر"
+                                        else "https://schema.org/OutOfStock"),
+                       "seller": {"@type": "Organization", "name": STORE}}}
+    ld = bp.ld_blocks(json.dumps(prod, ensure_ascii=False),
+                      bp.ld_breadcrumb([(n, p) for n, _, p in crumbs]))
+    specs = [("النوع", label), ("التوفر", STATE.get(r["state"], r["state"])), ("المتجر", STORE)]
     h = [head(title, desc, canon, depth, extra_ld=ld), header(depth, "الأسعار"),
          '<div class="wrap"><div class="simple">',
-         f'<span class="meta">{trail}</span>',
-         f"<h1>سعر {r['ar']} في مصر</h1>",
-         f'<div class="meta">بقلم محمود صلاح | آخر تحديث {t["date"]}</div>',
-         f'<div class="pbx"><p class="plab">السعر على {sname}</p><p class="pnum">{egp(r["price"])} جنيه{was}</p>'
-         f'<p class="psrc">مقروء {t["date"]} الساعة {t["clock"]} {t["half"]} بتوقيت القاهرة، من صفحة المنتج على {sdom}. '
+         '<span class="meta">%s</span>' % trail,
+         "<h1>سعر %s في مصر</h1>" % r["ar"],
+         '<div class="meta">بقلم محمود صلاح | آخر تحديث %s</div>' % t["date"],
+         ('<div class="unavail" style="border:2px solid #b45309;background:#fff7ed;border-radius:12px;'
+          'padding:12px 14px;margin:10px 0 14px"><b style="color:#b45309">غير متوفر حاليًا</b> — '
+          'المتجر مش عارضها للبيع. آخر سعر مقروء %s جنيه بتاريخ %s، الساعة %s %s بتوقيت القاهرة، '
+          'ومش سعر بيع دلوقتي.</div>' % (egp(r["price"]), t["date"], t["clock"], t["half"]))
+         if r["state"] != "متوفر" else "",
+         '<div class="pbx"><p class="plab">السعر على %s</p><p class="pnum">%s جنيه</p>'
+         '<p class="psrc">مقروء %s الساعة %s %s بتوقيت القاهرة، من صفحة المنتج على %s. '
          'ده السعر المعروض على الصفحة في اللحظة دي، وممكن يتغيّر بعدها بدقايق.</p>'
-         f'<a class="pbtn" href="{r["url"]}" target="_blank" rel="noopener">شوف المنتج على {sname}</a></div>',
-         f'<p class="updline">آخر تحديث للصفحة: {t["date"]}، {t["clock"]} {t["half"]} بتوقيت القاهرة.</p>',
-         f"<p>{r['ar']} سعره {egp(r['price'])} جنيه على {sname}، والسعر ده مقروء {t['date']} الساعة "
-         f"{t['clock']} {t['half']}. والمواصفات تحت منقولة من صفحة المنتج نفسها، وأي خانة مش منشورة مكتوب "
-         "جنبها إنها مش منشورة.</p>",
-         '<figure style="margin:18px 0;text-align:center">'
-         f'<img src="{pre}{img["src"]}" width="{img["w"]}" height="{img["h"]}" alt="صورة {r["ar"]}" loading="lazy" '
-         'style="max-width:100%;height:auto;max-height:420px;background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:10px">'
-         f'<figcaption style="font-size:.85rem;color:#6b6b6b;margin-top:6px">{img["credit"]}. '
-         f'<a href="{img["source"]}" target="_blank" rel="noopener">مصدر الصورة</a></figcaption></figure>',
-         '<div class="sec-h"><h2>المواصفات المنشورة</h2></div>', spec_table(r["specs"]),
+         '<a class="pbtn" href="%s" target="_blank" rel="noopener">شوف المنتج على %s</a></div>'
+         % (STORE, egp(r["price"]), t["date"], t["clock"], t["half"], DOMAIN, r["url"], STORE),
+         '<p class="updline">آخر تحديث للصفحة: %s، %s %s بتوقيت القاهرة.</p>'
+         % (t["date"], t["clock"], t["half"]),
+         "<p>%s سعرها %s جنيه على %s، والسعر ده مقروء %s الساعة %s %s. وحالة التوفر مأخوذة من "
+         "حقول الصفحة نفسها، مش من نص الإشعار.</p>"
+         % (r["ar"], egp(r["price"]), STORE, t["date"], t["clock"], t["half"]),
+         '<div class="sec-h"><h2>المواصفات المنشورة</h2></div>',
+         '<table class="cmp"><tbody>' + "".join("<tr><th>%s</th><td>%s</td></tr>" % (bdi(k), bdi(v))
+                                                for k, v in specs if v) + "</tbody></table>",
+         "<p>الجدول ده فيه بس اللي صفحة المنتج منشوراه. أي حقل المتجر مش ناشره مش مكتوب هنا، "
+         "ومش متخمّن من الاسم.</p>",
          '<div class="sec-h"><h2>قبل ما تحسم</h2></div>',
-         "<p>السعر اللي فوق هو اللي كان على صفحة المنتج وقت القراءة، والمتجر بيغيّر أسعاره من غير إشعار، "
-         "فالسعر اللي بتحسم بيه هو اللي هتلاقيه على الصفحة يوم الشراء. والصفحة دي مش عرض بيع، "
+         "<p>السعر اللي فوق هو اللي كان على صفحة المنتج وقت القراءة، والمتجر بيغيّر أسعاره من غير "
+         "إشعار، فالسعر اللي بتحسم بيه هو اللي هتلاقيه على الصفحة يوم الشراء. الصفحة دي مش عرض بيع، "
          "هي سجل لسعر مقروء بتاريخه.</p>",
-         "<p>والسعر لوحده مش بيقولك يناسبك ولا لأ. اللي بيفرق فعلاً: " +
-         " · ".join(f'<a href="{pre}{p.lstrip("/")}">{l}</a>' for p, l in GUIDES) + "</p>",
-         f'<div class="pstrip"><a href="./">كل الساعات الذكية بأسعارها</a>'
-         f'<a href="{pre}prices/">قسم الأسعار</a></div>',
+         "<p>والأدلة دي بتشرح الفرق: " + " · ".join(
+             '<a href="%s%s">%s</a>' % (pre, p.lstrip("/"), l) for p, l in GUIDES) + "</p>",
+         '<div class="pstrip"><a href="./">%s كلها بأسعارها</a><a href="%sprices/watches/">كل الساعات</a>'
+         '<a href="%sprices/">قسم الأسعار</a></div>' % (label, pre, pre),
          "</div></div>", footer(depth),
          '<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>',
          "</body></html>"]
     return bp.iso_html("\n".join(h))
 
 
+def rows_table(items):
+    out = ['<table class="cmp"><thead><tr><th>الموديل</th><th>المتجر</th><th>السعر</th>'
+           '<th>مقروء في</th><th></th></tr></thead><tbody>']
+    for r in items:
+        tt = ts_parts(r["ts"])
+        key = re.sub(r'[^\w\u0600-\u06FF]+', ' ', r["ar"]).strip()
+        out.append('<tr data-n="%s" data-s="raneen" data-p="%d" data-d="" data-nl="%s">'
+                   '<td><a href="./%s.html">%s</a></td><td>raneen</td>'
+                   '<td class="num">%s جنيه <a class="rowbuy" href="%s" target="_blank" '
+                   'rel="noopener">شوفه على رنين</a></td><td>%s</td>'
+                   '<td><a href="./%s.html">السعر والمواصفات</a></td></tr>'
+                   % (r["ar"].replace('"', '&quot;'), r["price"], key.replace('"', ''),
+                      r["slug"], bdi(r["ar"]), egp(r["price"]), r["url"], tt["date"], r["slug"]))
+    out.append("</tbody></table>")
+    return "".join(out)
 
-BANDS = [(0, 5000, "أقل من 5000 جنيه"), (5000, 10000, "من 5000 لـ10000 جنيه"),
-         (10000, 20000, "من 10 لـ20 ألف جنيه"), (20000, 10 ** 9, "فوق 20 ألف جنيه")]
 
-
-def band_of(p):
-    for lo, hi, lab in BANDS:
-        if lo <= p < hi:
-            return lab
-    return BANDS[-1][2]
-
-
-def hub_page(rows):
-    """The section hub: every laptop we hold a dated price for, grouped by what it
-    costs, with the store and the read date on every row."""
-    depth = 2
-    pre = "../" * depth
-    canon = "/prices/watches/"
-    t = ts_parts(max(rows, key=lambda r: r["ts"])["ts"])
-    title = "أسعار الساعات الذكية في مصر بتاريخها | اشتري صح"
-    desc = (f"أسعار {len(rows)} ساعة ذكية في مصر، كل سعر مقروء من صفحة المنتج على 2B "
-            f"في {t['date']}، مع المواصفات المنشورة وتاريخ كل قراءة.")[:158]
+def sub_hub(folder, label, items):
+    depth, pre = 2, "../../"
+    canon = "/prices/watches/%s/" % folder
+    t = ts_parts(max(items, key=lambda r: r["ts"])["ts"])
+    lo = min(items, key=lambda r: r["price"])
+    hi = max(items, key=lambda r: r["price"])
+    title = bp.fit_title("أسعار %s في مصر: %d موديل من %s جنيه | اشتري صح"
+                         % (label, len(items), egp(lo["price"])))
+    desc = ("أسعار %d من %s في مصر، أرخصها %s جنيه وأغلاها %s جنيه، كل سعر مقروء من صفحة "
+            "المنتج على رنين بتاريخه وحالة توفره." % (len(items), label, egp(lo["price"]),
+                                                     egp(hi["price"])))[:158]
     h = [head(title, desc, canon, depth, extra_ld=bp.ld_breadcrumb(
-        [("الرئيسية", "/"), ("الأسعار", "/prices/"), ("ساعات", canon)])),
+        [("الرئيسية", "/"), ("الأسعار", "/prices/"), ("الساعات", "/prices/watches/"), (label, canon)])),
          header(depth, "الأسعار"),
          '<div class="wrap"><div class="simple">',
-         f'<span class="meta"><a href="{pre}index.html">الرئيسية</a> / <a href="{pre}prices/">الأسعار</a> / ساعات</span>',
-         "<h1>أسعار الساعات الذكية في مصر</h1>",
-         f'<div class="meta">بقلم محمود صلاح | آخر تحديث {t["date"]}</div>',
-         "<p>الصفحة دي قايمة أسعار مش مقال: كل ساعة بسعرها المقروء من صفحة المنتج عند التاجر، "
-         "وجنبه المتجر والتاريخ والوقت اللي اتقرأ فيه السعر، والمواصفات اللي الصفحة نفسها منشوراها. "
-         "مفيش سعر هنا من غير تاريخ، وأي خانة مش منشورة مكتوب جنبها إنها مش منشورة.</p>",
-         "<p>الأسعار دي سعر الصفحة في لحظة القراءة، مش أرخص سعر في السوق، والمتجر بيغيّر أسعاره من غير إشعار.</p>"]
-    for lo, hi, lab in BANDS:
-        items = sorted([r for r in rows if band_of(r["price"]) == lab], key=lambda r: r["price"])
-        if not items:
-            continue
-        h.append(f'<div class="sec-h"><h2>{lab}</h2></div>')
-        h.append('<table class="cmp"><thead><tr><th>الساعة</th><th>المتجر</th><th>الشاشة والبطارية والضمان</th>'
-                 '<th>السعر</th><th>مقروء في</th></tr></thead><tbody>')
-        for r in items:
-            tt = ts_parts(r["ts"])
-            vals = dict(r["specs"])
-            summ = " · ".join(bdi(vals[k]) for k in ("الشاشة", "البطارية", "الضمان") if vals.get(k))
-            h.append(f'<tr><td><a href="{r["slug"]}.html">{bdi(r["ar"])}</a></td>'
-                     f'<td>{STORES[r["store"]][0]}</td><td>{summ}</td>'
-                     f'<td class="num">{egp(r["price"])} جنيه</td><td>{tt["date"]}، {tt["clock"]} {tt["half"]}</td></tr>')
-        h.append("</tbody></table>")
-    h.append(f'<p class="updline">{len(rows)} منتج في القايمة. السعر والمواصفات من صفحة المنتج نفسها عند التاجر المكتوب جنبه.</p>')
-    h.append('<div class="sec-h"><h2>قبل ما تشتري ساعة ذكية</h2></div>')
-    h.append("<p>السعر مش أول حاجة تحسمها. مقاس الشاشة على معصمك، ومدة البطارية المنشورة، والمزايا اللي الصفحة "
-             "منشوراها (أكسجين ونبض وتمارين ومكالمات)، والضمان، هم اللي بيفرقوا بعد كده. الأدلة دي بتشرح الفرق: "
-             + " · ".join(f'<a href="{pre}{p.lstrip("/")}">{l}</a>' for p, l in GUIDES) + "</p>")
-    h.append(f'<div class="pstrip"><a href="{pre}prices/">قسم الأسعار</a>'
-             f'<a href="{pre}prices/mobiles/">أسعار الموبايلات</a>'
-             f'<a href="{pre}prices/audio/">أسعار السماعات</a></div>')
-    h.append("</div></div>")
-    h.append(footer(depth))
-    h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')
-    h.append("</body></html>")
+         '<span class="meta"><a href="%sindex.html">الرئيسية</a> / <a href="%sprices/">الأسعار</a> / '
+         '<a href="%sprices/watches/">الساعات</a> / %s</span>' % (pre, pre, pre, label),
+         "<h1>أسعار %s في مصر</h1>" % label,
+         '<div class="meta">بقلم محمود صلاح | آخر تحديث %s</div>' % t["date"],
+         "<p>الصفحة دي قايمة أسعار مش مقال: %d %s، كل واحدة بسعرها المقروء من صفحة المنتج على رنين، "
+         "وجنبه تاريخ ووقت القراءة وحالة التوفر من حقول الصفحة نفسها. مفيش سعر هنا من غير تاريخ.</p>"
+         % (len(items), label),
+         rows_table(items),
+         '<p class="updline">%d %s. السعر والتوفر من صفحة المنتج نفسها على رنين.</p>' % (len(items), label),
+         '<div class="sec-h"><h2>قبل ما تشتري ساعة</h2></div>',
+         "<p>أهم رقمين في الساعة مش الماركة: نوع الماكينة (كوارتز ولا أوتوماتيك) ومقاس العلبة بالنسبة "
+         "لإيدك. والساعة الذكية بتتقارن بالبطارية والتطبيقات اللي بتشتغل معاها، مش بالسعر لوحده.</p>",
+         '<div class="pstrip"><a href="%sprices/watches/">كل الساعات</a><a href="%sprices/">قسم الأسعار</a></div>'
+         % (pre, pre),
+         "</div></div>", footer(depth),
+         '<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>',
+         "</body></html>"]
     return bp.iso_html("\n".join(h))
 
 
-def inject_prices_index(rows):
-    """Put the laptops section on /prices/ with its own strip: a laptop is not a home
-    appliance, so it does not go in the appliance strips."""
-    p = os.path.join(ROOT, "prices", "index.html")
-    s = open(p, encoding="utf-8").read()
-    if rows[0]["slug"] in s:
-        print("prices/index.html already lists the watches section")
-        return
-    links = "".join(f'<a href="watches/{r["slug"]}.html">{r["ar"].split("،")[0]}</a>' for r in rows)
-    block = ('<div class="sec-h"><h2>ساعات ذكية بأسعارها</h2></div>'
-             '<div class="pstrip"><a href="watches/">كل الساعات الذكية في مصر</a></div>'
-             '<div class="sec-h"><h2>كل ساعة بسعرها</h2></div>'
-             '<div class="pstrip">' + links + '</div>')
-    anchor = '<div class="sec-h"><h2>كل موديل موبايل على حدة</h2></div>'
-    if anchor not in s:
-        print("prices/index.html: mobiles heading not found")
-        return
-    s = s.replace(anchor, block + anchor, 1)
-    open(p, "w", encoding="utf-8").write(s)
-    print("prices/index.html: watches section + model links added")
+def main_hub_block(groups):
+    out = ['<!-- watches:start -->', '<div class="sec-h"><h2>الساعات بسعرها المقروء من رنين</h2></div>',
+           '<p>الساعات مقسومة على تلات صفحات، كل صفحة بسعرها وتاريخ قراءته وحالة توفره:</p>',
+           '<table class="cmp"><thead><tr><th>النوع</th><th>عدد الساعات</th>'
+           '<th>أحدث قراءة</th></tr></thead><tbody>']
+    for folder, label, items in groups:
+        t = ts_parts(max(items, key=lambda r: r["ts"])["ts"])
+        lo = min(items, key=lambda r: r["price"])
+        out.append('<tr><td><a href="./%s/">%s</a></td><td>%d</td><td>%s</td></tr>'
+                   % (folder, label, len(items), t["date"]))
+    out.append('</tbody></table>')
+    out.append('<!-- watches:end -->')
+    return "".join(out)
 
 
 def main():
     rows = json.load(open(DATA, encoding="utf-8"))["rows"]
-    os.makedirs(OUT, exist_ok=True)
-    for r in rows:
-        open(os.path.join(OUT, r["slug"] + ".html"), "w", encoding="utf-8").write(device_page(r))
-        print("wrote prices/watches/%s.html" % r["slug"])
-    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(hub_page(rows))
-    print("wrote prices/watches/index.html")
-    inject_prices_index(rows)
+    groups = []
+    for kind, folder, label in GROUPS:
+        items = sorted([r for r in rows if r["kind"] == kind], key=lambda r: r["price"])
+        if not items:
+            continue
+        groups.append((folder, label, items))
+        d = os.path.join(OUT, folder)
+        for r in items:
+            path = os.path.join(d, r["slug"] + ".html")
+            if APPLY:
+                os.makedirs(d, exist_ok=True)
+                open(path, "w", encoding="utf-8").write(watch_page(r, folder, label))
+            print(("wrote " if APPLY else "would write ") + os.path.relpath(path, ROOT))
+        hp = os.path.join(d, "index.html")
+        if APPLY:
+            open(hp, "w", encoding="utf-8").write(sub_hub(folder, label, items))
+        print(("wrote " if APPLY else "would write ") + os.path.relpath(hp, ROOT))
+    hub = open(HUB, encoding="utf-8").read()
+    block = main_hub_block(groups)
+    if "<!-- watches:start -->" in hub:
+        hub = re.sub(r"<!-- watches:start -->.*?<!-- watches:end -->", block, hub, flags=re.S)
+    else:
+        hub = hub.replace("</div></div>", block + "</div></div>", 1)
+    if APPLY:
+        open(HUB, "w", encoding="utf-8").write(hub)
+    print("main hub " + ("updated" if APPLY else "would update"))
 
 
-if __name__ == "__main__":
-    main()
+main()

@@ -1,6 +1,6 @@
 {
- "indexes": 61,
- "rows": 1483,
+ "indexes": 65,
+ "rows": 1587,
  "faults": [
   "prices/air-conditioners/index.html: the same product listed 2 times — lg-dualcool-2-25hp-2b.html",
   "prices/air-conditioners/index.html: the same product listed 2 times — lg-s4nw36r43ea-5hp-raneen.html",
@@ -473,12 +473,6 @@
   "prices/mobiles/index.html: row read date 11/12/2026، the page says 18/12/2026 — فيفو Y05e، 4 جيجا رام، 64 جيجا 2B 8,599 جنيه شوفه على 2B 11 ",
   "prices/mobiles/index.html: row read date 11/12/2026، the page says 15/12/2026 — شياومي ريدمي A7، 3 جيجا رام، 64 جيجا 2B 8,499 جنيه شوفه على ",
   "prices/mobiles/index.html: row read date 19/12/2026، the page says 14/12/2026 — آيفون 16، 128 جيجا 2b 73,299 جنيه شوفه على 2B 19 ديسمبر 2026",
-  "prices/mobiles/index.html: row points at a noindex page — موبايل سمارت ايتيل، A100c، شريحتين اتصال، 2 جيجابايت رام، 64",
-  "prices/mobiles/index.html: row points at a redirect — موبايل سمارت ايتيل، A100c، شريحتين اتصال، 2 جيجابايت رام، 64",
-  "prices/mobiles/index.html: row shows a price for a page that has none — موبايل سمارت ايتيل، A100c، شريحتين اتصال، 2 جيجابايت رام، 64",
-  "prices/mobiles/index.html: row points at a noindex page — موبايل سمارت سامسونج A08، رامات 4 جيجا ، 64 جيجا بايت، ثنائى",
-  "prices/mobiles/index.html: row points at a redirect — موبايل سمارت سامسونج A08، رامات 4 جيجا ، 64 جيجا بايت، ثنائى",
-  "prices/mobiles/index.html: row shows a price for a page that has none — موبايل سمارت سامسونج A08، رامات 4 جيجا ، 64 جيجا بايت، ثنائى",
   "prices/mobiles/index.html: row read date 11/12/2026، the page says 18/12/2026 — ريلمي 16 الجيل الخامس، 8 جيجا رام، 256 جيجا 2B 24,999 جنيه ش",
   "prices/mobiles/index.html: row read date 11/12/2026، the page says 18/12/2026 — ريلمي 16 برو، 12 جيجا رام، 256 جيجا 2B 29,999 جنيه شوفه على ",
   "prices/mobiles/index.html: row read date 11/12/2026، the page says 15/12/2026 — شياومي ريدمي نوت 15 برو بلس الجيل الخامس، 12 جيجا رام، 256 ج",
@@ -543,11 +537,12 @@
   "prices/toys/index.html: the same product listed 2 times — interactive-puzzle-blocks-multicolor.html",
   "prices/toys/index.html: the same product listed 2 times — shivaaro-educational-design-plastic-shape-sorting-blocks-set.html",
   "prices/toys/index.html: the same product listed 2 times — zerodis-educational-design-wood-sorting-cube-multicolor.html",
-  "prices/watches/index.html: the same product listed 2 times — amazfit-active-max-2b.html",
-  "prices/watches/index.html: the same product listed 2 times — apple-watch-s11-46mm-2b.html",
-  "prices/watches/index.html: the same product listed 2 times — huawei-watch-gt5-41mm-2b.html",
-  "prices/watches/index.html: the same product listed 2 times — redmi-watch-6-2b.html",
-  "prices/watches/index.html: title promises 5 models، the table lists 9",
-  "prices/watches/index.html: description promises 5 models، the table lists 9"
+  "prices/watches/index.html: the same product listed 3 times — amazfit-active-max-2b.html",
+  "prices/watches/index.html: the same product listed 3 times — apple-watch-s11-46mm-2b.html",
+  "prices/watches/index.html: the same product listed 3 times — huawei-watch-gt5-41mm-2b.html",
+  "prices/watches/index.html: the same product listed 2 times — itel-isw-o20b-2b.html",
+  "prices/watches/index.html: the same product listed 3 times — redmi-watch-6-2b.html",
+  "prices/watches/index.html: title promises 5 models، the table lists 14",
+  "prices/watches/index.html: description promises 5 models، the table lists 14"
  ]
 }

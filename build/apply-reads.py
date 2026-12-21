@@ -50,6 +50,7 @@ def main():
         return 2
     reads = json.load(open(path, encoding='utf-8'))
     done = 0
+    refused = 0
     for r in reads:
         p = os.path.join(ROOT, r['page'])
         if not os.path.exists(p):
@@ -57,6 +58,12 @@ def main():
             continue
         t = open(p, encoding='utf-8').read()
         price = '{:,}'.format(r['price'])
+        # storage stays on the browser: the fetcher sees Raneen's own single-unit offer there, so a
+        # row that does not say it came from a browser read is refused rather than published
+        if r['page'].startswith('prices/storage/') and not r.get('verified'):
+            print('refused: storage page without a browser read:', r['page'])
+            refused += 1
+            continue
         # a page whose price was hidden for being old gets the number back on a fresh read
         if 'data-stale="1"' in t:
             t = re.sub(r'<p class="pnum"[^>]*>.*?</p>',
@@ -128,7 +135,8 @@ def main():
                     fh.write(json.dumps(row, ensure_ascii=False) + '\n')
             if APPLY:
                 open(p, 'w', encoding='utf-8').write(new)
-    print('reads applied: %d of %d pages%s' % (done, len(reads), '' if APPLY else ' (dry run)'))
+    print('reads applied: %d of %d pages · %d refused%s'
+          % (done, len(reads), refused, '' if APPLY else ' (dry run)'))
     return 0
 
 

@@ -79,7 +79,10 @@ def main():
         seller = r.get('seller')
         if seller or r.get('shop'):
             left = r.get('left')
-            state = ('باقي %s فقط وقت القراءة' % left) if left else 'متوفر وقت القراءة'
+            if r.get('available') == 'out':
+                state = 'مش متوفر وقت القراءة'
+            else:
+                state = ('باقي %s فقط وقت القراءة' % left) if left else 'متوفر وقت القراءة'
             shop = r.get('shop') or 'رنين'
             who = shop
             by = ' · البايع %s' % seller if seller else ''

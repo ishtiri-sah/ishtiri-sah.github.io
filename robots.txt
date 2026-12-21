@@ -2,5 +2,3 @@ User-agent: *
 Allow: /
 Disallow: /build/
 Sitemap: https://ishtiri-sah.github.io/sitemap.xml
-
-Sitemap: https://ishtiri-sah.github.io/sitemap.xml

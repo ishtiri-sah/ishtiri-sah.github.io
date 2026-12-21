@@ -59,6 +59,11 @@ COLOUR = {
     'prices/mobiles/apple-iphone-16-128-2b.html': 'البينك',
     'prices/mobiles/apple-iphone-17-256-2b.html': 'الساج',
 }
+# A product link on a shop we already track (the one the price was read from) means the reader
+# can buy the exact model right here: an Amazon search block adds nothing and, on a page that
+# sells, a search link dressed as a product link is a false claim. So the block is skipped.
+STORE_LINK = re.compile(r'href="[^"]*(?:2b\.com\.eg|raneen\.com|btech\.com|samsung\.com|'
+                        r'lg\.com|xiaomi\.com|hp\.com|lenovo\.com|anker\.com|toshiba)[^"]*"')
 LEAD = ('<p class="amz-lead">مش بنبيع الجهاز ده. اللينك بيوديك على أمازون، '
         'وبناخد عمولة لو اشتريت منه.</p>')
 DISC = ('<p><span class="aff-disc">لو اشتريت من لينك أمازون على الصفحة دي بناخد عمولة، '
@@ -92,8 +97,9 @@ def block(q, asin=None, colour=None):
         href = 'https://www.amazon.eg/s?k=%s&tag=%s' % (urllib.parse.quote_plus(q), TAG)
     note = ('<p class="amz-colour">اللينك بيفتح على اللون %s.</p>' % colour) if colour else ''
     return (START + '<div class="amz"><div class="amz-h">متاح على أمازون مصر</div>' + note + LEAD + DISC +
-            '<a href="%s" target="_blank" rel="sponsored nofollow noopener">'
-            'شوف الموديل ده على أمازون مصر</a></div>' % href + END)
+            '<a href="%s" target="_blank" rel="sponsored nofollow noopener">%s</a></div>'
+            % (href, 'شوف الموديل ده على أمازون مصر' if asin
+               else 'شوف أسعار وبدائل على أمازون مصر') + END)
 
 
 def place(t, b):
@@ -129,6 +135,9 @@ def main():
         t = open(p, encoding='utf-8').read()
         if is_stub(t):
             continue
+        if STORE_LINK.search(t):
+            skipped.append(rel)
+            continue
         if 'amazon.eg' in t:
             m = re.search(re.escape(START) + '.*?' + re.escape(END), t, re.S)
             if m:
@@ -146,9 +155,10 @@ def main():
         if APPLY:
             open(p, 'w', encoding='utf-8').write(t)
         added.append(rel)
-    for s in skipped:
-        print('  no model name to search: ' + s)
-    print('amazon on product pages: %d %s' % (len(added), 'added' if APPLY else '[dry]'))
+    for s in skipped[:10]:
+        print('  skipped (real store product link, or no model name): ' + s)
+    print('amazon on product pages: %d %s · %d pages skipped because they already link a shop '
+          'we track' % (len(added), 'added' if APPLY else '[dry]', len(skipped)))
     return 0
 
 

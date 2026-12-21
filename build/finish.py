@@ -135,6 +135,7 @@ GATES = [
     ('no-price gate', ['build/check-no-price.py']),
     ('doubled words', ['build/fix-doubled-words.py', '--apply']),
     ('doubled words gate', ['build/check-doubled-words.py']),
+    ('amazon labels', ['build/check-amazon-labels.py']),
     ('hub crumbs', ['build/add-crumbs.py']),
     ('internal links', ['build/check-links.py']),
     ('stock notice', ['build/check-stock-notice.py']),

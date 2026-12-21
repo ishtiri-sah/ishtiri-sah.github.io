@@ -1,38 +1,216 @@
 {
-  "_doc": "Every ASIN the site is allowed to link as a product page. An entry exists only after the title, capacity and availability were read on amazon.eg itself. checked_at is when that read happened. The gate rejects any dp/ASIN on the site that is not here, rejects an entry marked unavailable, and warns when checked_at is more than 30 days old.",
-  "asins": {
-    "B0DGJ8YZDF": {
-      "page": "prices/mobiles/raneen-16-8-134.html",
-      "title_read": "موبايل ايفون 16 مع خاصية التعرف على الوجه شامل الضريبة من ابل، بينك (128 جيجابايت)",
-      "capacity": "128GB",
-      "ram": null,
-      "price_read_egp": 65699,
-      "availability": "in stock",
-      "checked_at": "2026-12-21T08:15:00+02:00",
-      "source": "https://www.amazon.eg/dp/B0DGJ8YZDF",
-      "note": "title names iPhone 16, pink, 128GB — matches the page's model"
-    },
-    "B07YP3T5H7": {
-      "page": "prices/routers/tp-link-archer-ax10-2b.html",
-      "title_read": "راوتر لاسلكي 6 AX1500 Archer AX10 من تي بي لينك ثنائي النطاق بتقنية WiFi 6 ذكية ومعالج ثلاثي النوى ومنافذ جيجابت وOFDMA",
-      "capacity": null,
-      "ram": null,
-      "price_read_egp": null,
-      "availability": "in stock",
-      "checked_at": "2026-12-21T08:15:00+02:00",
-      "source": "https://www.amazon.eg/dp/B07YP3T5H7",
-      "note": "title names Archer AX10 / AX1500 — matches the page's model; price not shown in the read"
-    },
-    "B0FHKXPWKS": {
-      "page": "prices/monitors/lenovo-legion-27-10-2b.html",
-      "title_read": "Lenovo Legion 27-10 (68C5GAC4EU) 27\" FHD IPS 300nits, 240HZ, 0.5ms, 2 X HDMI 2.1, DP 1.4, AMD FreeSync Premium, 99% sRGB, Raven Black",
-      "capacity": "27 inch",
-      "ram": null,
-      "price_read_egp": null,
-      "availability": "unknown",
-      "checked_at": "2026-12-21T08:15:00+02:00",
-      "source": "https://www.amazon.eg/dp/B0FHKXPWKS",
-      "note": "title names Legion 27-10, 27 inch, FHD, 240Hz — same model line; the title's part code reads 68C5GAC4EU while the page says 68C5G4EU, and availability did not come through in the read, so this one is a warning not a pass"
-    }
+ "_doc": "Every ASIN the site may link as a product page. status: verified-available (title, capacity and stock read on amazon.eg itself, ok to link) | verified-unavailable (read as not purchasable: the gate fails and the card must go back to a search link) | unverified (linked but the read did not settle it: warning, and it becomes a failure 7 days after checked_at). A verified read older than 30 days warns.",
+ "asins": {
+  "B0DGJ8YZDF": {
+   "page": "prices/mobiles/raneen-16-8-134.html",
+   "status": "verified-available",
+   "title_read": "موبايل ايفون 16 مع خاصية التعرف على الوجه شامل الضريبة من ابل، بينك (128 جيجابايت)",
+   "capacity": "128GB",
+   "availability": "in stock",
+   "price_read_egp": 65699,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0DGJ8YZDF"
+  },
+  "B07YP3T5H7": {
+   "page": "prices/routers/tp-link-archer-ax10-2b.html",
+   "status": "verified-available",
+   "title_read": "راوتر لاسلكي 6 AX1500 Archer AX10 من تي بي لينك ثنائي النطاق بتقنية WiFi 6",
+   "capacity": null,
+   "availability": "in stock",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B07YP3T5H7"
+  },
+  "B0FHKXPWKS": {
+   "page": "prices/monitors/lenovo-legion-27-10-2b.html",
+   "status": "unverified",
+   "title_read": "Lenovo Legion 27-10 (68C5GAC4EU) 27 inch FHD IPS 300nits 240HZ",
+   "capacity": "27 inch",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0FHKXPWKS",
+   "note": "title part code reads 68C5GAC4EU while the page says 68C5G4EU; availability did not come through in the read"
+  },
+  "B00BCQIIMS": {
+   "page": "c12.html",
+   "status": "unverified",
+   "title_read": "Philips HP8230/00 ThermoProtect Hair Dryer 2100W Black",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B00BCQIIMS"
+  },
+  "B07W5JKVKC": {
+   "page": "c10.html",
+   "status": "unverified",
+   "title_read": "Logitech M240 Silent bluetooth mouse",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B07W5JKVKC"
+  },
+  "B08KHVTS1M": {
+   "page": "c13.html",
+   "status": "verified-unavailable",
+   "title_read": "128GB DataTraveler Kyson (Kingston)",
+   "capacity": null,
+   "availability": "unavailable",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B08KHVTS1M"
+  },
+  "B0C6ML9BXD": {
+   "page": "c03.html",
+   "status": "unverified",
+   "title_read": "Anker Soundcore Space One ANC headphones",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0C6ML9BXD"
+  },
+  "B0CZDHS41T": {
+   "page": "c03.html",
+   "status": "verified-available",
+   "title_read": "Soundcore Space One Pro headphones",
+   "capacity": null,
+   "availability": "in stock",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0CZDHS41T"
+  },
+  "B0DB5FS252": {
+   "page": "c10.html",
+   "status": "verified-available",
+   "title_read": "Logitech M196 Bluetooth mouse",
+   "capacity": null,
+   "availability": "in stock",
+   "price_read_egp": 598,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0DB5FS252"
+  },
+  "B0DGHY5KG8": {
+   "page": "c17.html",
+   "status": "unverified",
+   "title_read": "iPhone 16 black 128GB",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0DGHY5KG8"
+  },
+  "B0DSVTKT2C": {
+   "page": "c16.html",
+   "status": "unverified",
+   "title_read": "Xiaomi Redmi Note 14 Pro 8+256 black",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0DSVTKT2C"
+  },
+  "B0DW1ZPFZZ": {
+   "page": "c06.html",
+   "status": "unverified",
+   "title_read": "Xiaomi Redmi Note 14 Pro 8+256 black (Arabic title)",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0DW1ZPFZZ"
+  },
+  "B0DZHNGR82": {
+   "page": "c06.html",
+   "status": "unverified",
+   "title_read": "Samsung Galaxy A26 5G 256GB",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0DZHNGR82"
+  },
+  "B0F38C9B36": {
+   "page": "c08.html",
+   "status": "verified-unavailable",
+   "title_read": "Samsung Galaxy A56 5G 8/256 olive",
+   "capacity": null,
+   "availability": "unavailable",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0F38C9B36"
+  },
+  "B0FLDJKZ9J": {
+   "page": "c08.html",
+   "status": "verified-available",
+   "title_read": "Samsung Galaxy A17 5G",
+   "capacity": null,
+   "availability": "in stock",
+   "price_read_egp": 18999,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0FLDJKZ9J"
+  },
+  "B0FPM1RTFS": {
+   "page": "c17.html",
+   "status": "unverified",
+   "title_read": "Samsung Galaxy S25 FE 256GB",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": 39700,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0FPM1RTFS"
+  },
+  "B0FR8X25RH": {
+   "page": "c07.html",
+   "status": "unverified",
+   "title_read": "Samsung Galaxy A07 4/64",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0FR8X25RH"
+  },
+  "B0FSGN86M9": {
+   "page": "c03.html",
+   "status": "verified-available",
+   "title_read": "JBL Tune 530BT",
+   "capacity": null,
+   "availability": "in stock",
+   "price_read_egp": 2190,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0FSGN86M9"
+  },
+  "B0GZCD2GY7": {
+   "page": "c16.html",
+   "status": "verified-available",
+   "title_read": "HONOR 600 5G 8+256",
+   "capacity": null,
+   "availability": "in stock",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0GZCD2GY7"
+  },
+  "B0H9Y9DTDK": {
+   "page": "c17.html",
+   "status": "unverified",
+   "title_read": "Oppo Reno 16 5G 12/256",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0H9Y9DTDK"
+  },
+  "B0HHFC4ZWQ": {
+   "page": "c06.html",
+   "status": "unverified",
+   "title_read": "realme 16 5G 8+256",
+   "capacity": null,
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:15:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0HHFC4ZWQ"
   }
+ }
 }

@@ -27,15 +27,20 @@ MARK_B = '<!-- amz:end -->'
 DIRECT = {
     'c10.html': [('M240', 'B07W5JKVKC', 'لوجيتك M240 Silent'),
                  ('M196', 'B0DB5FS252', 'لوجيتك M196')],
-    'c08.html': [('A17 5G', 'B0FLDJKZ9J', 'سامسونج جالكسي A17 5G'),
-                 ('A56', 'B0F38C9B36', 'سامسونج جالكسي A56 8/256')],
+    # 21 Dec: B0F38C9B36 (A56) reads "currently unavailable" on amazon.eg — a search link
+    # is honest, a product link to something nobody can buy is not
+    'c08.html': [('A17 5G', 'B0FLDJKZ9J', 'سامسونج جالكسي A17 5G')],
     'c07.html': [('A07', 'B0FR8X25RH', 'سامسونج جالكسي A07')],
-    'c13.html': [('Kyson', 'B08KHVTS1M', 'كينجستون DataTraveler Kyson 128 جيجا')],
+    # 21 Dec: B08KHVTS1M (Kingston Kyson 128GB) reads "currently unavailable" on amazon.eg
     'c12.html': [('HP8230', 'B00BCQIIMS', 'فيليبس HP8230/00 ThermoProtect Hair Dryer 2100 وات')],
     'c03.html': [('Space One Pro', 'B0CZDHS41T', 'أنكر ساوندكور Space One Pro'),
                  ('Space One', 'B0C6ML9BXD', 'أنكر ساوندكور Space One'),
                  ('Tune 530BT', 'B0FSGN86M9', 'JBL Tune 530BT')],
 }
+
+# ASINs read on amazon.eg as "currently unavailable" (21 Dec): a product link to something
+# nobody can buy is worse than a search link, so their card goes back to a search.
+REVERT = {'B0F38C9B36', 'B08KHVTS1M'}
 
 LEAD = ('<p class="amz-lead">مش بنبيع الجهاز ده. اللينك بيوديك على أمازون، '
         'وبناخد عمولة لو اشتريت منه.</p>')
@@ -61,6 +66,13 @@ def amz_block(asin, label):
             % (asin, TAG, label) + MARK_B)
 
 
+def search_block(name):
+    q = 'https://www.amazon.eg/s?k=' + urllib.parse.quote_plus(name) + '&tag=' + TAG
+    return (MARK_A + '<div class="amz"><div class="amz-h">متاح على أمازون مصر</div>' + LEAD +
+            '<a href="%s" target="_blank" rel="sponsored nofollow noopener">'
+            'شوف الموديل ده على أمازون مصر</a></div>' % q + MARK_B)
+
+
 def main():
     pages = moved = fixed_q = direct = 0
     for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
@@ -74,6 +86,14 @@ def main():
             name = h3_of(block)
             # upgrade an Amazon block that is already in place but still searches
             if MARK_A in block:
+                if any(a in block for a in REVERT) and name:
+                    block2 = re.sub(re.escape(MARK_A) + '.*?' + re.escape(MARK_B),
+                                    search_block(name), block, flags=re.S)
+                    if block2 != block:
+                        out = out[:start] + block2 + out[end:]
+                        direct += 1
+                        changed = True
+                    continue
                 for key, asin, label in sorted(DIRECT.get(rel, []), key=lambda x: -len(x[0])):
                     if key in name and 'amazon.eg/dp/' not in block:
                         block2 = re.sub(re.escape(MARK_A) + '.*?' + re.escape(MARK_B),

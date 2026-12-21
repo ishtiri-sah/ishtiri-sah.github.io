@@ -1,0 +1,132 @@
+{
+  "checked": "2026-12-21",
+  "note": "قراءة واحدة لكل متجر ولكل سعة. الحالة: price = سعر مقروء من صفحة المنتج، no_price = الصفحة مقروءة والسعر مش معروض، absent = المتجر مش عنده الموديل بالسعة دي، other = عنده سعة تانية (بنحيل لصفحتنا).",
+  "models": {
+    "samsung-galaxy-a36-5g-128": {
+      "name": "سامسونج جالكسي A36 5G، 128 جيجا، رام 8",
+      "config": "128 جيجا / 8 جيجا رام / 5G",
+      "brand": "Samsung",
+      "section": "mobiles",
+      "stores": [
+        {
+          "store": "B.TECH",
+          "status": "price",
+          "price": 20800,
+          "read_at": "2026-12-21T08:13:00+02:00",
+          "url": "https://btech.com/ar/p/samsung-galaxy-a36-128gb-8gb-5g-dual-sim-awesome-lavender?offering_id=ec4bb0ab-fcc8-4340-bf06-9e4843d2e79e",
+          "listing": "سامسونج جالكسي A36، 128 جيجا، رام 8، 5G، لافندر",
+          "stock": "in",
+          "seller": "K&M The Future Makers"
+        },
+        {
+          "store": "رنين",
+          "status": "no_price",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        },
+        {
+          "store": "2B",
+          "status": "absent",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        },
+        {
+          "store": "سامسونج مصر",
+          "status": "no_price",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        }
+      ]
+    },
+    "samsung-galaxy-a36-256": {
+      "name": "سامسونج جالكسي A36، 256 جيجا، رام 8، 4G",
+      "config": "256 جيجا / 8 جيجا رام / 4G",
+      "brand": "Samsung",
+      "section": "mobiles",
+      "stores": [
+        {
+          "store": "B.TECH",
+          "status": "price",
+          "price": 22820,
+          "read_at": "2026-12-21T08:13:00+02:00",
+          "url": "https://btech.com/ar/p/samsung-galaxy-a36-256gb-8gb-ram-4g-dual-sim-awesome-black?offering_id=18416f0d-04f2-436c-9270-74ee98dc948c",
+          "listing": "سامسونج جالكسي A36، 256 جيجا، رام 8، 4G، أسود",
+          "stock": "in",
+          "seller": "DR-Mobile"
+        },
+        {
+          "store": "رنين",
+          "status": "absent",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        },
+        {
+          "store": "2B",
+          "status": "absent",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        },
+        {
+          "store": "سامسونج مصر",
+          "status": "no_price",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        }
+      ]
+    },
+    "realme-c75-128": {
+      "name": "ريلمي C75، 128 جيجا، رام 8",
+      "config": "128 جيجا / 8 جيجا رام / 4G",
+      "brand": "realme",
+      "section": "mobiles",
+      "stores": [
+        {
+          "store": "B.TECH",
+          "status": "price",
+          "price": 15506,
+          "read_at": "2026-12-21T08:13:00+02:00",
+          "url": "https://btech.com/ar/p/realme-c75-128gb-8gb-4g-lte-dual-sim-black?offering_id=e7a9fb26-236b-49bc-b251-9e355575c8a5",
+          "listing": "ريلمي C75، 128 جيجا، رام 8، أسود",
+          "stock": "in"
+        },
+        {
+          "store": "رنين",
+          "status": "other",
+          "other": "عنده سعة 256 جيجا بس، والسعر على صفحتنا",
+          "href": "../mobiles/raneen-realme-c75-8-256-black-vooc-2.html"
+        },
+        {
+          "store": "2B",
+          "status": "absent",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        }
+      ]
+    },
+    "samsung-galaxy-tab-a9-plus": {
+      "name": "سامسونج جالكسي تاب A9 بلس، 11 بوصة، 128 جيجا، رام 8، 5G",
+      "config": "11 بوصة / 128 جيجا / 8 جيجا رام / 5G",
+      "brand": "Samsung",
+      "section": "mobiles",
+      "stores": [
+        {
+          "store": "B.TECH",
+          "status": "price",
+          "price": 17499,
+          "read_at": "2026-12-21T08:13:00+02:00",
+          "url": "https://btech.com/ar/p/samsung-galaxytaba9plus-11in-128gb-8gb-5g-graphite-middleast?offering_id=91d43a57-bf88-4102-bfee-ed13af7c2024",
+          "listing": "تابلت سامسونج جالكسي تاب A9 بلس، 11 بوصة، 128 جيجا، رام 8، 5G",
+          "stock": "in"
+        },
+        {
+          "store": "رنين",
+          "status": "absent",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        },
+        {
+          "store": "2B",
+          "status": "absent",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        },
+        {
+          "store": "سامسونج مصر",
+          "status": "no_price",
+          "checked_at": "2026-12-21T07:46:00+02:00"
+        }
+      ]
+    }
+  }
+}

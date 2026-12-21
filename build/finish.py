@@ -125,6 +125,8 @@ GATES = [
     ('hub tags', ['build/check-hub-tags.py']),
     ('price conflicts', ['build/check-price-conflicts.py']),
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
+    ('price attrs', ['build/add-price-attrs.py', '--apply']),
+    ('cheapest numbers', ['build/check-cheapest-numbers.py']),
     ('offer availability', ['build/offer-availability.py', '--apply']),
     ('availability', ['build/check-availability.py']),
     ('all-sections nav', ['build/add-all-sections-nav.py', '--apply']),

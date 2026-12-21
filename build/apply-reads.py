@@ -59,13 +59,15 @@ def main():
         # more than one seller at more than one price, so the line names the shop, the seller,
         # the price once, and how many were left at the moment of the read.
         seller = r.get('seller')
-        if seller:
+        if seller or r.get('shop'):
             left = r.get('left')
-            state = ('باقي %s فقط وقت القراءة' % left) if left else 'وقت القراءة'
-            shop = r.get('shop', 'رنين')
+            state = ('باقي %s فقط وقت القراءة' % left) if left else 'متوفر وقت القراءة'
+            shop = r.get('shop') or 'رنين'
+            who = '%s · البايع %s' % (shop, seller) if seller else shop
             new = re.sub(
                 r'<p class="psrc">[^<]*(?:<span[^>]*>[^<]*</span>[^<]*)*',
-                '<p class="psrc">%s · البايع %s · %s جنيه · %s · ' % (shop, seller, price, state),
+                '<p class="psrc">%s · %s جنيه · %s · مقروء %s الساعة %s %s بتوقيت القاهرة، '
+                % (who, price, state, date, r['clock'], r['half']),
                 new, count=1)
         if new != t:
             done += 1

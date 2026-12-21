@@ -83,6 +83,11 @@ def main():
         else:
             new0 = t
         new = re.sub(r'(class="pnum">\s*)[\d,]+', lambda m: m.group(1) + price, new0, count=1)
+        if not r.get('was'):
+            # a read without a discount means the store is not showing one any more: the old
+            # «قبل الخصم» line would name a price the store has dropped, and its percentage would
+            # be arithmetic against a number that is no longer the price
+            new = re.sub(r'<span class="pold">.*?</span>', '', new, count=1, flags=re.S)
         if r.get('was'):
             was = '{:,}'.format(r['was'])
             pct = int(round((r['was'] - r['price']) * 100.0 / r['was']))

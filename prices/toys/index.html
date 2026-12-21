@@ -66,3 +66,51 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <tr data-n="كتل بازل تفاعلية - متعدد الألوان" data-s="raneen" data-p="279" data-d="" data-nl="blocks interactive multicolor puzzle toys"><td><a href="interactive-puzzle-blocks-multicolor.html">كتل بازل تفاعلية - متعدد الألوان</a></td><td>raneen</td><td class="num">279 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/interactive-puzzle-blocks-multicolor" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026</td><td><a href="interactive-puzzle-blocks-multicolor.html">السعر والمواصفات</a></td></tr>
 <tr data-n="مجموعة كتل فرز الأشكال شيفارو بلاستيك بتصميم تعليمي، 16 قطع - متعدد الألوان" data-s="raneen" data-p="219" data-d="" data-nl="blocks design educational multicolor pieces plastic set shape shivaaro sorting toys"><td><a href="shivaaro-educational-design-plastic-shape-sorting-blocks-set.html">مجموعة كتل فرز الأشكال شيفارو بلاستيك بتصميم تعليمي، 16 قطع - متعدد الألوان</a></td><td>raneen</td><td class="num">219 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/shivaaro-educational-design-plastic-shape-sorting-blocks-set-16-pieces-multicolor" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026</td><td><a href="shivaaro-educational-design-plastic-shape-sorting-blocks-set.html">السعر والمواصفات</a></td></tr>
 <tr data-n="مكعب ترتيب زيروديس خشب بتصميم تعليمي - متعدد الألوان" data-s="raneen" data-p="279" data-d="" data-nl="cube design educational multicolor sorting toys wood zerodis"><td><a href="zerodis-educational-design-wood-sorting-cube-multicolor.html">مكعب ترتيب زيروديس خشب بتصميم تعليمي - متعدد الألوان</a></td><td>raneen</td><td class="num">279 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/zerodis-educational-design-wood-sorting-cube-multicolor" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026</td><td><a href="zerodis-educational-design-wood-sorting-cube-multicolor.html">السعر والمواصفات</a></td></tr></tbody></table>
+<div class="sec-h"><h2>فوق 700 جنيه</h2></div>
+<table class="cmp"><thead><tr><th>الموديل</th><th>الماركة</th><th>السن المناسب</th><th>السعر</th><th>التوفر</th><th>مقروء في</th></tr></thead><tbody><tr data-n="سيارة gts من tic toys – متعة ركوب آمنة للأطفال من 2 إلى 5 سنوات" data-s="raneen" data-p="809" data-d="" data-nl="gts ow418 ran tic toys z2pesfz"><td><a href="gts-tic-toys-2-5-ran-z2pesfz-ow418.html">سيارة GTS من Tic Toys – متعة ركوب آمنة للأطفال من 2 إلى 5 سنوات</a></td><td>raneen</td><td class="num">809 جنيه <a class="rowbuy" href="https://www.raneen.com/ar/gts-tic-toys-2-5-ran-z2pesfz-ow418" target="_blank" rel="noopener">شوفه على رنين</a></td><td>19 ديسمبر 2026</td><td><a href="gts-tic-toys-2-5-ran-z2pesfz-ow418.html">السعر والمواصفات</a></td></tr></tbody></table><script>(function(){
+var tables=[].slice.call(document.querySelectorAll('table.cmp'));
+if(!tables.length)return;
+var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
+    fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
+if(!q||!fs||!fo)return;
+var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
+var all=[].concat.apply([],groups),seen={};
+all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
+  var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
+function apply(){
+  var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
+  all.forEach(function(r){
+    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
+    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
+    r.hidden=!ok;if(ok)n++;});
+  if(order){
+    groups.forEach(function(rows){
+      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
+      rows.slice().sort(function(a,b){
+        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
+        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
+        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
+        var d=order.slice(-3)==='asc'?1:-1;
+        return (parseFloat(x)-parseFloat(y))*d;
+      }).forEach(function(r){tb.appendChild(r);});
+    });
+  }
+  tables.forEach(function(t){
+    var tb=t.tBodies[0];if(!tb)return;
+    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
+    t.hidden=!vis;
+    var prev=t.previousElementSibling;
+    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
+  });
+  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
+}
+q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
+})();</script>
+<p class="updline">17 موديل في القايمة. السعر والتوفر من صفحة المنتج نفسها على رنين.</p>
+<div class="sec-h"><h2>قبل ما تشتري لعبة</h2></div>
+<p>اللعبة المناسبة لسن الطفل أهم من السعر، والسن المنشور على صفحة المنتج هو المرجع. والأدلة دي بتشرح الفرق: <a href="../../prices/">كل الأسعار</a> · <a href="../../prices/mobiles/">أسعار الموبايلات</a> · <a href="../../prices/watches/">أسعار الساعات</a></p>
+<div class="pstrip"><a href="../../prices/">قسم الأسعار</a><a href="../../prices/">كل الأسعار</a></div>
+</div></div>
+<footer class="f"><div class="wrap"><div class="row"><div><b>اشتري صح</b><br>أدلة شراء ومقارنات بالعامية المصرية. بنقولك إيه اللي يفرق قبل ما تدفع.</div><div><a href="../../index.html">الرئيسية</a> | <a href="../../prices/">الأسعار</a> | <a href="../../comps.html">مقارنات</a> | <a href="../../methodology.html">منهجية التقييم</a> | <a href="../../corrections.html">سياسة التصحيح</a> | <a href="../../about.html">عن الموقع</a> | <a href="../../privacy.html">سياسة الخصوصية</a> | <a href="../../credits.html">حقوق الصور</a> | <a href="../../sitemap.html">خريطة الموقع</a> | <a href="https://www.tiktok.com/@ishtiri_sah" target="_blank" rel="noopener">تابعنا على تيك توك <span class="tt-handle" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">@ishtiri_sah</span></a> | <a href="https://www.facebook.com/people/%D8%A7%D8%B4%D8%AA%D8%B1%D9%8A-%D8%B5%D8%AD/61596985396547/" target="_blank" rel="noopener">تابعنا على فيسبوك</a> | <a href="https://www.youtube.com/@ishtirisah" target="_blank" rel="noopener">تابعنا على يوتيوب <span class="yt-handle" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">@ishtirisah</span></a></div></div></div></footer>
+<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>
+</body></html>

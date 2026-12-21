@@ -20,6 +20,9 @@ STEPS = [
     # hub rows first: the rows carry the newest read, and the blocks below quote those rows
     # a hub needs a row for every page in its folder before anything quotes those rows
     ('hub rows filled', ['build/hub-rows-fill.py', '--apply']),
+    # a filler can only guess which table a new row belongs in; this puts every row of a
+    # price-band hub back under its own band before anything quotes those rows
+    ('hub bands repaired', ['build/fix-hub-bands.py', '--apply']),
     ('hub rows', ['build/sync-hub-rows.py', '--apply']),
     ('hub depth', ['build/add-hub-depth.py']),
     # the written numbers on a hub (title, description, opening sentence) follow its rows

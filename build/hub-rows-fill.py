@@ -61,7 +61,8 @@ def row(f, slug):
 
 
 
-BAND_H = re.compile(r'<h2[^>]*>(.*?)</h2>\s*(?:<[^>]+>\s*)*?(<table class="cmp".*?</table>)', re.S)
+H2 = re.compile(r'<h2[^>]*>(.*?)</h2>', re.S)
+_UNUSED_BAND_H = re.compile(r'<h2[^>]*>(.*?)</h2>\s*(?:<[^>]+>\s*)*?(<table class="cmp".*?</table>)', re.S)
 NUM = re.compile(r'([\d,]+)\s*(ألف)?')
 
 
@@ -94,13 +95,21 @@ def band_bounds(label):
 
 
 def band_tables(text):
-    """[(lo, hi, table_html)] for every price band heading that owns a table."""
+    """[(lo, hi, table_html)] for every price band heading that owns a table.
+
+    The heading and its table are found by walking the headings in order and taking the table
+    inside that heading's own segment: a regex that reaches for the next table can cross into
+    another band's table and put rows under the wrong heading.
+    """
+    heads = [(m.start(), plain(m.group(1))) for m in H2.finditer(text)]
     out = []
-    for m in BAND_H.finditer(text):
-        label = plain(m.group(1))
+    for i, (pos, label) in enumerate(heads):
+        end = heads[i + 1][0] if i + 1 < len(heads) else len(text)
+        seg = text[pos:end]
+        tm = TABLE.search(seg)
         b = band_bounds(label)
-        if b:
-            out.append((b[0], b[1], m.group(2)))
+        if tm and b:
+            out.append((b[0], b[1], tm.group(0)))
     return out
 
 
@@ -119,7 +128,10 @@ def main():
         if not tm:
             continue
         table = tm.group(1)
-        have = {os.path.normpath(os.path.join(folder, h)) for h in LINK.findall(table)}
+        # every table on the page, not just the first: a hub split into price bands keeps most
+        # of its rows in the later tables, and reading only the first made all of them "missing"
+        have = {os.path.normpath(os.path.join(folder, h))
+                for t in TABLE.findall(text) for h in LINK.findall(t)}
         new_rows = []
         for p in sorted(glob.glob(os.path.join(folder, '*.html'))):
             if os.path.basename(p) == 'index.html' or os.path.normpath(p) in have:

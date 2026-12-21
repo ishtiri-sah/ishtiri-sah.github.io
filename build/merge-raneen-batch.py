@@ -37,7 +37,9 @@ def main():
         if url in have:
             skipped += 1
             continue
-        rows.append({'ar': r['name'], 'price': int(r['price']), 'state': r['state'],
+        price = float(r['price'])
+        price = int(price) if price == int(price) else round(price, 2)
+        rows.append({'ar': r['name'], 'price': price, 'state': r['state'],
                      'ts': r['read_at'], 'url': url, 'slug': slug_of(url, taken),
                      'source': r.get('source', '')})
         taken.add(rows[-1]['slug'])

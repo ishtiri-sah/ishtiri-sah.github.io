@@ -84,16 +84,23 @@ def main():
             continue
         # every row the page carries, one per product, in the band its price names
         rows = {}
-        for b in bands:
+        home = {}
+        for i, b in enumerate(bands):
             for r in ROW.finditer(b['table']):
                 href = link_of(r.group(0))
-                price = price_of(r.group(0))
-                if not href or price is None:
+                if not href:
                     continue
-                rows.setdefault(href, r.group(0))
+                if href not in rows:
+                    rows[href] = r.group(0)
+                    home[href] = i
         buckets = {i: [] for i in range(len(bands))}
         for href, r in rows.items():
             price = price_of(r)
+            if price is None:
+                # a row without a readable price stays where it was: dropping it would leave
+                # its product page unreachable from the hub
+                buckets[home[href]].append(r)
+                continue
             for i, b in enumerate(bands):
                 if b['lo'] <= price < b['hi']:
                     buckets[i].append(r)

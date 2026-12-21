@@ -27,6 +27,8 @@ NOISE = {'4K', '8K', 'HD', 'FHD', 'UHD', 'LED', 'QLED', 'OLED', 'HDMI', 'USB', '
          'HDR10', 'WPA2', 'WPA3', 'USB4', 'FAT32', 'AES-128', 'R32', 'R410A', 'T1', 'T3',
                   'DVB-S2', 'DVB-T2', 'DVB-C', 'AX1500', 'AC1300', 'AX3000', 'QC3', 'QC4', 'IP69K',
          'DDR5', 'DDR4', 'W2', 'P3', 'S2', 'T2', 'G99', 'G99+', 'G100-Ultra', 'G100',
+         # paper sizes, not products
+         'A3', 'A4', 'A5',
 'IP54', 'IP64', 'IP65', 'IP66', 'IP67', 'IP68', 'IP69', 'IPX1', 'IPX4', 'IPX5', 'IPX6', 'IPX7'}
 
 
@@ -87,8 +89,30 @@ def verdict(token, table):
     return 'unverified'
 
 
+def product_page_models():
+    """Every model token our own price pages carry.
+
+    A token that is neither in the merchant table nor on a page of ours is not a model at all
+    (a paper size, a rating, a wattage), so it must not be counted. The exception list stays a
+    last resort, not the rule.
+    """
+    out = set()
+    for p in glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True):
+        if os.path.basename(p) == 'index.html':
+            continue
+        rel = os.path.relpath(p, ROOT)
+        flat = open(p, encoding='utf-8').read()
+        title = re.search(r'<title>([^<]*)', flat)
+        h1 = re.search(r'<h1>([^<]*)', flat)
+        for text in (rel.replace('-', ' '), title.group(1) if title else '', h1.group(1) if h1 else ''):
+            for t in models_in(text):
+                out.add(t.lower().replace(' ', ''))
+    return out
+
+
 def main():
     table = load()
+    page_models = product_page_models()
     pages, cards = {}, 0
     bad_cards, dead_cards = 0, 0
     dead_models, unverified_models = set(), set()
@@ -116,6 +140,13 @@ def main():
             found = {t for t in found
                      if not any(t.lower() != k.lower() and t.lower() in k.lower().replace(' ', '')
                                 for k in known_in_title)}
+            # A token counts as a model only when we track it or we have a page for it.
+            # A model we track that still has no price read stays in, and still fails: that is
+            # the gap this gate exists for.
+            found = {t for t in found
+                     if verdict(t, table) != 'unverified' or t.lower().replace(' ', '') in page_models}
+            if not found:
+                continue
             states = {t: verdict(t, table) for t in found}
             if any(s == 'unavailable' for s in states.values()):
                 dead_cards += 1

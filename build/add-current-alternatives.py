@@ -43,9 +43,10 @@ def page_facts(path):
 
 def block(alts):
     rows = ''.join(
-        '<li><a href="%s">%s</a> — <b>%s جنيه</b> <span style="color:#5b6773">(مقروء %s)</span></li>'
+        '<li><a href="%s">%s</a> — <b>%s</b> <span style="color:#5b6773">(مقروء %s)</span></li>'
         % (os.path.relpath(a['path'], os.path.dirname(a['path'])).replace(os.sep, '/'),
-           a['name'].replace('سعر ', ''), a['price'], a['read'])
+           a['name'].replace('سعر ', ''),
+           a['price'] if 'جنيه' in a['price'] else a['price'] + ' جنيه', a['read'])
         for a in alts)
     return (MARK + '<div class="alts" style="border:1px solid #d8e0da;background:#f7faf8;'
             'border-radius:12px;padding:12px 14px;margin:10px 0 14px">'

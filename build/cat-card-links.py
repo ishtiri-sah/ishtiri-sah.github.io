@@ -78,7 +78,12 @@ for f in CATS:
             alt = CAT_SECTION.get(f, 'prices/')
             if os.path.exists(os.path.join(alt, 'index.html')):
                 sec = alt
-        line = OPEN + '<p class="cardprice"><a href="%s">شوف أسعار %s</a></p>' % (sec, section_label(sec)) + CLOSE
+        # a section label that already starts with «أسعار» must not get a second one:
+        # that is how «شوف أسعار أسعار السماعات» reached 134 cards
+        label = section_label(sec)
+        if label.startswith('أسعار '):
+            label = label[len('أسعار '):]
+        line = OPEN + '<p class="cardprice"><a href="%s">شوف أسعار %s</a></p>' % (sec, label) + CLOSE
         if OPEN in card:
             card_new = re.sub(re.escape(OPEN) + r'.*?' + re.escape(CLOSE), line, card, flags=re.S)
         else:

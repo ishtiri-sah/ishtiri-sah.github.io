@@ -27,6 +27,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 BLOCK = re.compile(r'class="priceline"><b>([\d,]+)')
+CELL = re.compile(r'<td[^>]*>\s*([\d,]+)\s*(?:ج\.م|جنيه)')
 PNUM = re.compile(r'<p class="pnum">([\d,]+)')
 
 
@@ -59,7 +60,7 @@ def main():
         t = open(path, encoding='utf-8', errors='replace').read()
         if 'أرخص' not in t:
             continue
-        blocks = [to_num(x) for x in BLOCK.findall(t)]
+        blocks = [to_num(x) for x in BLOCK.findall(t) + CELL.findall(t)]
         blocks = [b for b in blocks if b]
         if not blocks:
             continue
@@ -75,6 +76,19 @@ def main():
             checked += 1
             if v and abs(v - (high - low)) > 1:
                 faults.append('%s: «أرخصهم وأغلاهم %g» والفرق الفعلي %g' % (rel, v, high - low))
+        for m in re.finditer(r'الفرق بين الأرخص والأغلى\s*(\d[\d,]*)\s*جنيه', txt):
+            v = to_num(m.group(1))
+            checked += 1
+            if v and abs(v - (high - low)) > 1:
+                faults.append('%s: «الفرق بين الأرخص والأغلى %g» والفرق الفعلي %g' % (rel, v, high - low))
+        for m in re.finditer(r'أرخص(?:ة|ه)?\s+(\d[\d,]*)\s*جنيه', txt):
+            v = to_num(m.group(1))
+            checked += 1
+            if not v:
+                continue
+            pairs = {round(abs(a - b)) for a in blocks for b in blocks if a != b}
+            if not any(abs(v - b) < 1 for b in blocks) and int(v) not in pairs:
+                faults.append('%s: «أرخص %g جنيه» مش سعر في الصفحة ولا فرق بين سعرين فيها' % (rel, v))
         others = linked_prices(t)
         for m in re.finditer(r'أرخص بـ(\d[\d,]*)\s*جنيه', txt):
             v = to_num(m.group(1))

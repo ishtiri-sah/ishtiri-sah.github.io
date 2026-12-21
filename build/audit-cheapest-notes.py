@@ -70,10 +70,10 @@ def main():
         if 'أرخص' not in body:
             continue
         mine = page_price(rel)
-        txt = re.sub(r'<[^>]+>', ' ', body).translate(AR)
+        txt = re.sub(r'<[^>]+>', ' ', body).replace('**', '').translate(AR)
         txt = re.sub(r'\s+', ' ', txt)
         # shape 1: «بـN جنيه، يعني أرخص M جنيه»
-        for m in re.finditer(r'بـ\s*([\d,]+(?:\.\d+)?)\s*جنيه[^.]{0,40}?يعني أرخص\s*([\d,]+(?:\.\d+)?)\s*جنيه', txt):
+        for m in re.finditer(r'بـ\s*([\d,]+(?:\.\d+)?)\s*جنيه[^.]{0,80}?أرخص\s*([\d,]+(?:\.\d+)?)\s*جنيه', txt):
             ref, delta = to_num(m.group(1)), to_num(m.group(2))
             if not ref or not delta or not mine:
                 continue

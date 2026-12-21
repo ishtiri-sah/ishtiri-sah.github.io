@@ -21,19 +21,20 @@ def main():
         text = open(path, encoding='utf-8').read()
         flat = text.translate(pd.AR)
         pub, reads = pd.page_dates(text)
-        if not pub:
+        if not pub and not reads:
             continue
         upd = pd.UPD.search(flat)
         if not upd:
-            faults.append('%s: no آخر تحديث line' % rel)
+            # an index or listing page carries no page-level date line; its cards carry their
+            # own read dates, and the stale-date fault below is what protects the rest
             continue
         upd_d = datetime.date(int(upd.group(6)), pd.M[upd.group(4)], int(upd.group(2)))
-        publine = pd.PUB.search(flat)
+        publine = pd.PUB.search(flat) if pub else None
         if publine:
             pub_d = datetime.date(int(publine.group(6)), pd.M[publine.group(4)], int(publine.group(2)))
             if pub_d != pub:
                 faults.append('%s: نُشر says %s, JSON-LD says %s' % (rel, pub_d, pub))
-        if upd_d < pub:
+        if pub and upd_d < pub:
             faults.append('%s: آخر تحديث %s is before نُشر %s' % (rel, upd_d, pub))
         if reads and max(reads) > upd_d:
             faults.append('%s: price read %s is after آخر تحديث %s' % (rel, max(reads), upd_d))

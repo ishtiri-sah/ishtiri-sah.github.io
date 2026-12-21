@@ -46,15 +46,17 @@ def main():
             continue
         text = open(path, encoding='utf-8').read()
         pub, reads = page_dates(text)
-        if not pub:
+        if not pub and not reads:
             continue
         newest = max(reads) if reads else pub
-        upd = max(pub, newest)
+        upd = max(pub, newest) if pub else newest
         out = text
-        out = DPUB.sub('"datePublished": "%s"' % pub.isoformat(), out, count=1)
+        if pub:
+            out = DPUB.sub('"datePublished": "%s"' % pub.isoformat(), out, count=1)
         if DMOD.search(out):
             out = DMOD.sub('"dateModified": "%s"' % upd.isoformat(), out, count=1)
-        out = PUB.sub(lambda m: m.group(1) + iso_to_ar(pub), out)
+        if pub:
+            out = PUB.sub(lambda m: m.group(1) + iso_to_ar(pub), out)
         out = UPD.sub(lambda m: m.group(1) + iso_to_ar(upd), out)
         if out != text:
             changed += 1

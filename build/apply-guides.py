@@ -102,15 +102,17 @@ def page(g):
 
 
 def main():
-    g = json.load(open(DATA, encoding='utf-8'))
-    out = os.path.join(ROOT, g['path'])
-    html = page(g)
-    if APPLY:
-        open(out, 'w', encoding='utf-8').write(html)
-    print('guide %s: %d devices, %d words, %s'
-          % (g['path'], len(g['items']),
-             len(re.sub(r'<[^>]+>', ' ', html).split()),
-             'written' if APPLY else 'not written'))
+    data = json.load(open(DATA, encoding='utf-8'))
+    guides = data['guides'] if isinstance(data, dict) and 'guides' in data else [data]
+    for g in guides:
+        out = os.path.join(ROOT, g['path'])
+        html = page(g)
+        if APPLY:
+            open(out, 'w', encoding='utf-8').write(html)
+        print('guide %s: %d devices, %d words, %s'
+              % (g['path'], len(g['items']),
+                 len(re.sub(r'<[^>]+>', ' ', html).split()),
+                 'written' if APPLY else 'not written'))
     return 0
 
 

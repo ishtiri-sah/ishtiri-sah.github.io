@@ -648,6 +648,11 @@ def hub_page(prices_all):
                  '<h3><a href="../best-phones-under-15k.html">أفضل ١٠ موبايلات تحت ١٥ ألف</a></h3>'
                  '<p>عشرة أجهزة مرتبة من الأرخص للأغلى، كل واحد بسعره وتاريخ قرايته ولمين يناسب.</p>'
                  '<div class="tier">بيتحدّث مع كل قراية سعر</div></div></article>')
+    if os.path.exists(os.path.join(ROOT, "best-gaming-monitors-under-10k.html")):
+        h.append('<article class="card"><div class="b"><span class="lab">دليل شراء</span>'
+                 '<h3><a href="../best-gaming-monitors-under-10k.html">أفضل ٥ شاشات تحت ١٠ آلاف</a></h3>'
+                 '<p>خمس شاشات للجيمنج والشغل، من 100 لـ320 هرتز، كل واحدة بسعرها وتاريخ قرايته.</p>'
+                 '<div class="tier">بيتحدّث مع كل قراية سعر</div></div></article>')
     if os.path.exists(os.path.join(ROOT, "prices", "brands", "index.html")):
         h.append('<article class="card"><div class="b"><span class="lab">فهرس</span>'
                  '<h3><a href="brands/">كل البراندات</a></h3>'

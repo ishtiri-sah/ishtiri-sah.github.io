@@ -153,6 +153,8 @@ def sub_hub(folder, label, items):
          '<span class="meta"><a href="%sindex.html">الرئيسية</a> / <a href="%sprices/">الأسعار</a> / '
          '<a href="%sprices/watches/">الساعات</a> / %s</span>' % (pre, pre, pre, label),
          "<h1>أسعار %s في مصر</h1>" % label,
+         '<p class="sub readline">الأسعار المعروضة هنا مقروءة من صفحات المنتجات · '
+         'أقدم قراية: <b>%s</b>.</p>' % ts_parts(min(items, key=lambda r: r["ts"])["ts"])["date"],
          '<div class="meta">بقلم محمود صلاح | آخر تحديث %s</div>' % t["date"],
          "<p>الصفحة دي قايمة أسعار مش مقال: %d %s، كل واحدة بسعرها المقروء من صفحة المنتج على رنين، "
          "وجنبه تاريخ ووقت القراءة وحالة التوفر من حقول الصفحة نفسها. مفيش سعر هنا من غير تاريخ.</p>"

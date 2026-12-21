@@ -176,7 +176,7 @@ def sub_index(rows, cat, label, title_s, desc_s):
          '<th>التوفر</th><th>مقروء في</th></tr></thead><tbody>']
     for r in items:
         tt = ts_parts(r["ts"])
-        h.append('<tr><td><a href="../../%s.html">%s</a></td><td>%s</td>'
+        h.append('<tr><td><a href="../%s.html">%s</a></td><td>%s</td>'
                  '<td class="num">%s جنيه</td><td>%s</td><td>مقروء %s، %s %s</td></tr>'
                  % (r["slug"], bdi(r["ar"]), bdi(r.get("kind", "")), egp(r["price"]),
                     STATE.get(r["state"], r["state"]), tt["date"], tt["clock"], tt["half"]))

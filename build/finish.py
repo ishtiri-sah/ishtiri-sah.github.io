@@ -125,6 +125,7 @@ GATES = [
     ('price conflicts', ['build/check-price-conflicts.py']),
     ('offer availability', ['build/offer-availability.py', '--apply']),
     ('availability', ['build/check-availability.py']),
+    ('internal links', ['build/check-links.py']),
     ('stock notice', ['build/check-stock-notice.py']),
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),

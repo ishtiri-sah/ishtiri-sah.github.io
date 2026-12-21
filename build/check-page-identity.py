@@ -46,6 +46,17 @@ def words(s):
     return {w for w in re.split(r'[^a-z0-9\u0600-\u06FF]+', s) if len(w) >= 2 and w not in GENERIC}
 
 
+def last_crumb(t):
+    """The model crumb on the templates that carry one: «… الأسعار</a> / <section> / <model></span>».
+
+    Older templates (Raneen pages, some accessories) have no such segment; the gate counts those
+    separately instead of guessing what their crumb is, because a wrong guess here is a false
+    fault, and a false fault teaches everyone to ignore the gate.
+    """
+    m = re.search(r'الأسعار</a>\s*/\s*[^/]*/\s*([^<]*)</span>', t)
+    return m.group(1).strip() if m else ''
+
+
 def model_codes(s):
     """Codes like x1504ma, fd0086, 1334u: a model number is written the same in any language."""
     return {w for w in re.split(r'[^a-z0-9]+', s or '')
@@ -64,8 +75,39 @@ def compatible(a, b):
     return len(wa & wb) * 1.0 / min(len(wa), len(wb)) >= 0.6
 
 
+def table_rows(prefix):
+    """Every product page's four identity fields, for a human to read instead of screenshots."""
+    rows = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if rel.endswith('index.html') or (prefix and not rel.startswith(prefix)):
+            continue
+        t = open(path, encoding='utf-8').read()
+        if 'class="pnum"' not in t:
+            continue
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+        crumb = last_crumb(t)
+        btn = re.search(r'<a class="pbtn" href="([^"]+)"', t)
+        pnum = re.search(r'class="pnum"[^>]*>\s*([\d,]+)', t)
+        rows.append((os.path.basename(path)[:-5],
+                     (crumb or '—')[:44],
+                     (re.sub('<[^>]+>', '', h1.group(1)).strip() if h1 else '—')[:44],
+                     (btn.group(1).split('/')[-1][:40] if btn else '—'),
+                     pnum.group(1) if pnum else '—'))
+    return rows
+
+
 def main():
+    if '--table' in sys.argv:
+        i = sys.argv.index('--table')
+        prefix = sys.argv[i + 1] if len(sys.argv) > i + 1 and not sys.argv[i + 1].startswith('-') else ''
+        rows = table_rows(prefix)
+        for r in rows:
+            print('%-40s | %-44s | %-44s | %-40s | %s' % r)
+        print('%d pages' % len(rows))
+        return 0
     faults = []
+    no_crumb = []
     checked = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
@@ -78,8 +120,8 @@ def main():
         slug = os.path.basename(path)[:-5]
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
         h1 = norm(re.sub('<[^>]+>', '', h1.group(1))) if h1 else ''
-        crumb = re.search(r'الأسعار</a>\s*/\s*[^/]*/\s*([^<]*)</span>', t)
-        crumb = norm(crumb.group(1)) if crumb else ''
+        crumb = last_crumb(t)
+        crumb = norm(crumb)
         name = re.search(r'"@type":\s*"Product".{0,400}?"name":\s*"([^"]*)"', t, re.S)
         name = norm(name.group(1)) if name else ''
         pnum = re.search(r'class="pnum"[^>]*>\s*([\d,]+)', t)
@@ -97,6 +139,8 @@ def main():
         elif not compatible(crumb, h1):
             faults.append('%s: the breadcrumb and the H1 name different products («%s» / «%s»)'
                           % (rel, crumb[:40], h1[:40]))
+        if not crumb:
+            no_crumb.append(rel)
         if not compatible(name, h1):
             faults.append('%s: structured data «%s», H1 «%s»' % (rel, name[:50], h1[:50]))
         if pnum and ldprice and pnum != ldprice:
@@ -105,7 +149,8 @@ def main():
             faults.append('%s: store button and offer url differ' % rel)
     for f in faults[:40]:
         print(f)
-    print('page identity: %d product pages checked · %d faults' % (checked, len(faults)))
+    print('page identity: %d product pages checked · %d faults · %d carry no model crumb to compare'
+          % (checked, len(faults), len(no_crumb)))
     return 1 if faults else 0
 
 

@@ -599,7 +599,7 @@ def hub_page(prices_all):
          "السعر من غير تاريخ مش معلومة، لأن المتجر بيغيّره من غير إشعار، وده اللي القسم ده اتبنى عليه.</p>",
          "<p>الموبايلات بتتراجع كل أسبوع، والأجهزة المنزلية والأجهزة الصغيرة كل شهر. ولو عدّى وقت المراجعة، "
          "السعر اللي على الصفحة بيبقى أقدم سعر مقروء، مش وعد بالسعر الحالي.</p>",
-         '<div class="sec-h"><h2>الأقسام</h2></div>',
+         '<div class="sec-h" id="all"><h2>الأقسام</h2></div>',
          '<div class="grid">',
          f'<article class="card"><div class="b"><span class="lab">موبايلات</span>'
          f'<h3><a href="mobiles/">أسعار موبايلات سامسونج في مصر</a></h3>'
@@ -643,6 +643,11 @@ def hub_page(prices_all):
     h += ['</div>',
           '<div class="sec-h"><h2>أقسام المنتجات</h2></div>',
           '<div class="grid">']
+    if os.path.exists(os.path.join(ROOT, "prices", "brands", "index.html")):
+        h.append('<article class="card"><div class="b"><span class="lab">فهرس</span>'
+                 '<h3><a href="brands/">كل البراندات</a></h3>'
+                 '<p>الأجهزة مجمّعة بالبراند: سامسونج، إل جي، توشيبا، فريش وغيرهم، وكل واحد بسعره وتاريخ قرايته.</p>'
+                 '<div class="tier">بيتحدّث مع قراية الأسعار</div></div></article>')
     if os.path.exists(os.path.join(ROOT, "prices", "appliances", "index.html")):
         h.append('<article class="card"><div class="b"><span class="lab">أجهزة منزلية</span>'
                  '<h3><a href="appliances/">أسعار الأجهزة المنزلية</a></h3>'

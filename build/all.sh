@@ -22,5 +22,7 @@ echo "== mark-unavailable.py"
 python3 build/mark-unavailable.py --apply
 echo "== offer-availability.py"
 python3 build/offer-availability.py --apply
+echo "== add-all-sections-nav.py"
+python3 build/add-all-sections-nav.py --apply
 echo "== finish.py"
 python3 build/finish.py

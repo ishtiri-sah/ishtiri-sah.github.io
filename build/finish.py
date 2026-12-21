@@ -121,10 +121,12 @@ GATES = [
     # after the filter pass: it is what tags the rows this gate reads
     ('unique titles', ['build/check-dup-meta.py']),
     ('hub links', ['build/hub-index.py', '--check']),
+    ('all sections linked', ['build/check-sections-in-prices.py']),
     ('hub tags', ['build/check-hub-tags.py']),
     ('price conflicts', ['build/check-price-conflicts.py']),
     ('offer availability', ['build/offer-availability.py', '--apply']),
     ('availability', ['build/check-availability.py']),
+    ('all-sections nav', ['build/add-all-sections-nav.py', '--apply']),
     ('internal links', ['build/check-links.py']),
     ('stock notice', ['build/check-stock-notice.py']),
     ('price dates', ['build/check-prices.py']),

@@ -69,7 +69,9 @@ PAGES = {
         'A08 بـ14,760 جنيه، بأسعار متجر سامسونج مصر المقروءة 14 ديسمبر 2026.',
     ),
     'prices/5g.html': (
-        'أرخص موبايل 5G من سامسونج في مصر: A26 5G بـ20,140',
+        # computed at build time: a price typed into a title is what Google shows, and it goes
+        # stale the day the shop changes it
+        'أرخص موبايل 5G من سامسونج في مصر: {g5_model} بـ{g5_price:,}',
         'خمس موبايلات سامسونج بشبكة 5G في مصر: A26 5G بـ20,140، A17 5G بـ23,850، A27 5G بـ26,800، '
         'A37 5G بـ35,815، A57 5G بـ48,360 جنيه، مقروءة 14 ديسمبر 2026.',
     ),
@@ -95,15 +97,45 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def cheapest_5g():
+    """The cheapest Samsung 5G phone on a live page, with the model name its own page uses."""
+    import glob as _glob
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    best = None
+    for path in _glob.glob(os.path.join(root, 'prices', 'mobiles', '**', '*.html'), recursive=True):
+        if os.path.basename(path) == 'index.html':
+            continue
+        t = open(path, encoding='utf-8').read()
+        if '<div class="unavail"' in t:
+            continue
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+        m = re.search(r'class="pnum"[^>]*>\s*([\d,]+)', t)
+        if not (h1 and m):
+            continue
+        name = re.sub('<[^>]+>', '', h1.group(1))
+        if 'سامسونج' not in name or '5g' not in name.lower():
+            continue
+        v = int(m.group(1).replace(',', ''))
+        if best is None or v < best[0]:
+            model = re.search(r'(A\d+\s*5G)', name)
+            best = (v, model.group(1) if model else name.strip()[:20])
+    return best or (0, '')
+
+
 def main():
     changed = []
     # «سمارت» is the site's own word (86 headings); «ذكي» is never used, so a claim in it would
     # not match what the page it opens actually says. The cheapest phone overall is a keypad
     # handset, so the line names the cheapest smartphone and uses the word the pages use.
     m_price, l_price = cheapest('mobiles', must_say='سمارت'), cheapest('laptops')
+    g5_price, g5_model = cheapest_5g()
     for rel, (title, desc) in PAGES.items():
         if '{m:' in desc or '{l:' in desc:
             desc = desc.format(m=m_price or 0, l=l_price or 0)
+        if '{g5_' in title:
+            title = title.format(g5_model=g5_model, g5_price=g5_price)
+        if '{g5_' in desc:
+            desc = desc.format(g5_model=g5_model, g5_price=g5_price)
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             print('MISSING', rel)

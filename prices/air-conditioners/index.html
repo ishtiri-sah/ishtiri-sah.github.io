@@ -39,10 +39,10 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <div class="depth">
 <h2>الصورة الكبيرة</h2>
 <ul>
-<li>عدد الموديلات المعروضة: 7</li>
-<li>أرخص موديل: هايسنس تكييف سبليت 1.5 حصان، تبريد فقط، <span dir="ltr" style="unicode-bidi:isolate">AS-12CW4SWUHA00</span> بسعر 21,999 جنيه</li>
-<li>أغلى موديل: إل جي تكييف سبليت إنفرتر، 5 حصان، بارد وساخن، <span dir="ltr" style="unicode-bidi:isolate">S4NW36R43EA</span> · أبيض بسعر 94,099 جنيه</li>
-<li>نص المدى: 50,099 جنيه · يعني نص الموديلات تحت الرقم ده ونصها فوقه</li>
+<li>عدد الموديلات المعروضة: 11</li>
+<li>أرخص موديل: هايسنس تكييف سبليت 1.5 حصان، تبريد فقط، <span dir="ltr" style="unicode-bidi:isolate">AS-12CW4SWUHA00</span> بسعر 21,999 جنيه عند 2B</li>
+<li>أغلى موديل: إل جي تكييف سبليت إنفرتر، 5 حصان، بارد وساخن، <span dir="ltr" style="unicode-bidi:isolate">S4NW36R43EA</span> · أبيض بسعر 94,099 جنيه عند raneen</li>
+<li>نص المدى: 52,259 جنيه — يعني نص الموديلات تحت الرقم ده ونصها فوقه</li>
 <li>أحدث قراية سعر في القسم: 19 ديسمبر 2026</li>
 </ul>
 </div>
@@ -76,55 +76,17 @@ table.cmp td.num{white-space:nowrap;font-weight:700}
 <p>7 موديل في القايمة، من 21,999 جنيه لـ94,099 جنيه، والفرق بين أرخص واحد وأغلى واحد 72,100 جنيه. اللي بيتغيّر فعلًا بينهم: القدرة · التبريد والتسخين · كفاءة الطاقة. الأسعار مقروءة من 2 متجر: 2B ورنين، وكل صف في الجداول فوق جنبه المتجر وتاريخ القراءة.</p>
 <p>في التكييفات أهم سطر هو «التركيب»: بعض الصفحات بتقول السعر لا يشمل التركيب، وبعضها تركيب مجاني. ده بيفرق في التكلفة النهائية أكتر من فرق السعر بين موديلين قريبين.</p>
 <div class="sec-h"><h2>الأرخص والأغلى، بند بند</h2></div>
-<table class="cmp"><thead><tr><th>البند</th><th>هايسنس تكييف سبليت 1.5 حصان · 21,999 جنيه</th><th>إل جي تكييف سبليت إنفرتر · 94,099 جنيه</th></tr></thead><tbody>
-<tr data-n="1.5 حصان" data-s="5 حصان" data-p="" data-d="" data-nl=""><th>القدرة</th><td>1.5 حصان</td><td>5 حصان</td></tr>
-<tr data-n="تبريد فقط" data-s="بارد وساخن" data-p="" data-d="" data-nl=""><th>التبريد والتسخين</th><td>تبريد فقط</td><td>بارد وساخن</td></tr>
-<tr data-n="مش منشورة على الصفحة" data-s="A++++" data-p="" data-d="" data-nl=""><th>كفاءة الطاقة</th><td>مش منشورة على الصفحة</td><td><span dir="ltr" style="unicode-bidi:isolate">A++++</span></td></tr>
-<tr data-n="مش منشورة على الصفحة" data-s="فلتر مقاوم للغبار" data-p="" data-d="" data-nl=""><th>الفلتر</th><td>مش منشورة على الصفحة</td><td>فلتر مقاوم للغبار</td></tr>
-<tr data-n="مش منشورة على الصفحة" data-s="السعر لا يشمل التركيب. اتصل بـ 16113 للتفاصيل وحجز الموعد" data-p="" data-d="" data-nl=""><th>التركيب</th><td>مش منشورة على الصفحة</td><td>السعر لا يشمل التركيب. اتصل بـ 16113 للتفاصيل وحجز الموعد</td></tr>
-<tr data-n="5 سنين" data-s="5 سنوات" data-p="" data-d="" data-nl=""><th>الضمان</th><td>5 سنين</td><td>5 سنوات</td></tr>
-</tbody></table><script>(function(){
-var tables=[].slice.call(document.querySelectorAll('table.cmp'));
-if(!tables.length)return;
-var q=document.getElementById('hfq'),fs=document.getElementById('hfs'),
-    fo=document.getElementById('hfo'),fc=document.getElementById('hfc');
-if(!q||!fs||!fo)return;
-var groups=tables.map(function(t){return t.tBodies[0]?[].slice.call(t.tBodies[0].rows):[];});
-var all=[].concat.apply([],groups),seen={};
-all.forEach(function(r){var s=r.getAttribute('data-s')||'';if(s&&!seen[s]){seen[s]=1;
-  var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);}});
-function apply(){
-  var term=(q.value||'').trim().toLowerCase(),store=fs.value,order=fo.value,n=0;
-  all.forEach(function(r){
-    var hay=(r.getAttribute('data-n')||'')+' '+(r.getAttribute('data-nl')||'');
-    var ok=(!term||hay.indexOf(term)>-1)&&(!store||r.getAttribute('data-s')===store);
-    r.hidden=!ok;if(ok)n++;});
-  if(order){
-    groups.forEach(function(rows){
-      var tb=rows.length?rows[0].parentNode:null;if(!tb)return;
-      rows.slice().sort(function(a,b){
-        if(order==='n-asc'){return (a.getAttribute('data-n')||'').localeCompare(b.getAttribute('data-n')||'','ar');}
-        var x=a.getAttribute('data-'+order.charAt(0)),y=b.getAttribute('data-'+order.charAt(0));
-        if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;
-        var d=order.slice(-3)==='asc'?1:-1;
-        return (parseFloat(x)-parseFloat(y))*d;
-      }).forEach(function(r){tb.appendChild(r);});
-    });
-  }
-  tables.forEach(function(t){
-    var tb=t.tBodies[0];if(!tb)return;
-    var vis=[].slice.call(tb.rows).some(function(r){return !r.hidden;});
-    t.hidden=!vis;
-    var prev=t.previousElementSibling;
-    if(prev&&prev.classList&&prev.classList.contains('sec-h'))prev.hidden=!vis;
-  });
-  fc.textContent=n===all.length?'':('بيبان '+n+' من '+all.length);
-}
-q.addEventListener('input',apply);fs.addEventListener('change',apply);fo.addEventListener('change',apply);
-})();</script>
+<table class="cmp"><thead><tr><th>البند</th><th>هايسنس تكييف سبليت 1.5 حصان — 21,999 جنيه</th><th>إل جي تكييف سبليت إنفرتر — 94,099 جنيه</th></tr></thead><tbody>
+<tr><th>القدرة</th><td>1.5 حصان</td><td>5 حصان</td></tr>
+<tr><th>التبريد والتسخين</th><td>تبريد فقط</td><td>بارد وساخن</td></tr>
+<tr><th>كفاءة الطاقة</th><td>مش منشورة على الصفحة</td><td><span dir="ltr" style="unicode-bidi:isolate">A++++</span></td></tr>
+<tr><th>الفلتر</th><td>مش منشورة على الصفحة</td><td>فلتر مقاوم للغبار</td></tr>
+<tr><th>التركيب</th><td>مش منشورة على الصفحة</td><td>السعر لا يشمل التركيب. اتصل بـ 16113 للتفاصيل وحجز الموعد</td></tr>
+<tr><th>الضمان</th><td>5 سنين</td><td>5 سنوات</td></tr>
+</tbody></table>
 <div class="sec-h"><h2>أسئلة بتتكرر</h2></div>
-<p><b>إيه أرخص تكييف في القايمة؟</b> هايسنس تكييف سبليت 1.5 حصان، تبريد فقط، <span class="mdl" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">AS-12CW4SWUHA00</span> · 21,999 جنيه على 2B, مقروء 15 ديسمبر 2026، 7:03:00 صباحاً بتوقيت القاهرة.</p>
-<p><b>وإيه أغلى واحد؟</b> إل جي تكييف سبليت إنفرتر، 5 حصان، بارد وساخن، S4NW36R43EA · أبيض · 94,099 جنيه على رنين, مقروء 19 ديسمبر 2026، 9:40:00 صباحاً.</p>
+<p><b>إيه أرخص تكييف في القايمة؟</b> هايسنس تكييف سبليت 1.5 حصان، تبريد فقط، <span class="mdl" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">AS-12CW4SWUHA00</span> — 21,999 جنيه على 2B, مقروء 15 ديسمبر 2026، 7:03:00 صباحاً بتوقيت القاهرة.</p>
+<p><b>وإيه أغلى واحد؟</b> إل جي تكييف سبليت إنفرتر، 5 حصان، بارد وساخن، S4NW36R43EA — أبيض — 94,099 جنيه على رنين, مقروء 19 ديسمبر 2026، 9:40:00 صباحاً.</p>
 <p><b>الأسعار دي محدّثة إمتى؟</b> أحدث قراءة في القسم 19 ديسمبر 2026، 9:40:00 صباحاً، وأقدم قراءة 15 ديسمبر 2026، 7:03:00 صباحاً. كل سعر في الصفحة جنبه وقته، ومفيش سعر من غير تاريخ.</p>
 <p><b>إزاي أتأكد قبل ما أدفع؟</b> افتح لينك المنتج من عمود المتجر في الجدول فوق. السعر هنا هو اللي كان على صفحة المتجر في لحظة القراءة، والمتجر بيغيّره من غير إشعار.</p>
 <!-- hub-depth:end -->

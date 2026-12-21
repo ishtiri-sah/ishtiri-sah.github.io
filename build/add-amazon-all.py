@@ -39,6 +39,11 @@ DIRECT = {
     'prices/mobiles/honor-choice-t10-2b.html': 'B0HJD3BRDF',      # HONOR CHOICE T10 4+64, black
     'prices/mobiles/infinix-note-60-2b.html': 'B0GXV772PG',       # Infinix NOTE 60 8+256, rose gold
     'prices/mobiles/oppo-a7-pro-5g-8-2b.html': 'B0HRB29VQV',      # OPPO A7 Pro 5G 8+256, shine titanium
+    # 21 Dec batch 4: iPhone pages with no colour of their own -> listing colour named in the block
+    'prices/mobiles/apple-iphone-16-128-2b.html': 'B0DGJ8YZDF',   # Apple iPhone 16 128GB, pink
+    'prices/mobiles/apple-iphone-17-256-2b.html': 'B0FQFKG4Y1',   # Apple iPhone 17 256GB, sage
+    # 21 Dec batch 5: colour named on both sides and matches (purple)
+    'prices/mobiles/raneen-el1143262ppr-2.html': 'B0GD8XP3WX',     # OPPO A6x 4G 128GB 4GB, plum purple
     # page and listing both name no colour
     'prices/mobiles/honor-x7e-128-2b.html': 'B0H7HQTBYF',         # HONOR X7e 6+128
     'prices/mobiles/honor-x7e-256-2b.html': 'B0H7HXP3GJ',         # HONOR X7e 6+256
@@ -49,6 +54,8 @@ COLOUR = {
     'prices/mobiles/honor-choice-t10-2b.html': 'الأسود',
     'prices/mobiles/infinix-note-60-2b.html': 'روز جولد',
     'prices/mobiles/oppo-a7-pro-5g-8-2b.html': 'تيتانيوم لامع',
+    'prices/mobiles/apple-iphone-16-128-2b.html': 'البينك',
+    'prices/mobiles/apple-iphone-17-256-2b.html': 'الساج',
 }
 LEAD = ('<p class="amz-lead">مش بنبيع الجهاز ده. اللينك بيوديك على أمازون، '
         'وبناخد عمولة لو اشتريت منه.</p>')

@@ -9,7 +9,10 @@
    "availability": "in stock",
    "price_read_egp": 65699,
    "checked_at": "2026-12-21T08:15:00+02:00",
-   "source": "https://www.amazon.eg/dp/B0DGJ8YZDF"
+   "source": "https://www.amazon.eg/dp/B0DGJ8YZDF",
+   "also_on": [
+    "prices/mobiles/apple-iphone-16-128-2b.html"
+   ]
   },
   "B07YP3T5H7": {
    "page": "prices/routers/tp-link-archer-ax10-2b.html",
@@ -271,6 +274,26 @@
    "price_read_egp": null,
    "checked_at": "2026-12-21T08:42:00+02:00",
    "source": "https://www.amazon.eg/dp/B0H7HXP3GJ"
+  },
+  "B0FQFKG4Y1": {
+   "page": "prices/mobiles/apple-iphone-17-256-2b.html",
+   "status": "verified-available",
+   "title_read": "ابل آيفون 17 (256 جيجابايت) - لون ساجا مع خاصية Face ID | مدفوع الضريبة | ضمان رسمي لمدة سنتين",
+   "capacity": "256GB",
+   "availability": "in stock",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:47:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0FQFKG4Y1"
+  },
+  "B0GD8XP3WX": {
+   "page": "prices/mobiles/raneen-el1143262ppr-2.html",
+   "status": "unverified",
+   "title_read": "OPPO A6x 4G 128GB 4GB RAM Plum Purple, AI Smartphone, 6500mAh Battery | Side Fingerprint Unlock",
+   "capacity": "128GB/4GB",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:52:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0GD8XP3WX"
   }
  }
 }

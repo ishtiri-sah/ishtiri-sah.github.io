@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+READ_CELL = re.compile(r'(\d{1,2})\s+(' + '|'.join(M) + r')\s+(\d{4})')
 READ = re.compile(r'(?:مقروء|مقروءة)[^0-9٠-٩]{0,40}(\d{1,2})\s+(' + '|'.join(M) + r')\s+(\d{4})')
 PRICE = re.compile(r'[\d٠-٩][\d,٠-٩.]*\s*(?:ج\.م|جنيه)')
 HUB = re.compile(r'^(index|all|sitemap)\.html$')
@@ -114,6 +115,10 @@ def main():
             if listed and claim != min(listed):
                 faults.append('%s: says the oldest read is %s but its products start at %s'
                               % (rel, claim.isoformat(), min(listed).isoformat()))
+        # a table whose own column header is «مقروء في» dates every row under it: the date sits
+        # in the cell without repeating the word, which is what a reader sees too
+        if not reads and '<th>مقروء في</th>' in flat:
+            reads = [datetime.date(int(c), M[b], int(a)) for a, b, c in READ_CELL.findall(flat)]
         if not reads:
             faults.append('%s: shows a price with no read date' % rel)
         elif hub:

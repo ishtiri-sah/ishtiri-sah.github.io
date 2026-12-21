@@ -53,8 +53,12 @@ def last_crumb(t):
     separately instead of guessing what their crumb is, because a wrong guess here is a false
     fault, and a false fault teaches everyone to ignore the gate.
     """
-    m = re.search(r'الأسعار</a>\s*/\s*[^/]*/\s*([^<]*)</span>', t)
-    return m.group(1).strip() if m else ''
+    m = re.search(r'<span class="meta">(.*?)</span>\s*<h1', t, re.S)
+    if not m:
+        return ''
+    text = re.sub(r'<[^>]+>', ' ', m.group(1))
+    parts = [x.strip() for x in text.split(' / ') if x.strip()]
+    return parts[-1] if len(parts) >= 3 else ''
 
 
 def model_codes(s):

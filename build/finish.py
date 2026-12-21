@@ -179,13 +179,26 @@ def universe():
 
 
 def main():
+    # THE RULE: every step that writes a file runs before every step that only reads one.
+    # A gate that answers on a tree that a later step then changes is not a gate: it reports
+    # green on a page it never saw the final version of. That is exactly how «all sections
+    # linked» passed inside finish.py and failed when run on the same tree by hand — a write
+    # step sat between the gates. New write steps go in STEPS, or anywhere in GATES with
+    # --apply: they are pulled forward automatically. New gates go after them.
     print('page universe             %d html pages' % universe())
     failed = [l for l, c in present(STEPS) if run(l, c) != 0]
     print('-' * 60)
     gates = present(GATES)
-    bad = [l for l, c in gates if run('gate: ' + l, c) != 0]
+    writes = [(l, c) for l, c in gates if '--apply' in c]
+    checks = [(l, c) for l, c in gates if '--apply' not in c]
+    for label, cmd in writes:
+        if run(label, cmd) != 0:
+            failed.append(label)
     print('-' * 60)
-    print('gates run                 %d, over %d html pages' % (len(gates), universe()))
+    bad = [l for l, c in checks if run('gate: ' + l, c) != 0]
+    print('-' * 60)
+    print('writes run                %d, gates run %d, over %d html pages'
+          % (len(writes), len(checks), universe()))
     if failed or bad:
         print('FAILED:', ', '.join(failed + bad))
         return 1

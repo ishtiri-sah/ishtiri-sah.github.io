@@ -96,6 +96,10 @@ def check(page, rec, recs):
     for tbl in re.findall(r'<table class="cmp spec">(.*?)</table>', s, re.S):
         for lab in re.findall(r'<th>(.*?)</th>', tbl, re.S):
             L = norm(lab)
+            # «التوفر» is not a spec the store page published: it is the stock state recorded
+            # with the read, so it is allowed on a page whose record has no such field.
+            if L in ('التوفر', 'التوفر حاليا'):
+                continue
             if L and own and L not in own:
                 faults.append('spec row «%s» is not in the record\'s own specs' % L[:24])
                 break

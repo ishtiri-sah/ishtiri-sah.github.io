@@ -1,0 +1,17 @@
+{
+  "read": "2026-12-21T11:17:00+02:00",
+  "source": "Search Console > Performance > Queries, web, 28 days to 19 Dec 2026 (last update 3 hours before read), property https://ishtiri-sah.github.io/",
+  "totals": {"clicks": 12, "impressions": 328, "ctr": "3.7%", "position": 11.1, "queries": 39},
+  "band_5_20": [
+    {"query": "الفرق بين سامسونج a17 و a36", "clicks": 0, "impressions": 3, "position": 9.3, "page": "c08.html"},
+    {"query": "كم سعر تليفون سامسونج a17 في مصر", "clicks": 0, "impressions": 3, "position": 9.7, "page": "prices/mobiles/samsung-galaxy-a17.html"},
+    {"query": "سعر تليفون سامسونج a17 في مصر", "clicks": 0, "impressions": 3, "position": 10.3, "page": "prices/mobiles/samsung-galaxy-a17.html"},
+    {"query": "سعر سامسونج a17 في مصر", "clicks": 0, "impressions": 2, "position": 10.0, "page": "prices/mobiles/samsung-galaxy-a17.html"},
+    {"query": "سعر تليفون سامسونج a17 فى مصر", "clicks": 0, "impressions": 2, "position": 11.0, "page": "prices/mobiles/samsung-galaxy-a17.html"},
+    {"query": "a17 vs a36 samsung", "clicks": 0, "impressions": 1, "position": 9.0, "page": "c08.html (compares A17 vs A56, not A36)"},
+    {"query": "سعر جالاكسي a17 في مصر", "clicks": 0, "impressions": 1, "position": 10.0, "page": "prices/mobiles/samsung-galaxy-a17.html"},
+    {"query": "كم سعر a17 في مصر", "clicks": 0, "impressions": 1, "position": 10.0, "page": "prices/mobiles/samsung-galaxy-a17.html"}
+  ],
+  "already_done_before_this_read": "prices/mobiles/samsung-galaxy-a17.html already carries the searched wording in its title, a direct price answer in its first block, and an FAQ (build/apply-seo-boost.py + build/apply-query-answers.py, 18-19 Dec)",
+  "recheck_due": "2026-12-28"
+}

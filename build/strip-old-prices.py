@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""A price older than 48 hours is not shown: the page says the price is being updated instead.
+
+A two-day-old number is worse than no number, because the reader trusts it. This replaces the
+price block on any product page whose newest read is older than the limit with a plain line
+saying the price is being updated and where to see it. The original block is kept in
+build/data/stripped-prices.json so a fresh read puts the number back (apply-reads does that).
+
+    python3 build/strip-old-prices.py [--days 2] [--apply]
+"""
+import datetime
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'build', 'data', 'stripped-prices.json')
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
+     'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+READ = re.compile(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})')
+PNUM = re.compile(r'<p class="pnum"[^>]*>.*?</p>', re.S)
+PLACE = '<p class="pnum" data-stale="1">السعر بيتحدّث، شوفه على المتجر</p>'
+
+
+def newest_read(text):
+    flat = text.translate(AR)
+    ds = [datetime.date(int(y), M[m], int(d)) for d, m, y in READ.findall(flat) if m in M]
+    return max(ds) if ds else None
+
+
+def main():
+    days = 2
+    if '--days' in sys.argv:
+        days = int(sys.argv[sys.argv.index('--days') + 1])
+    apply = '--apply' in sys.argv
+    now = datetime.datetime.now()
+    saved = json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
+    stripped = restored = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if rel.endswith('/index.html'):
+            continue
+        t = open(path, encoding='utf-8').read()
+        nr = newest_read(t)
+        if nr is None:
+            continue
+        age = now - datetime.datetime.combine(nr, datetime.time())
+        if age > datetime.timedelta(days=days):
+            if 'data-stale="1"' in t:
+                continue
+            m = PNUM.search(t)
+            if not m:
+                continue
+            saved[rel] = m.group(0)
+            out = t[:m.start()] + PLACE + t[m.end():]
+            stripped += 1
+            if apply:
+                open(path, 'w', encoding='utf-8').write(out)
+        elif rel in saved and 'data-stale="1"' in t:
+            out = t.replace(PLACE, saved.pop(rel), 1)
+            restored += 1
+            if apply:
+                open(path, 'w', encoding='utf-8').write(out)
+    if apply:
+        json.dump(saved, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('old prices: %d pages stripped · %d restored · %d pages hold a hidden price%s'
+          % (stripped, restored, len(saved), '' if apply else ' (dry run)'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

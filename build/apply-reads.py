@@ -57,7 +57,14 @@ def main():
             continue
         t = open(p, encoding='utf-8').read()
         price = '{:,}'.format(r['price'])
-        new = re.sub(r'(class="pnum">\s*)[\d,]+', lambda m: m.group(1) + price, t, count=1)
+        # a page whose price was hidden for being old gets the number back on a fresh read
+        if 'data-stale="1"' in t:
+            t = re.sub(r'<p class="pnum"[^>]*>.*?</p>',
+                       '<p class="pnum">%s جنيه </p>' % price, t, count=1, flags=re.S)
+            new0 = t
+        else:
+            new0 = t
+        new = re.sub(r'(class="pnum">\s*)[\d,]+', lambda m: m.group(1) + price, new0, count=1)
         if r.get('was'):
             was = '{:,}'.format(r['was'])
             pct = int(round((r['was'] - r['price']) * 100.0 / r['was']))

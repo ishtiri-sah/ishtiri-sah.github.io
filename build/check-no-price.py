@@ -25,6 +25,9 @@ def main():
         t = open(path, encoding='utf-8').read()
         if 'class="pnum"' not in t:
             continue
+        # a price hidden for being older than 48h is a temporary state, not a page without a price
+        if 'data-stale="1"' in t:
+            continue
         checked += 1
         m = PNUM.search(t)
         if m and re.search(r'\d', m.group(1)):

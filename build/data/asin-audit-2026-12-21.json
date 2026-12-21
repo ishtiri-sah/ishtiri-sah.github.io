@@ -1,0 +1,132 @@
+{
+ "_doc": "ASIN audit 21 Dec 08:15 — reads from amazon.eg product pages for the 18 dp links the site carries outside build/verified-asins.json. availability \"unknown\" means the page did not print an availability line in the read (not that it is unavailable). unavailable = must be reverted to a search link before the gate can be a hard fail.",
+ "checked_at": "2026-12-21T08:15:00+02:00",
+ "asins": {
+  "B00BCQIIMS": {
+   "asin": "B00BCQIIMS",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "Philips HP8230/00 ThermoProtect Hair Dryer 2100W Black",
+   "source": "https://www.amazon.eg/dp/B00BCQIIMS"
+  },
+  "B07W5JKVKC": {
+   "asin": "B07W5JKVKC",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "Logitech M240 Silent bluetooth mouse",
+   "source": "https://www.amazon.eg/dp/B07W5JKVKC"
+  },
+  "B08KHVTS1M": {
+   "asin": "B08KHVTS1M",
+   "availability": "unavailable",
+   "price_read_egp": null,
+   "title_read": "128GB DataTraveler Kyson (Kingston)",
+   "source": "https://www.amazon.eg/dp/B08KHVTS1M"
+  },
+  "B0C6ML9BXD": {
+   "asin": "B0C6ML9BXD",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "Anker Soundcore Space One ANC headphones",
+   "source": "https://www.amazon.eg/dp/B0C6ML9BXD"
+  },
+  "B0CZDHS41T": {
+   "asin": "B0CZDHS41T",
+   "availability": "in stock",
+   "price_read_egp": null,
+   "title_read": "Soundcore Space One Pro headphones",
+   "source": "https://www.amazon.eg/dp/B0CZDHS41T"
+  },
+  "B0DB5FS252": {
+   "asin": "B0DB5FS252",
+   "availability": "in stock",
+   "price_read_egp": 598,
+   "title_read": "Logitech M196 Bluetooth mouse",
+   "source": "https://www.amazon.eg/dp/B0DB5FS252"
+  },
+  "B0DGHY5KG8": {
+   "asin": "B0DGHY5KG8",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "iPhone 16 black 128GB",
+   "source": "https://www.amazon.eg/dp/B0DGHY5KG8"
+  },
+  "B0DSVTKT2C": {
+   "asin": "B0DSVTKT2C",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "Xiaomi Redmi Note 14 Pro 8+256 black",
+   "source": "https://www.amazon.eg/dp/B0DSVTKT2C"
+  },
+  "B0DW1ZPFZZ": {
+   "asin": "B0DW1ZPFZZ",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "Xiaomi Redmi Note 14 Pro 8+256 black (Arabic title)",
+   "source": "https://www.amazon.eg/dp/B0DW1ZPFZZ"
+  },
+  "B0DZHNGR82": {
+   "asin": "B0DZHNGR82",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "Samsung Galaxy A26 5G 256GB",
+   "source": "https://www.amazon.eg/dp/B0DZHNGR82"
+  },
+  "B0F38C9B36": {
+   "asin": "B0F38C9B36",
+   "availability": "unavailable",
+   "price_read_egp": null,
+   "title_read": "Samsung Galaxy A56 5G 8/256 olive",
+   "source": "https://www.amazon.eg/dp/B0F38C9B36"
+  },
+  "B0FLDJKZ9J": {
+   "asin": "B0FLDJKZ9J",
+   "availability": "in stock",
+   "price_read_egp": 18999,
+   "title_read": "Samsung Galaxy A17 5G",
+   "source": "https://www.amazon.eg/dp/B0FLDJKZ9J"
+  },
+  "B0FPM1RTFS": {
+   "asin": "B0FPM1RTFS",
+   "availability": "unknown",
+   "price_read_egp": 39700,
+   "title_read": "Samsung Galaxy S25 FE 256GB",
+   "source": "https://www.amazon.eg/dp/B0FPM1RTFS"
+  },
+  "B0FR8X25RH": {
+   "asin": "B0FR8X25RH",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "Samsung Galaxy A07 4/64",
+   "source": "https://www.amazon.eg/dp/B0FR8X25RH"
+  },
+  "B0FSGN86M9": {
+   "asin": "B0FSGN86M9",
+   "availability": "in stock",
+   "price_read_egp": 2190,
+   "title_read": "JBL Tune 530BT",
+   "source": "https://www.amazon.eg/dp/B0FSGN86M9"
+  },
+  "B0GZCD2GY7": {
+   "asin": "B0GZCD2GY7",
+   "availability": "in stock",
+   "price_read_egp": null,
+   "title_read": "HONOR 600 5G 8+256",
+   "source": "https://www.amazon.eg/dp/B0GZCD2GY7"
+  },
+  "B0H9Y9DTDK": {
+   "asin": "B0H9Y9DTDK",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "Oppo Reno 16 5G 12/256",
+   "source": "https://www.amazon.eg/dp/B0H9Y9DTDK"
+  },
+  "B0HHFC4ZWQ": {
+   "asin": "B0HHFC4ZWQ",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "title_read": "realme 16 5G 8+256",
+   "source": "https://www.amazon.eg/dp/B0HHFC4ZWQ"
+  }
+ }
+}

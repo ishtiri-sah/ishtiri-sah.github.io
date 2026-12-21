@@ -128,6 +128,7 @@ GATES = [
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
     ('old prices hidden', ['build/strip-old-prices.py', '--apply']),
     ('out-of-stock prices put back', ['build/revert-oos-prices.py', '--apply']),
+    ('one read per page', ['build/sync-read-dates.py', '--apply']),
     ('alternatives after 30 days', ['build/after-30-days.py', '--apply']),
     ('cheapest numbers', ['build/check-cheapest-numbers.py']),
     ('discounts', ['build/check-discounts.py']),

@@ -50,10 +50,18 @@ def main():
             if os.path.basename(path) == 'index.html':
                 continue
             s = open(path, encoding='utf-8').read()
-            if HAS.search(s):
-                continue
             rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
             state = LABEL.get(av.get(rel, ''), UNKNOWN)
+            # the row follows the newest read: a row written once and never refreshed says
+            # «ناقص» for a product that is in stock again
+            if HAS.search(s):
+                old = re.search(r'<th>التوفر</th><td>([^<]*)</td>', s)
+                if old and old.group(1) != state:
+                    new = s[:old.start(1)] + state + s[old.end(1):]
+                    done += 1
+                    if APPLY:
+                        open(path, 'w', encoding='utf-8').write(new)
+                continue
             if state == UNKNOWN:
                 unknown += 1
             new, n = ROW.subn(lambda m: m.group(1) + m.group(2) + '<th>التوفر</th><td>%s</td></tr>' % state, s, count=1)

@@ -81,6 +81,17 @@ def main():
                 if q and int(q.group(1).replace(',', '')) != want:
                     faults.append('%s %s: says %s %s جنيه، the table says %s'
                                   % (rel, label, what, q.group(1), format(want, ',')))
+        # the sentence the hub writes about itself: «N لابتوب بسعر مقروء في القسم، من X لـY جنيه»
+        INTRO_CLAIM = re.search(r'(\d+)\s+\S+\s+بسعر مقروء في القسم، من\s+([\d,]+)\s+لـ([\d,]+)', flat)
+        if INTRO_CLAIM:
+            ic_n = int(INTRO_CLAIM.group(1))
+            ic_lo = int(INTRO_CLAIM.group(2).replace(',', ''))
+            ic_hi = int(INTRO_CLAIM.group(3).replace(',', ''))
+            if ic_n != n:
+                faults.append('%s intro: says %d, the page lists %d' % (rel, ic_n, n))
+            if ic_lo != lo:
+                faults.append('%s intro: says from %s, the table starts at %s'
+                              % (rel, format(ic_lo, ','), format(lo, ',')))
         # the number the page prints about itself must be the number of products it lists
         md = re.search(r'عدد الموديلات المعروضة:\s*([\d,]+)', t)
         if md and int(md.group(1).replace(',', '')) != n:

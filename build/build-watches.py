@@ -185,6 +185,12 @@ def main_hub_block(groups):
     return "".join(out)
 
 
+# pages this generator must never delete even if they are not in its data: the five 2B watches
+# live at the top of prices/watches/ and belong to a different data file
+PROTECTED = {'apple-watch-s11-46mm-2b.html', 'huawei-watch-gt5-41mm-2b.html',
+             'itel-isw-o20b-2b.html', 'redmi-watch-6-2b.html', 'amazfit-active-max-2b.html'}
+
+
 def prune(folder, keep):
     """امسح صفحة أي صف اتشال من البيانات: المولّد بيكتب ومش بيمسح، والصفحة اليتيمة
     بسعر منتج مش موجود أسوأ من عدم وجودها."""
@@ -193,7 +199,7 @@ def prune(folder, keep):
     gone = []
     for p in glob.glob(os.path.join(folder, '*.html')):
         name = os.path.basename(p)
-        if name == 'index.html' or name in keep:
+        if name == 'index.html' or name in keep or name in PROTECTED:
             continue
         os.remove(p)
         gone.append(name)

@@ -128,11 +128,13 @@ def main():
             os.remove(old)
     for name, rows in files.items():
         open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(urlset(rows))
-    stamp = datetime.date.today().isoformat()
+    # the index's lastmod is the newest lastmod inside each child, not the day we ran the build:
+    # a lastmod that is always today is a lastmod Google learns to ignore
     idx = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for name in files:
-        idx.append('<sitemap><loc>%s%s</loc><lastmod>%s</lastmod></sitemap>' % (BASE, name, stamp))
+    for name, rows in files.items():
+        child = max((lm for _, lm in rows), default=datetime.date.today().isoformat())
+        idx.append('<sitemap><loc>%s%s</loc><lastmod>%s</lastmod></sitemap>' % (BASE, name, child))
     idx.append('</sitemapindex>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
     print('main %d · %d children · total %d URLs'

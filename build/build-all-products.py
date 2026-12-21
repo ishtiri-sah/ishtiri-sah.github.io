@@ -39,6 +39,16 @@ LABELS = [
     ('prices/monitors/', 'شاشات كمبيوتر'),
     ('prices/printers/', 'طابعات'),
     ('prices/routers/', 'راوترات'),
+    # sections built after all.html first shipped (21 Dec): a page called "every product"
+    # that hides 694 product pages costs trust and wastes internal links
+    ('prices/chargers/', 'شواحن وكابلات ومحولات'),
+    ('prices/cases/', 'جرابات وأغطية'),
+    ('prices/baby/', 'مستلزمات بيبي'),
+    ('prices/kitchen-tools/', 'أدوات مطبخ'),
+    ('prices/beauty/', 'عناية وجمال'),
+    ('prices/sport/', 'رياضة'),
+    ('prices/shoes/', 'أحذية'),
+    ('prices/toys/', 'ألعاب أطفال'),
 ]
 
 

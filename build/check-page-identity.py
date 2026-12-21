@@ -23,7 +23,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = {'laptop', 'laptops', 'prices', 'phone', 'mobile', 'index', 'conf', 'raneen', 'ar', 'en'}
-GENERIC = {'سعر', 'في', 'مصر', 'جنيه', 'على', 'و', 'مع', 'من', 'الى', 'إلى'}
+GENERIC = {'سعر', 'في', 'مصر', 'جنيه', 'على', 'و', 'مع', 'من', 'الى', 'إلى', 'كور', 'سعرها'}
 
 
 def norm(s):
@@ -40,6 +40,24 @@ def codes(slug):
     """
     return {p for p in re.split(r'[-_]+', slug)
             if len(p) >= 4 and re.search(r'[a-z]', p) and re.search(r'\d', p)}
+
+
+AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+AR_FORMS = str.maketrans({'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ى': 'ي', 'ة': 'ه', 'ؤ': 'و', 'ئ': 'ي'})
+
+
+def ar_norm(s):
+    """Arabic name normalised for comparison: digits, letter forms, punctuation, spacing.
+
+    The site writes the same model «كور ألترا 7» in one place and «كور الترا ٧» in another, and
+    «جالاكسي» against «جلاكسي». None of that is a different product, so none of it may count as a
+    fault; only a name that shares too few words with the heading does.
+    """
+    s = norm(s)
+    s = s.translate(AR_DIGITS).translate(AR_FORMS)
+    s = re.sub(r'[\u064B-\u0652\u0670]', '', s)
+    s = re.sub(r'[^\w\u0600-\u06FF]+', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
 
 
 def words(s):
@@ -65,6 +83,24 @@ def model_codes(s):
     """Codes like x1504ma, fd0086, 1334u: a model number is written the same in any language."""
     return {w for w in re.split(r'[^a-z0-9]+', s or '')
             if len(w) >= 4 and re.search(r'[a-z]', w) and re.search(r'\d', w)}
+
+
+def ar_words(s):
+    return {w for w in ar_norm(s).split() if len(w) >= 2 and w not in GENERIC}
+
+
+def ar_same_product(crumb, h1):
+    """Arabic name comparison: the crumb's words have to be in the heading.
+
+    Returns (verdict, detail) where verdict is 'ok', 'fault' or 'uncomparable'.
+    """
+    a, b = ar_words(crumb), ar_words(h1)
+    if not a or not b:
+        return 'uncomparable', ''
+    shared = a & b
+    if len(shared) * 1.0 / len(a) >= 0.6:
+        return 'ok', ''
+    return 'fault', 'missing: ' + ', '.join(sorted(a - b)[:4])
 
 
 def compatible(a, b):
@@ -112,6 +148,8 @@ def main():
         return 0
     faults = []
     no_crumb = []
+    uncomparable = []
+    by_code = by_name = 0
     checked = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
@@ -137,10 +175,24 @@ def main():
         # two different model numbers on one page is the defect: the breadcrumb said X1504MA and
         # the heading said fd0086, which is the Asus page wearing an HP heading
         ca, cb = model_codes(crumb), model_codes(h1)
+        ar_fault = False
+        if ca and cb:
+            by_code += 1
+        else:
+            verdict, detail = ar_same_product(crumb, h1)
+            if verdict == 'ok':
+                by_name += 1
+            elif verdict == 'fault':
+                faults.append('%s: Arabic name in the crumb does not match the H1 («%s» / «%s») %s'
+                              % (rel, crumb[:40], h1[:40], detail))
+                ar_fault = True
+                by_name += 1
+            else:
+                uncomparable.append(rel)
         if ca and cb and not (ca & cb):
             faults.append('%s: breadcrumb names %s, the H1 names %s — two different products'
                           % (rel, ', '.join(sorted(ca))[:40], ', '.join(sorted(cb))[:40]))
-        elif not compatible(crumb, h1):
+        elif not ar_fault and not compatible(crumb, h1):
             faults.append('%s: the breadcrumb and the H1 name different products («%s» / «%s»)'
                           % (rel, crumb[:40], h1[:40]))
         if not crumb:
@@ -153,8 +205,12 @@ def main():
             faults.append('%s: store button and offer url differ' % rel)
     for f in faults[:40]:
         print(f)
-    print('page identity: %d product pages checked · %d faults · %d carry no model crumb to compare'
+    for u in uncomparable[:15]:
+        print('  %s: no comparable name in the crumb or the H1' % u)
+    print('page identity: %d product pages checked · %d faults · %d carry no model crumb'
           % (checked, len(faults), len(no_crumb)))
+    print('  compared on a model code: %d · on the Arabic name: %d · no comparison possible: %d'
+          % (by_code, by_name, len(uncomparable)))
     return 1 if faults else 0
 
 

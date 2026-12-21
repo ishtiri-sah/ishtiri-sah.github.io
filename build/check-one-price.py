@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Two numbers for one product on one page is the fault: the price block and the prose must agree."""
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
+PNUM = re.compile(r'<p class="pnum"(?![^>]*data-stale)[^>]*>\s*([\d,]+)\s*جنيه')
+NUMBER = re.compile(r'(?<![\d,])([\d,]{3,})\s*جنيه')
+
+
+def main():
+    hist = {}
+    for line in open(LOG, encoding='utf-8'):
+        try:
+            o = json.loads(line)
+        except ValueError:
+            continue
+        hist.setdefault(o['page'], set()).add(int(o['price']))
+    faults = pages = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if rel.endswith('/index.html') or rel not in hist:
+            continue
+        t = open(path, encoding='utf-8').read()
+        if len(PNUM.findall(t)) != 1:
+            continue
+        pages += 1
+        cur = int(PNUM.search(t).group(1).replace(',', ''))
+        stale = [n for n in (int(x.replace(',', '')) for x in NUMBER.findall(t))
+                 if n in hist[rel] and n != cur]
+        if stale:
+            faults += 1
+            if faults <= 10:
+                print(' %s: shows %s and also %s, both prices of this product'
+                      % (rel, '{:,}'.format(cur), ', '.join('{:,}'.format(n) for n in sorted(set(stale)))))
+    print('one price: %d single-product pages checked · %d with two prices' % (pages, faults))
+    return 1 if faults else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

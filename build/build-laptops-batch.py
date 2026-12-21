@@ -42,7 +42,8 @@ def short_name(name):
 
 def ar_name(rec):
     """اسم عربي للصفحة من اسم المتجر: الماركة والموديل، وبعدهم المعالج والرام والتخزين."""
-    p = short_name(rec['name'])
+    name = rec['name'].replace(' -', ' - ').replace('  - ', ' - ')
+    p = short_name(name)
     head = p[0].replace(' Laptop', '').replace(' laptop', '').strip()
     brand = head.split()[0]
     model = ' '.join(head.split()[1:])

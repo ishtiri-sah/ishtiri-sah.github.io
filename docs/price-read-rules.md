@@ -33,3 +33,16 @@
 - **405 أو جسم فاضي = هيدرز غلط، مش حجب.** اللي بيقرا من متصفح سحابي بياخد 405؛ السكربت مش بياخده.
 - **دمج بالمفتاح:** الملف مفتاحه الرابط. قراية «مش مقروء» **ما بتمسحش** قراية ناجحة موجودة؛ الشك بيحل محل الشك، مش محل الحقيقة.
 - سعر ٠ أو غياب الـoffer = مفيش سعر، والمنتج يخرج من الدفعة. الصفحة اللي رجعت إنجليزي رغم `/ar/` تتسجل بلغتها الحقيقية.
+
+## A quoted price in a guide (c*.html)
+
+A guide is not a product page: it is never sold and never "due for a read", so the price gates
+skip `c\d+.html`. But any price a guide quotes is still a claim about money, and it carries two
+obligations:
+
+1. **Its own read date**, printed next to the number («مقروء 13 ديسمبر 2026»), never a bare figure.
+2. **A link to the live price page of that product** (`/prices/...`), so a reader can see today's
+   price instead of trusting a number typed months ago.
+
+A number with no date and no link is a source of failure, not a citation. The guide owner keeps
+this in step on their next editorial pass.

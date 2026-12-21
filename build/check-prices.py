@@ -78,6 +78,11 @@ def main():
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         if rel == '404.html':
             continue
+        # A guide (c*.html) is not a product page and is never sold, so it can never be "due for a
+        # read". A price it quotes still has to carry its own read date and a link to the live
+        # price page of that product: that rule lives in docs and is checked by the guide's owner.
+        if re.fullmatch(r'c\d+\.html', rel):
+            continue
         flat = open(path, encoding='utf-8').read().translate(AR)
         reads = [datetime.date(int(c), M[b], int(a)) for a, b, c in READ.findall(flat)]
         if not PRICE.search(flat):

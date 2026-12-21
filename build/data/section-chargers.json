@@ -2,7 +2,7 @@
  {
   "slug": "riversong-pb16-8000-raneen",
   "cat": "power-banks",
-  "name": "ريفرسونج PB16 باور بانك سلكي، 8000 مللي أمبير",
+  "name": "ريفرسونج <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">PB16</span> باور بانك سلكي، 8000 مللي أمبير",
   "brand": "ريفرسونج",
   "price": 1140.0,
   "old": 1334.0,
@@ -49,7 +49,7 @@
  {
   "slug": "oraimo-opb7100q-10000-raneen",
   "cat": "power-banks",
-  "name": "أورايمو OPB-7100Q باور بانك، 10000 مللي أمبير، 22.5 وات، شاشة",
+  "name": "أورايمو <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">OPB-7100Q</span> باور بانك، 10000 مللي أمبير، 22.5 وات، شاشة",
   "brand": "أورايمو",
   "price": 699.0,
   "old": 816.0,
@@ -96,7 +96,7 @@
  {
   "slug": "infinix-xp10pro-10000-raneen",
   "cat": "power-banks",
-  "name": "إنفنيكس XP10 PRO باور بانك، 10000 مللي أمبير، 22.5 وات، 3 منافذ",
+  "name": "إنفنيكس <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">XP10</span> PRO باور بانك، 10000 مللي أمبير، 22.5 وات، 3 منافذ",
   "brand": "إنفنيكس",
   "price": 899.0,
   "old": 930.0,
@@ -190,7 +190,7 @@
  {
   "slug": "infinix-xp20gt-20000-raneen",
   "cat": "power-banks",
-  "name": "إنفنيكس XP20 GT باور بانك، 20000 مللي أمبير، 3 منافذ",
+  "name": "إنفنيكس <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">XP20</span> GT باور بانك، 20000 مللي أمبير، 3 منافذ",
   "brand": "إنفنيكس",
   "price": 1999.0,
   "old": 2072.0,
@@ -237,7 +237,7 @@
  {
   "slug": "matrix-mk10-10000-raneen",
   "cat": "power-banks",
-  "name": "ماتريكس MK10 باور بانك، 10000 مللي أمبير، 12 وات",
+  "name": "ماتريكس <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">MK10</span> باور بانك، 10000 مللي أمبير، 12 وات",
   "brand": "ماتريكس",
   "price": 449.0,
   "old": 525.0,
@@ -284,7 +284,7 @@
  {
   "slug": "riversong-ad75c-20w-raneen",
   "cat": "chargers",
-  "name": "ريفرسونج AD75C شاحن حيطة 20 وات Type-C",
+  "name": "ريفرسونج <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">AD75C</span> شاحن حيطة 20 وات <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">Type-C</span>",
   "brand": "ريفرسونج",
   "price": 479.0,
   "old": 560.0,
@@ -362,7 +362,7 @@
  {
   "slug": "anker-100w-raneen",
   "cat": "chargers",
-  "name": "أنكر شاحن حيطة 100 وات Type-C",
+  "name": "أنكر شاحن حيطة 100 وات <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">Type-C</span>",
   "brand": "أنكر",
   "price": 1949.0,
   "old": 2186.0,
@@ -401,7 +401,7 @@
  {
   "slug": "iconz-xwc02w-2usb-raneen",
   "cat": "chargers",
-  "name": "أيكونز XWC02W شاحن حيطة بمنفذين USB",
+  "name": "أيكونز <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">XWC02W</span> شاحن حيطة بمنفذين USB",
   "brand": "أيكونز",
   "price": 229.0,
   "old": 268.0,
@@ -440,7 +440,7 @@
  {
   "slug": "anker-car-167w-raneen",
   "cat": "chargers",
-  "name": "أنكر شاحن سيارة 167.5 وات، 3 منافذ، مع كابل USB-C",
+  "name": "أنكر شاحن سيارة 167.5 وات، 3 منافذ، مع كابل <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">USB-C</span>",
   "brand": "أنكر",
   "price": 1709.0,
   "old": 1958.0,
@@ -623,7 +623,7 @@
  {
   "slug": "raneen-buddy-bu-h2-wall-chargers-compatible-with-mobile-phones-18-watt-white",
   "cat": "raneen",
-  "name": "شاحن حائط بادي، متوافق مع الهواتف المحمولة، 18 وات، BU-H2 - ابيض",
+  "name": "شاحن حائط بادي، متوافق مع الهواتف المحمولة، 18 وات، <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">BU-H2</span> - ابيض",
   "brand": "",
   "price": 209.0,
   "old": null,
@@ -767,7 +767,7 @@
  {
   "slug": "raneen-el1120669gry",
   "cat": "raneen",
-  "name": "باور بانك اورايمو توست 10 برو Ii، سعة 10000 مللي امبير، 3 منافذ، Opb-P118Q - رمادي",
+  "name": "باور بانك اورايمو توست 10 برو Ii، سعة 10000 مللي امبير، 3 منافذ، <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">Opb-P118Q</span> - رمادي",
   "brand": "",
   "price": 942.0,
   "old": null,
@@ -1039,7 +1039,7 @@
  {
   "slug": "raneen-joyroom-jr-t012-fast-power-bank-10000mah-2-1a-black",
   "cat": "raneen",
-  "name": "باور بنك جويروم سريع، 10000 مللي أمبير، 2.1 أمبير، JR-T012 - أسود",
+  "name": "باور بنك جويروم سريع، 10000 مللي أمبير، 2.1 أمبير، <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">JR-T012</span> - أسود",
   "brand": "",
   "price": 499.0,
   "old": null,
@@ -1070,7 +1070,7 @@
  {
   "slug": "raneen-joyroom-jr-w050-fast-wireless-power-bank-10000mah-20w-black",
   "cat": "raneen",
-  "name": "باور بنك لاسلكي جويروم سريع، 10000 مللي أمبير، 20واط، JR-W050 - أسود",
+  "name": "باور بنك لاسلكي جويروم سريع، 10000 مللي أمبير، 20واط، <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">JR-W050</span> - أسود",
   "brand": "",
   "price": 1499.99,
   "old": null,
@@ -1167,5 +1167,3905 @@
   "store_label": "رنين",
   "store_host": "raneen.com",
   "store_line": "السعر هنا من متجر واحد — رنين — مش مقارنة بين متجرين."
+ },
+ {
+  "slug": "riversong-ad75c-eu-type-c-fast-charging-wall-charger-20-watt-white-6971442124071white",
+  "cat": "chargers",
+  "name": "شاحن حائطي سريع الشحن تايب سي",
+  "brand": "",
+  "price": 479,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:57:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:57:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/riversong-ad75c-eu-type-c-fast-charging-wall-charger-20-watt-white-6971442124071white",
+  "img": "img/chargers/riversong-ad75c-eu-type-c-fast-charging-wall-charger-20-watt-white-6971442124071white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1149830blk",
+  "cat": "chargers",
+  "name": "شاحن حائطى أنكر",
+  "brand": "",
+  "price": 899,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:57:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:57:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1149830blk",
+  "img": "img/chargers/el1149830blk.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1149840blk",
+  "cat": "chargers",
+  "name": "شاحن حائطي انكر",
+  "brand": "",
+  "price": 1949,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:57:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:57:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1149840blk",
+  "img": "img/chargers/el1149840blk.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-xwc02w-wall-charger-dual-usb-port-white-53722701922white",
+  "cat": "chargers",
+  "name": "شاحن حائطي ايكونز",
+  "brand": "",
+  "price": 229,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-xwc02w-wall-charger-dual-usb-port-white-53722701922white",
+  "img": "img/chargers/iconz-xwc02w-wall-charger-dual-usb-port-white-53722701922white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1149842dgy",
+  "cat": "chargers",
+  "name": "شاحن سيارة انكر",
+  "brand": "",
+  "price": 1749,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1149842dgy",
+  "img": "img/chargers/el1149842dgy.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1110476blk",
+  "cat": "chargers",
+  "name": "شاحن لاسلكى لانكس",
+  "brand": "",
+  "price": 1699,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1110476blk",
+  "img": "img/chargers/el1110476blk.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "start-st-311-super-fast-200w-gan-charger-pd-qc-dual-port-ultra-fast-charging-adapter-for-laptops-smartphones-tablets-more-compact-fireproof-design",
+  "cat": "adapters-stations",
+  "name": "شاحن START ST",
+  "brand": "",
+  "price": 250,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/start-st-311-super-fast-200w-gan-charger-pd-qc-dual-port-ultra-fast-charging-adapter-for-laptops-smartphones-tablets-more-compact-fireproof-design",
+  "img": "img/chargers/start-st-311-super-fast-200w-gan-charger-pd-qc-dual-port-ultra-fast-charging-adapter-for-laptops-smartphones-tablets-more-compact-fireproof-design.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1130388blk",
+  "cat": "chargers",
+  "name": "شاحن حائطي سامسونج",
+  "brand": "",
+  "price": 1539,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1130388blk",
+  "img": "img/chargers/el1130388blk.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ivon-kx2150-car-charger-3-usb-ports-for-samsung-4-2-a-black",
+  "cat": "chargers",
+  "name": "شاحن سياره بثلاث مداخل USB",
+  "brand": "",
+  "price": 469,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ivon-kx2150-car-charger-3-usb-ports-for-samsung-4-2-a-black",
+  "img": "img/chargers/ivon-kx2150-car-charger-3-usb-ports-for-samsung-4-2-a-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1110481wit",
+  "cat": "chargers",
+  "name": "شاحن حائطى لانكس",
+  "brand": "",
+  "price": 399,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1110481wit",
+  "img": "img/chargers/el1110481wit.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1110480blk",
+  "cat": "chargers",
+  "name": "شاحن سيارة لانكس",
+  "brand": "",
+  "price": 389,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1110480blk",
+  "img": "img/chargers/el1110480blk.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "anker-a2149p21-wall-charger-usb-c-white-2",
+  "cat": "chargers",
+  "name": "شاحن حائط أنكر",
+  "brand": "",
+  "price": 500,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/anker-a2149p21-wall-charger-usb-c-white-2",
+  "img": "img/chargers/anker-a2149p21-wall-charger-usb-c-white-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "gcstnn-45w-usb-c-fast-charger-for-samsung-galaxy-s23-s22-s21-black",
+  "cat": "adapters-stations",
+  "name": "شاحن USB سوبر سريع متوافق",
+  "brand": "",
+  "price": 199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/gcstnn-45w-usb-c-fast-charger-for-samsung-galaxy-s23-s22-s21-black",
+  "img": "img/chargers/gcstnn-45w-usb-c-fast-charger-for-samsung-galaxy-s23-s22-s21-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "samsung-type-c-25-watt-fast-charge-adapter-white-ep-t2510nwegww",
+  "cat": "chargers",
+  "name": "شاحن سامسونج بقوة 25 وات بتقنية",
+  "brand": "",
+  "price": 199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/samsung-type-c-25-watt-fast-charge-adapter-white-ep-t2510nwegww",
+  "img": "img/chargers/samsung-type-c-25-watt-fast-charge-adapter-white-ep-t2510nwegww.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "km-technology-majen-tik-mc-007-67w-super-vook-type-c-grey",
+  "cat": "chargers",
+  "name": "شاحن سوبر فوك تايب",
+  "brand": "",
+  "price": 729,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/km-technology-majen-tik-mc-007-67w-super-vook-type-c-grey",
+  "img": "img/chargers/km-technology-majen-tik-mc-007-67w-super-vook-type-c-grey.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "majentik-4-in-1-wireless-charging-station-15w-fast-charging-compatible-with-iphone-15-samsung-alarm-clock-night-light",
+  "cat": "adapters-stations",
+  "name": "محطة شحن لاسلكية 4 في 1 Majentik",
+  "brand": "",
+  "price": 1673,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/majentik-4-in-1-wireless-charging-station-15w-fast-charging-compatible-with-iphone-15-samsung-alarm-clock-night-light",
+  "img": "img/chargers/majentik-4-in-1-wireless-charging-station-15w-fast-charging-compatible-with-iphone-15-samsung-alarm-clock-night-light.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "wiwu-wi-u002-charger-20w-dual-usb-type-c-a-ports-fast-charging",
+  "cat": "chargers",
+  "name": "شاحن حائط ويوو",
+  "brand": "",
+  "price": 349,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/wiwu-wi-u002-charger-20w-dual-usb-type-c-a-ports-fast-charging",
+  "img": "img/chargers/wiwu-wi-u002-charger-20w-dual-usb-type-c-a-ports-fast-charging.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "wiwu-wi-u012-65w-usb-c-charging-adapter-white",
+  "cat": "chargers",
+  "name": "شاحن حائط ويوو",
+  "brand": "",
+  "price": 499,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:58:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:58:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/wiwu-wi-u012-65w-usb-c-charging-adapter-white",
+  "img": "img/chargers/wiwu-wi-u012-65w-usb-c-charging-adapter-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ravpower-6974740775129-45w-dual-port-usb-c-charger-white",
+  "cat": "chargers",
+  "name": "شاحن حائط راف باور",
+  "brand": "",
+  "price": 599,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ravpower-6974740775129-45w-dual-port-usb-c-charger-white",
+  "img": "img/chargers/ravpower-6974740775129-45w-dual-port-usb-c-charger-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ravpower-rp-pc172-charger-60w-usb-white",
+  "cat": "chargers",
+  "name": "شاحن حائط راف باور",
+  "brand": "",
+  "price": 599,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ravpower-rp-pc172-charger-60w-usb-white",
+  "img": "img/chargers/ravpower-rp-pc172-charger-60w-usb-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "icons-bazix-xcc07w-car-charger-2-in-1-cable-3-4-a-white",
+  "cat": "chargers",
+  "name": "شاحن سيارة بازيكس ايكونز",
+  "brand": "",
+  "price": 319,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/icons-bazix-xcc07w-car-charger-2-in-1-cable-3-4-a-white",
+  "img": "img/chargers/icons-bazix-xcc07w-car-charger-2-in-1-cable-3-4-a-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-wcp3w-fast-charging-wall-charger-with-dual-usb-port-support-pd-qc-30-watt-white-804859927422wit",
+  "cat": "chargers",
+  "name": "شاحن حائطي سريع الشحن بمنفذين يو",
+  "brand": "",
+  "price": 760,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-wcp3w-fast-charging-wall-charger-with-dual-usb-port-support-pd-qc-30-watt-white-804859927422wit",
+  "img": "img/chargers/iconz-wcp3w-fast-charging-wall-charger-with-dual-usb-port-support-pd-qc-30-watt-white-804859927422wit.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-wfc1k-fast-charging-wireless-charger-10-watt-black-53722700659black",
+  "cat": "chargers",
+  "name": "شاحن لاسلكي سريع الشحن ايكونز",
+  "brand": "",
+  "price": 749,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-wfc1k-fast-charging-wireless-charger-10-watt-black-53722700659black",
+  "img": "img/chargers/iconz-wfc1k-fast-charging-wireless-charger-10-watt-black-53722700659black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-wfc2k-fast-wireless-charging-stand-10-watt-black-53722700666blk",
+  "cat": "adapters-stations",
+  "name": "حامل شحن سريع لاسلكي ايكونز",
+  "brand": "",
+  "price": 839,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-wfc2k-fast-wireless-charging-stand-10-watt-black-53722700666blk",
+  "img": "img/chargers/iconz-wfc2k-fast-wireless-charging-stand-10-watt-black-53722700666blk.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-xwc04w-wall-charger-2-1a-with-type-c-cable-white",
+  "cat": "chargers",
+  "name": "شاحن حائطى ايكونز",
+  "brand": "",
+  "price": 271,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-xwc04w-wall-charger-2-1a-with-type-c-cable-white",
+  "img": "img/chargers/iconz-xwc04w-wall-charger-2-1a-with-type-c-cable-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "3tech-tw5a1-wall-chargers-compatible-with-mobile-phones-5a-white",
+  "cat": "chargers",
+  "name": "شاحن حائط",
+  "brand": "",
+  "price": 482,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/3tech-tw5a1-wall-chargers-compatible-with-mobile-phones-5a-white",
+  "img": "img/chargers/3tech-tw5a1-wall-chargers-compatible-with-mobile-phones-5a-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "wall-charger-compatible-with-iphone-phones-white-mp-18-0",
+  "cat": "chargers",
+  "name": "شاحن حائطي",
+  "brand": "",
+  "price": 1279,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/wall-charger-compatible-with-iphone-phones-white-mp-18-0",
+  "img": "img/chargers/wall-charger-compatible-with-iphone-phones-white-mp-18-0.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-xcc01w-car-charger-2-ports-3-4-amp-white",
+  "cat": "chargers",
+  "name": "شاحين سيارة ايكونز",
+  "brand": "",
+  "price": 239,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-xcc01w-car-charger-2-ports-3-4-amp-white",
+  "img": "img/chargers/iconz-xcc01w-car-charger-2-ports-3-4-amp-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "samsung-pd-25-fast-wall-charger-25-watt-1-meter-black",
+  "cat": "chargers",
+  "name": "شاحن حائط سريع سامسونج",
+  "brand": "",
+  "price": 599,
+  "old": null,
+  "read_at_cairo": "2026-12-21T06:59:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "6:59:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/samsung-pd-25-fast-wall-charger-25-watt-1-meter-black",
+  "img": "img/chargers/samsung-pd-25-fast-wall-charger-25-watt-1-meter-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "xo-wall-charger-2-4-a-with-lightning-cable-white",
+  "cat": "chargers",
+  "name": "شاحن حائط اكس او",
+  "brand": "",
+  "price": 199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/xo-wall-charger-2-4-a-with-lightning-cable-white",
+  "img": "img/chargers/xo-wall-charger-2-4-a-with-lightning-cable-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "basens-b0bfr2ttp9-car-charger-3-1-a-black-silver",
+  "cat": "chargers",
+  "name": "شاحن سيارة بازينز",
+  "brand": "",
+  "price": 229,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/basens-b0bfr2ttp9-car-charger-3-1-a-black-silver",
+  "img": "img/chargers/basens-b0bfr2ttp9-car-charger-3-1-a-black-silver.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "wall-charger-with-usb-to-lightning-cable-length-1-meter-20-watt-white-2",
+  "cat": "chargers",
+  "name": "شاحن حائط مع سلك يو اس بي الي",
+  "brand": "",
+  "price": 299,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/wall-charger-with-usb-to-lightning-cable-length-1-meter-20-watt-white-2",
+  "img": "img/chargers/wall-charger-with-usb-to-lightning-cable-length-1-meter-20-watt-white-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "sola-plug1-1",
+  "cat": "chargers",
+  "name": "شاحن حائط 20 وات",
+  "brand": "",
+  "price": 299,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/sola-plug1-1",
+  "img": "img/chargers/sola-plug1-1.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "dekkin-kx3371-car-charger-model-dk-p1-two-ports-type-c-and-usb-white",
+  "cat": "chargers",
+  "name": "شاحن سيارة USB وUSB تايب",
+  "brand": "",
+  "price": 319,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/dekkin-kx3371-car-charger-model-dk-p1-two-ports-type-c-and-usb-white",
+  "img": "img/chargers/dekkin-kx3371-car-charger-model-dk-p1-two-ports-type-c-and-usb-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "keendex-kx3411-usb-c-charger-fast-charging-adapter-charger-plug-for-iphone-12-13-14-11-pro-max-20w",
+  "cat": "chargers",
+  "name": "شاحن USB",
+  "brand": "",
+  "price": 299,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/keendex-kx3411-usb-c-charger-fast-charging-adapter-charger-plug-for-iphone-12-13-14-11-pro-max-20w",
+  "img": "img/chargers/keendex-kx3411-usb-c-charger-fast-charging-adapter-charger-plug-for-iphone-12-13-14-11-pro-max-20w.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "allison-car-mp3-with-charger-and-aux-cable-black",
+  "cat": "chargers",
+  "name": "مشغل سيارة MP3 مع شاحن وكابل AUX",
+  "brand": "",
+  "price": 249,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/allison-car-mp3-with-charger-and-aux-cable-black",
+  "img": "img/chargers/allison-car-mp3-with-charger-and-aux-cable-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "keendex-usb-c-super-fast-charger-25w-kx3467-black",
+  "cat": "chargers",
+  "name": "شاحن USB",
+  "brand": "",
+  "price": 399,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/keendex-usb-c-super-fast-charger-25w-kx3467-black",
+  "img": "img/chargers/keendex-usb-c-super-fast-charger-25w-kx3467-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "joyroom-car-charger-2-usb-ports-jr-cl02-black",
+  "cat": "chargers",
+  "name": "شاحن سيارة",
+  "brand": "",
+  "price": 499,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/joyroom-car-charger-2-usb-ports-jr-cl02-black",
+  "img": "img/chargers/joyroom-car-charger-2-usb-ports-jr-cl02-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "keendex-battery-charger-kx3476-black",
+  "cat": "chargers",
+  "name": "شاحن بطارية كيندكس",
+  "brand": "",
+  "price": 3000,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/keendex-battery-charger-kx3476-black",
+  "img": "img/chargers/keendex-battery-charger-kx3476-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "samsung-2-pin-wall-charger-with-usb-c-cable-1-8m-1-port-45w-black",
+  "cat": "chargers",
+  "name": "شاحن حائط ثنائي الاطراف مع كابل",
+  "brand": "",
+  "price": 1159,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/samsung-2-pin-wall-charger-with-usb-c-cable-1-8m-1-port-45w-black",
+  "img": "img/chargers/samsung-2-pin-wall-charger-with-usb-c-cable-1-8m-1-port-45w-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "devia-smart-series-mini-quick-wall-charger-1-port-30w-white",
+  "cat": "chargers",
+  "name": "شاحن حائط ميني سريع سلسلة سمارت",
+  "brand": "",
+  "price": 559,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/devia-smart-series-mini-quick-wall-charger-1-port-30w-white",
+  "img": "img/chargers/devia-smart-series-mini-quick-wall-charger-1-port-30w-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "samsung-25-watt-travel-adapter-type-c-black-8806090958977blk-conf",
+  "cat": "chargers",
+  "name": "شاحن حائط 25 وات سامسونج",
+  "brand": "",
+  "price": 199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:00:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:00:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/samsung-25-watt-travel-adapter-type-c-black-8806090958977blk-conf",
+  "img": "img/chargers/samsung-25-watt-travel-adapter-type-c-black-8806090958977blk-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "samsung-ep-ta800-type-c-to-type-c-travel-charger-25-watt-black-8801643979393blk-conf",
+  "cat": "chargers",
+  "name": "شاحن حائط النوع C الى النوع C",
+  "brand": "",
+  "price": 199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/samsung-ep-ta800-type-c-to-type-c-travel-charger-25-watt-black-8801643979393blk-conf",
+  "img": "img/chargers/samsung-ep-ta800-type-c-to-type-c-travel-charger-25-watt-black-8801643979393blk-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "oppo-wall-type-c-charger-with-cable-65w-white-n52099573a50-conf",
+  "cat": "chargers",
+  "name": "شاحن حائط Type",
+  "brand": "",
+  "price": 349,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/oppo-wall-type-c-charger-with-cable-65w-white-n52099573a50-conf",
+  "img": "img/chargers/oppo-wall-type-c-charger-with-cable-65w-white-n52099573a50-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "fast-turbo-wall-charger-with-type-c-cable-compatible-with-xiaomi-120w-white-z682c48237ae9074a53c8z55-conf",
+  "cat": "chargers",
+  "name": "شاحن حائط تربو سريع مع كابل Type",
+  "brand": "",
+  "price": 349,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/fast-turbo-wall-charger-with-type-c-cable-compatible-with-xiaomi-120w-white-z682c48237ae9074a53c8z55-conf",
+  "img": "img/chargers/fast-turbo-wall-charger-with-type-c-cable-compatible-with-xiaomi-120w-white-z682c48237ae9074a53c8z55-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "anker-511-wall-charger-usb-c-20-watt-white-morsh6940268887026-conf",
+  "cat": "chargers",
+  "name": "شاحن حائطى أنكر",
+  "brand": "",
+  "price": 499,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/anker-511-wall-charger-usb-c-20-watt-white-morsh6940268887026-conf",
+  "img": "img/chargers/anker-511-wall-charger-usb-c-20-watt-white-morsh6940268887026-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "wall-charger-with-usb-to-lightning-cable-20-watt-white-han50630068a-conf",
+  "cat": "chargers",
+  "name": "شاحن حائط مع سلك يو اس بي الي",
+  "brand": "",
+  "price": 449,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/wall-charger-with-usb-to-lightning-cable-20-watt-white-han50630068a-conf",
+  "img": "img/chargers/wall-charger-with-usb-to-lightning-cable-20-watt-white-han50630068a-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "wall-charger-with-usb-to-lightning-cable-20-watt-white-han52983413a-conf",
+  "cat": "chargers",
+  "name": "شاحن حائط مع سلك يو اس بي الي",
+  "brand": "",
+  "price": 449,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/wall-charger-with-usb-to-lightning-cable-20-watt-white-han52983413a-conf",
+  "img": "img/chargers/wall-charger-with-usb-to-lightning-cable-20-watt-white-han52983413a-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "oppo-wall-charger-with-usb-to-type-c-cable-65w-white-2",
+  "cat": "chargers",
+  "name": "شاحن حائط مع كابل USB إلى تايب",
+  "brand": "",
+  "price": 349,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/oppo-wall-charger-with-usb-to-type-c-cable-65w-white-2",
+  "img": "img/chargers/oppo-wall-charger-with-usb-to-type-c-cable-65w-white-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "samsung-fast-charger-45w-type-c-black-2",
+  "cat": "chargers",
+  "name": "شاحن سامسونج سريع",
+  "brand": "",
+  "price": 500,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/samsung-fast-charger-45w-type-c-black-2",
+  "img": "img/chargers/samsung-fast-charger-45w-type-c-black-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "anker-a2149-wall-charger-20-watt-3-ports-white-1",
+  "cat": "chargers",
+  "name": "شاحن حائط أنكر",
+  "brand": "",
+  "price": 550,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/anker-a2149-wall-charger-20-watt-3-ports-white-1",
+  "img": "img/chargers/anker-a2149-wall-charger-20-watt-3-ports-white-1.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "matrix-car-charger-20w-2-ports-bf-cc067-black",
+  "cat": "chargers",
+  "name": "شاحن سياره ماتريكس",
+  "brand": "",
+  "price": 149,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/matrix-car-charger-20w-2-ports-bf-cc067-black",
+  "img": "img/chargers/matrix-car-charger-20w-2-ports-bf-cc067-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "matrix-wireless-charger-and-mouse-pad-2-in-1-10w-mw01-black",
+  "cat": "chargers",
+  "name": "شاحن لاسلكي وباد ماوس ماتريكس",
+  "brand": "",
+  "price": 399,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/matrix-wireless-charger-and-mouse-pad-2-in-1-10w-mw01-black",
+  "img": "img/chargers/matrix-wireless-charger-and-mouse-pad-2-in-1-10w-mw01-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "anker-charger-313gan-30w-usb-c-white-2",
+  "cat": "chargers",
+  "name": "شاحن انكر",
+  "brand": "",
+  "price": 700,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:01:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:01:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/anker-charger-313gan-30w-usb-c-white-2",
+  "img": "img/chargers/anker-charger-313gan-30w-usb-c-white-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "3p-ah2q-bkoe-2",
+  "cat": "chargers",
+  "name": "شاحن أحادي المنفذ جوي روم فلاش",
+  "brand": "",
+  "price": 550,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/3p-ah2q-bkoe-2",
+  "img": "img/chargers/3p-ah2q-bkoe-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "joyroom-jr-tcf23-fast-charger-25-watt-1-port-black",
+  "cat": "chargers",
+  "name": "شاحن سريع جويروم",
+  "brand": "",
+  "price": 299,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/joyroom-jr-tcf23-fast-charger-25-watt-1-port-black",
+  "img": "img/chargers/joyroom-jr-tcf23-fast-charger-25-watt-1-port-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "joyroom-jr-tcl02eu-wall-charger-65-watt-built-in-charging-cable-black",
+  "cat": "chargers",
+  "name": "شاحن حائط جويروم",
+  "brand": "",
+  "price": 1099,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/joyroom-jr-tcl02eu-wall-charger-65-watt-built-in-charging-cable-black",
+  "img": "img/chargers/joyroom-jr-tcl02eu-wall-charger-65-watt-built-in-charging-cable-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "wiwu-nano-gan-fast-charger-65-watt-2-ports-white",
+  "cat": "chargers",
+  "name": "شاحن سريع ويوو",
+  "brand": "",
+  "price": 799,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/wiwu-nano-gan-fast-charger-65-watt-2-ports-white",
+  "img": "img/chargers/wiwu-nano-gan-fast-charger-65-watt-2-ports-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "joyroom-jr-tcf06eu-pd-fast-charger-20w-type-c-1m-white",
+  "cat": "chargers",
+  "name": "شاحن سريع جويروم",
+  "brand": "",
+  "price": 470,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/joyroom-jr-tcf06eu-pd-fast-charger-20w-type-c-1m-white",
+  "img": "img/chargers/joyroom-jr-tcf06eu-pd-fast-charger-20w-type-c-1m-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "anker-a2149l21-power-port-wall-chargers-iii-20w-pd-cube-usb-white-1",
+  "cat": "chargers",
+  "name": "شاحن مكعب بمنفذ طاقة من انكر",
+  "brand": "",
+  "price": 580,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/anker-a2149l21-power-port-wall-chargers-iii-20w-pd-cube-usb-white-1",
+  "img": "img/chargers/anker-a2149l21-power-port-wall-chargers-iii-20w-pd-cube-usb-white-1.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "joyroom-fast-charger-tcg01-65w-usb-a-2usb-c-usb-c-cable-1-2m-black-1",
+  "cat": "chargers",
+  "name": "شاحن سريع جوي روم",
+  "brand": "",
+  "price": 500,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/joyroom-fast-charger-tcg01-65w-usb-a-2usb-c-usb-c-cable-1-2m-black-1",
+  "img": "img/chargers/joyroom-fast-charger-tcg01-65w-usb-a-2usb-c-usb-c-cable-1-2m-black-1.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "baseus-pszm000001-gan3-pro-desktop-fast-charger-4-ports-65-w-type-c-to-type-c-black",
+  "cat": "chargers",
+  "name": "شاحن ديسك توب بيسوس",
+  "brand": "",
+  "price": 3290,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/baseus-pszm000001-gan3-pro-desktop-fast-charger-4-ports-65-w-type-c-to-type-c-black",
+  "img": "img/chargers/baseus-pszm000001-gan3-pro-desktop-fast-charger-4-ports-65-w-type-c-to-type-c-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "wuw-c197-charger-head-30w-fast-charging-pd-white",
+  "cat": "chargers",
+  "name": "راس شاحن دبليو يو دبليو",
+  "brand": "",
+  "price": 279,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/wuw-c197-charger-head-30w-fast-charging-pd-white",
+  "img": "img/chargers/wuw-c197-charger-head-30w-fast-charging-pd-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "oppo-80w-elzoz-465",
+  "cat": "chargers",
+  "name": "شاحن موبيل اوبو",
+  "brand": "",
+  "price": 450,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/oppo-80w-elzoz-465",
+  "img": "img/chargers/oppo-80w-elzoz-465.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1110487wit-2",
+  "cat": "cables",
+  "name": "كابل ساعة مغناطيسي لانكس",
+  "brand": "",
+  "price": 450,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1110487wit-2",
+  "img": "img/chargers/el1110487wit-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "mcdodo-wall-charger-20w-fast-charging-type-c-ch-8290-white",
+  "cat": "chargers",
+  "name": "شاحن حائطي ماكدودو",
+  "brand": "",
+  "price": 609,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/mcdodo-wall-charger-20w-fast-charging-type-c-ch-8290-white",
+  "img": "img/chargers/mcdodo-wall-charger-20w-fast-charging-type-c-ch-8290-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "mcdodo-wall-charger-12w-fast-charging-ch-5070-black",
+  "cat": "chargers",
+  "name": "شاحن حائطي ماكدودو",
+  "brand": "",
+  "price": 329,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/mcdodo-wall-charger-12w-fast-charging-ch-5070-black",
+  "img": "img/chargers/mcdodo-wall-charger-12w-fast-charging-ch-5070-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "mcdodo-wall-charger-67w-fast-charging-ch-1541-black",
+  "cat": "chargers",
+  "name": "شاحن حائطي ماكدودو",
+  "brand": "",
+  "price": 1669,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/mcdodo-wall-charger-67w-fast-charging-ch-1541-black",
+  "img": "img/chargers/mcdodo-wall-charger-67w-fast-charging-ch-1541-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "mcdodo-wall-charger-40w-fast-charging-ch-2501-black",
+  "cat": "chargers",
+  "name": "شاحن حائطي ماكدودو",
+  "brand": "",
+  "price": 1069,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:02:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:02:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/mcdodo-wall-charger-40w-fast-charging-ch-2501-black",
+  "img": "img/chargers/mcdodo-wall-charger-40w-fast-charging-ch-2501-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "belkin-boostcharge-45w-usb-c-wall-charger-with-pps-fast-charging-for-iphone-samsung",
+  "cat": "chargers",
+  "name": "شاحن حائط USB",
+  "brand": "",
+  "price": 1799,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/belkin-boostcharge-45w-usb-c-wall-charger-with-pps-fast-charging-for-iphone-samsung",
+  "img": "img/chargers/belkin-boostcharge-45w-usb-c-wall-charger-with-pps-fast-charging-for-iphone-samsung.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "belkin-boostcharge-pro-3-in-1-magnetic-wireless-charging-stand-qi2-15w-fast-char",
+  "cat": "chargers",
+  "name": "شاحن لاسلكي مغناطيسي بوست تشارجر",
+  "brand": "",
+  "price": 8889,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/belkin-boostcharge-pro-3-in-1-magnetic-wireless-charging-stand-qi2-15w-fast-char",
+  "img": "img/chargers/belkin-boostcharge-pro-3-in-1-magnetic-wireless-charging-stand-qi2-15w-fast-char.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "belkin-boostcharge-3-in-1-magnetic-wireless-charger-15w-fast-charging",
+  "cat": "chargers",
+  "name": "شاحن لاسلكي بوست تشارجرمن بيلكين",
+  "brand": "",
+  "price": 6999,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/belkin-boostcharge-3-in-1-magnetic-wireless-charger-15w-fast-charging",
+  "img": "img/chargers/belkin-boostcharge-3-in-1-magnetic-wireless-charger-15w-fast-charging.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "belkin-boostcharge-hybrid-wall-charger-25w-power-bank-5k-travel-adapter-kit-fast-charging-technology",
+  "cat": "adapters-stations",
+  "name": "محول جداري مزدوج الاستخدام بقوة",
+  "brand": "",
+  "price": 3299,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/belkin-boostcharge-hybrid-wall-charger-25w-power-bank-5k-travel-adapter-kit-fast-charging-technology",
+  "img": "img/chargers/belkin-boostcharge-hybrid-wall-charger-25w-power-bank-5k-travel-adapter-kit-fast-charging-technology.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "magnetic-wireless-charger-4-in-1-mw-22-black",
+  "cat": "chargers",
+  "name": "شاحن لاسلكية ماجينتك",
+  "brand": "",
+  "price": 1679,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/magnetic-wireless-charger-4-in-1-mw-22-black",
+  "img": "img/chargers/magnetic-wireless-charger-4-in-1-mw-22-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "yusailng-67w-fast-charger-6a-usb-c-cable-for-xiaomi-12-11-redmi-note-10-11-poco-m4-x4-x3",
+  "cat": "chargers",
+  "name": "شاحن سريع 67 واط مع كابل USB C 6A",
+  "brand": "",
+  "price": 249,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/yusailng-67w-fast-charger-6a-usb-c-cable-for-xiaomi-12-11-redmi-note-10-11-poco-m4-x4-x3",
+  "img": "img/chargers/yusailng-67w-fast-charger-6a-usb-c-cable-for-xiaomi-12-11-redmi-note-10-11-poco-m4-x4-x3.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "gbultr-120w-fast-charger-for-xiaomi-turbo-charging-with-usb-c-cable-1m-6a-fast-charging-in-stock",
+  "cat": "chargers",
+  "name": "شاحن سريع 120 وات لشاومي",
+  "brand": "",
+  "price": 259,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/gbultr-120w-fast-charger-for-xiaomi-turbo-charging-with-usb-c-cable-1m-6a-fast-charging-in-stock",
+  "img": "img/chargers/gbultr-120w-fast-charger-for-xiaomi-turbo-charging-with-usb-c-cable-1m-6a-fast-charging-in-stock.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ug-cd318",
+  "cat": "chargers",
+  "name": "شاحن سريع يوجربن بقوة 20 وات",
+  "brand": "",
+  "price": 631,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ug-cd318",
+  "img": "img/chargers/up-r-ug-cd318.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ug-cd289",
+  "cat": "chargers",
+  "name": "شاحن يوجربن ثلاثي المنافذ (2 منفذ",
+  "brand": "",
+  "price": 3199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ug-cd289",
+  "img": "img/chargers/up-r-ug-cd289.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "duzzona-v5-qi2-magnetic-wireless-car-charger-15w-for-iphone-samsung",
+  "cat": "chargers",
+  "name": "شاحن سيارة لاسلكي مغناطيسي",
+  "brand": "",
+  "price": 1189,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/duzzona-v5-qi2-magnetic-wireless-car-charger-15w-for-iphone-samsung",
+  "img": "img/chargers/duzzona-v5-qi2-magnetic-wireless-car-charger-15w-for-iphone-samsung.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "belkin-30w-fast-car-charger-with-usb-c-power-delivery-iphone-14-series-ipad-black",
+  "cat": "chargers",
+  "name": "شاحن سيارة سريع 30 واط مع منفذ",
+  "brand": "",
+  "price": 1900,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/belkin-30w-fast-car-charger-with-usb-c-power-delivery-iphone-14-series-ipad-black",
+  "img": "img/chargers/belkin-30w-fast-car-charger-with-usb-c-power-delivery-iphone-14-series-ipad-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-es-cc45",
+  "cat": "chargers",
+  "name": "شاحن سيارة إيرلدوم بمنفذي USB",
+  "brand": "",
+  "price": 349,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-es-cc45",
+  "img": "img/chargers/up-r-ear-es-cc45.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-es-cc46",
+  "cat": "chargers",
+  "name": "شاحن سيارة إيرلدوم صغير الحجم",
+  "brand": "",
+  "price": 379,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:03:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:03:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-es-cc46",
+  "img": "img/chargers/up-r-ear-es-cc46.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-es-eu48",
+  "cat": "chargers",
+  "name": "شاحن إيرلدوم بمنفذ USB",
+  "brand": "",
+  "price": 540,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-es-eu48",
+  "img": "img/chargers/up-r-ear-es-eu48.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-eu54",
+  "cat": "chargers",
+  "name": "شاحن إيرلدوم عالمي سريع USB",
+  "brand": "",
+  "price": 319,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-eu54",
+  "img": "img/chargers/up-r-ear-eu54.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-m112",
+  "cat": "chargers",
+  "name": "شاحن سيارة لاسلكي إيرلدوم بقوة 54",
+  "brand": "",
+  "price": 570,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-m112",
+  "img": "img/chargers/up-r-ear-m112.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-wc12",
+  "cat": "chargers",
+  "name": "شاحن مغناطيسي لاسلكي إيرلدوم",
+  "brand": "",
+  "price": 490,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-wc12",
+  "img": "img/chargers/up-r-ear-wc12.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-wc23",
+  "cat": "chargers",
+  "name": "شاحن لاسلكي لساعة إيرلدوم الذكية",
+  "brand": "",
+  "price": 462,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-wc23",
+  "img": "img/chargers/up-r-ear-wc23.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-wc22",
+  "cat": "cables",
+  "name": "كابل الشحن اللاسلكي المغناطيسي",
+  "brand": "",
+  "price": 459,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-wc22",
+  "img": "img/chargers/up-r-ear-wc22.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-wc21",
+  "cat": "cables",
+  "name": "كابل شحن لاسلكي مغناطيسي ثابت",
+  "brand": "",
+  "price": 360,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-wc21",
+  "img": "img/chargers/up-r-ear-wc21.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "up-r-ear-wc65",
+  "cat": "chargers",
+  "name": "حامل الشحن اللاسلكي إيرلدوم 3 في",
+  "brand": "",
+  "price": 2299,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/up-r-ear-wc65",
+  "img": "img/chargers/up-r-ear-wc65.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "remax-u187-c20w-type-c-charger-20-watt-fast-charging-white",
+  "cat": "chargers",
+  "name": "شاحن من النوع C ريمكس",
+  "brand": "",
+  "price": 379,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/remax-u187-c20w-type-c-charger-20-watt-fast-charging-white",
+  "img": "img/chargers/remax-u187-c20w-type-c-charger-20-watt-fast-charging-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "remax-u187-c30w-dual-port-charger-30-watt-fast-charging-white",
+  "cat": "chargers",
+  "name": "شاحن ثنائي المنافذ ريمكس",
+  "brand": "",
+  "price": 519,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/remax-u187-c30w-dual-port-charger-30-watt-fast-charging-white",
+  "img": "img/chargers/remax-u187-c30w-dual-port-charger-30-watt-fast-charging-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1147559wit",
+  "cat": "chargers",
+  "name": "شاحن سريع إنفنكس",
+  "brand": "",
+  "price": 489,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1147559wit",
+  "img": "img/chargers/el1147559wit.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1141226wit",
+  "cat": "chargers",
+  "name": "شاحن سريع إنفنكس",
+  "brand": "",
+  "price": 369,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1141226wit",
+  "img": "img/chargers/el1141226wit.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "mp-66-0-conf",
+  "cat": "chargers",
+  "name": "شاحن حائط انكر",
+  "brand": "",
+  "price": 899,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:04:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:04:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/mp-66-0-conf",
+  "img": "img/chargers/mp-66-0-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "remax-cm03-25w-explorer-a-c-multifunctional-travel-charger-made-of-gallium-nitride-travel-adapters-black",
+  "cat": "adapters-stations",
+  "name": "شاحن ريماكس 25 وات إكسبلورر",
+  "brand": "",
+  "price": 650,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/remax-cm03-25w-explorer-a-c-multifunctional-travel-charger-made-of-gallium-nitride-travel-adapters-black",
+  "img": "img/chargers/remax-cm03-25w-explorer-a-c-multifunctional-travel-charger-made-of-gallium-nitride-travel-adapters-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "remax-rp-u120-20w-usb-a-and-type-c-power-supply-with-type-c-to-type-c-cable-white",
+  "cat": "chargers",
+  "name": "شاحن ريماكس RP",
+  "brand": "",
+  "price": 329,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/remax-rp-u120-20w-usb-a-and-type-c-power-supply-with-type-c-to-type-c-cable-white",
+  "img": "img/chargers/remax-rp-u120-20w-usb-a-and-type-c-power-supply-with-type-c-to-type-c-cable-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "remax-ca05-ac45w-45w-charger-gan-fast-charging-adapter-usb-port-type-c-port-white",
+  "cat": "adapters-stations",
+  "name": "شاحن ريماكس () بقدرة 45",
+  "brand": "",
+  "price": 809,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/remax-ca05-ac45w-45w-charger-gan-fast-charging-adapter-usb-port-type-c-port-white",
+  "img": "img/chargers/remax-ca05-ac45w-45w-charger-gan-fast-charging-adapter-usb-port-type-c-port-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1148315wit",
+  "cat": "chargers",
+  "name": "شاحن حائطي هوكو",
+  "brand": "",
+  "price": 479,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1148315wit",
+  "img": "img/chargers/el1148315wit.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1148314wit",
+  "cat": "chargers",
+  "name": "شاحن حائطي هوكو",
+  "brand": "",
+  "price": 319,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1148314wit",
+  "img": "img/chargers/el1148314wit.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "joie-room-small-smart-fast-charging-eu-20w-power-adapter-with-c-cable-1m-white-j",
+  "cat": "chargers",
+  "name": "شاحن صغير سمارت بتقنية الشحن",
+  "brand": "",
+  "price": 379,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/joie-room-small-smart-fast-charging-eu-20w-power-adapter-with-c-cable-1m-white-j",
+  "img": "img/chargers/joie-room-small-smart-fast-charging-eu-20w-power-adapter-with-c-cable-1m-white-j.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "joyroom-25w-type-c-fast-charger-black-jr-tcf23eu",
+  "cat": "chargers",
+  "name": "جوي روم شاحن سريع 25 وات + منفذ",
+  "brand": "",
+  "price": 570,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/joyroom-25w-type-c-fast-charger-black-jr-tcf23eu",
+  "img": "img/chargers/joyroom-25w-type-c-fast-charger-black-jr-tcf23eu.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "samsung-wall-charger-fast-charging-type-c-25w-black",
+  "cat": "chargers",
+  "name": "شاحن حائط سامسونج",
+  "brand": "",
+  "price": 450,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/samsung-wall-charger-fast-charging-type-c-25w-black",
+  "img": "img/chargers/samsung-wall-charger-fast-charging-type-c-25w-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "generic-45w-super-fast-usb-type-c-charger-with-cable-for-laptops-black",
+  "cat": "chargers",
+  "name": "شاحن فائق السرعة 45 واط مع كابل",
+  "brand": "",
+  "price": 229,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/generic-45w-super-fast-usb-type-c-charger-with-cable-for-laptops-black",
+  "img": "img/chargers/generic-45w-super-fast-usb-type-c-charger-with-cable-for-laptops-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "20-2-c20eu",
+  "cat": "chargers",
+  "name": "شاحن حائطي إنفنكس",
+  "brand": "",
+  "price": 599,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/mobiles/accessories/20-2-c20eu",
+  "img": "img/chargers/20-2-c20eu.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "philips-dlp2629cw-usb-c-wall-charger-eu-adapter-20w-white-2",
+  "cat": "adapters-stations",
+  "name": "شاحن حائط فيليبس USB",
+  "brand": "",
+  "price": 380,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/philips-dlp2629cw-usb-c-wall-charger-eu-adapter-20w-white-2",
+  "img": "img/chargers/philips-dlp2629cw-usb-c-wall-charger-eu-adapter-20w-white-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "anker-a80f5p11-wall-charger-type-c-single-port-20w-white",
+  "cat": "chargers",
+  "name": "شاحن حائطي انكر",
+  "brand": "",
+  "price": 420,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:05:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:05:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/anker-a80f5p11-wall-charger-type-c-single-port-20w-white",
+  "img": "img/chargers/anker-a80f5p11-wall-charger-type-c-single-port-20w-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-speedport-45w-fast-wall-charger-tybe-c-single-port",
+  "cat": "chargers",
+  "name": "شاحن حائط ناين SpeedPort السريع",
+  "brand": "",
+  "price": 879,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-speedport-45w-fast-wall-charger-tybe-c-single-port",
+  "img": "img/chargers/nine-speedport-45w-fast-wall-charger-tybe-c-single-port.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-snapcharge-45w-gan-fast-wall-charger-single-port",
+  "cat": "chargers",
+  "name": "شاحن حائط ناين SnapCharge السريع",
+  "brand": "",
+  "price": 769,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-snapcharge-45w-gan-fast-wall-charger-single-port",
+  "img": "img/chargers/nine-snapcharge-45w-gan-fast-wall-charger-single-port.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-usb-wall-charger-black-pocket-travel-two-port-pd-45w-gan-world-wide-travel-charger",
+  "cat": "chargers",
+  "name": "شاحن حائط ناين بتقنية GaN وقوة 45",
+  "brand": "",
+  "price": 1529,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-usb-wall-charger-black-pocket-travel-two-port-pd-45w-gan-world-wide-travel-charger",
+  "img": "img/chargers/nine-usb-wall-charger-black-pocket-travel-two-port-pd-45w-gan-world-wide-travel-charger.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-usb-wall-charger-ultra-charger-one-pd-20w-single-port",
+  "cat": "chargers",
+  "name": "شاحن حائط ناين بتقنية PD وقوة 20",
+  "brand": "",
+  "price": 459,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-usb-wall-charger-ultra-charger-one-pd-20w-single-port",
+  "img": "img/chargers/nine-usb-wall-charger-ultra-charger-one-pd-20w-single-port.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-nexus-power-usb-charger-65w-gan-2-port",
+  "cat": "chargers",
+  "name": "شاحن ناين Nexus بتقنية GaN وقوة",
+  "brand": "",
+  "price": 1209,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-nexus-power-usb-charger-65w-gan-2-port",
+  "img": "img/chargers/nine-nexus-power-usb-charger-65w-gan-2-port.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-usb-wall-charger-nano-power-single-port-pd-30w-gan",
+  "cat": "chargers",
+  "name": "شاحن حائط ناين بتقنية GaN وقوة 30",
+  "brand": "",
+  "price": 663,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-usb-wall-charger-nano-power-single-port-pd-30w-gan",
+  "img": "img/chargers/nine-usb-wall-charger-nano-power-single-port-pd-30w-gan.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-nano-power-usb-wall-charger-single-port-pd-30w-gan",
+  "cat": "chargers",
+  "name": "شاحن حائط ناين بتقنية GaN وقوة 30",
+  "brand": "",
+  "price": 663,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-nano-power-usb-wall-charger-single-port-pd-30w-gan",
+  "img": "img/chargers/nine-nano-power-usb-wall-charger-single-port-pd-30w-gan.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-usb-wall-charger-white-go-power-one-pd-20w-eu-gan-single-port",
+  "cat": "chargers",
+  "name": "شاحن حائط ناين بتقنية GaN وقوة 20",
+  "brand": "",
+  "price": 319,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-usb-wall-charger-white-go-power-one-pd-20w-eu-gan-single-port",
+  "img": "img/chargers/nine-usb-wall-charger-white-go-power-one-pd-20w-eu-gan-single-port.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-car-charger-rapid-power-100w-two-port-1-pd-retractable-100w",
+  "cat": "chargers",
+  "name": "شاحن سيارة ناين Rapid Power",
+  "brand": "",
+  "price": 1209,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-car-charger-rapid-power-100w-two-port-1-pd-retractable-100w",
+  "img": "img/chargers/nine-car-charger-rapid-power-100w-two-port-1-pd-retractable-100w.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-car-charger-super-dual-port-56-two-port-pd-usb-a-52w",
+  "cat": "chargers",
+  "name": "شاحن سيارة ناين Super Dual Port 56",
+  "brand": "",
+  "price": 511,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-car-charger-super-dual-port-56-two-port-pd-usb-a-52w",
+  "img": "img/chargers/nine-car-charger-super-dual-port-56-two-port-pd-usb-a-52w.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-car-charger-luma-power-51w-it-supports-up-to-130-watts-three-port-usb-a-2-pd",
+  "cat": "chargers",
+  "name": "شاحن سيارة ناين Luma Power",
+  "brand": "",
+  "price": 619,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:06:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:06:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-car-charger-luma-power-51w-it-supports-up-to-130-watts-three-port-usb-a-2-pd",
+  "img": "img/chargers/nine-car-charger-luma-power-51w-it-supports-up-to-130-watts-three-port-usb-a-2-pd.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "nine-car-charger-era-power-60w-two-port-pd-60w",
+  "cat": "chargers",
+  "name": "شاحن سيارة ناين Era Power",
+  "brand": "",
+  "price": 490,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/nine-car-charger-era-power-60w-two-port-pd-60w",
+  "img": "img/chargers/nine-car-charger-era-power-60w-two-port-pd-60w.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "45w-usb-c-fast-charger-with-type-c-cable-compatible-with-samsung-oppo-realme-black",
+  "cat": "chargers",
+  "name": "شاحن سريع USB C بقوة 45 واط مع",
+  "brand": "",
+  "price": 249,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/45w-usb-c-fast-charger-with-type-c-cable-compatible-with-samsung-oppo-realme-black",
+  "img": "img/chargers/45w-usb-c-fast-charger-with-type-c-cable-compatible-with-samsung-oppo-realme-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "194644056339-conf",
+  "cat": "chargers",
+  "name": "شاحن مكعب بمنفذ طاقة من انكر",
+  "brand": "",
+  "price": 559,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/194644056339-conf",
+  "img": "img/chargers/194644056339-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "6957303848584-conf",
+  "cat": "chargers",
+  "name": "شاحن سيارة يوجرين",
+  "brand": "",
+  "price": 859,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/6957303848584-conf",
+  "img": "img/chargers/6957303848584-conf.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "philips-wall-charger-20w-pd-output-usb-c-charging-port-eu-plug-white",
+  "cat": "chargers",
+  "name": "شاحن حائط فيليبس USB",
+  "brand": "",
+  "price": 420,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/philips-wall-charger-20w-pd-output-usb-c-charging-port-eu-plug-white",
+  "img": "img/chargers/philips-wall-charger-20w-pd-output-usb-c-charging-port-eu-plug-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ravpower-65w-3-port-wall-charger-rp-pc1100-black",
+  "cat": "chargers",
+  "name": "شاحن حائطي راف باور",
+  "brand": "",
+  "price": 1599,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ravpower-65w-3-port-wall-charger-rp-pc1100-black",
+  "img": "img/chargers/ravpower-65w-3-port-wall-charger-rp-pc1100-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ugreen-4-port-100w-wall-charger-nexode-rg-white",
+  "cat": "chargers",
+  "name": "شاحن حائطي يوجرين",
+  "brand": "",
+  "price": 2499,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ugreen-4-port-100w-wall-charger-nexode-rg-white",
+  "img": "img/chargers/ugreen-4-port-100w-wall-charger-nexode-rg-white.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ravpower-car-charger-1-port-35w-rp-vc1020-black",
+  "cat": "chargers",
+  "name": "شاحن سيارة راف باور",
+  "brand": "",
+  "price": 729,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ravpower-car-charger-1-port-35w-rp-vc1020-black",
+  "img": "img/chargers/ravpower-car-charger-1-port-35w-rp-vc1020-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ravpower-car-charger-2-ports-20w-black",
+  "cat": "chargers",
+  "name": "شاحن سيارة راف باور",
+  "brand": "",
+  "price": 529,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ravpower-car-charger-2-ports-20w-black",
+  "img": "img/chargers/ravpower-car-charger-2-ports-20w-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ravpower-wall-charger-2-ports-45w-rp-pc1099-black",
+  "cat": "chargers",
+  "name": "شاحن حائطي راف باور",
+  "brand": "",
+  "price": 1199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ravpower-wall-charger-2-ports-45w-rp-pc1099-black",
+  "img": "img/chargers/ravpower-wall-charger-2-ports-45w-rp-pc1099-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "ravpower-wall-charger-2-ports-35w-rp-pc1046-black",
+  "cat": "chargers",
+  "name": "شاحن حائطي راف باور",
+  "brand": "",
+  "price": 949,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/ravpower-wall-charger-2-ports-35w-rp-pc1046-black",
+  "img": "img/chargers/ravpower-wall-charger-2-ports-35w-rp-pc1046-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-xbc06l-bazix-type-c-cable-2-4-ampere-blue",
+  "cat": "cables",
+  "name": "كابل النوع سي بازيكس ايكونز",
+  "brand": "",
+  "price": 169,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-xbc06l-bazix-type-c-cable-2-4-ampere-blue",
+  "img": "img/chargers/iconz-xbc06l-bazix-type-c-cable-2-4-ampere-blue.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "vidviauxcablevidvieal1105whitemzxplus244wit1113-2",
+  "cat": "cables",
+  "name": "كابل AUX فيدفي",
+  "brand": "",
+  "price": 99,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:07:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:07:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/vidviauxcablevidvieal1105whitemzxplus244wit1113-2",
+  "img": "img/chargers/vidviauxcablevidvieal1105whitemzxplus244wit1113-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "converter-for-lightning-for-apple-to-jack-3-5mm-connector-headphone-adapter-earphone-com-with-iphone-devices-white-2",
+  "cat": "adapters-stations",
+  "name": "كابل محول من لايتنينج الى مقبس",
+  "brand": "",
+  "price": 150,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/converter-for-lightning-for-apple-to-jack-3-5mm-connector-headphone-adapter-earphone-com-with-iphone-devices-white-2",
+  "img": "img/chargers/converter-for-lightning-for-apple-to-jack-3-5mm-connector-headphone-adapter-earphone-com-with-iphone-devices-white-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "splitter-expansion-adapter-4-ports-black-2",
+  "cat": "adapters-stations",
+  "name": "اسبليتر محول اكسبانشن",
+  "brand": "",
+  "price": 260,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/splitter-expansion-adapter-4-ports-black-2",
+  "img": "img/chargers/splitter-expansion-adapter-4-ports-black-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "hdmi-cable-25-cm-black-2",
+  "cat": "cables",
+  "name": "كابل اتش دي ام اي",
+  "brand": "",
+  "price": 79,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/hdmi-cable-25-cm-black-2",
+  "img": "img/chargers/hdmi-cable-25-cm-black-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "xo-lighting-cable-to-usb-cable-1-meter-2",
+  "cat": "cables",
+  "name": "كابل لايتننج الي يو اس بي اكس او",
+  "brand": "",
+  "price": 150,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/xo-lighting-cable-to-usb-cable-1-meter-2",
+  "img": "img/chargers/xo-lighting-cable-to-usb-cable-1-meter-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "start-usb-fast-charging-cable-4x1-65watt-1m-black-yellow-2",
+  "cat": "cables",
+  "name": "كابل شحن سريع يو اس بي ستارت",
+  "brand": "",
+  "price": 199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/start-usb-fast-charging-cable-4x1-65watt-1m-black-yellow-2",
+  "img": "img/chargers/start-usb-fast-charging-cable-4x1-65watt-1m-black-yellow-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "hdmi-male-to-vga-female-point-adapter-for-desktops-and-laptops-white-2",
+  "cat": "adapters-stations",
+  "name": "محول HDMI ذكر إلى VGA أنثى بوينت",
+  "brand": "",
+  "price": 150,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/hdmi-male-to-vga-female-point-adapter-for-desktops-and-laptops-white-2",
+  "img": "img/chargers/hdmi-male-to-vga-female-point-adapter-for-desktops-and-laptops-white-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "vga-cable-1-5-meters-compatible-with-computers-and-display-screens-navy-black-2",
+  "cat": "cables",
+  "name": "كابل فيجا",
+  "brand": "",
+  "price": 100,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/vga-cable-1-5-meters-compatible-with-computers-and-display-screens-navy-black-2",
+  "img": "img/chargers/vga-cable-1-5-meters-compatible-with-computers-and-display-screens-navy-black-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1125764blk-2",
+  "cat": "cables",
+  "name": "كابل تايب سى يو اس بى نايلون مضفر",
+  "brand": "",
+  "price": 250,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1125764blk-2",
+  "img": "img/chargers/el1125764blk-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "kin-type-c-cable-adapter-to-aux-port-com-with-headphone-macbook-black-2",
+  "cat": "adapters-stations",
+  "name": "محول كابل تايب سي الى منفذ اي يو",
+  "brand": "",
+  "price": 120,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/kin-type-c-cable-adapter-to-aux-port-com-with-headphone-macbook-black-2",
+  "img": "img/chargers/kin-type-c-cable-adapter-to-aux-port-com-with-headphone-macbook-black-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "type-c-to-3-5mm-headphone-jack-adapter-white-2",
+  "cat": "adapters-stations",
+  "name": "محول تايب سي",
+  "brand": "",
+  "price": 129,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/type-c-to-3-5mm-headphone-jack-adapter-white-2",
+  "img": "img/chargers/type-c-to-3-5mm-headphone-jack-adapter-white-2.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1110484blk",
+  "cat": "cables",
+  "name": "كابل شحن لانكس",
+  "brand": "",
+  "price": 379,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1110484blk",
+  "img": "img/chargers/el1110484blk.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1110485bk1",
+  "cat": "cables",
+  "name": "كابل Type",
+  "brand": "",
+  "price": 349,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:08:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:08:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1110485bk1",
+  "img": "img/chargers/el1110485bk1.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1110486bk1",
+  "cat": "cables",
+  "name": "كابل شحن لانكس",
+  "brand": "",
+  "price": 239,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:09:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:09:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1110486bk1",
+  "img": "img/chargers/el1110486bk1.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "el1118247bk1",
+  "cat": "cables",
+  "name": "كابل داتا للشحن السريع و نقل",
+  "brand": "",
+  "price": 159,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:09:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:09:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/el1118247bk1",
+  "img": "img/chargers/el1118247bk1.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "2b-cv067-micro-usb-to-usb-a-connector-10-cm-black-cv-06-7x23x",
+  "cat": "adapters-stations",
+  "name": "محول Micro USB الي USB",
+  "brand": "",
+  "price": 79,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:09:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:09:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/2b-cv067-micro-usb-to-usb-a-connector-10-cm-black-cv-06-7x23x",
+  "img": "img/chargers/2b-cv067-micro-usb-to-usb-a-connector-10-cm-black-cv-06-7x23x.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "buddy-bu-cc40-usb-type-c-cable-1-meter-black",
+  "cat": "cables",
+  "name": "كابل يو اس بي Type",
+  "brand": "",
+  "price": 199,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:09:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:09:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/buddy-bu-cc40-usb-type-c-cable-1-meter-black",
+  "img": "img/chargers/buddy-bu-cc40-usb-type-c-cable-1-meter-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-xbr05g-micro-usb-cable-1-meter-gold",
+  "cat": "cables",
+  "name": "كابل مايكرو USB ايكونز",
+  "brand": "",
+  "price": 140,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:09:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:09:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-xbr05g-micro-usb-cable-1-meter-gold",
+  "img": "img/chargers/iconz-xbr05g-micro-usb-cable-1-meter-gold.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-xbc08t-bazix-type-c-cable-2-4-ampere-black",
+  "cat": "cables",
+  "name": "كابل النوع سي بازيكس ايكونز",
+  "brand": "",
+  "price": 252,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:09:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:09:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-xbc08t-bazix-type-c-cable-2-4-ampere-black",
+  "img": "img/chargers/iconz-xbc08t-bazix-type-c-cable-2-4-ampere-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
+ },
+ {
+  "slug": "iconz-jcs1k-aux-cable-1-meter-black",
+  "cat": "cables",
+  "name": "كابل AUX ايكونز",
+  "brand": "",
+  "price": 102,
+  "old": null,
+  "read_at_cairo": "2026-12-21T07:09:00+02:00",
+  "date": "21 ديسمبر 2026",
+  "clock": "7:09:00",
+  "half": "صباحًا",
+  "url": "https://www.raneen.com/ar/iconz-jcs1k-aux-cable-1-meter-black",
+  "img": "img/chargers/iconz-jcs1k-aux-cable-1-meter-black.jpg",
+  "img_source": "",
+  "store": "رنين",
+  "specs": [
+   [
+    "التوفر",
+    "متوفر"
+   ],
+   [
+    "المتجر",
+    "رنين"
+   ]
+  ]
  }
 ]

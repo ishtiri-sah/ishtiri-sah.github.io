@@ -31,3 +31,5 @@
 الترتيب اللي اللايف اتبنى بيه: المولّدات ← `add-hub-depth.py` ← `add-buylinks.py`/`pstrip` ← `header-search.py` ← الفافيكون واللاحقة. الخطوات اللي بعد المولّدات هي اللي بتضيف الحاجات اللي المولّدات بتشيلها، ومحدش منها موجود في الريبو بشكل كامل.
 
 يعني الـrebuild مشروع قائم بذاته: نجمع الـpipeline كامل، نشغّله في فرع منفصل، ونراجع ١١٩ ملف صفحة صفحة قبل أي نشر. لحد ساعتها: تعديلات جراحية فقط.
+
+- **monitors**: `build/build-price-section.py --section monitors` reads `build/data/section-monitors.json` and clones a mobile page template. Any rebuild of the monitors section must be followed by `python3 build/finish.py` before a push: an unreviewed rebuild once put a page at 8,599 while its newest read was 6,499, and the `section pages` / `price conflicts` gates are what catch that.

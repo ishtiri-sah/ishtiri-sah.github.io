@@ -1,0 +1,1391 @@
+{
+ "generated_from": "80 comparison pages with tables",
+ "models": [
+  {
+   "name": "سوكاني SK 10044",
+   "comparisons": 2,
+   "pages": [
+    "c01.html",
+    "c93.html"
+   ]
+  },
+  {
+   "name": "سامسونج A16",
+   "comparisons": 2,
+   "pages": [
+    "c07.html",
+    "c57.html"
+   ]
+  },
+  {
+   "name": "سامسونج A17 5G",
+   "comparisons": 2,
+   "pages": [
+    "c08.html",
+    "c57.html"
+   ]
+  },
+  {
+   "name": "تانك Kg 2318",
+   "comparisons": 2,
+   "pages": [
+    "c09.html",
+    "c49.html"
+   ]
+  },
+  {
+   "name": "لوجيتك M240",
+   "comparisons": 2,
+   "pages": [
+    "c10.html",
+    "c71.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي A17، 8 256",
+   "comparisons": 2,
+   "pages": [
+    "c23.html",
+    "c25.html"
+   ]
+  },
+  {
+   "name": "S26 Ultra 256",
+   "comparisons": 2,
+   "pages": [
+    "c27.html",
+    "c28.html"
+   ]
+  },
+  {
+   "name": "بلاك اند ديكر SAF80",
+   "comparisons": 1,
+   "pages": [
+    "c01.html"
+   ]
+  },
+  {
+   "name": "كيسليكت AF800B",
+   "comparisons": 1,
+   "pages": [
+    "c01.html"
+   ]
+  },
+  {
+   "name": "لافينتو MP695",
+   "comparisons": 1,
+   "pages": [
+    "c02.html"
+   ]
+  },
+  {
+   "name": "يوجرين PB311",
+   "comparisons": 1,
+   "pages": [
+    "c02.html"
+   ]
+  },
+  {
+   "name": "أنكر 533",
+   "comparisons": 1,
+   "pages": [
+    "c02.html"
+   ]
+  },
+  {
+   "name": "إي ترين HP63R",
+   "comparisons": 1,
+   "pages": [
+    "c03.html"
+   ]
+  },
+  {
+   "name": "جي بي إل 530BT",
+   "comparisons": 1,
+   "pages": [
+    "c03.html"
+   ]
+  },
+  {
+   "name": "أنكر Space One",
+   "comparisons": 1,
+   "pages": [
+    "c03.html"
+   ]
+  },
+  {
+   "name": "أنكر Space One Pro",
+   "comparisons": 1,
+   "pages": [
+    "c03.html"
+   ]
+  },
+  {
+   "name": "ألترا UFS18E2",
+   "comparisons": 1,
+   "pages": [
+    "c04.html"
+   ]
+  },
+  {
+   "name": "ميانتا SF351338A",
+   "comparisons": 1,
+   "pages": [
+    "c04.html"
+   ]
+  },
+  {
+   "name": "توشيبا FASE50EG",
+   "comparisons": 1,
+   "pages": [
+    "c04.html"
+   ]
+  },
+  {
+   "name": "هواوي باند 11",
+   "comparisons": 1,
+   "pages": [
+    "c05.html"
+   ]
+  },
+  {
+   "name": "هواوي باند 11 برو",
+   "comparisons": 1,
+   "pages": [
+    "c05.html"
+   ]
+  },
+  {
+   "name": "كيسليكت AI Elite2",
+   "comparisons": 1,
+   "pages": [
+    "c05.html"
+   ]
+  },
+  {
+   "name": "سامسونج A07",
+   "comparisons": 1,
+   "pages": [
+    "c07.html"
+   ]
+  },
+  {
+   "name": "سامسونج A08",
+   "comparisons": 1,
+   "pages": [
+    "c07.html"
+   ]
+  },
+  {
+   "name": "سامسونج A56",
+   "comparisons": 1,
+   "pages": [
+    "c08.html"
+   ]
+  },
+  {
+   "name": "فريش 11638",
+   "comparisons": 1,
+   "pages": [
+    "c09.html"
+   ]
+  },
+  {
+   "name": "سوكاني SK09110",
+   "comparisons": 1,
+   "pages": [
+    "c09.html"
+   ]
+  },
+  {
+   "name": "لوجيتك M196",
+   "comparisons": 1,
+   "pages": [
+    "c10.html"
+   ]
+  },
+  {
+   "name": "لوجيتك M350S",
+   "comparisons": 1,
+   "pages": [
+    "c10.html"
+   ]
+  },
+  {
+   "name": "فيليبس HP8216",
+   "comparisons": 1,
+   "pages": [
+    "c12.html"
+   ]
+  },
+  {
+   "name": "في جي أر V 427",
+   "comparisons": 1,
+   "pages": [
+    "c12.html"
+   ]
+  },
+  {
+   "name": "فيليبس HP8230",
+   "comparisons": 1,
+   "pages": [
+    "c12.html"
+   ]
+  },
+  {
+   "name": "ميديا تك MT206",
+   "comparisons": 1,
+   "pages": [
+    "c14.html"
+   ]
+  },
+  {
+   "name": "ميانتا GS42509A",
+   "comparisons": 1,
+   "pages": [
+    "c14.html"
+   ]
+  },
+  {
+   "name": "فيليبس STE1020",
+   "comparisons": 1,
+   "pages": [
+    "c14.html"
+   ]
+  },
+  {
+   "name": "ميانتا FP141535A",
+   "comparisons": 1,
+   "pages": [
+    "c15.html"
+   ]
+  },
+  {
+   "name": "سوكاني SK 03063",
+   "comparisons": 1,
+   "pages": [
+    "c15.html"
+   ]
+  },
+  {
+   "name": "ريدمي Note 14 Pro",
+   "comparisons": 1,
+   "pages": [
+    "c16.html"
+   ]
+  },
+  {
+   "name": "ريلمي 16 Pro",
+   "comparisons": 1,
+   "pages": [
+    "c16.html"
+   ]
+  },
+  {
+   "name": "هونر 600",
+   "comparisons": 1,
+   "pages": [
+    "c16.html"
+   ]
+  },
+  {
+   "name": "فريش Promo",
+   "comparisons": 1,
+   "pages": [
+    "c18.html"
+   ]
+  },
+  {
+   "name": "هيونداي HYUCB1601",
+   "comparisons": 1,
+   "pages": [
+    "c18.html"
+   ]
+  },
+  {
+   "name": "بوش BGS412000",
+   "comparisons": 1,
+   "pages": [
+    "c18.html"
+   ]
+  },
+  {
+   "name": "الكاميرا الخلفية",
+   "comparisons": 1,
+   "pages": [
+    "c20.html"
+   ]
+  },
+  {
+   "name": "ديفيا 35 وات",
+   "comparisons": 1,
+   "pages": [
+    "c21.html"
+   ]
+  },
+  {
+   "name": "لافينتو 65 وات",
+   "comparisons": 1,
+   "pages": [
+    "c21.html"
+   ]
+  },
+  {
+   "name": "موفي 67 وات GaN",
+   "comparisons": 1,
+   "pages": [
+    "c21.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي A26 5G، 8 256",
+   "comparisons": 1,
+   "pages": [
+    "c23.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي A37 5G، 12 256",
+   "comparisons": 1,
+   "pages": [
+    "c23.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي S26 FE، 8 256",
+   "comparisons": 1,
+   "pages": [
+    "c24.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي A57 5G، 12 512",
+   "comparisons": 1,
+   "pages": [
+    "c24.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي S25 FE، 8 512",
+   "comparisons": 1,
+   "pages": [
+    "c24.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي A17 5G، 8 256",
+   "comparisons": 1,
+   "pages": [
+    "c25.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي A07، 6 128",
+   "comparisons": 1,
+   "pages": [
+    "c26.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي A18، 4 128",
+   "comparisons": 1,
+   "pages": [
+    "c26.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي A08، 6 128",
+   "comparisons": 1,
+   "pages": [
+    "c26.html"
+   ]
+  },
+  {
+   "name": "S26 FE 256",
+   "comparisons": 1,
+   "pages": [
+    "c27.html"
+   ]
+  },
+  {
+   "name": "S25 Ultra 256",
+   "comparisons": 1,
+   "pages": [
+    "c28.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي Z Fold8، 12 256",
+   "comparisons": 1,
+   "pages": [
+    "c29.html"
+   ]
+  },
+  {
+   "name": "سامسونج جالاكسي Z Fold8 Ultra، 12 256",
+   "comparisons": 1,
+   "pages": [
+    "c29.html"
+   ]
+  },
+  {
+   "name": "سرعة الإحساس بالحرارة",
+   "comparisons": 1,
+   "pages": [
+    "c30.html"
+   ]
+  },
+  {
+   "name": "في أوضة مقفولة",
+   "comparisons": 1,
+   "pages": [
+    "c30.html"
+   ]
+  },
+  {
+   "name": "اريتي فينتاج",
+   "comparisons": 1,
+   "pages": [
+    "c40.html"
+   ]
+  },
+  {
+   "name": "ميانتا 11 ريشة",
+   "comparisons": 1,
+   "pages": [
+    "c40.html"
+   ]
+  },
+  {
+   "name": "جاك 2000 وات",
+   "comparisons": 1,
+   "pages": [
+    "c40.html"
+   ]
+  },
+  {
+   "name": "أوليمبك 5411",
+   "comparisons": 1,
+   "pages": [
+    "c41.html"
+   ]
+  },
+  {
+   "name": "زانوسي 5422",
+   "comparisons": 1,
+   "pages": [
+    "c41.html"
+   ]
+  },
+  {
+   "name": "زانوسي 5441",
+   "comparisons": 1,
+   "pages": [
+    "c41.html"
+   ]
+  },
+  {
+   "name": "ميديا JSD2010DHSN",
+   "comparisons": 1,
+   "pages": [
+    "c42.html"
+   ]
+  },
+  {
+   "name": "أوليمبك 5580",
+   "comparisons": 1,
+   "pages": [
+    "c42.html"
+   ]
+  },
+  {
+   "name": "بيكو WFST87XA",
+   "comparisons": 1,
+   "pages": [
+    "c43.html"
+   ]
+  },
+  {
+   "name": "فريش PC BLS2874",
+   "comparisons": 1,
+   "pages": [
+    "c43.html"
+   ]
+  },
+  {
+   "name": "أريستون WFST8GWHR",
+   "comparisons": 1,
+   "pages": [
+    "c43.html"
+   ]
+  },
+  {
+   "name": "سامسونج F6000",
+   "comparisons": 1,
+   "pages": [
+    "c44.html"
+   ]
+  },
+  {
+   "name": "ألترا UT43SEL4",
+   "comparisons": 1,
+   "pages": [
+    "c44.html"
+   ]
+  },
+  {
+   "name": "شاومي L43MB",
+   "comparisons": 1,
+   "pages": [
+    "c44.html"
+   ]
+  },
+  {
+   "name": "بيكو BIE 121",
+   "comparisons": 1,
+   "pages": [
+    "c45.html"
+   ]
+  },
+  {
+   "name": "كوندور CS12 AL84ST3",
+   "comparisons": 1,
+   "pages": [
+    "c45.html"
+   ]
+  },
+  {
+   "name": "ميديا MSEFT 12HRN8F",
+   "comparisons": 1,
+   "pages": [
+    "c45.html"
+   ]
+  },
+  {
+   "name": "ميانتا SI181740A",
+   "comparisons": 1,
+   "pages": [
+    "c46.html"
+   ]
+  },
+  {
+   "name": "باناسونيك NIJW650T",
+   "comparisons": 1,
+   "pages": [
+    "c46.html"
+   ]
+  },
+  {
+   "name": "تورنيدو TST SS2600",
+   "comparisons": 1,
+   "pages": [
+    "c46.html"
+   ]
+  },
+  {
+   "name": "ميانتا HB11938A",
+   "comparisons": 1,
+   "pages": [
+    "c47.html"
+   ]
+  },
+  {
+   "name": "ميانتا BL1221A",
+   "comparisons": 1,
+   "pages": [
+    "c47.html"
+   ]
+  },
+  {
+   "name": "بوش MS4",
+   "comparisons": 1,
+   "pages": [
+    "c47.html"
+   ]
+  },
+  {
+   "name": "فريش FMW 20MC S",
+   "comparisons": 1,
+   "pages": [
+    "c48.html"
+   ]
+  },
+  {
+   "name": "ميديا MM8P022VV",
+   "comparisons": 1,
+   "pages": [
+    "c48.html"
+   ]
+  },
+  {
+   "name": "توشيبا MW3 EM25PEI",
+   "comparisons": 1,
+   "pages": [
+    "c48.html"
+   ]
+  },
+  {
+   "name": "ألترا UKS15EE1",
+   "comparisons": 1,
+   "pages": [
+    "c49.html"
+   ]
+  },
+  {
+   "name": "تورنيدو TKS 2217E",
+   "comparisons": 1,
+   "pages": [
+    "c49.html"
+   ]
+  },
+  {
+   "name": "فريش 8 كيلو",
+   "comparisons": 1,
+   "pages": [
+    "c50.html"
+   ]
+  },
+  {
+   "name": "أريستون 8 كيلو",
+   "comparisons": 1,
+   "pages": [
+    "c50.html"
+   ]
+  },
+  {
+   "name": "سميج TSF01 شريحتين",
+   "comparisons": 1,
+   "pages": [
+    "c51.html"
+   ]
+  },
+  {
+   "name": "سميج TSF02 4 قطع",
+   "comparisons": 1,
+   "pages": [
+    "c51.html"
+   ]
+  },
+  {
+   "name": "IdeaPad Slim 3 256GB",
+   "comparisons": 1,
+   "pages": [
+    "c52.html"
+   ]
+  },
+  {
+   "name": "IdeaPad Slim 3 512GB",
+   "comparisons": 1,
+   "pages": [
+    "c52.html"
+   ]
+  },
+  {
+   "name": "IdeaPad Slim 3 i5",
+   "comparisons": 1,
+   "pages": [
+    "c52.html"
+   ]
+  },
+  {
+   "name": "ليفون LV DWED2RC",
+   "comparisons": 1,
+   "pages": [
+    "c53.html"
+   ]
+  },
+  {
+   "name": "أريستون LFC3C33WFX",
+   "comparisons": 1,
+   "pages": [
+    "c53.html"
+   ]
+  },
+  {
+   "name": "إل جي DFC287HVS",
+   "comparisons": 1,
+   "pages": [
+    "c53.html"
+   ]
+  },
+  {
+   "name": "توشيبا GR RT468WE",
+   "comparisons": 1,
+   "pages": [
+    "c55.html"
+   ]
+  },
+  {
+   "name": "بيكو RDNE400",
+   "comparisons": 1,
+   "pages": [
+    "c55.html"
+   ]
+  },
+  {
+   "name": "تورنيدو RF45FTVBK",
+   "comparisons": 1,
+   "pages": [
+    "c55.html"
+   ]
+  },
+  {
+   "name": "ميديا MF205W105WB",
+   "comparisons": 1,
+   "pages": [
+    "c58.html"
+   ]
+  },
+  {
+   "name": "توشيبا TW BK115GF4EG",
+   "comparisons": 1,
+   "pages": [
+    "c58.html"
+   ]
+  },
+  {
+   "name": "بيكو B3WFU501040MCI",
+   "comparisons": 1,
+   "pages": [
+    "c58.html"
+   ]
+  },
+  {
+   "name": "ميديا MF CY85WK",
+   "comparisons": 1,
+   "pages": [
+    "c59.html"
+   ]
+  },
+  {
+   "name": "فيليبس NA230",
+   "comparisons": 1,
+   "pages": [
+    "c59.html"
+   ]
+  },
+  {
+   "name": "كينوود HFP80",
+   "comparisons": 1,
+   "pages": [
+    "c59.html"
+   ]
+  },
+  {
+   "name": "فيوسونيك VX2479A",
+   "comparisons": 1,
+   "pages": [
+    "c60.html"
+   ]
+  },
+  {
+   "name": "لينوفو S24 4e",
+   "comparisons": 1,
+   "pages": [
+    "c60.html"
+   ]
+  },
+  {
+   "name": "سامسونج LS24A600",
+   "comparisons": 1,
+   "pages": [
+    "c60.html"
+   ]
+  },
+  {
+   "name": "توشيبا ML3 EM45PFI",
+   "comparisons": 1,
+   "pages": [
+    "c61.html"
+   ]
+  },
+  {
+   "name": "إل جي MH8265CIS",
+   "comparisons": 1,
+   "pages": [
+    "c61.html"
+   ]
+  },
+  {
+   "name": "ايه تي ايه CF236",
+   "comparisons": 1,
+   "pages": [
+    "c62.html"
+   ]
+  },
+  {
+   "name": "ألترا UFC56WE1",
+   "comparisons": 1,
+   "pages": [
+    "c62.html"
+   ]
+  },
+  {
+   "name": "بريفكس CFA601",
+   "comparisons": 1,
+   "pages": [
+    "c62.html"
+   ]
+  },
+  {
+   "name": "لوجيتك H390",
+   "comparisons": 1,
+   "pages": [
+    "c64.html"
+   ]
+  },
+  {
+   "name": "لوجيتك G335",
+   "comparisons": 1,
+   "pages": [
+    "c64.html"
+   ]
+  },
+  {
+   "name": "لوجيتك G435",
+   "comparisons": 1,
+   "pages": [
+    "c64.html"
+   ]
+  },
+  {
+   "name": "ميانتا KM38232C",
+   "comparisons": 1,
+   "pages": [
+    "c65.html"
+   ]
+  },
+  {
+   "name": "وان لايف KM10BK",
+   "comparisons": 1,
+   "pages": [
+    "c65.html"
+   ]
+  },
+  {
+   "name": "وان لايف KM190DS",
+   "comparisons": 1,
+   "pages": [
+    "c65.html"
+   ]
+  },
+  {
+   "name": "فريش جامبو 3825",
+   "comparisons": 1,
+   "pages": [
+    "c66.html"
+   ]
+  },
+  {
+   "name": "بيكو BGGR 11125 GX",
+   "comparisons": 1,
+   "pages": [
+    "c66.html"
+   ]
+  },
+  {
+   "name": "توشيبا RLA2 90MG5GE",
+   "comparisons": 1,
+   "pages": [
+    "c66.html"
+   ]
+  },
+  {
+   "name": "كانون LBP6030B",
+   "comparisons": 1,
+   "pages": [
+    "c69.html"
+   ]
+  },
+  {
+   "name": "اتش بي M111w",
+   "comparisons": 1,
+   "pages": [
+    "c69.html"
+   ]
+  },
+  {
+   "name": "اتش بي M141w",
+   "comparisons": 1,
+   "pages": [
+    "c69.html"
+   ]
+  },
+  {
+   "name": "TP Link AX12",
+   "comparisons": 1,
+   "pages": [
+    "c70.html"
+   ]
+  },
+  {
+   "name": "TP Link AX10",
+   "comparisons": 1,
+   "pages": [
+    "c70.html"
+   ]
+  },
+  {
+   "name": "لينوفو M220",
+   "comparisons": 1,
+   "pages": [
+    "c71.html"
+   ]
+  },
+  {
+   "name": "اتش بي Omen Vector",
+   "comparisons": 1,
+   "pages": [
+    "c71.html"
+   ]
+  },
+  {
+   "name": "شاومي S40 Pro",
+   "comparisons": 1,
+   "pages": [
+    "c73.html"
+   ]
+  },
+  {
+   "name": "شاومي H50 Pro",
+   "comparisons": 1,
+   "pages": [
+    "c73.html"
+   ]
+  },
+  {
+   "name": "شاومي X20 Max",
+   "comparisons": 1,
+   "pages": [
+    "c73.html"
+   ]
+  },
+  {
+   "name": "Air Purifier 4",
+   "comparisons": 1,
+   "pages": [
+    "c74.html"
+   ]
+  },
+  {
+   "name": "Pro H",
+   "comparisons": 1,
+   "pages": [
+    "c74.html"
+   ]
+  },
+  {
+   "name": "لوجيتك MK120",
+   "comparisons": 1,
+   "pages": [
+    "c75.html"
+   ]
+  },
+  {
+   "name": "لوجيتك K380S",
+   "comparisons": 1,
+   "pages": [
+    "c75.html"
+   ]
+  },
+  {
+   "name": "لوجيتك G515",
+   "comparisons": 1,
+   "pages": [
+    "c75.html"
+   ]
+  },
+  {
+   "name": "أرزوم OK0059",
+   "comparisons": 1,
+   "pages": [
+    "c76.html"
+   ]
+  },
+  {
+   "name": "ديلونجي EC890 W",
+   "comparisons": 1,
+   "pages": [
+    "c76.html"
+   ]
+  },
+  {
+   "name": "وول ColorPro",
+   "comparisons": 1,
+   "pages": [
+    "c77.html"
+   ]
+  },
+  {
+   "name": "سوكاني SK16048",
+   "comparisons": 1,
+   "pages": [
+    "c77.html"
+   ]
+  },
+  {
+   "name": "سوكاني SK9973",
+   "comparisons": 1,
+   "pages": [
+    "c77.html"
+   ]
+  },
+  {
+   "name": "سامسونج Tab A11",
+   "comparisons": 1,
+   "pages": [
+    "c79.html"
+   ]
+  },
+  {
+   "name": "آيباد A16",
+   "comparisons": 1,
+   "pages": [
+    "c79.html"
+   ]
+  },
+  {
+   "name": "ايمو Ranger 2",
+   "comparisons": 1,
+   "pages": [
+    "c80.html"
+   ]
+  },
+  {
+   "name": "ايمو Cruiser SC",
+   "comparisons": 1,
+   "pages": [
+    "c80.html"
+   ]
+  },
+  {
+   "name": "ايمو تيتان برو",
+   "comparisons": 1,
+   "pages": [
+    "c80.html"
+   ]
+  },
+  {
+   "name": "5100",
+   "comparisons": 1,
+   "pages": [
+    "c81.html"
+   ]
+  },
+  {
+   "name": "6100",
+   "comparisons": 1,
+   "pages": [
+    "c81.html"
+   ]
+  },
+  {
+   "name": "تي بي لينك Deco X10",
+   "comparisons": 1,
+   "pages": [
+    "c82.html"
+   ]
+  },
+  {
+   "name": "تي بي لينك Deco M5",
+   "comparisons": 1,
+   "pages": [
+    "c82.html"
+   ]
+  },
+  {
+   "name": "9000 Series",
+   "comparisons": 1,
+   "pages": [
+    "c83.html"
+   ]
+  },
+  {
+   "name": "Essential الطراز الأساسي",
+   "comparisons": 1,
+   "pages": [
+    "c83.html"
+   ]
+  },
+  {
+   "name": "A Pro 55 2026",
+   "comparisons": 1,
+   "pages": [
+    "c84.html"
+   ]
+  },
+  {
+   "name": "A 55 2025",
+   "comparisons": 1,
+   "pages": [
+    "c84.html"
+   ]
+  },
+  {
+   "name": "TS 17",
+   "comparisons": 1,
+   "pages": [
+    "c85.html"
+   ]
+  },
+  {
+   "name": "HK 123 XXL",
+   "comparisons": 1,
+   "pages": [
+    "c85.html"
+   ]
+  },
+  {
+   "name": "HK 145 Cosy Weight",
+   "comparisons": 1,
+   "pages": [
+    "c85.html"
+   ]
+  },
+  {
+   "name": "فريش FDF 270",
+   "comparisons": 1,
+   "pages": [
+    "c86.html"
+   ]
+  },
+  {
+   "name": "بيكو RFNM200E20S",
+   "comparisons": 1,
+   "pages": [
+    "c86.html"
+   ]
+  },
+  {
+   "name": "فريش FNU MT270T",
+   "comparisons": 1,
+   "pages": [
+    "c86.html"
+   ]
+  },
+  {
+   "name": "سامسونج U8000H",
+   "comparisons": 1,
+   "pages": [
+    "c87.html"
+   ]
+  },
+  {
+   "name": "كاجيتو K65MA500D",
+   "comparisons": 1,
+   "pages": [
+    "c87.html"
+   ]
+  },
+  {
+   "name": "بيكو BGWH 6LW",
+   "comparisons": 1,
+   "pages": [
+    "c88.html"
+   ]
+  },
+  {
+   "name": "تورنيدو GHE C06CTE",
+   "comparisons": 1,
+   "pages": [
+    "c88.html"
+   ]
+  },
+  {
+   "name": "زانوسي Delta 5567",
+   "comparisons": 1,
+   "pages": [
+    "c88.html"
+   ]
+  },
+  {
+   "name": "بيسيل 4316",
+   "comparisons": 1,
+   "pages": [
+    "c89.html"
+   ]
+  },
+  {
+   "name": "بيسيل 4241K",
+   "comparisons": 1,
+   "pages": [
+    "c89.html"
+   ]
+  },
+  {
+   "name": "أريستون 6R395C",
+   "comparisons": 1,
+   "pages": [
+    "c90.html"
+   ]
+  },
+  {
+   "name": "أريستون 6R253H",
+   "comparisons": 1,
+   "pages": [
+    "c90.html"
+   ]
+  },
+  {
+   "name": "فريش GEOFR60CMS",
+   "comparisons": 1,
+   "pages": [
+    "c90.html"
+   ]
+  },
+  {
+   "name": "السعر مقروء 13 ديسمبر",
+   "comparisons": 1,
+   "pages": [
+    "c91.html"
+   ]
+  },
+  {
+   "name": "الضمان المنشور",
+   "comparisons": 1,
+   "pages": [
+    "c91.html"
+   ]
+  },
+  {
+   "name": "التيار التقريبي على 220 فولت",
+   "comparisons": 1,
+   "pages": [
+    "c91.html"
+   ]
+  },
+  {
+   "name": "هواوي FreeBuds 7i",
+   "comparisons": 1,
+   "pages": [
+    "c92.html"
+   ]
+  },
+  {
+   "name": "أنكر Liberty 4 Pro",
+   "comparisons": 1,
+   "pages": [
+    "c92.html"
+   ]
+  },
+  {
+   "name": "كيسليكت AF900B",
+   "comparisons": 1,
+   "pages": [
+    "c93.html"
+   ]
+  },
+  {
+   "name": "هايسنس بارد فقط",
+   "comparisons": 1,
+   "pages": [
+    "c94.html"
+   ]
+  },
+  {
+   "name": "هايسنس بارد وساخن",
+   "comparisons": 1,
+   "pages": [
+    "c94.html"
+   ]
+  },
+  {
+   "name": "إل جي انفرتر",
+   "comparisons": 1,
+   "pages": [
+    "c94.html"
+   ]
+  },
+  {
+   "name": "فريش باريس 90 سم",
+   "comparisons": 1,
+   "pages": [
+    "c95.html"
+   ]
+  },
+  {
+   "name": "إل جي 60 سم",
+   "comparisons": 1,
+   "pages": [
+    "c95.html"
+   ]
+  },
+  {
+   "name": "بوش 90 سم",
+   "comparisons": 1,
+   "pages": [
+    "c95.html"
+   ]
+  },
+  {
+   "name": "يونيون اير 205 لتر",
+   "comparisons": 1,
+   "pages": [
+    "c96.html"
+   ]
+  },
+  {
+   "name": "فريش 130 لتر",
+   "comparisons": 1,
+   "pages": [
+    "c96.html"
+   ]
+  },
+  {
+   "name": "وايت بوينت 280 لتر",
+   "comparisons": 1,
+   "pages": [
+    "c96.html"
+   ]
+  },
+  {
+   "name": "كاسيل 1800 وات",
+   "comparisons": 1,
+   "pages": [
+    "c97.html"
+   ]
+  },
+  {
+   "name": "كينوود 2000 وات",
+   "comparisons": 1,
+   "pages": [
+    "c97.html"
+   ]
+  },
+  {
+   "name": "جنرال 240 وات",
+   "comparisons": 1,
+   "pages": [
+    "c97.html"
+   ]
+  },
+  {
+   "name": "سامسونج أوديسي G55C 27",
+   "comparisons": 1,
+   "pages": [
+    "c98.html"
+   ]
+  },
+  {
+   "name": "لينوفو ليجون 27 10",
+   "comparisons": 1,
+   "pages": [
+    "c98.html"
+   ]
+  },
+  {
+   "name": "لينوفو ليجون 25 10",
+   "comparisons": 1,
+   "pages": [
+    "c98.html"
+   ]
+  },
+  {
+   "name": "اللي اتغير",
+   "comparisons": 1,
+   "pages": [
+    "corrections.html"
+   ]
+  }
+ ]
+}

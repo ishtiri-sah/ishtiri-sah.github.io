@@ -88,6 +88,20 @@ def main():
                 if re.search(r'\d', val) and any(u[1] == names[i].strip()[:40] for u in unavailable
                                                   if u[0] == os.path.basename(path)):
                     priced_unavailable.append((os.path.basename(path), names[i].strip()[:40]))
+    # editorial claims: a page that calls a product «الأرخص» or recommends it must not be
+    # recommending something the shops stopped selling
+    claimed = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'c*.html'))):
+        t = open(path, encoding='utf-8').read()
+        if 'noindex' in t:
+            continue
+        for m in re.finditer('الأرخص', t):
+            window = norm(t[max(0, m.start() - 300):m.start() + 300])
+            for name, state in prod.items():
+                if state and state != AVAILABLE and name in window:
+                    claimed.append((os.path.basename(path), name[:40], state))
+    for p, n, st in claimed:
+        print('  %s: calls «%s» the cheapest, and it is %s' % (p, n, st))
     for p, n, st in unavailable[:15]:
         print('  %s: compares «%s», which is %s' % (p, n, st))
     for p, n in priced_unavailable:
@@ -95,10 +109,11 @@ def main():
     for p, n in unmatched[:10]:
         print('  %s: cannot match «%s» to a product page' % (p, n))
     print('compare stock: %d comparison pages · %d product columns · %d matched to a page · '
-          '%d not available · %d with a price · %d unmatched'
-          % (pages, columns, matched, len(unavailable), len(priced_unavailable), len(unmatched)))
-    if priced_unavailable:
-        print('FAIL: an unavailable product still shows a price inside a comparison')
+          '%d not available · %d with a price · %d unmatched · %d editorial claims on a dead product'
+          % (pages, columns, matched, len(unavailable), len(priced_unavailable), len(unmatched),
+             len(claimed)))
+    if priced_unavailable or claimed:
+        print('FAIL: an unavailable product is presented as part of a live comparison')
         return 1
     return 0
 

@@ -1,0 +1,509 @@
+{
+ "pages": [
+  {
+   "page": "c01.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c02.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c03.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c04.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c05.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c06.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c07.html",
+   "product_links": [],
+   "product_names_mentioned": 2
+  },
+  {
+   "page": "c08.html",
+   "product_links": [
+    "prices/models/samsung-galaxy-a36-5g-128.html"
+   ],
+   "product_names_mentioned": 2
+  },
+  {
+   "page": "c09.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c10.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c12.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c13.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c14.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c15.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c16.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c17.html",
+   "product_links": [],
+   "product_names_mentioned": 1
+  },
+  {
+   "page": "c18.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c19.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c20.html",
+   "product_links": [
+    "prices/mobiles/samsung-galaxy-a57-5g.html"
+   ],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c21.html",
+   "product_links": [],
+   "product_names_mentioned": 1
+  },
+  {
+   "page": "c22.html",
+   "product_links": [],
+   "product_names_mentioned": 2
+  },
+  {
+   "page": "c23.html",
+   "product_links": [
+    "prices/mobiles/samsung-galaxy-a17.html"
+   ],
+   "product_names_mentioned": 3
+  },
+  {
+   "page": "c24.html",
+   "product_links": [],
+   "product_names_mentioned": 4
+  },
+  {
+   "page": "c25.html",
+   "product_links": [],
+   "product_names_mentioned": 2
+  },
+  {
+   "page": "c26.html",
+   "product_links": [],
+   "product_names_mentioned": 3
+  },
+  {
+   "page": "c27.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c28.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c29.html",
+   "product_links": [],
+   "product_names_mentioned": 2
+  },
+  {
+   "page": "c30.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c40.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c41.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c42.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c43.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c44.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c45.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c46.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c47.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c48.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c49.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c50.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c51.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c52.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c53.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c54.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c55.html",
+   "product_links": [
+    "prices/appliances/refrigerators/samsung-bespoke-ai-sbs-641l.html",
+    "prices/appliances/refrigerators/samsung-bespoke-ai-sbs-659l.html",
+    "prices/appliances/refrigerators/samsung-bottom-mount-freezer-340l.html",
+    "prices/appliances/refrigerators/samsung-bottom-mount-freezer-344l.html"
+   ],
+   "product_names_mentioned": 3
+  },
+  {
+   "page": "c57.html",
+   "product_links": [],
+   "product_names_mentioned": 2
+  },
+  {
+   "page": "c58.html",
+   "product_links": [
+    "prices/appliances/washers/samsung-bespoke-ai-combo-22kg.html",
+    "prices/appliances/washers/samsung-bespoke-ai-combo-25-15kg.html",
+    "prices/appliances/washers/samsung-front-load-quickdrive-11kg.html",
+    "prices/appliances/washers/samsung-front-load-ww5000t-8kg.html",
+    "prices/appliances/washers/samsung-top-load-19kg.html"
+   ],
+   "product_names_mentioned": 3
+  },
+  {
+   "page": "c59.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c60.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c61.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c62.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c63.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c64.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c65.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c66.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c68.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c69.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c70.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c71.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c72.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c73.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c74.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c75.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c76.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c77.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c78.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c79.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c80.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c81.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c82.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c83.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c84.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c85.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c86.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c87.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c88.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c89.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c90.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c91.html",
+   "product_links": [],
+   "product_names_mentioned": 2
+  },
+  {
+   "page": "c92.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c93.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c94.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c95.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c96.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c97.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "c98.html",
+   "product_links": [
+    "prices/monitors/lenovo-legion-25-10-2b.html",
+    "prices/monitors/lenovo-legion-27-10-2b.html"
+   ],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "cat-accessories.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "cat-audio.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "cat-care.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "cat-computer.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "cat-home.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "cat-kitchen.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "cat-storage.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "cat-watches.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "comps.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "corrections.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  },
+  {
+   "page": "credits.html",
+   "product_links": [],
+   "product_names_mentioned": 0
+  }
+ ]
+}

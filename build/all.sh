@@ -6,7 +6,7 @@
 # stops the run: a half-built site is worse than an old one.
 set -e
 cd "$(dirname "$0")/.."
-for step in build-prices.py build-watches.py build-model-pages.py build-accessories.py; do
+for step in build-prices.py build-watches.py build-model-pages.py build-accessories.py add-amazon-all.py; do
     echo "== $step"
     python3 "build/$step" --apply
 done

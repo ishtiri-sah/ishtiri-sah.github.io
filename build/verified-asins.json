@@ -211,6 +211,66 @@
    "price_read_egp": null,
    "checked_at": "2026-12-21T08:15:00+02:00",
    "source": "https://www.amazon.eg/dp/B0HHFC4ZWQ"
+  },
+  "B0FQG2KN3W": {
+   "page": "prices/mobiles/raneen-apple-iphone-17-512gb-black-official-warranty-4.html",
+   "status": "unverified",
+   "title_read": "Apple iPhone 17 (512 GB) - Black with Face ID | Tax Paid | 2 Years Official Warranty",
+   "capacity": "512GB",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:42:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0FQG2KN3W"
+  },
+  "B0HJD3BRDF": {
+   "page": "prices/mobiles/honor-choice-t10-2b.html",
+   "status": "verified-available",
+   "title_read": "هاتف HONOR CHOICE T10 4G، شاشة 6.75 بوصة HD، بطارية 4900 مللي أمبير",
+   "capacity": "4+64",
+   "availability": "in stock",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:42:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0HJD3BRDF"
+  },
+  "B0GXV772PG": {
+   "page": "prices/mobiles/infinix-note-60-2b.html",
+   "status": "unverified",
+   "title_read": "Infinix NOTE 60 5G Dual SIM (Rose Gold), 6.78 Inches 144Hz AMOLED, 8GB RAM",
+   "capacity": "8+256",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:42:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0GXV772PG"
+  },
+  "B0HRB29VQV": {
+   "page": "prices/mobiles/oppo-a7-pro-5g-8-2b.html",
+   "status": "unverified",
+   "title_read": "OPPO A7 Pro 5G Smartphone, 8GB RAM, 256GB, Shine Titanium",
+   "capacity": "8+256",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:42:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0HRB29VQV"
+  },
+  "B0H7HQTBYF": {
+   "page": "prices/mobiles/honor-x7e-128-2b.html",
+   "status": "verified-available",
+   "title_read": "هاتف HONOR X7e، 6+128 جيجا، بطارية سيليكون كربون 7500 مللي أمبير",
+   "capacity": "6+128",
+   "availability": "in stock",
+   "price_read_egp": 13500,
+   "checked_at": "2026-12-21T08:42:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0H7HQTBYF"
+  },
+  "B0H7HXP3GJ": {
+   "page": "prices/mobiles/honor-x7e-256-2b.html",
+   "status": "unverified",
+   "title_read": "HONOR X7e Smartphone, 7500mAh Silicon-Carbon Battery, 45W SuperCharge, 120Hz",
+   "capacity": "6+256",
+   "availability": "unknown",
+   "price_read_egp": null,
+   "checked_at": "2026-12-21T08:42:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0H7HXP3GJ"
   }
  }
 }

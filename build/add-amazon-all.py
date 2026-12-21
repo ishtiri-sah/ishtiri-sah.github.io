@@ -33,6 +33,22 @@ DIRECT = {
     # 21 Dec: one unique ASIN each, title matched on model + capacity + colour, no variant word
     # 21 Dec: B0DJBBVXN5 reverted — that ASIN is an Infinix Hot 50i listing, not the GT50 Pro
     'prices/mobiles/raneen-16-8-134.html': 'B0DGJ8YZDF',          # Apple iPhone 16 128GB Pink
+    # 21 Dec batch 2: colour stated on both sides (black) and capacity matches
+    'prices/mobiles/raneen-apple-iphone-17-512gb-black-official-warranty-4.html': 'B0FQG2KN3W',  # Apple iPhone 17 512GB Black
+    # 21 Dec batch 3: page names no colour, listing does -> convert and say which colour
+    'prices/mobiles/honor-choice-t10-2b.html': 'B0HJD3BRDF',      # HONOR CHOICE T10 4+64, black
+    'prices/mobiles/infinix-note-60-2b.html': 'B0GXV772PG',       # Infinix NOTE 60 8+256, rose gold
+    'prices/mobiles/oppo-a7-pro-5g-8-2b.html': 'B0HRB29VQV',      # OPPO A7 Pro 5G 8+256, shine titanium
+    # page and listing both name no colour
+    'prices/mobiles/honor-x7e-128-2b.html': 'B0H7HQTBYF',         # HONOR X7e 6+128
+    'prices/mobiles/honor-x7e-256-2b.html': 'B0H7HXP3GJ',         # HONOR X7e 6+256
+}
+# page -> the colour the Amazon listing itself names, in Arabic, for a page that names no
+# colour of its own. The reader is told which colour the Amazon link opens on.
+COLOUR = {
+    'prices/mobiles/honor-choice-t10-2b.html': 'الأسود',
+    'prices/mobiles/infinix-note-60-2b.html': 'روز جولد',
+    'prices/mobiles/oppo-a7-pro-5g-8-2b.html': 'تيتانيوم لامع',
 }
 LEAD = ('<p class="amz-lead">مش بنبيع الجهاز ده. اللينك بيوديك على أمازون، '
         'وبناخد عمولة لو اشتريت منه.</p>')
@@ -60,12 +76,13 @@ def query_of(t):
     return name or None
 
 
-def block(q, asin=None):
+def block(q, asin=None, colour=None):
     if asin:
         href = 'https://www.amazon.eg/dp/%s?tag=%s' % (asin, TAG)
     else:
         href = 'https://www.amazon.eg/s?k=%s&tag=%s' % (urllib.parse.quote_plus(q), TAG)
-    return (START + '<div class="amz"><div class="amz-h">متاح على أمازون مصر</div>' + LEAD + DISC +
+    note = ('<p class="amz-colour">اللينك بيفتح على اللون %s.</p>' % colour) if colour else ''
+    return (START + '<div class="amz"><div class="amz-h">متاح على أمازون مصر</div>' + note + LEAD + DISC +
             '<a href="%s" target="_blank" rel="sponsored nofollow noopener">'
             'شوف الموديل ده على أمازون مصر</a></div>' % href + END)
 
@@ -106,7 +123,7 @@ def main():
         if 'amazon.eg' in t:
             m = re.search(re.escape(START) + '.*?' + re.escape(END), t, re.S)
             if m:
-                t = tidy(place(t[:m.start()] + t[m.end():], block(query_of(t), DIRECT.get(rel))))
+                t = tidy(place(t[:m.start()] + t[m.end():], block(query_of(t), DIRECT.get(rel), COLOUR.get(rel))))
                 if APPLY:
                     open(p, 'w', encoding='utf-8').write(t)
                 added.append(rel)
@@ -115,7 +132,7 @@ def main():
         if not q:
             skipped.append(rel)
             continue
-        b = block(q, DIRECT.get(rel))
+        b = block(q, DIRECT.get(rel), COLOUR.get(rel))
         t = place(t, b)
         if APPLY:
             open(p, 'w', encoding='utf-8').write(t)

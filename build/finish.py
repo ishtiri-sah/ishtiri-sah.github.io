@@ -97,6 +97,8 @@ GATES = [
     # first: a page that an interrupted write left empty must show up before anything else passes
     ('empty pages', ['build/check-empty-pages.py']),
     ('market claims', ['build/check-market-claims.py']),
+    ('cheapest notes', ['build/audit-cheapest-notes.py']),
+    ('page sizes', ['build/check-shrunk-files.py']),
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),

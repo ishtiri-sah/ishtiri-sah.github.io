@@ -18,7 +18,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-def cheapest(section):
+def cheapest(section, must_say=None):
     """The cheapest price actually on a live page in that section, computed at build time.
 
     The meta description is what Google shows; a number typed there goes stale and the site
@@ -37,6 +37,10 @@ def cheapest(section):
         m = re.search(r'class="pnum"[^>]*>\s*([\d,]+)', t)
         if not m:
             continue
+        if must_say:
+            h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+            if not h1 or must_say not in re.sub('<[^>]+>', '', h1.group(1)):
+                continue
         v = int(m.group(1).replace(',', ''))
         if best is None or v < best:
             best = v
@@ -47,7 +51,7 @@ PAGES = {
     'index.html': (
         'اشتري صح: أسعار موبايلات ولابتوبات وأجهزة في مصر',
         'أسعار موبايلات سامسونج ولابتوبات وأجهزة منزلية في مصر، كل سعر مقروء من صفحة المتجر '
-        'بتاريخه. أرخص موبايل من {m:,} جنيه، وأرخص لابتوب من {l:,} جنيه.',
+        'بتاريخه. أرخص موبايل سمارت من {m:,} جنيه، وأرخص لابتوب من {l:,} جنيه.',
     ),
     'c08.html': (
         'A17 5G بـ20,499 ولا A56 بـ29,999؟ فرق 9,500 جنيه',
@@ -93,7 +97,10 @@ def esc(s):
 
 def main():
     changed = []
-    m_price, l_price = cheapest('mobiles'), cheapest('laptops')
+    # «سمارت» is the site's own word (86 headings); «ذكي» is never used, so a claim in it would
+    # not match what the page it opens actually says. The cheapest phone overall is a keypad
+    # handset, so the line names the cheapest smartphone and uses the word the pages use.
+    m_price, l_price = cheapest('mobiles', must_say='سمارت'), cheapest('laptops')
     for rel, (title, desc) in PAGES.items():
         if '{m:' in desc or '{l:' in desc:
             desc = desc.format(m=m_price or 0, l=l_price or 0)

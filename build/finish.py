@@ -20,6 +20,8 @@ STEPS = [
     # hub rows first: the rows carry the newest read, and the blocks below quote those rows
     # a hub needs a row for every page in its folder before anything quotes those rows
     # the home page is the page Google crawls most: it has to link every section hub
+    # an exclusion has to remove the page too: a generator only writes
+    ('prune section pages', ['build/prune-section-pages.py', '--apply']),
     ('home sections', ['build/home-sections.py', '--apply']),
     ('hub rows filled', ['build/hub-rows-fill.py', '--apply']),
     # a filler can only guess which table a new row belongs in; this puts every row of a

@@ -10,7 +10,7 @@
 
     python3 build/build-model-pages.py [--apply]
 """
-import json, re, os, re, sys, html
+import glob, json, os, re, sys, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
@@ -92,7 +92,9 @@ def page(slug, m):
     priced = [s for s in m['stores'] if s['status'] == 'price']
     day, clock = ar_date(priced[0]['read_at'])
     name = m['name']
-    title = 'سعر %s في مصر: مقارنة بين المتاجر | اشتري صح' % name
+    multi = len(priced) >= 2
+    title = (('سعر %s في مصر: مقارنة بين المتاجر | اشتري صح' if multi else 'سعر %s في مصر | اشتري صح')
+             % name)
     desc = ('سعر %s في المتاجر اللي بنتابعها: %s. كل سطر بتاريخ وساعة القراءة ولينك المنتج.'
             % (name, '، '.join('%s %s جنيه' % (s['store'], money(s['price'])) for s in priced)))
     canonical = 'https://ishtiri-sah.github.io/prices/models/%s.html' % slug
@@ -106,9 +108,9 @@ def page(slug, m):
     }
     body = f'''<div class="wrap"><div class="simple">
 <span class="meta"><a href="../../index.html">الرئيسية</a> / <a href="../../prices/">الأسعار</a> / <a href="./">موديلات</a> / {esc(name)}</span>
-<h1>سعر {esc(name)} في مصر: مقارنة بين المتاجر</h1>
+<h1>سعر {esc(name)} في مصر{': مقارنة بين المتاجر' if multi else ''}</h1>
 <div class="meta">بقلم محمود صلاح | آخر تحديث {day}، {clock}</div>
-<p>الجهاز ده ({esc(m['config'])}) بنقارن سعره في المتاجر اللي بنتابعها: <b>{esc(' · '.join(s['store'] for s in m['stores']))}</b>. كل سطر في الجدول متقرأ من صفحة المتجر نفسه، وجنبه تاريخ وساعة القراءة ولينك الصفحة اللي اتقرا منها. المتجر اللي مش عنده الجهاز موجود في الجدول بحالته، مش مشال.</p>
+<p>الجهاز ده ({esc(m['config'])}) {'بنقارن سعره في المتاجر اللي بنتابعها' if multi else 'سعره مقروء من'}: <b>{esc(' · '.join(s['store'] for s in m['stores']))}</b>. كل سطر في الجدول متقرأ من صفحة المتجر نفسه، وجنبه تاريخ وساعة القراءة ولينك الصفحة اللي اتقرا منها. المتجر اللي مش عنده الجهاز موجود في الجدول بحالته، مش مشال.</p>
 <div class="sec-h"><h2>الأسعار في المتاجر</h2></div>
 <p class="psrc">أحدث قراءة: مقروء {day} الساعة {clock} بتوقيت القاهرة، من صفحة المنتج على {esc(priced[0]['store'])}.</p>
 <table class="cmp"><thead><tr><th>المتجر</th><th>السعر</th><th>التوفر</th><th>تاريخ القراءة</th><th>لينك المنتج</th></tr></thead><tbody>{rows}</tbody></table>
@@ -128,19 +130,29 @@ def hub_block(models):
     def first_store(m):
         hit = next((s for s in m['stores'] if s['status'] == 'price'), None)
         return hit['store'] if hit else '—'
-    # the hub gate wants a search key and a store on every row: a row a reader can filter
-    # is a row that carries the same attributes as the rest of the hub tables
-    rows = ''.join('<tr data-n="%s" data-s="%s" data-nl="%s"><td><a href="./%s.html">%s</a></td>'
-                   '<td>%s</td><td>%s</td></tr>'
-                   % (esc(m['name']).lower(), esc(first_store(m)),
-                      esc(re.sub(r'[^\w\u0600-\u06FF]+', ' ', m['name']).lower()),
-                      slug, esc(m['name']), esc(m['config']), esc(first_store(m)))
+    rows = ''.join('<tr><td><a href="./%s.html">%s</a></td><td>%s</td><td>%s</td></tr>'
+                   % (slug, esc(m['name']), esc(m['config']), esc(first_store(m)))
                    for slug, m in models.items())
     return ('<!-- model-stores:start --><div class="sec-h"><h2>موديلات بسعرها في أكتر من متجر</h2></div>'
             '<p>الجدول ده للموديلات اللي بنقارن سعرها بين المتاجر. كل سطر فيه لينك لصفحة الموديل '
             'وفيها سعر كل متجر بتاريخه ولينك منتجه.</p>'
             '<table class="cmp"><thead><tr><th>الموديل</th><th>السعة</th><th>المتجر اللي فيه سعر مقروء</th></tr></thead>'
             '<tbody>%s</tbody></table><!-- model-stores:end -->' % rows)
+
+
+def prune(folder, keep):
+    """امسح صفحة أي صف اتشال من البيانات: المولّد بيكتب ومش بيمسح، والصفحة اليتيمة
+    بسعر منتج مش موجود أسوأ من عدم وجودها."""
+    if not os.path.isdir(folder):
+        return []
+    gone = []
+    for p in glob.glob(os.path.join(folder, '*.html')):
+        name = os.path.basename(p)
+        if name == 'index.html' or name in keep:
+            continue
+        os.remove(p)
+        gone.append(name)
+    return gone
 
 
 def main():
@@ -152,6 +164,9 @@ def main():
         if APPLY:
             open(path, 'w', encoding='utf-8').write(out)
         print(('wrote ' if APPLY else 'would write ') + os.path.relpath(path, ROOT))
+    gone = prune(OUT, {slug + ".html" for slug in models})
+    if gone:
+        print("removed %d stale page(s): %s" % (len(gone), ", ".join(gone)))
     hub = open(HUB, encoding='utf-8').read()
     block = hub_block(models)
     if '<!-- model-stores:start -->' in hub:

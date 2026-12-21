@@ -16,5 +16,7 @@ if [ -n "$MERGE_BATCH" ]; then
     echo "== merge-raneen-batch.py ($MERGE_BATCH)"
     python3 build/merge-raneen-batch.py --batch "$MERGE_BATCH" --data build/data/accessories-raneen.json --apply
 fi
+echo "== prune-section-pages.py"
+python3 build/prune-section-pages.py --apply
 echo "== finish.py"
 python3 build/finish.py

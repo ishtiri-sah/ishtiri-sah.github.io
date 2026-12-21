@@ -8,6 +8,7 @@
 كل رقم هنا مقروء من صفحة المنتج على رنين في الوقت المكتوب جنبه. الساعة اللي مش
 موجودة على المتجر بتتكتب «مش موجود» بتاريخ الفحص، مش تتشال ومش يتخمّن لها سعر.
 """
+import glob
 import importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,7 +56,7 @@ def ts_parts(ts):
                 half="صباحاً" if hh < 12 else "مساءً")
 
 
-def watch_page(r, folder, label):
+def watch_page(r, folder, label, sibs):
     t = ts_parts(r["ts"])
     depth, pre = 3, "../../../"
     canon = "/prices/watches/%s/%s.html" % (folder, r["slug"])
@@ -106,6 +107,9 @@ def watch_page(r, folder, label):
          "هي سجل لسعر مقروء بتاريخه.</p>",
          "<p>والأدلة دي بتشرح الفرق: " + " · ".join(
              '<a href="%s%s">%s</a>' % (pre, p.lstrip("/"), l) for p, l in GUIDES) + "</p>",
+         '<div class="sec-h"><h2>ساعات تانية في نفس القسم</h2></div>',
+         '<ul>' + "".join('<li><a href="./%s.html">%s</a> — %s جنيه</li>'
+                          % (x["slug"], bdi(x["ar"]), egp(x["price"])) for x in sibs) + '</ul>',
          '<div class="pstrip"><a href="./">%s كلها بأسعارها</a><a href="%sprices/watches/">كل الساعات</a>'
          '<a href="%sprices/">قسم الأسعار</a></div>' % (label, pre, pre),
          "</div></div>", footer(depth),
@@ -181,6 +185,21 @@ def main_hub_block(groups):
     return "".join(out)
 
 
+def prune(folder, keep):
+    """امسح صفحة أي صف اتشال من البيانات: المولّد بيكتب ومش بيمسح، والصفحة اليتيمة
+    بسعر منتج مش موجود أسوأ من عدم وجودها."""
+    if not os.path.isdir(folder):
+        return []
+    gone = []
+    for p in glob.glob(os.path.join(folder, '*.html')):
+        name = os.path.basename(p)
+        if name == 'index.html' or name in keep:
+            continue
+        os.remove(p)
+        gone.append(name)
+    return gone
+
+
 def main():
     rows = json.load(open(DATA, encoding="utf-8"))["rows"]
     for r in rows:
@@ -192,12 +211,18 @@ def main():
             continue
         groups.append((folder, label, items))
         d = os.path.join(OUT, folder)
+        pos = {r["slug"]: i for i, r in enumerate(items)}
         for r in items:
+            i = pos[r["slug"]]
+            sibs = [x for j, x in enumerate(items) if j != i][:5]
             path = os.path.join(d, r["slug"] + ".html")
             if APPLY:
                 os.makedirs(d, exist_ok=True)
-                open(path, "w", encoding="utf-8").write(watch_page(r, folder, label))
+                open(path, "w", encoding="utf-8").write(watch_page(r, folder, label, sibs))
             print(("wrote " if APPLY else "would write ") + os.path.relpath(path, ROOT))
+        gone = prune(d, {r["slug"] + ".html" for r in items})
+        if gone:
+            print("removed %d stale page(s) in %s" % (len(gone), folder))
         hp = os.path.join(d, "index.html")
         if APPLY:
             open(hp, "w", encoding="utf-8").write(sub_hub(folder, label, items))

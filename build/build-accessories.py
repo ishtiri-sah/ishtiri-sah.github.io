@@ -8,6 +8,7 @@
 كل رقم مقروء من صفحة المنتج على رنين في الوقت المكتوب جنبه. اللي مش متوفر بيتكتب
 «مش موجود» بتاريخه، مش يتشال ومش يتخمّن له سعر.
 """
+import glob
 import importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,7 +54,7 @@ def ts_parts(ts):
                 half="صباحاً" if hh < 12 else "مساءً")
 
 
-def item_page(r):
+def item_page(r, sibs):
     t = ts_parts(r["ts"])
     depth, pre = 2, "../../"
     canon = "/prices/accessories/%s.html" % r["slug"]
@@ -103,6 +104,9 @@ def item_page(r):
          "هي سجل لسعر مقروء بتاريخه.</p>",
          "<p>والأدلة دي بتشرح الفرق: " + " · ".join(
              '<a href="%s%s">%s</a>' % (pre, p.lstrip("/"), l) for p, l in GUIDES) + "</p>",
+         '<div class="sec-h"><h2>إكسسوارات تانية في نفس القسم</h2></div>',
+         '<ul>' + "".join('<li><a href="./%s.html">%s</a> — %s جنيه</li>'
+                          % (x["slug"], bdi(x["ar"]), egp(x["price"])) for x in sibs) + '</ul>',
          '<div class="pstrip"><a href="./">كل الإكسسوارات بأسعارها</a><a href="%sprices/">قسم الأسعار</a></div>' % pre,
          "</div></div>", footer(depth),
          '<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>',
@@ -158,16 +162,43 @@ def hub_page(rows):
     return bp.iso_html("\n".join(h))
 
 
+def prune(folder, keep):
+    """امسح صفحة أي صف اتشال من البيانات: المولّد بيكتب ومش بيمسح، والصفحة اليتيمة
+    بسعر منتج مش موجود أسوأ من عدم وجودها."""
+    if not os.path.isdir(folder):
+        return []
+    gone = []
+    for p in glob.glob(os.path.join(folder, '*.html')):
+        name = os.path.basename(p)
+        if name == 'index.html' or name in keep:
+            continue
+        os.remove(p)
+        gone.append(name)
+    return gone
+
+
 def main():
     rows = json.load(open(DATA, encoding="utf-8"))["rows"]
     for r in rows:
         r["ar"] = clean_name(r["ar"])
     os.makedirs(OUT, exist_ok=True)
+    by_price = sorted(rows, key=lambda x: x["price"])
+    pos = {r["slug"]: i for i, r in enumerate(by_price)}
+
+    def sibs_of(r):
+        i = pos[r["slug"]]
+        near = [x for j, x in enumerate(by_price) if j != i]
+        near.sort(key=lambda x: abs(by_price.index(x) - i))
+        return near[:5]
+
     for r in rows:
         path = os.path.join(OUT, r["slug"] + ".html")
         if APPLY:
-            open(path, "w", encoding="utf-8").write(item_page(r))
+            open(path, "w", encoding="utf-8").write(item_page(r, sibs_of(r)))
         print(("wrote " if APPLY else "would write ") + os.path.relpath(path, ROOT))
+    gone = prune(OUT, {r["slug"] + ".html" for r in rows})
+    if gone:
+        print("removed %d stale page(s): %s" % (len(gone), ", ".join(gone)))
     hp = os.path.join(OUT, "index.html")
     if APPLY:
         open(hp, "w", encoding="utf-8").write(hub_page(rows))

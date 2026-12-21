@@ -44,6 +44,8 @@ DIRECT = {
     'prices/mobiles/apple-iphone-17-256-2b.html': 'B0FQFKG4Y1',   # Apple iPhone 17 256GB, sage
     # 21 Dec batch 5: colour named on both sides and matches (purple)
     'prices/mobiles/raneen-el1143262ppr-2.html': 'B0GD8XP3WX',     # OPPO A6x 4G 128GB 4GB, plum purple
+    # 21 Dec batch 6: colour and RAM named on both sides and match
+    'prices/mobiles/raneen-redmi-15c-smart-phone-8gb-ram-256gb-4g-lte-moonlight-blue-2.html': 'B0FMKBJR73',  # Redmi 15C 8/256 blue
     # page and listing both name no colour
     'prices/mobiles/honor-x7e-128-2b.html': 'B0H7HQTBYF',         # HONOR X7e 6+128
     'prices/mobiles/honor-x7e-256-2b.html': 'B0H7HXP3GJ',         # HONOR X7e 6+256

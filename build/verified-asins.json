@@ -294,6 +294,16 @@
    "price_read_egp": null,
    "checked_at": "2026-12-21T08:52:00+02:00",
    "source": "https://www.amazon.eg/dp/B0GD8XP3WX"
+  },
+  "B0FMKBJR73": {
+   "page": "prices/mobiles/raneen-redmi-15c-smart-phone-8gb-ram-256gb-4g-lte-moonlight-blue-2.html",
+   "status": "verified-available",
+   "title_read": "Redmi 15C 8GB RAM 256GB ROM, Blue",
+   "capacity": "8+256",
+   "availability": "in stock",
+   "price_read_egp": 13300,
+   "checked_at": "2026-12-21T08:56:00+02:00",
+   "source": "https://www.amazon.eg/dp/B0FMKBJR73"
   }
  }
 }

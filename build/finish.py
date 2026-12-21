@@ -130,6 +130,7 @@ GATES = [
     ('hub model lists', ['build/link-orphans.py', '--apply']),
     ('offer price sync', ['build/sync-offer-price.py', '--apply']),
     ('page identity', ['build/check-page-identity.py']),
+    ('hub crumbs', ['build/add-crumbs.py']),
     ('internal links', ['build/check-links.py']),
     ('stock notice', ['build/check-stock-notice.py']),
     ('price dates', ['build/check-prices.py']),

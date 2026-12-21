@@ -44,6 +44,10 @@ def main():
         return re.sub(r'[\d,]+(\s*جنيه،\s*مقروء\s*)\d{1,2}\s+\S+\s+\d{4}',
                       lambda x: price + x.group(1) + rec['date'], m.group(0))
     new2 = re.sub(r'content="[^"]*جنيه، مقروء[^"]*"', fix_desc, new2)
+    # a page can state the read date without the price in front of it («مقروء 17 ديسمبر 2026 مع
+    # المواصفات»). Left alone, the page claims two different read dates in one document.
+    new2 = re.sub(r'(مقروء\s*)\d{1,2}\s+\S+\s+\d{4}(\s*مع المواصفات)',
+                  lambda m: m.group(1) + rec['date'] + m.group(2), new2)
     new2 = re.sub(r'سعره [\d,]+ جنيه على ([^،]+)، والسعر ده مقروء \d{1,2}\s+\S+\s+\d{4} الساعة [\d:]+ (صباحًا|مساءً)',
                   lambda m: 'سعره %s جنيه على %s، والسعر ده مقروء %s الساعة %s %s'
                             % (price, m.group(1), rec['date'], rec['clock'].rsplit(':', 1)[0], rec['half']),

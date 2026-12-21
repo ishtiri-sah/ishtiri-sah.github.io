@@ -9,6 +9,7 @@ it. A page-wide substitution once wrote dates over capacities, so nothing else i
 
     python3 build/apply-reads.py --file build/data/reads.json [--apply]
 """
+import datetime
 import json
 import os
 import re
@@ -23,6 +24,23 @@ def arg(n, d=None):
         if a == n and i + 1 < len(sys.argv):
             return sys.argv[i + 1]
     return d
+
+
+def iso_date(ar_date):
+    import re as _re
+    m = _re.match(r'(\d{1,2})\s+(\S+)\s+(\d{4})', ar_date)
+    months = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
+              'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+    return '%s-%02d-%02d' % (m.group(3), months[m.group(2)], int(m.group(1)))
+
+
+def clock24(clock, half):
+    h, mi = [int(x) for x in clock.split(':')[:2]]
+    if half.startswith('مساء') and h < 12:
+        h += 12
+    if half.startswith('صباح') and h == 12:
+        h = 0
+    return '%02d:%02d' % (h, mi)
 
 
 def main():
@@ -79,6 +97,25 @@ def main():
                 new, count=1)
         if new != t:
             done += 1
+            # every read goes into the history the page shows, so the block cannot fall behind the
+            # page it describes; the same page at the same read minute is not logged twice
+            log = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
+            stamp = '%sT%s' % (iso_date(date), clock24(r['clock'], r['half']))
+            row = dict(page=r['page'], store=(r.get('shop') or '').lower(), price=r['price'],
+                       was=r.get('was'), available='in_stock', read_at=stamp,
+                       source=r.get('source', ''), seller=r.get('seller'),
+                       logged_at=datetime.datetime.now().isoformat(timespec='seconds'))
+            seen = set()
+            if os.path.exists(log):
+                for line in open(log, encoding='utf-8'):
+                    try:
+                        o = json.loads(line)
+                    except ValueError:
+                        continue
+                    seen.add((o.get('page'), o.get('read_at')))
+            if (row['page'], row['read_at']) not in seen:
+                with open(log, 'a', encoding='utf-8') as fh:
+                    fh.write(json.dumps(row, ensure_ascii=False) + '\n')
             if APPLY:
                 open(p, 'w', encoding='utf-8').write(new)
     print('reads applied: %d of %d pages%s' % (done, len(reads), '' if APPLY else ' (dry run)'))

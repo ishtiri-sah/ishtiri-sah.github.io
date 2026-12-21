@@ -62,9 +62,13 @@ def block(readings):
         change = 'آخر تغيير: %s من %s لـ%s جنيه في %s.' % (
             'نزل' if last['price'] < prev['price'] else 'طلع', money(prev['price']),
             money(last['price']), ar(datetime.fromisoformat(last['read_at'])))
+    # the newest read leads: min and max are history, and with an unchanged price both carry the
+    # first date, which made a page read this morning look four days old
     return ('<div class="sec-h"><h2>تاريخ السعر</h2></div>'
-            '<p>أقل سعر: <b>%s جنيه</b> (%s) · أعلى سعر: <b>%s جنيه</b> (%s) · عدد القراءات: %d.</p>'
-            '<p>%s</p>' % (money(lo['price']), ar(datetime.fromisoformat(lo['read_at'])),
+            '<p>آخر قراية: <b>%s جنيه</b> في %s · أقل سعر: <b>%s جنيه</b> (%s) · '
+            'أعلى سعر: <b>%s جنيه</b> (%s) · عدد القراءات: %d.</p>'
+            '<p>%s</p>' % (money(last['price']), ar(datetime.fromisoformat(last['read_at'])),
+                           money(lo['price']), ar(datetime.fromisoformat(lo['read_at'])),
                            money(hi['price']), ar(datetime.fromisoformat(hi['read_at'])),
                            len(readings), change))
 

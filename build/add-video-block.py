@@ -33,6 +33,10 @@ END = '<!-- video:end -->'
 #           NAQWs598oqQ (coffee grinder), kmywEATlR5M (UPS)
 # The five private ones go in as soon as they are published — same block, nothing else to change.
 VIDEOS = {
+    # a long video is 16:9: a 9:16 frame would put black bars down both sides of it
+    'prices/monitors/samsung-odyssey-g55c-27-2b.html': ('2GxGNOxt7OE', 'شوف المقارنة دي بالفيديو', None, 'wide'),
+    'prices/monitors/lenovo-legion-27-10-2b.html': ('2GxGNOxt7OE', 'شوف المقارنة دي بالفيديو', None, 'wide'),
+    'prices/monitors/lenovo-legion-25-10-2b.html': ('2GxGNOxt7OE', 'شوف المقارنة دي بالفيديو', None, 'wide'),
     'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو', None),
     # c98.html: the monitors Short (tynMRu9psDg) was pulled on 20 Dec — it shows 8,849 read
     # 17 Dec while the page moved to 8,999 read 20 Dec. The new long goes here once it is out.
@@ -69,10 +73,11 @@ CSS = ('<style>.vblock{margin:22px 0}.vblock h2{font-size:1.05rem;margin:0 0 10p
        '.vframe{width:min(100%,260px);aspect-ratio:9/16;border:0;border-radius:14px}</style>')
 
 
-def block(vid, line, context=None):
+def block(vid, line, context=None, shape=None):
     # oar2 is the frame at the video's own aspect ratio: hqdefault is 4:3 and leaves bars
     # top and bottom of a 9:16 frame, so a Short looks padded before anyone taps it
-    thumb = 'https://i.ytimg.com/vi/%s/oar2.jpg' % vid
+    wide = shape == 'wide'
+    thumb = 'https://i.ytimg.com/vi/%s/%s.jpg' % (vid, 'maxresdefault' if wide else 'oar2')
     embed = ('https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0' % vid)
     note = '<p class="vnote">%s</p>' % context if context else ''
     body = ('<a class="vthumb" href="https://www.youtube.com/watch?v=%s" data-embed="%s" '
@@ -85,7 +90,16 @@ def block(vid, line, context=None):
             'f.allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture";'
             'f.allowFullscreen=true;f.loading="lazy";a.replaceWith(f);});})();</script>'
             % (vid, embed, line, thumb))
-    return START + CSS + '<div class="vblock"><h2>%s</h2>' % line + note + body + END
+    out = START + CSS + '<div class="vblock"><h2>%s</h2>' % line + note + body + END
+    if wide:
+        # a wide player and a wide thumbnail, in place of the Short's 9:16 frame
+        out = out.replace('class="vthumb"', 'class="vthumb wide"').replace(
+            'class="vframe"', 'class="vframe wide"')
+        out = out.replace('width="260" height="462"', 'width="480" height="270"')
+        out = out.replace('.vblock{margin:22px 0}',
+                          '.vblock{margin:22px 0}.vthumb.wide{width:min(100%,480px);aspect-ratio:16/9}'
+                          '.vframe.wide{width:min(100%,480px);aspect-ratio:16/9}')
+    return out
 
 
 def anchor_index(t):
@@ -126,7 +140,9 @@ def main():
             if APPLY:
                 open(path, 'w', encoding='utf-8').write(t)
             print('%s: block removed' % rel)
-    for rel, (vid, line, context) in VIDEOS.items():
+    for rel, spec in VIDEOS.items():
+        vid, line, context = spec[0], spec[1], spec[2]
+        shape = spec[3] if len(spec) > 3 else None
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             print('missing page', rel)
@@ -140,7 +156,7 @@ def main():
                 if APPLY:
                     open(path, 'w', encoding='utf-8').write(t2)
             continue
-        b = block(vid, line, context)
+        b = block(vid, line, context, shape)
         if START in t:
             t = re.sub(re.escape(START) + '.*?' + re.escape(END), '', t, flags=re.S)
         if True:

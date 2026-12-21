@@ -13,11 +13,13 @@ spec.loader.exec_module(pd)
 
 def main():
     faults = []
+    checked = 0
     for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))) + \
             sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         if rel == '404.html':
             continue
+        checked += 1
         text = open(path, encoding='utf-8').read()
         flat = text.translate(pd.AR)
         pub, reads = pd.page_dates(text)
@@ -40,7 +42,7 @@ def main():
             faults.append('%s: price read %s is after آخر تحديث %s' % (rel, max(reads), upd_d))
     for f in faults:
         print(f)
-    print('\n%d date faults' % len(faults))
+    print('\n%d date faults, %d pages checked' % (len(faults), checked))
     return 1 if faults else 0
 
 

@@ -20,5 +20,7 @@ echo "== prune-section-pages.py"
 python3 build/prune-section-pages.py --apply
 echo "== mark-unavailable.py"
 python3 build/mark-unavailable.py --apply
+echo "== offer-availability.py"
+python3 build/offer-availability.py --apply
 echo "== finish.py"
 python3 build/finish.py

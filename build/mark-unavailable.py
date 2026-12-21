@@ -74,6 +74,23 @@ def strip(path):
     return True
 
 
+def neutral_box(s):
+    """The price box on a product the shop stopped selling must not read as an offer.
+
+    It was green, carried «قبل الخصم» and a «خصم 25%» badge, and said the price was «المعروض على
+    الصفحة في اللحظة دي». None of that is true once the product is off the shelf: the discount
+    belongs to a price nobody can pay. The read price and its date stay, in a neutral box, with
+    the same link to the shop.
+    """
+    s = s.replace('<div class="pbx">',
+                  '<div class="pbx" style="background:#f4f4f5;border-color:#d4d4d8">', 1)
+    s = re.sub(r'\s*<span class="pold">.*?</span>', '', s, count=1, flags=re.S)
+    s = s.replace('<p class="plab">السعر على', '<p class="plab">آخر سعر مقروء على', 1)
+    s = s.replace('ده السعر المعروض على الصفحة في اللحظة دي، وممكن يتغيّر بعدها بدقايق.',
+                  'ده آخر سعر قرأناه على صفحة المنتج، والمنتج مش معروض للبيع دلوقتي.', 1)
+    return s
+
+
 def out_of_stock_schema(s):
     """Structured data must agree with the page: an unavailable product is OutOfStock.
 
@@ -122,6 +139,7 @@ def main():
             s = delisted_schema(s)
         else:
             s = out_of_stock_schema(s)
+            s = neutral_box(s)
         if APPLY:
             open(path, 'w', encoding='utf-8').write(s)
         print(('marked ' if APPLY else 'would mark ') + slug)

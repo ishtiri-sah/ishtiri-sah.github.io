@@ -123,6 +123,7 @@ GATES = [
     ('hub links', ['build/hub-index.py', '--check']),
     ('hub tags', ['build/check-hub-tags.py']),
     ('price conflicts', ['build/check-price-conflicts.py']),
+    ('offer availability', ['build/offer-availability.py', '--apply']),
     ('availability', ['build/check-availability.py']),
     ('stock notice', ['build/check-stock-notice.py']),
     ('price dates', ['build/check-prices.py']),
@@ -156,10 +157,23 @@ def present(steps):
     return out
 
 
+def universe():
+    """How many pages this run could have looked at: a gate's «0 faults» means nothing
+    without it, because a gate that skips pages also reports zero."""
+    import glob
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return len([p for p in glob.glob(os.path.join(root, '**', '*.html'), recursive=True)
+                if '/.git/' not in p])
+
+
 def main():
+    print('page universe             %d html pages' % universe())
     failed = [l for l, c in present(STEPS) if run(l, c) != 0]
     print('-' * 60)
-    bad = [l for l, c in present(GATES) if run('gate: ' + l, c) != 0]
+    gates = present(GATES)
+    bad = [l for l, c in gates if run('gate: ' + l, c) != 0]
+    print('-' * 60)
+    print('gates run                 %d, over %d html pages' % (len(gates), universe()))
     if failed or bad:
         print('FAILED:', ', '.join(failed + bad))
         return 1

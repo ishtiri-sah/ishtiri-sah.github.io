@@ -34,10 +34,12 @@ def words(text):
 def main():
     reg = json.load(open(REG, encoding='utf-8'))
     faults = []
+    seen = 0
     for rel, rec in sorted(reg.items()):
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             continue
+        seen += 1
         now = title(path)
         was = rec.get('first_title', '')
         if not (now and was) or rec.get('retitled'):
@@ -48,7 +50,7 @@ def main():
                           % (rel, now[:55], was[:55], rec.get('first_commit', '')[:8]))
     for f in faults:
         print(f)
-    print('\n%d page IDs with a changed title' % len(faults))
+    print('\n%d page IDs with a changed title, %d pages checked' % (len(faults), seen))
     return 1 if faults else 0
 
 

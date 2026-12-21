@@ -25,10 +25,12 @@ PRICE_AMZ = re.compile(r'(سعر|السعر|بـ)\s*(?:أمازون|amazon)|(?:�
 
 def main():
     faults = []
+    checked = 0
     for p in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         if rel.startswith(('build/', 'img/')) or rel in ALLOWED:
             continue
+        checked += 1
         t = open(p, encoding='utf-8', errors='replace').read()
         m = SRC.search(t)
         if m and re.search(r'amazon', m.group(1), re.I):
@@ -41,7 +43,7 @@ def main():
             faults.append('%s: states an Amazon price in the text' % rel)
     for f in faults:
         print(f)
-    print('amazon price check: %d faults' % len(faults))
+    print('amazon price check: %d faults, %d pages checked' % (len(faults), checked))
     return 1 if faults else 0
 
 

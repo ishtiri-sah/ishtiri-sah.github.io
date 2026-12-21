@@ -31,7 +31,7 @@ DIRECT = {
     'prices/routers/tp-link-archer-ax10-2b.html': 'B07YP3T5H7',   # TP-Link Archer AX10 AX1500
     'prices/monitors/lenovo-legion-27-10-2b.html': 'B0FHKXPWKS',  # Lenovo Legion 27-10 68C5G4EU
     # 21 Dec: one unique ASIN each, title matched on model + capacity + colour, no variant word
-    'prices/mobiles/infinix-gt50-pro-2b.html': 'B0DJBBVXN5',      # Infinix GT50 Pro 12/256
+    # 21 Dec: B0DJBBVXN5 reverted — that ASIN is an Infinix Hot 50i listing, not the GT50 Pro
     'prices/mobiles/raneen-16-8-134.html': 'B0DGJ8YZDF',          # Apple iPhone 16 128GB Pink
 }
 LEAD = ('<p class="amz-lead">مش بنبيع الجهاز ده. اللينك بيوديك على أمازون، '

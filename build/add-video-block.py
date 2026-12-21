@@ -77,7 +77,9 @@ def block(vid, line, context=None, shape=None):
     # oar2 is the frame at the video's own aspect ratio: hqdefault is 4:3 and leaves bars
     # top and bottom of a 9:16 frame, so a Short looks padded before anyone taps it
     wide = shape == 'wide'
-    thumb = 'https://i.ytimg.com/vi/%s/%s.jpg' % (vid, 'maxresdefault' if wide else 'oar2')
+    # maxresdefault is not there for every upload: a missing one renders as YouTube's grey
+    # placeholder. hqdefault always exists, and object-fit:cover crops it to the 16:9 frame.
+    thumb = 'https://i.ytimg.com/vi/%s/%s.jpg' % (vid, 'hqdefault' if wide else 'oar2')
     embed = ('https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0' % vid)
     note = '<p class="vnote">%s</p>' % context if context else ''
     body = ('<a class="vthumb" href="https://www.youtube.com/watch?v=%s" data-embed="%s" '
@@ -110,6 +112,11 @@ def anchor_index(t):
     a = re.search(r'<p class="sub readline">.*?</p>', t, re.S)
     if a:
         return a.end()  # a price index: under the line that says what the prices are and when read
+    # a product page has no verdict block: the video goes under the price box, so the price
+    # and its read date stay the first thing on the page
+    b = re.search(r'<div class="pbx"[^>]*>.*?</div>\s*(?:<!--history:start-->.*?<!--history:end-->)?', t, re.S)
+    if b:
+        return b.end()
     m = re.search(r'<div class="verdict">', t)
     if not m:
         return None

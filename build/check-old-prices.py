@@ -27,6 +27,10 @@ def main():
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         t = open(path, encoding='utf-8').read()
         flat = t.translate(AR)
+        # an out-of-stock page keeps its dated price on purpose: it is not a current price, it is
+        # the last one seen, and the notice above it says so
+        if 'unavailable-notice' in t:
+            continue
         if 'data-stale="1"' in t:
             hidden += 1
         if not SHOWN.search(t):

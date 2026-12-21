@@ -58,6 +58,43 @@ def answer_for(html):
     return None
 
 
+LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+
+
+def merge_or_insert_faq(html, question, answer, schema):
+    """Keep exactly one FAQPage: append the question to the page's own, or add ours."""
+    # drop the block we wrote on an earlier run first, so the page's own FAQPage is the one
+    # that gets the question — otherwise our copy becomes the "existing" one and the page
+    # ends up with two
+    html = SCHEMA.sub('', html, count=1)
+    for m in LD.finditer(html):
+        raw = m.group(1)
+        try:
+            data = json.loads(raw)
+        except Exception:
+            continue
+        node = data
+        if isinstance(node, dict) and '@graph' in node and isinstance(node['@graph'], list):
+            node = next((n for n in node['@graph']
+                         if isinstance(n, dict) and n.get('@type') == 'FAQPage'), None)
+            if node is None:
+                continue
+        if not (isinstance(node, dict) and node.get('@type') == 'FAQPage'):
+            continue
+        entries = node.setdefault('mainEntity', [])
+        if not isinstance(entries, list):
+            entries = []
+            node['mainEntity'] = entries
+        if any(e.get('name') == question for e in entries if isinstance(e, dict)):
+            return html
+        entries.append({'@type': 'Question', 'name': question,
+                        'acceptedAnswer': {'@type': 'Answer', 'text': answer}})
+        body = json.dumps(data, ensure_ascii=False)
+        block = ('<script type="application/ld+json">%s</script>' % body)
+        return html[:m.start()] + block + html[m.end():]
+    return html.replace('</head>', schema + '</head>', 1)
+
+
 def main():
     pages = json.load(open(SRC, encoding='utf-8'))
     written = skipped = 0
@@ -67,7 +104,20 @@ def main():
             print('%s: no such page' % rel)
             continue
         html = open(path, encoding='utf-8').read()
-        text = answer_for(html)
+        text = spec.get('answer')
+        if text:
+            # a hand-written answer is only as good as the page under it: every number it
+            # states has to still be on that page, or it is a stale claim and is not written
+            flat = html.translate(AR)
+            missing = [n for n in re.findall(r'[\d,]{3,}', text)
+                       if n.replace(',', '') not in flat.replace(',', '')]
+            if missing:
+                print('%s: hand-written answer states %s, not on the page — skipped'
+                      % (rel, ', '.join(missing)))
+                skipped += 1
+                continue
+        else:
+            text = answer_for(html)
         if not text:
             print('%s: no price or count to answer with, skipped' % rel)
             skipped += 1
@@ -79,16 +129,23 @@ def main():
                   '"@type":"FAQPage","mainEntity":[{"@type":"Question","name":%s,'
                   '"acceptedAnswer":{"@type":"Answer","text":%s}}]}</script>\n<!--qa-schema:end-->\n'
                   % (json.dumps(q + '؟', ensure_ascii=False), json.dumps(text, ensure_ascii=False)))
-        new = BLOCK.sub(block, html, count=1)
+        if BLOCK.search(html):
+            new = BLOCK.sub(block, html, count=1)
+            # a page written by an older run may carry the block more than once: keep one
+            while len(BLOCK.findall(new)) > 1:
+                first = BLOCK.search(new)
+                new = new[:first.end()] + BLOCK.sub('', new[first.end():], count=1)
+        else:
+            new = html
         if new == html:
             anchor = (re.search(r'<p class="sub readline">.*?</p>', html, re.S)
                       or re.search(r'<p class="pnum">.*?</p>', html, re.S)
                       or re.search(r'</h1>', html, re.S))
             if anchor:
                 new = html[:anchor.end()] + '\n' + block + html[anchor.end():]
-        new = SCHEMA.sub(schema, new, count=1)
-        if new == html.replace(schema, ''):
-            new = new.replace('</head>', schema + '</head>', 1)
+        # one FAQPage per page: if the page already carries one, the question joins it
+        # instead of a second FAQPage competing with the first
+        new = merge_or_insert_faq(new, q + '؟', text, schema)
         if new != html:
             written += 1
             if APPLY:

@@ -22,7 +22,10 @@ FOPEN, FCLOSE = '<!--seo-faq-->', '<!--/seo-faq-->'
 
 PAGES = {
     'prices/mobiles/samsung-galaxy-a17.html': {
-        'title': 'سعر سامسونج A17 في مصر: جالاكسي A17 ومتجر الشراء | اشتري صح',
+        # the number goes in the title only while the reading is today: a price in a search
+        # result that the page can no longer stand behind is worse than no number at all
+        'title_today': 'سعر تليفون سامسونج A17 في مصر النهاردة: {price} جنيه',
+        'title_old': 'سعر تليفون سامسونج A17 في مصر: آخر قراية بتاريخها',
         'name': 'سامسونج A17',
         'faq': [
             ('كم سعر تليفون سامسونج A17 في مصر؟',
@@ -75,7 +78,8 @@ for path, cfg in PAGES.items():
     s = re.sub(re.escape(OPEN) + r'.*?' + re.escape(CLOSE), '', s, flags=re.S)
     s = re.sub(re.escape(FOPEN) + r'.*?' + re.escape(FCLOSE) + r'\n?', '', s, flags=re.S)
     s = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>', '', s, flags=re.S)
-    s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % cfg['title'], s, count=1)
+    title = cfg['title_today'].format(price=price) if same_day else cfg['title_old']
+    s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % title, s, count=1)
     i = s.find('<div class="pbx">')
     if i > 0:
         s = s[:i] + lede + s[i:]

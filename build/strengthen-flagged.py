@@ -76,24 +76,46 @@ def href(from_page, target):
     return rel.replace(os.sep, '/')
 
 
-def moves(by, days=7):
+def moves(by, days=30):
+    """Every price change in the window, newest first: a page read twice with the same price is not one."""
     now = datetime.datetime.now()
     out = []
+    for p, v in by.items():
+        name = title_of(p)
+        if not name:
+            continue
+        shown = shown_price(p)
+        for a, b in zip(v, v[1:]):
+            if a['price'] == b['price']:
+                continue
+            d = datetime.datetime.fromisoformat(b['read_at'][:19])
+            if now - d > datetime.timedelta(days=days):
+                continue
+            if shown is None or int(b['price']) != shown:
+                continue
+            out.append({'page': p, 'name': name, 'old': a['price'], 'new': b['price'], 'at': d,
+                        'pct': abs(b['price'] - a['price']) / float(a['price'] or 1)})
+    out.sort(key=lambda r: r['at'], reverse=True)
+    return out
+
+
+def biggest(by, n=5):
+    """The block never sits empty: when few prices moved this month, show the biggest moves."""
+    best = []
     for p, v in by.items():
         if len(v) < 2:
             continue
         last, prev = v[-1], v[-2]
         if last['price'] == prev['price']:
             continue
-        d = datetime.datetime.fromisoformat(last['read_at'][:19])
-        if now - d > datetime.timedelta(days=days):
-            continue
         name = title_of(p)
         if not name or shown_price(p) != int(last['price']):
             continue
-        out.append({'page': p, 'name': name, 'old': prev['price'], 'new': last['price'], 'at': d})
-    out.sort(key=lambda r: r['at'], reverse=True)
-    return out
+        d = datetime.datetime.fromisoformat(last['read_at'][:19])
+        best.append({'page': p, 'name': name, 'old': prev['price'], 'new': last['price'], 'at': d,
+                     'pct': abs(last['price'] - prev['price']) / float(prev['price'] or 1)})
+    best.sort(key=lambda r: r['pct'], reverse=True)
+    return best[:n]
 
 
 def replace_block(text, mark, html):
@@ -118,12 +140,16 @@ def main():
     # 1) index.html — the price movements, the thing nobody else has
     page = 'index.html'
     path = os.path.join(ROOT, page)
-    if mv:
+    shown = mv
+    if len(shown) < 5:
+        seen_pages = {r['page'] for r in shown}
+        shown = shown + [r for r in biggest(by) if r['page'] not in seen_pages][:5 - len(shown)]
+    if shown:
         rows = ''.join(
             '<tr><td><a href="%s">%s</a></td><td>%s جنيه</td><td><b>%s جنيه</b></td><td>%s</td></tr>'
             % (href(page, r['page']), r['name'], egp(r['old']), egp(r['new']),
-               DAY % (r['at'].day, list(M)[r['at'].month - 1], r['at'].year)) for r in mv[:8])
-        html = ('<div class="sec-h"><h2>أسعار اتحركت آخر ٧ أيام</h2></div>'
+               DAY % (r['at'].day, list(M)[r['at'].month - 1], r['at'].year)) for r in shown[:8])
+        html = ('<div class="sec-h"><h2>أسعار اتحركت آخر ٣٠ يوم</h2></div>'
                 '<p>دي مش أسعار سمعناها: دي قرايات من صفحات المنتجات نفسها، والسعرين (قبل وبعد) '
                 'كل واحد منهم مسجّل بتاريخه على صفحة المنتج. اللي نزل نزل، واللي طلع طلع.</p>'
                 '<table class="cmp"><thead><tr><th>المنتج</th><th>كان</th><th>بقى</th><th>اتقرأ</th></tr>'
@@ -134,7 +160,7 @@ def main():
             if APPLY:
                 open(path, 'w', encoding='utf-8').write(out)
             changed += 1
-        print('%s: بلوك حركة الأسعار — %d صف' % (page, min(len(mv), 8)))
+        print('%s: بلوك حركة الأسعار — %d صف' % (page, min(len(shown), 8)))
 
     # 2) prices/index.html — read coverage + the newest changes
     page = 'prices/index.html'
@@ -144,12 +170,12 @@ def main():
     today_n = sum(1 for o in newest.values() if o['read_at'][:10] == today)
     stale = sum(1 for o in newest.values()
                 if (datetime.datetime.now() - datetime.datetime.fromisoformat(o['read_at'][:19])).days >= 2)
-    html = ('<div class="sec-h"><h2>تغطية القراءة النهاردة</h2></div>'
-            '<p>عندنا <b>%s</b> صفحة سعر بسعر مقروء. منهم <b>%s</b> اتقروا النهاردة، '
-            'و<b>%s</b> آخر قراية لهم عدّت يومين فمكتوب عليهم إن السعر بيتحدّث بدل ما نعرض رقم قديم. '
-            'الرقم اللي بتشوفه على أي صفحة سعر هو آخر قراية موثقة بتاريخها، مش سعر بيع.</p>'
-            % (egp(have), egp(today_n), egp(stale)))
-    if mv:
+    html = ''
+    shown = mv
+    if len(shown) < 5:
+        seen_pages = {r['page'] for r in shown}
+        shown = shown + [r for r in biggest(by) if r['page'] not in seen_pages][:5 - len(shown)]
+    if shown:
         rows = ''.join(
             '<tr><td><a href="%s">%s</a></td><td>%s جنيه</td><td><b>%s جنيه</b></td><td>%s</td></tr>'
             % (href(page, r['page']), r['name'], egp(r['old']), egp(r['new']),
@@ -157,6 +183,9 @@ def main():
         html += ('<div class="sec-h"><h2>أحدث ١٠ تغييرات سعر</h2></div>'
                  '<table class="cmp"><thead><tr><th>المنتج</th><th>كان</th><th>بقى</th><th>اتقرأ</th></tr>'
                  '</thead><tbody>' + rows + '</tbody></table>')
+    html += ('<p class="sub">تغطية القراءة: <b>%s</b> صفحة سعر بسعر مقروء، منهم <b>%s</b> اتقروا النهاردة، '
+             'و<b>%s</b> آخر قراية لهم عدّت يومين فمكتوب عليهم إن السعر بيتحدّث بدل ما نعرض رقم قديم.</p>'
+             % (egp(have), egp(today_n), egp(stale)))
     out = replace_block(t, 'coverage-block', html)
     if out != t:
         if APPLY:

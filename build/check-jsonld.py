@@ -46,7 +46,16 @@ def check(path):
     unavailable = any(m in h for m in UNAVAIL)
     pm = PRICE.search(h)
     visible = int(pm.group(1).replace(',', '')) if pm else None
-    for block in LD.findall(h):
+    blocks = LD.findall(h)
+    if not blocks and 'http-equiv="refresh"' in h and 'noindex' in h:
+        # A moved page is a redirect stub, not a product: no schema is correct for it, and it
+        # must stay noindex so the redirect target is the page that gets indexed.
+        return []
+    if not blocks:
+        # The gate starts from the list of product pages, not from the structured data that
+        # happens to exist: a product page with no schema at all is the worst case, not a skip.
+        return ['no structured data at all']
+    for block in blocks:
         try:
             obj = json.loads(block)
         except Exception:

@@ -129,6 +129,50 @@ def replace_block(text, mark, html):
     return text[:i] + body + '\n' + text[i:]
 
 
+# ---------- c06: the three phones in the comparison, priced and dated ----------
+C06 = [('samsung-galaxy-a26-5g', 'سامسونج جالكسي A26 5G'),
+       ('realme-16-5g-2b', 'ريلمي 16 5G'),
+       (None, 'شاومي ريدمي نوت 14 برو')]
+
+
+def c06_block(by):
+    rows, have = '', []
+    for slug, label in C06:
+        if not slug:
+            rows += ('<tr><td>%s</td><td>مفيش صفحة سعر عندنا ليه لحد دلوقتي</td><td>—</td><td>—</td></tr>'
+                     % label)
+            continue
+        path = 'prices/mobiles/%s.html' % slug
+        v = by.get(path)
+        shown = shown_price(path)
+        if not v or shown is None:
+            rows += ('<tr><td>%s</td><td>السعر بيتحدّث، شوفه على صفحة المنتج</td><td>—</td><td>—</td></tr>'
+                     % label)
+            continue
+        last = v[-1]
+        d = datetime.datetime.fromisoformat(last['read_at'][:19])
+        have.append((shown, label))
+        rows += ('<tr><td><a href="%s">%s</a></td><td><b>%s جنيه</b></td><td>%s</td><td><a href="%s">صفحة السعر</a></td></tr>'
+                 % (href('c06.html', path), label, egp(shown),
+                    DAY % (d.day, list(M)[d.month - 1], d.year), href('c06.html', path)))
+    html = ('<div class="sec-h"><h2>السعر عندنا النهاردة</h2></div>'
+            '<p>الأرقام دي من صفحات المنتجات اللي بنقراها، وكل رقم جنبه تاريخ قرايته. '
+            'الموبايل اللي مكتوب جنبه «مفيش صفحة سعر» إحنا منزلناش له صفحة سعر لسه، '
+            'فمش بنخمن رقم.</p>'
+            '<table class="cmp"><thead><tr><th>الموبايل</th><th>السعر</th><th>اتقرأ</th><th>عندنا</th>'
+            '</tr></thead><tbody>' + rows + '</tbody></table>')
+    if len(have) >= 2:
+        have.sort()
+        lo, hi = have[0], have[-1]
+        html += ('<div class="sec-h"><h2>امتى تشتري</h2></div>'
+                 '<p>الفرق بين أرخص واحد وأغلاهم عندنا <b>%s جنيه</b> (%s بـ%s جنيه و%s بـ%s جنيه)، '
+                 'والتلاتة بمواصفات مختلفة في الشاشة والكاميرا. لو الأولوية أرخص سعر، %s. '
+                 'ولو الأولوية مواصفات أحدث، اقرا عمود المواصفات فوق الأول وبعدين شوف صفحة السعر '
+                 'بتاريخها — السعر بيتغيّر، والقراية اللي عندنا تاريخها مكتوب.</p>'
+                 % (egp(hi[0] - lo[0]), lo[1], egp(lo[0]), hi[1], egp(hi[0]), lo[1]))
+    return html
+
+
 def main():
     by = reads()
     un = json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
@@ -227,6 +271,18 @@ def main():
             open(path, 'w', encoding='utf-8').write(out)
         changed += 1
     print('%s: أرخص/أغلى من %d صفحة' % (page, len(live)))
+    # 4) c06.html — the comparison page carries the price of what it compares
+    page = 'c06.html'
+    path = os.path.join(ROOT, page)
+    if os.path.exists(path):
+        t = open(path, encoding='utf-8').read()
+        out = replace_block(t, 'c06-prices', c06_block(by))
+        if out != t:
+            if APPLY:
+                open(path, 'w', encoding='utf-8').write(out)
+            changed += 1
+        print('%s: بلوك سعر المقارنة' % page)
+
     print('strengthen: %d صفحات اتغيرت%s' % (changed, '' if APPLY else ' (dry run)'))
     return 0
 

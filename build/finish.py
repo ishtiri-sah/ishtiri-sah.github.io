@@ -71,6 +71,8 @@ STEPS = [
     ('canonical', ['build/check-canonical.py']),
     ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),
+    # a comparison tile's date is the linked product's newest logged read, never the page's own
+    ('tile dates', ['build/sync-tile-dates.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),
     ('home trust block', ['build/add-home-trust.py']),
@@ -104,6 +106,9 @@ STEPS = [
     ('hub audit', ['build/audit-hubs.py', '--json']),
 ]
 GATES = [
+    # c46/c60/c82 kept going back to 15 December: a tile quoted a product with no read in the
+    # log after that day, so every build rewrote it. The log decides, and this fails if not.
+    ('tile dates', ['build/sync-tile-dates.py', '--check']),
     # a hub rewritten late in the run loses its row tags: retag it before the gates read it
     ('hub filters last', ['build/apply-hub-filters.py', '--apply']),
     # the lines above a hub table are computed from its rows: they run last, after every step

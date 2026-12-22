@@ -25,3 +25,11 @@
 {"page": null, "url": "https://2b.com.eg/ar/honor-x6e-4gb-ram-128gb-black.html", "status": "alive", "checked_at": "2026-12-22T15:54", "note": "price not recorded: the first number on the page is not reliably the product price"}
 {"page": null, "url": "https://2b.com.eg/ar/honor-x7e-6gb-ram-128gb-orange.html", "status": "alive", "checked_at": "2026-12-22T15:54", "note": "price not recorded: the first number on the page is not reliably the product price"}
 {"page": null, "url": "https://2b.com.eg/ar/honor-x7e-6gb-ram-256gb-black.html", "status": "alive", "checked_at": "2026-12-22T15:54", "note": "price not recorded: the first number on the page is not reliably the product price"}
+{"page": null, "url": "https://2b.com.eg/ar/infinix-gt50-pro-12gb-ram-256gb-black-abyss.html", "status": "dead", "price": null, "selector": "نتائج البحث عن", "checked_at": "2026-12-22T15:58"}
+{"page": null, "url": "https://2b.com.eg/ar/infinix-hot-70-8gb-ram-256gb-dive-blue.html", "status": "alive", "price": 13999, "selector": "meta[itemprop=price]", "checked_at": "2026-12-22T15:58"}
+{"page": null, "url": "https://2b.com.eg/ar/infinix-note-60-8gb-ram-256gb-midnight-black.html", "status": "alive", "price": 22399, "selector": "meta[itemprop=price]", "checked_at": "2026-12-22T15:58"}
+{"page": null, "url": "https://2b.com.eg/ar/hp-laser-jet-m111w-wireless-printer-white-7md68a-official-warranty.html", "status": "alive", "price": 7349, "selector": "meta[itemprop=price]", "checked_at": "2026-12-22T15:58"}
+{"page": null, "url": "https://2b.com.eg/ar/hp-printer-smart-tank-580-wireless-all-in-one-1f3y2a.html", "status": "alive", "price": 7499, "selector": "meta[itemprop=price]", "checked_at": "2026-12-22T15:58"}
+{"page": null, "url": "https://2b.com.eg/ar/hyundai-vacuum-cleaner-1800-watt-3-liter-dust-tank-gray-hyucb1601.html", "status": "alive", "price": 3799, "selector": "meta[itemprop=price]", "checked_at": "2026-12-22T15:58"}
+{"page": null, "url": "https://2b.com.eg/ar/fresh-microwave-20-liter-700-watt-silver-fmw-20mc-s-23231.html", "status": "alive", "price": 3799, "selector": "meta[itemprop=price]", "checked_at": "2026-12-22T15:58"}
+{"page": null, "url": "https://2b.com.eg/ar/epson-ecotank-a4-all-in-one-printer-l3351.html", "status": "alive", "price": 9999, "selector": "meta[itemprop=price]", "checked_at": "2026-12-22T15:58"}

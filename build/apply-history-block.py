@@ -40,6 +40,12 @@ def load():
         if not line:
             continue
         o = json.loads(line)
+        # main, 22 Dec: a price-page row with no source and no store cannot be traced back to a
+        # product page, so the history block never reads it - that is how 3,516 ended up on the
+        # iphone page as "نزل من 63,299"
+        if str(o.get('page', '')).startswith('prices/') and not (o.get('source') or '').strip() \
+                and not (o.get('store') or '').strip():
+            continue
         by_page.setdefault(o['page'], []).append(o)
     for v in by_page.values():
         v.sort(key=lambda o: o['read_at'])

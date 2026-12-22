@@ -153,7 +153,11 @@ def main():
                     except ValueError:
                         continue
                     seen.add((o.get('page'), o.get('read_at')))
-            if (row['page'], row['read_at']) not in seen:
+            # main, 22 Dec: a row for a price page that names neither a source nor a store is not
+            # a read of a product page - it is a number nobody can trace. It never gets written.
+            if row['page'].startswith('prices/') and not (row['source'] or '').strip() and not row['store'].strip():
+                print('UNTRACEABLE-SKIP', row['page'], row['price'])
+            elif (row['page'], row['read_at']) not in seen:
                 with open(log, 'a', encoding='utf-8') as fh:
                     fh.write(json.dumps(row, ensure_ascii=False) + '\n')
             if APPLY:

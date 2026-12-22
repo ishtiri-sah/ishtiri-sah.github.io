@@ -61,6 +61,9 @@ STEPS = [
     # two URLs for one SKU: the loser is a noindex stub pointing at the page that stays
     ('merged pages', ['build/merge-pages.py', '--apply']),
     # main, 22 Dec: the numbers on /prices/ are counted off the built pages, never typed by hand
+    ('history blocks', ['build/apply-history-block.py', '--apply']),
+    ('price vs history', ['build/check-price-history-match.py']),
+    ('change claims', ['build/check-change-claim.py']),
     ('store counts', ['build/store-counts.py', '--apply']),
     ('store counts gate', ['build/check-store-counts.py']),
     ('hub rows', ['build/check-hub-rows.py']),

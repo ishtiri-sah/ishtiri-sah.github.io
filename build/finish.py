@@ -107,6 +107,8 @@ STEPS = [
     ('source claims', ['build/fix-source-claims.py', '--apply']),
     # the read lines on the hubs are written after the page dates were aligned: align again
     ('page dates last', ['build/page-dates.py', '--apply']),
+    # the 5G page answered «how much» and never «do I need it»: coverage and the 4G/5G gap
+    ('5g guide', ['build/add-5g-guide.py', '--apply']),
     # reports, not gates: an identical price block can be real, a hub mismatch can be one page
     ('duplicate price blocks', ['build/check-dup-prices.py']),
     ('hub audit', ['build/audit-hubs.py', '--json']),

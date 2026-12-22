@@ -51,9 +51,17 @@ def fix_obj(obj, unavailable, visible, img_url, stats):
     keep = []
     for o in offs:
         if unavailable:
-            # Nothing can be bought, so there is no offer to describe: an Offer with no price is
-            # exactly what rule 2 forbids. The price the page prints is the last read, not an offer.
-            stats['oos_offer_removed'] += 1
+            # An unavailable product still carries an Offer: price + EGP + OutOfStock is valid
+            # schema.org, and it is what keeps the page eligible for a rich result. The Offer is
+            # dropped only when the page shows no price at all - then there is nothing to describe.
+            if visible is None:
+                stats['oos_offer_removed_no_price'] += 1
+                continue
+            o['availability'] = 'https://schema.org/OutOfStock'
+            o['price'] = visible
+            o['priceCurrency'] = 'EGP'
+            stats['oos_offer_restored'] += 1
+            keep.append(o)
             continue
         if 'price' not in o or o.get('price') in (None, ''):
             stats['offer_removed_no_price'] += 1
@@ -72,6 +80,10 @@ def fix_obj(obj, unavailable, visible, img_url, stats):
             except Exception:
                 pass
         keep.append(o)
+    if unavailable and visible is not None and not offs and obj.get('@type') == 'Product':
+        obj['offers'] = {'@type': 'Offer', 'price': visible, 'priceCurrency': 'EGP',
+                         'availability': 'https://schema.org/OutOfStock'}
+        stats['oos_offer_restored'] += 1
     if offs:
         if keep:
             obj['offers'] = keep[0] if len(keep) == 1 and isinstance(off, dict) else keep
@@ -84,7 +96,7 @@ def fix_obj(obj, unavailable, visible, img_url, stats):
 
 def main():
     stats = dict.fromkeys(('image_from_body', 'image_missing', 'availability_fixed',
-                           'oos_offer_removed', 'offer_removed_no_price', 'availability_added',
+                           'oos_offer_restored', 'offer_removed_no_price', 'availability_added',
                            'currency_added', 'price_synced'), 0)
     touched = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):

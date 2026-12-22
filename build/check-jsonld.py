@@ -53,8 +53,8 @@ def check(path):
             continue
         for off in offers_of(obj):
             av = str(off.get('availability', ''))
-            if unavailable and 'price' in off:
-                faults.append('the page says غير متوفر but the Offer still carries a price %s' % off.get('price'))
+            if unavailable and 'OutOfStock' not in av and 'Discontinued' not in av:
+                faults.append('availability says %s but the page says غير متوفر' % (av.split('/')[-1] or 'nothing'))
             if not unavailable and 'OutOfStock' in av:
                 faults.append('availability says OutOfStock but the page shows a price with no unavailable notice')
             if 'price' not in off:

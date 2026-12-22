@@ -175,6 +175,8 @@ GATES = [
     ('alternatives after 30 days', ['build/after-30-days.py', '--apply']),
     ('cheapest numbers', ['build/check-cheapest-numbers.py']),
     ('discounts', ['build/check-discounts.py']),
+    # a round that applies reads but never runs record-price: the pages look right, the log is old
+    ('history logged', ['build/check-history-logged.py']),
     ('canonical price', ['build/check-canonical-price.py']),
     ('one price per page', ['build/check-one-price.py']),
     ('alternatives scope', ['build/check-alternatives-scope.py']),

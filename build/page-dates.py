@@ -54,6 +54,19 @@ def main():
             continue
         newest = max(reads) if reads else pub
         upd = max(pub, newest) if pub else newest
+        # Never backwards: the page's own stated update date is a fact about the past, and a
+        # recomputed date older than it is not evidence that the page changed earlier.
+        cur = UPD.search(text.translate(AR)) or UPD2.search(text.translate(AR))
+        if cur:
+            try:
+                g = cur.groups()
+                base = 2 if len(g) >= 6 else 2
+                cd = datetime.date(int(g[base + 2]), M[g[base + 1]], int(g[base]))
+                if cd > upd:
+                    print('kept the newer page date %s over %s: %s' % (cd, upd, rel))
+                    upd = cd
+            except Exception:
+                pass
         out = text
         if pub:
             out = DPUB.sub('"datePublished": "%s"' % pub.isoformat(), out, count=1)

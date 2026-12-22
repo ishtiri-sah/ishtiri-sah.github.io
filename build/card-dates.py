@@ -58,6 +58,20 @@ def main():
             d = cache[target]
             if not d:
                 return card
+            # A card's date never moves backwards: a page that once claimed a newer read is not
+            # evidence that an older one is right. Take the later of the two.
+            cur = re.search(r'<span class="mdate"[^>]*>آخر تحديث (\d{1,2})\s+(\S+)\s+(\d{4})', card)
+            if cur:
+                import datetime as _dt
+                M = {'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'مايو':5,'يونيو':6,'يوليو':7,
+                     'أغسطس':8,'سبتمبر':9,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12}
+                try:
+                    old = _dt.date(int(cur.group(3)), M[cur.group(2)], int(cur.group(1)))
+                    if d < old:
+                        print('kept the newer card date %s over %s: %s' % (old, d, link.group(1)))
+                        d = old
+                except Exception:
+                    pass
             new = re.sub(r'(<span class="mdate"[^>]*>آخر تحديث )[^<]*(</span>)',
                          lambda mm: mm.group(1) + fmt(d) + mm.group(2), card)
             if new != card:

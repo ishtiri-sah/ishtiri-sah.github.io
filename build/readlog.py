@@ -65,12 +65,17 @@ def append(rows):
     keys = load_keys()
     written, skipped = 0, 0
     out = []
+    updates = {}
     for row in rows:
         row = dict(row)
         row['store'] = norm_store(row.get('store'))
         row['read_at'] = minute(row.get('read_at'))
         k = key(row)
         if k in keys:
+            # the same read, logged twice: if the later one knows the product is out of stock and
+            # the stored row claims in stock, the stored row is corrected rather than left wrong
+            if (row.get('available') or '') in ('out', 'out_of_stock', 'oos'):
+                updates[k] = row
             skipped += 1
             continue
         keys.add(k)
@@ -80,4 +85,23 @@ def append(rows):
         with open(LOG, 'a', encoding='utf-8') as fh:
             for line in out:
                 fh.write(line + '\n')
+    if updates:
+        lines = []
+        for line in open(LOG, encoding='utf-8'):
+            s = line.strip()
+            if not s:
+                continue
+            try:
+                o = json.loads(s)
+            except ValueError:
+                lines.append(s)
+                continue
+            k = key(o)
+            if k in updates:
+                o['available'] = updates[k].get('available')
+                s = json.dumps(o, ensure_ascii=False)
+                updates.pop(k)
+            lines.append(s)
+        with open(LOG, 'w', encoding='utf-8') as fh:
+            fh.write('\n'.join(lines) + '\n')
     return written, skipped

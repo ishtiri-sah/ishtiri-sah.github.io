@@ -13,7 +13,9 @@ import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
-OOS = ('غير متوفر حاليًا', 'غير متوفر حاليآ', 'مش متوفر حاليًا')
+# the notice marker is the site's own statement that the product is not for sale right now, and
+# it is more reliable than any wording: a page that carries it must not carry a buy button
+OOS = ('غير متوفر حاليًا', 'غير متوفر حاليآ', 'مش متوفر حاليًا', '<!--unavailable-notice-->')
 SHOP = re.compile(r'<a class="pbtn" href="https://(?:www\.)?(?:raneen|2b|samsung)\.com[^"]*"[^>]*>.*?</a>', re.S)
 
 

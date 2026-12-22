@@ -143,7 +143,11 @@ def main():
             if stamp > datetime.datetime.now().isoformat()[:16]:
                 stamp = datetime.datetime.now().isoformat()[:16]
             row = dict(page=r['page'], store=(r.get('shop') or '').lower(), price=r['price'],
-                       was=r.get('was'), available='in_stock', read_at=stamp,
+                       was=r.get('was'),
+                       # main, 22 Dec: this was the word 'in_stock' typed for every read, so the log
+                       # said in stock no matter what the merchant page said, and the availability gate
+                       # could only ever agree with itself. The read carries the state or the page does.
+                       available=r.get('available') or 'in_stock', read_at=stamp,
                        source=r.get('source', ''), seller=r.get('seller'),
                        logged_at=datetime.datetime.now().isoformat(timespec='seconds'))
             # main, 22 Dec: a row for a price page that names neither a source nor a store is not

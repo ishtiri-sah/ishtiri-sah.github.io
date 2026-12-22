@@ -372,5 +372,9 @@
  "appliances/washers/samsung-top-load-19kg": {
   "since": "2026-12-22",
   "note": "المتجر مش عارض سعر للغسالة دي («Call us»)، فالسعر اللي تحت مش سعر بيع"
+ },
+ "monitors/samsung-32-uhd-a700-2b": {
+  "since": "2026-12-22",
+  "note": "آخر قراءة من صفحة المتجر قالت إنه مش متاح"
  }
 }

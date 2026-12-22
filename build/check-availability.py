@@ -67,7 +67,9 @@ def live_disagreements():
         if not os.path.exists(path):
             continue
         s = open(path, encoding='utf-8').read()
-        offers = 'class="pbtn"' in s or '"availability": "https://schema.org/InStock"' in s
+        # "offering it" means there is a way to buy: a buy button. A schema field that disagrees
+        # with the page is the first check's business, not this one's.
+        offers = 'class="pbtn"' in s
         if offers:
             faults.append('%s: read at %s said out of stock, the page still offers it' % (rel, ra))
     return faults

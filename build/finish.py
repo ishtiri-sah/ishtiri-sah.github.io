@@ -64,6 +64,7 @@ STEPS = [
     ('history blocks', ['build/apply-history-block.py', '--apply']),
     ('price vs history', ['build/check-price-history-match.py']),
     ('change claims', ['build/check-change-claim.py']),
+    ('absolute claims queue', ['build/check-absolute-claims.py']),
     ('store counts', ['build/store-counts.py', '--apply']),
     ('store counts gate', ['build/check-store-counts.py']),
     ('hub rows', ['build/check-hub-rows.py']),

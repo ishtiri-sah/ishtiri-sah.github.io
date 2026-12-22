@@ -17,6 +17,15 @@ the «المنتج اتشال من المتجر» headline is `delisted`, one ca
 `out_of_stock`, and a page with neither is `in_stock`.
 """
 import glob, json, os, re, sys
+from datetime import datetime as _now
+
+def _future(stamp):
+    """A read time after now is not a reading: it is a page time read as a clock."""
+    try:
+        return _now.strptime(stamp[:16], '%Y-%m-%dT%H:%M') > _now.now()
+    except Exception:
+        return False
+
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -51,8 +51,10 @@ def read_price(html):
          or re.search(r'السعر العادي[^\d]{0,6}([\d,]+)', t)
          or re.search(r'سعر خاص[^\d]{0,6}([\d,]+)', t))
     price = int(float(m.group(1).replace(',', ''))) if m else None
-    out = bool(re.search(r'"isAvailable"\s*:\s*false|Out of Stock|غير متوفر', t))
-    return price, ('out' if out else 'in')
+    # no stock flag: «Out of Stock» appears in the template of pages that are in stock, so the
+    # word proves nothing. A page that shows no price is reported with price None, and the
+    # caller checks the page itself before treating a product as gone.
+    return price
 
 
 def main():
@@ -84,10 +86,9 @@ def main():
     def one(u):
         time.sleep(0.35)
         try:
-            p, s = read_price(fetch(u))
-            return {'url': u, 'price': p, 'stock': s}
+            return {'url': u, 'price': read_price(fetch(u))}
         except Exception as e:
-            return {'url': u, 'price': None, 'stock': '?', 'error': str(e)[:60]}
+            return {'url': u, 'price': None, 'error': str(e)[:60]}
 
     with cf.ThreadPoolExecutor(max_workers=2) as ex:
         rows = list(ex.map(one, urls))

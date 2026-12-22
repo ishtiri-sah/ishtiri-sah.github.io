@@ -115,9 +115,7 @@ def device_page(r, cats):
                  f'<figcaption style="font-size:.85rem;color:#6b6b6b;margin-top:6px">{img["credit"]}. '
                  f'<a href="{img["source"]}" target="_blank" rel="noopener">مصدر الصورة</a></figcaption></figure>')
     if r.get("avail"):
-        h.append('<p class="updline"><b>موقوف حالياً:</b> ' + r["avail"] +
-                 ' السعر اللي فوق هو آخر سعر مقروء، والمنتج مش متاح للطلب من ' + store_of(r)[0] + ' دلوقتي. '
-                 'سايبينه على الصفحة عشان السعر بتاريخه يفضل مسجّل.</p>')
+        h.append('<p class="updline">المنتج ده مش معروض للبيع دلوقتي، وبنعرض البديل الأقرب.</p>')
     h += ['<div class="sec-h"><h2>المواصفات المنشورة</h2></div>',
           spec_table(r["specs"]),
           '<div class="sec-h"><h2>قبل ما تحسم</h2></div>',

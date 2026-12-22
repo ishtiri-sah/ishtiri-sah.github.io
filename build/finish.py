@@ -102,7 +102,6 @@ STEPS = [
 GATES = [
     # the lines above a hub table are computed from its rows: they run last, after every step
     # that rewrites a row or a page, or they get overwritten by one of them
-    ('hub lines last', ['build/fix-hub-lines.py', '--apply']),
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),
@@ -130,8 +129,12 @@ GATES = [
     # after the filter pass: it is what tags the rows this gate reads
     ('unique titles', ['build/check-dup-meta.py']),
     ('hub links', ['build/hub-index.py', '--check']),
+    # a step later in the list can rewrite a page without the nav: top it up right before measuring
+    ('sections nav last', ['build/add-all-sections-nav.py', '--apply']),
     ('all sections linked', ['build/check-sections-in-prices.py']),
     ('hub tags', ['build/check-hub-tags.py']),
+    # the lines above a table are computed from its rows: recompute right before measuring
+    ('hub lines last', ['build/fix-hub-lines.py', '--apply']),
     ('price conflicts', ['build/check-price-conflicts.py']),
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
@@ -170,7 +173,6 @@ GATES = [
     # has to move with it, or one page shows two dates for the same price
     ('quoted read dates', ['build/check-quoted-read-dates.py']),
     # steps after the top-up can still rewrite a page without the nav: run it again here
-    ('sections nav last', ['build/add-all-sections-nav.py', '--apply']),
     # a page that opens another product's shop page gets that product's price written onto it
     # every morning: the link has to name the product the page is about
     ('buy link model', ['build/check-buy-link-model.py']),

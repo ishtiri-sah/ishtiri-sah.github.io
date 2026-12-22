@@ -1,681 +1,337 @@
 {
- "storage/ssd/sandisk-extreme-portable-1tb": {
-  "since": "2026-12-17",
-  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ "air-conditioners/haier-1-5hp-inverter-2b": {
+  "since": "2026-12-22"
  },
- "appliances/heaters/electric-30l/ariston-rubis30veg": {
-  "since": "2026-12-18",
-  "note": "رنين بيقول إنه مش في المخزن دلوقتي (Out of stock على صفحة المنتج)"
+ "air-conditioners/hisense-1-5hp-cooling-heating-2b": {
+  "since": "2026-12-22"
  },
- "appliances/heaters/electric-50l/unionaire-iheat-ewh50c100vpr3": {
-  "since": "2026-12-18",
-  "note": "رنين بيقول إنه مش في المخزن دلوقتي (Out of stock على صفحة المنتج)"
+ "air-conditioners/hisense-1-5hp-cooling-only-2b": {
+  "since": "2026-12-22"
  },
- "storage/microsd/sandisk-extreme-pro-256gb": {
-  "since": "2026-12-18",
-  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ "air-conditioners/lg-dualcool-2-25hp-2b": {
+  "since": "2026-12-22"
  },
- "storage/ssd/trendsend-25-m3-1tb": {
-  "since": "2026-12-18",
-  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ "air-conditioners/midea-mission-4hp-2b": {
+  "since": "2026-12-22"
  },
- "storage/usb/lexar-d35c-128gb": {
-  "since": "2026-12-18",
-  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ "chargers/oraimo-opb7100q-10000-raneen": {
+  "since": "2026-12-22"
  },
- "storage/usb/redragon-ru012d3-128gb": {
-  "since": "2026-12-18",
-  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ "dispensers/fresh-fw17v-2b": {
+  "since": "2026-12-21"
  },
- "storage/usb/redragon-ru016-64gb": {
-  "since": "2026-12-18",
-  "note": "رنين بيقول إنه مش في المخزن دلوقتي"
+ "fans/arzum-stand-fan-16-2b": {
+  "since": "2026-12-21"
+ },
+ "irons/philips-dst2010-2b": {
+  "since": "2026-12-22"
+ },
+ "irons/tornado-tst-ss2600-2b": {
+  "since": "2026-12-21"
+ },
+ "kitchen/airfryer-fresh-faf-m1800-2b": {
+  "since": "2026-12-22"
+ },
+ "kitchen/ariston-5b-90cm-cast-iron-2b": {
+  "since": "2026-12-22"
+ },
+ "kitchen/beko-5b-90cm-digital-2b": {
+  "since": "2026-12-22"
+ },
+ "kitchen/toshiba-4b-60cm-2b": {
+  "since": "2026-12-22"
+ },
+ "kitchen/toshiba-5b-90cm-2b": {
+  "since": "2026-12-22"
+ },
+ "kitchen/zanussi-5b-90cm-airfry-2b": {
+  "since": "2026-12-22"
+ },
+ "microwaves/toshiba-mw3em25-25-2b": {
+  "since": "2026-12-22"
+ },
+ "mobiles/infinix-gt50-pro-2b": {
+  "since": "2026-12-22"
+ },
+ "mobiles/tecno-camon-50-pro-2b": {
+  "since": "2026-12-22"
+ },
+ "vacuums/bosch-series-6-2b": {
+  "since": "2026-12-21"
+ },
+ "kitchen-tools/252-homepro": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/8806179656862-hnf": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/8809533009441-hnf": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/al-rawey-1549-3": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/el-dahan-strainer-26-cm-silver-dhahom0m108": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/ho1125103bk1": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/ho1125916snr": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/ho1126031sl1": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/ho1127846mc1": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/ho1136408brn": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/ho1137139or1": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/ho1142264sng": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/ho1145583sl1": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/kenwood-6l-electric-pressure-cooker-1000w-16-in-1-multifunct": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/lia24ys01db2350": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/nouval-knife-set-6-pieces-silver-novhom04587": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/tefal-clipso-plus-pressure-cooker-12-liter-silver-ho1054080s": {
+  "since": "2026-12-22"
+ },
+ "kitchen-tools/tobacco-stainless-steel-pressure-cooker-10-liter-silver-red-": {
+  "since": "2026-12-22"
+ },
+ "beauty/3000551": {
+  "since": "2026-12-22"
+ },
+ "beauty/6624000181022": {
+  "since": "2026-12-22"
+ },
+ "beauty/avon-care-nourishing-and-moisturizing-cream-400ml": {
+  "since": "2026-12-22"
+ },
+ "beauty/b-potato-banana-shampoo-for-kids-200ml": {
+  "since": "2026-12-22"
+ },
+ "beauty/beauty-of-joseon-dynasty-cream-50ml-for-women": {
+  "since": "2026-12-22"
+ },
+ "beauty/beesline-apitherapy-instant-bright-moisturizing-radiating-an": {
+  "since": "2026-12-22"
+ },
+ "beauty/chicco-ch10607-00-toothpaste-with-fluoride-for-6-years-and-o": {
+  "since": "2026-12-21"
+ },
+ "beauty/cica-lab-life-soothing-cream-50-ml": {
+  "since": "2026-12-21"
+ },
+ "beauty/colgate-cavity-protection-fluoride-toothpaste-with-calcium-1": {
+  "since": "2026-12-21"
+ },
+ "beauty/dabur-original-miswak-antibacterial-herbal-toothpaste-with-a": {
+  "since": "2026-12-21"
+ },
+ "beauty/dove-go-fresh-48h-antiperspirant-deodorant-spray-with-apple-": {
+  "since": "2026-12-21"
+ },
+ "beauty/dove-nourishing-secrets-restoring-ritual-body-lotion-with-co": {
+  "since": "2026-12-21"
+ },
+ "beauty/emami-miracle-almond-double-conditioning-shampoo-with-nouris": {
+  "since": "2026-12-21"
+ },
+ "beauty/eva-smokers-cleansing-tooth-powder-with-clove-40g": {
+  "since": "2026-12-21"
+ },
+ "beauty/eva-smokers-cleansing-tooth-powder-with-miswak-40g": {
+  "since": "2026-12-21"
+ },
+ "beauty/garnier-fast-clear-daily-exfoliating-face-wash-with-vitamin-": {
+  "since": "2026-12-21"
+ },
+ "beauty/himalaya-hair-cream-210-ml": {
+  "since": "2026-12-21"
+ },
+ "beauty/himalaya-protein-hair-cream-extra-nourishment-140ml-unisex-a": {
+  "since": "2026-12-21"
+ },
+ "beauty/l-oreal-professionnel-serie-expert-vitamino-color-shampoo-fo": {
+  "since": "2026-12-21"
+ },
+ "beauty/l-oreal-professionnel-smart-bond-step-1-additive-hair-streng": {
+  "since": "2026-12-21"
+ },
+ "beauty/lavie-low-porosity-cream-100gram": {
+  "since": "2026-12-21"
+ },
+ "beauty/nivea-48h-smoothing-body-lotion-with-deep-moisture-serum-and": {
+  "since": "2026-12-21"
+ },
+ "beauty/nivea-cocoa-butter-body-cream-50-ml-gold": {
+  "since": "2026-12-21"
+ },
+ "beauty/nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black": {
+  "since": "2026-12-21"
+ },
+ "baby/311-grey": {
+  "since": "2026-12-21"
+ },
+ "baby/427-7-pink": {
+  "since": "2026-12-21"
+ },
+ "baby/511-black": {
+  "since": "2026-12-21"
+ },
+ "baby/702a-khaki": {
+  "since": "2026-12-21"
+ },
+ "baby/bdc-5-move": {
+  "since": "2026-12-21"
+ },
+ "baby/bubbles-baby-bottle-260-ml-rose-ho1081243ros": {
+  "since": "2026-12-21"
+ },
+ "baby/bubbles-baby-bottle-with-silicone-teat-40-ml-orange-ho1081212org": {
+  "since": "2026-12-21"
+ },
+ "baby/fiona-wet-wipes-40-pieces-unisex": {
+  "since": "2026-12-21"
+ },
+ "baby/hiet-fresh-baby-wet-wipes-soft-gentle-160-wipes-multicolor": {
+  "since": "2026-12-21"
+ },
+ "baby/hiet-wet-wipes-with-lemon-72-pieces-yellow": {
+  "since": "2026-12-21"
+ },
+ "baby/kidilo-bxs-223a-car-seat-360-black": {
+  "since": "2026-12-21"
+ },
+ "baby/lara-care-makeup-remover-wet-wipes-20-wipes": {
+  "since": "2026-12-21"
+ },
+ "baby/music-baby-bottle-white": {
+  "since": "2026-12-21"
+ },
+ "baby/philips-scd287-avent-baby-bottle-set-with-2-pacifier-chains-260ml-multicolor": {
+  "since": "2026-12-21"
+ },
+ "baby/s800-black": {
+  "since": "2026-12-21"
+ },
+ "baby/shatoora-silicone-baby-food-bib-waterproof-green": {
+  "since": "2026-12-21"
+ },
+ "baby/shower-bathing-protect-soft-cap-blue": {
+  "since": "2026-12-21"
+ },
+ "baby/tx1132706mc4": {
+  "since": "2026-12-21"
+ },
+ "baby/tx1134841mc5": {
+  "since": "2026-12-21"
+ },
+ "baby/tx1134841mc7": {
+  "since": "2026-12-21"
+ },
+ "baby/ty1104249mc2": {
+  "since": "2026-12-21"
+ },
+ "baby/vox-kiddy-3-in-1-wet-wipes-120-pieces-pink": {
+  "since": "2026-12-21"
+ },
+ "baby/yhdb-2-moimoln": {
+  "since": "2026-12-21"
+ },
+ "baby/bubbles-ordinary-pacifier-with-chain-for-babies-pink-ho1081216lbl": {
+  "since": "2026-12-21"
+ },
+ "baby/ho1137027trq": {
+  "since": "2026-12-21"
+ },
+ "baby/n43275307a": {
+  "since": "2026-12-21"
+ },
+ "baby/plasma-care-plastic-baby-stroller-blue-orange-jphomeqblueorange": {
+  "since": "2026-12-21"
+ },
+ "baby/tx1138128ks3": {
+  "since": "2026-12-21"
+ },
+ "baby/ty1101826lgr": {
+  "since": "2026-12-21"
+ },
+ "baby/ty1101826pnk": {
+  "since": "2026-12-21"
+ },
+ "baby/ty1122293rd1": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-anker-soundcore-by-anker-liberty-note-3i-earphone-blackac1830": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-el1108672blk": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-el1108761bk1": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-el1120665blu": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-el1125734blk": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-el1125736blk": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-el1131038pt1": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-el1132286ofw": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-el1140419blk": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-huawei-freebuds-6i-t0019-noise-cancelling-in-ear-earbuds-white": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-mi-in-ear-wired-earphones-3-5-mm-black": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-sony-srs-xb100-b-wireless-speaker-bluetooth-black": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-soundpeats-free2-classic-wireless-earbuds": {
+  "since": "2026-12-21"
+ },
+ "audio/raneen-xiaomi-bhr5174gl-wireless-redmi-buds-3-white": {
+  "since": "2026-12-21"
+ },
+ "accessories/el1145758blk": {
+  "since": "2026-12-21"
  },
  "storage/ssd/gigabyte-gp-vsd1tb": {
   "since": "2026-12-18",
-  "headline": "المنتج اتشال من المتجر",
-  "note": "رنين شال صفحة المنتج خلاص (اللينك بيرجع 404)، فمفيش سعر نقدر نقراه منه دلوقتي"
+  "headline": "مش معروض للبيع",
+  "note": "المنتج مش معروض للبيع في المتاجر اللي بنتابعها دلوقتي"
  },
  "storage/ssd/wd-wdbyft0040bbk-4tb": {
   "since": "2026-12-18",
-  "headline": "المنتج اتشال من المتجر",
-  "note": "رنين شال صفحة المنتج خلاص (اللينك بيرجع 404)، فمفيش سعر نقدر نقراه منه دلوقتي"
- },
- "mobiles/apple-iphone-17-256-2b": {
-  "since": "2026-12-19",
-  "note": "غير متوفر على 2B وقت القراية"
- },
- "monitors/samsung-32-uhd-a700-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر 2B شايله من العرض دلوقتي، وآخر سعر مقروء 13,499 جنيه في 21 ديسمبر 2026"
- },
- "vacuums/bosch-series-6-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "irons/tornado-tst-ss2600-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "irons/philips-dst2010-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "fans/arzum-stand-fan-16-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "dispensers/fresh-fw17v-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-anker-soundcore-by-anker-liberty-note-3i-earphone-blackac1830": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-el1108672blk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-el1108761bk1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-el1120665blu": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-el1125734blk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-el1125736blk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-el1131038pt1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-el1132286ofw": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-el1140419blk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-huawei-freebuds-6i-t0019-noise-cancelling-in-ear-earbuds-white": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-mi-in-ear-wired-earphones-3-5-mm-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-sony-srs-xb100-b-wireless-speaker-bluetooth-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-soundpeats-free2-classic-wireless-earbuds": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "audio/raneen-xiaomi-bhr5174gl-wireless-redmi-buds-3-white": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "accessories/el1145758blk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/311-grey": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/427-7-pink": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/511-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/702a-khaki": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/bdc-5-move": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/bubbles-baby-bottle-260-ml-rose-ho1081243ros": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/bubbles-baby-bottle-with-silicone-teat-40-ml-orange-ho1081212org": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/bubbles-ordinary-pacifier-with-chain-for-babies-pink-ho1081216lbl": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/fiona-wet-wipes-40-pieces-unisex": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/hiet-fresh-baby-wet-wipes-soft-gentle-160-wipes-multicolor": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/hiet-wet-wipes-with-lemon-72-pieces-yellow": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/ho1137027trq": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/kidilo-bxs-223a-car-seat-360-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/lara-care-makeup-remover-wet-wipes-20-wipes": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/music-baby-bottle-white": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/n43275307a": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/philips-scd287-avent-baby-bottle-set-with-2-pacifier-chains-260ml-multicolor": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/plasma-care-plastic-baby-stroller-blue-orange-jphomeqblueorange": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/s800-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/shatoora-silicone-baby-food-bib-waterproof-green": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/shower-bathing-protect-soft-cap-blue": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/tx1132706mc4": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/tx1134841mc5": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/tx1134841mc7": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/tx1138128ks3": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/ty1101826lgr": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/ty1101826pnk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/ty1104249mc2": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/ty1122293rd1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/vox-kiddy-3-in-1-wet-wipes-120-pieces-pink": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "baby/yhdb-2-moimoln": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/3000551": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/6624000181022": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/avon-care-nourishing-and-moisturizing-cream-400ml": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/b-potato-banana-shampoo-for-kids-200ml": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/beauty-of-joseon-dynasty-cream-50ml-for-women": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/beesline-apitherapy-instant-bright-moisturizing-radiating-an": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/chicco-ch10607-00-toothpaste-with-fluoride-for-6-years-and-o": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/cica-lab-life-soothing-cream-50-ml": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/colgate-cavity-protection-fluoride-toothpaste-with-calcium-1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/dabur-original-miswak-antibacterial-herbal-toothpaste-with-a": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/dove-go-fresh-48h-antiperspirant-deodorant-spray-with-apple-": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/dove-men-and-care-48h-antiperspirant-anti-yellow-stains-and-": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/dove-nourishing-secrets-restoring-ritual-body-lotion-with-co": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/emami-miracle-almond-double-conditioning-shampoo-with-nouris": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/eva-smokers-cleansing-tooth-powder-with-clove-40g": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/eva-smokers-cleansing-tooth-powder-with-miswak-40g": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/garnier-fast-clear-daily-exfoliating-face-wash-with-vitamin-": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/himalaya-hair-cream-210-ml": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/himalaya-protein-hair-cream-extra-nourishment-140ml-unisex-a": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/l-oreal-professionnel-serie-expert-vitamino-color-shampoo-fo": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/l-oreal-professionnel-smart-bond-step-1-additive-hair-streng": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/lavie-low-porosity-cream-100gram": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/nivea-48h-smoothing-body-lotion-with-deep-moisture-serum-and": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/nivea-cocoa-butter-body-cream-50-ml-gold": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/nivea-men-sensitive-shaving-cream-100-ml": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/nivea-soft-moisturizing-cream-with-berry-blossom-freshies-sc": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/sairo-apres-shampooing-hair-conditioner-normal-hair-750-ml-m": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/sanosan-kids-2in1-shower-gel-and-shampoo-with-strawberry-sce": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/sensodyne-original-toothpaste-50-ml": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/signal-complete-8-nature-elements-clove-sensitive-toothpaste": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/vaseline-blue-seal-nourishing-skin-jelly-with-vitamin-e-100-": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/vaseline-tamara-jelly-pure-to-deeply-protect-and-maintain-sk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "beauty/wild-emoform-toothpaste-for-sensitive-teeth-50-ml": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "cases/adjustable-phone-stand-holder-with-non-slip-base-180-degree-rotation-grey": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "cases/joyroom-jr-zs431-bicycle-phone-holder-adjustable-for-smartphones-secure-and-durable-design-easy-installation-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "cases/magnetic-neck-phone-holder-for-hands-free-selfies-and-videos-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "cases/waterproof-mobile-phone-holder-for-motorcycles-complete-safety-while-riding-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/oraimo-opb7100q-10000-raneen": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-6957303883721": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-amws-fbou-5gm6": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-buddy-bu-h2-wall-chargers-compatible-with-mobile-phones-18-watt-white": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-el1120669gry": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-el1125729wit": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-el1125740blk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-el1125742pnk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-el1125765blk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-el1136390blk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-joyroom-jr-t012-fast-power-bank-10000mah-2-1a-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-joyroom-jr-w050-fast-wireless-power-bank-10000mah-20w-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "chargers/raneen-usams-wired-power-bank-3-ports-4500-mah-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/252-homepro": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/8806179656862-hnf": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/8809533009441-hnf": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/al-rawey-1549-3": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/el-dahan-strainer-26-cm-silver-dhahom0m108": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1039900slv": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1058015ol1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1058206trq": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1062836brz": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1067128mc1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1078701gr3": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1079074drd": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1081349lbl": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1090771red": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1096249slv": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1104846drd": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1118414snb": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1125103bk1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1125916snr": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1126031sl1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1127846mc1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1136408brn": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1137139or1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1142264sng": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/ho1145583sl1": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/kenwood-6l-electric-pressure-cooker-1000w-16-in-1-multifunct": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/lia24ys01db2350": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/nouval-knife-set-6-pieces-silver-novhom04587": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/tefal-clipso-plus-pressure-cooker-12-liter-silver-ho1054080s": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen-tools/tobacco-stainless-steel-pressure-cooker-10-liter-silver-red-": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "shoes/go-men-filp-flop-slipper": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "shoes/onda-men-o2-new-slide-slipper": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "shoes/star-men": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/8y-o03a-0md8": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/bh-g260-electromagnetic-fitness-bike-150kg-silver": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-1033": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-1034": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-1037": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-1047": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-1053": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-1117": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-943": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-946": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-956": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-957": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/eg-scout-as-ms-960": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/exercise-wheel-to-remove-sagging-abdomen-and-melt-fat-white-": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/k0-2j9w-swa6": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/ld-3s3s-lga5": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/mx-ezg9-u9mk": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/profit-klj-8-2a-fitness-bike-120kg-lcd-display-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/rubber-band-with-handle-for-training-yellow-black": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/super-active-treadmill-with-a-weight-capacity-of-up-to-160-k": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/ta-sports-exercise-rubber-dumbbell-10-kg-td1210": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "sport/york-chrome-dumbbell-set-with-soft-coated-handle-up-to-20-kg": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
+  "headline": "مش معروض للبيع",
+  "note": "المنتج مش معروض للبيع في المتاجر اللي بنتابعها دلوقتي"
  },
  "c01": {
   "since": "2026-12-21",
@@ -708,69 +364,5 @@
  "c93": {
   "since": "2026-12-21",
   "note": "المتجر مش عارضه للبيع"
- },
- "air-conditioners/haier-1-5hp-inverter-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "air-conditioners/hisense-1-5hp-cooling-heating-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "air-conditioners/hisense-1-5hp-cooling-only-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "air-conditioners/lg-dualcool-2-25hp-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "air-conditioners/midea-mission-4hp-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen/airfryer-fresh-faf-m1800-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen/ariston-5b-90cm-cast-iron-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen/beko-5b-90cm-digital-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen/toshiba-4b-60cm-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen/toshiba-5b-90cm-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "kitchen/zanussi-5b-90cm-airfry-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "microwaves/toshiba-mw3em25-25-2b": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "appliances/refrigerators/samsung-bespoke-ai-sbs-641l": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "appliances/washers/samsung-bespoke-ai-combo-22kg": {
-  "since": "2026-12-21",
-  "note": "المتجر مش عارضه للبيع"
- },
- "mobiles/infinix-gt50-pro-2b": {
-  "since": "2026-12-21",
-  "note": "المنتج اتشال من كتالوج المتجر"
- },
- "mobiles/tecno-camon-50-pro-2b": {
-  "since": "2026-12-21",
-  "note": "المنتج اتشال من كتالوج المتجر"
  }
 }

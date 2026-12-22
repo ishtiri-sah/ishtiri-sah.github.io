@@ -63,16 +63,17 @@ def check(page, rec, recs):
         if name and name not in text:
             faults.append('%s does not carry the record name (%r)' % (label, rec['name'][:40]))
     # 2. prices
-    box = re.search(r'<p class="pnum">(.*?)</p>', s, re.S)
+    box = re.search(r'<p class="pnum"[^>]*>(.*?)</p>', s, re.S)
     if box:
         # a shop can quote a decimal ("1,499.99 جنيه"); read the whole number, not its tail
         m = re.search(r'([\d,]+\.?\d*)\s*جنيه', box.group(1).translate(AR))
         if not m:
-            if 'راجع المتجر' not in box.group(1):
+            if 'راجع المتجر' not in box.group(1) and 'شوفه على المتجر' not in box.group(1):
                 faults.append('price box prints no price and does not say why')
         elif abs(float(m.group(1).replace(',', '')) - float(rec['price'])) > 0.005:
             faults.append('price box %s is not the record price %s' % (m.group(1), rec['price']))
-    else:
+    elif 'data-delisted="1"' not in s:
+        # an unavailable product carries no published price: the missing box is the policy
         faults.append('no price box')
     ld = re.search(r'"price":\s*"?([\d.]+)"?', s)
     if ld and int(float(ld.group(1))) != int(float(rec['price'])):

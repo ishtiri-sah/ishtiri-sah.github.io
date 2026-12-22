@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""An out-of-stock page keeps the price it had before, not the price read while it was out of stock.
+"""An unavailable product carries no published price.
 
-The price of something the store has stopped selling is not a price: it can be the last unit at any
-number, a different offer, or a page error. So the dated price already on the page stays and only
-the availability line moves. This walks every page in unavailable-now.json, finds its last read
-before today, and puts that price and date back.
+The newest read decides, and nothing else:
+
+  * newest read says in stock -> the page keeps the number it shows. The read is the newest
+    evidence we have and it belongs on the page.
+  * newest read says out of stock -> the number comes off the page. A price on something the
+    store has stopped selling is not a price: it is the last unit at any number, a different
+    offer, or a page error, and a dated number reads as a current one.
+
+The same pass writes build/data/unavailable-now.json from the reads, so the list is a
+consequence of what we read, never a hand-kept file. A page the file already carries and no
+read has ever landed on stays listed: nothing there contradicts it.
 
     python3 build/revert-oos-prices.py [--apply]
 """
-import datetime
 import json
 import os
 import re
@@ -18,56 +24,68 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 DATA = os.path.join(ROOT, 'build', 'data', 'unavailable-now.json')
-M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر',
-     'أكتوبر', 'نوفمبر', 'ديسمبر']
-PNUM = re.compile(r'(<p class="pnum"[^>]*>)\s*([\d,]+)\s*جنيه')
+MARK = '<!--unavailable-notice-->'
+PBX = re.compile(r'<div class="pbx"[^>]*>.*?</div>', re.S)
+NOTICE = ('<div class="unavail" data-delisted="1" style="border:2px solid #b45309;background:#fff7ed;'
+          'border-radius:12px;padding:12px 14px;margin:10px 0 14px">'
+          'المنتج ده مش معروض للبيع دلوقتي، وبنعرض البديل الأقرب.</div>')
 
 
-def main():
-    apply = '--apply' in sys.argv
-    today = datetime.date.today()
-    last = {}
+def newest_reads():
+    newest = {}
     for line in open(LOG, encoding='utf-8'):
         try:
             o = json.loads(line)
         except ValueError:
             continue
-        d = o['read_at'][:10]
-        if d >= today.isoformat():
+        page = o.get('page')
+        if not page:
             continue
-        if o['page'] not in last or last[o['page']]['read_at'] < o['read_at']:
-            last[o['page']] = o
-    un = json.load(open(DATA, encoding='utf-8'))
-    fixed = 0
-    for key in un:
-        page = 'prices/' + key + '.html'
+        if page not in newest or o['read_at'] > newest[page]['read_at']:
+            newest[page] = o
+    return newest
+
+
+def main():
+    apply = '--apply' in sys.argv
+    newest = newest_reads()
+    old = json.load(open(DATA, encoding='utf-8'))
+    # the list follows the reads: out of stock now stays, back in stock leaves, no read at all
+    # keeps whatever the list already said
+    want = {}
+    for page, o in newest.items():
+        if o.get('available') == 'out_of_stock':
+            key = page[len('prices/'):-len('.html')]
+            want[key] = {'since': o['read_at'][:10]}
+    for key, meta in old.items():
+        if key not in want and 'prices/%s.html' % key not in newest:
+            want[key] = meta
+    dropped = len(old) - len([k for k in old if k in want])
+    off = stripped = 0
+    for page, o in newest.items():
+        if o.get('available') != 'out_of_stock':
+            continue
         path = os.path.join(ROOT, page)
-        if not os.path.exists(path) or page not in last:
+        if not os.path.exists(path):
             continue
-        old = last[page]
         t = open(path, encoding='utf-8').read()
-        m = PNUM.search(t)
-        if not m:
-            continue
-        cur = int(m.group(2).replace(',', ''))
-        src = re.search(r'<p class="psrc">([^<]*)', t)
-        src_txt = src.group(1) if src else ''
-        if cur == old['price'] and '{:,} جنيه'.format(old['price']) in src_txt:
-            continue
-        out = t[:m.start()] + m.group(1) + '{:,} جنيه'.format(old['price']) + t[m.end():]
-        # the date on the source line goes back with the price it belongs to
-        d = datetime.date.fromisoformat(old['read_at'][:10])
-        out = re.sub(r'(مقروء\s*)\d{1,2}\s+\S+\s+\d{4}',
-                     lambda mm: mm.group(1) + '%d %s %d' % (d.day, M[d.month - 1], d.year),
-                     out, count=1)
-        # the source line carries the price too: two numbers on one page is the defect itself
-        if src:
-            new_src = re.sub(r'[\d,]+\s*جنيه', '{:,} جنيه'.format(old['price']), src_txt, count=1)
-            out = out[:src.start(1)] + new_src + out[src.end(1):]
-        fixed += 1
-        if apply:
+        out = t
+        m = PBX.search(out)
+        if m:
+            out = out[:m.start()] + NOTICE + out[m.end():]
+            stripped += 1
+        if MARK in out:
+            i = out.find(MARK)
+            j = out.find('</div>', i) + len('</div>')
+            k = i - 1 if i and out[i - 1] == '\n' else i
+            out = out[:k] + out[j:]
+            off += 1
+        if out != t and apply:
             open(path, 'w', encoding='utf-8').write(out)
-    print('out-of-stock prices put back: %d pages%s' % (fixed, '' if apply else ' (dry run)'))
+    if apply and want != old:
+        json.dump(want, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('out of stock: %d pages without a price · %d stale notices off · %d entries left the list'
+          '%s' % (stripped, off, dropped, '' if apply else ' (dry run)'))
     return 0
 
 

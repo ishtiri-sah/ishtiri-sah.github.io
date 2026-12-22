@@ -168,11 +168,11 @@ GATES = [
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
     ('old prices hidden', ['build/strip-old-prices.py', '--apply']),
+    ('out-of-stock prices put back', ['build/revert-oos-prices.py', '--apply']),
     # a hidden price must not leave a price or a read date in the snippet
     ('hidden price claims', ['build/clear-hidden-price-claims.py', '--apply']),
-    # main, 22 Dec: an unavailable product shows no price at all — this reverses the step that
-    # put out-of-stock prices back. The old step stays on disk, unused, as the record of why.
-    ('out-of-stock prices cleared', ['build/clear-oos-prices.py', '--apply']),
+    # main, 22 Dec: an unavailable product keeps its dated price and loses the buy button
+    ('out-of-stock buy links', ['build/clear-oos-buy-links.py', '--apply']),
     ('one read per page', ['build/sync-read-dates.py', '--apply']),
     ('one price per page fix', ['build/sync-price-mentions.py', '--apply']),
     ('page reads logged', ['build/log-page-reads.py', '--apply']),

@@ -211,6 +211,7 @@ GATES = [
     # a number written in two numeral systems at once is a broken number, not a style
     ('mixed numerals', ['build/check-mixed-numerals.py']),
     ('structured data matches the page', ['build/check-jsonld.py']),
+    ('every product page is in a sitemap', ['build/check-sitemap-coverage.py']),
     # a step that quietly takes prices off pages: the count itself is a gate
     ('price coverage', ['build/check-price-coverage.py']),
     # how many pages would go stale tomorrow: reported, never a gate

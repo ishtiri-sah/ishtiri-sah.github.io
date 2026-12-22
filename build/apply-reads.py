@@ -57,6 +57,9 @@ def main():
             print('missing page', r['page'])
             continue
         t = open(p, encoding='utf-8').read()
+        # the stale branch rewrites t in place, so the comparison at the end needs the original:
+        # without it a page whose price was hidden reported "0 applied" and was never written
+        orig = t
         # an out-of-stock read changes the state, not the price: a price for something the store
         # has stopped selling is not a price (last unit at any number, a different offer, a page
         # error). The dated price already on the page stays, and only the availability line moves.
@@ -128,7 +131,7 @@ def main():
                 '<p class="psrc">%s · %s جنيه%s%s · %s · مقروء %s الساعة %s %s بتوقيت القاهرة، '
                 % (who, price, disc, by, state, date, r['clock'], r['half']),
                 new, count=1)
-        if new != t:
+        if new != orig:
             done += 1
             # every read goes into the history the page shows, so the block cannot fall behind the
             # page it describes; the same page at the same read minute is not logged twice

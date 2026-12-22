@@ -44,8 +44,13 @@ def main():
         s = open(p, encoding='utf-8').read()
         if 'data-delisted="1"' in s:
             continue
-        has_box = 'class="pnum"' in s
-        has_guide_price = bool(GUIDE_DATE.search(s))
+        # a box marked data-stale shows no number - it says "السعر بيتحدّث، شوفه على المتجر" - so
+        # the page is not showing a price and does not belong in this count (main, 22 Dec: the
+        # number must mean what it says)
+        has_box = bool(re.search(r'class="pnum"(?![^>]*data-stale)[^>]*>\s*[\d,]+\s*جنيه', s))
+        # a guide shows its prices in priceline blocks; the date alone proves nothing, since a
+        # page with a hidden price still carries the sentence "مقروء <date>"
+        has_guide_price = 'class="priceline"' in s and bool(GUIDE_DATE.search(s))
         if not (has_box or has_guide_price):
             continue
         on_site.add(rel)

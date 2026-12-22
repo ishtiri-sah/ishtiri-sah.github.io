@@ -18,8 +18,11 @@ ROOT = '/workspace/site19'
 GUIDE_DATE = re.compile(r'مقروء \d{1,2} (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) \d{4}')
 
 
+NUM = re.compile(r'class="pnum"(?![^>]*data-stale)[^>]*>\s*[\d,]+\s*جنيه')
+
+
 def shows_price(html):
-    return 'class="pnum"' in html or bool(GUIDE_DATE.search(html))
+    return bool(NUM.search(html)) or ('class="priceline"' in html and bool(GUIDE_DATE.search(html)))
 
 
 def main():

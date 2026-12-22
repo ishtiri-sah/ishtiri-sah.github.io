@@ -193,7 +193,41 @@ def insert_row(index_path, rec, kind, prefix=''):
     return None
 
 
+TEMPLATE_IDENTITY = ('vivo-y05e-2b', 'Y05e', 'فيفو Y05e', 'فيفو y05e')
+TEMPLATE_SLUG = 'vivo-y05e-2b'
+
+
+def template_bleed(rec, page):
+    """The page template is a published product page. If a page built for another model still
+    carries the template model's name or slug, the template leaked and the page is a lie about
+    which product it describes. Return the marker found, or None."""
+    if rec['slug'] == TEMPLATE_SLUG:
+        return None
+    for marker in TEMPLATE_IDENTITY:
+        if marker in page:
+            return marker
+    return None
+
+
+def self_test():
+    fake = {'slug': 'some-other-phone', 'name': 'تست'}
+    cases = [(fake, '<h1>فيفو Y05e</h1>', True),
+             (fake, '<a href="vivo-y05e-2b.html">x</a>', True),
+             (fake, '<h1>تكنو سبارك</h1>', False),
+             ({'slug': TEMPLATE_SLUG}, '<h1>فيفو Y05e</h1>', False)]
+    bad = 0
+    for rec, page, want in cases:
+        got = template_bleed(rec, page) is not None
+        if got != want:
+            bad += 1
+            print('SELFTEST FAIL', rec['slug'], repr(page[:20]), 'want', want, 'got', got)
+    print('self-test: %d cases, %d failures' % (len(cases), bad))
+    return bad
+
+
 def main():
+    if '--self-test' in sys.argv:
+        sys.exit(1 if self_test() else 0)
     tpl = open(TEMPLATE, encoding='utf-8').read()
     recs = load_records()
     print(f'records: {len(recs)}')
@@ -201,6 +235,11 @@ def main():
     for rec in recs:
         out = os.path.join(ROOT, 'prices', 'mobiles', rec['slug'] + '.html')
         page = build_page(rec, tpl)
+        bleed = template_bleed(rec, page)
+        if bleed:
+            problems.append('%s: template bleed - the built page still carries %r' % (rec['slug'], bleed))
+            print('REFUSED (template bleed) ' + os.path.relpath(out, ROOT))
+            continue
         if APPLY:
             open(out, 'w', encoding='utf-8').write(page)
         print(('wrote ' if APPLY else 'would write ') + os.path.relpath(out, ROOT))

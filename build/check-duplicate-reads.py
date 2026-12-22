@@ -13,7 +13,7 @@ import json
 import os
 import sys
 
-ROOT = '/workspace/site19'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 WINDOW_HOURS = 24
 

@@ -14,7 +14,7 @@ import os
 import re
 import sys
 
-ROOT = '/workspace/site19'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'data', 'absolute-claims.json')
 PATTERNS = [
     ('بتحدد', re.compile(r'بتحدد')),

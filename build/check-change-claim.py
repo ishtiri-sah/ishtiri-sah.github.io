@@ -15,7 +15,7 @@ import os
 import re
 import sys
 
-ROOT = '/workspace/site19'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 CHANGE = re.compile(r'آخر تغيير:\s*(نزل|طلع) من ([\d,]+) لـ([\d,]+) جنيه')
 FLOOR = 0.40

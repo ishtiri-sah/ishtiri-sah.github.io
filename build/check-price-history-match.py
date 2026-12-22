@@ -14,7 +14,7 @@ import os
 import re
 import sys
 
-ROOT = '/workspace/site19'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRICE = re.compile(r'class="pnum"(?![^>]*data-stale)[^>]*>\s*([\d,]+)\s*جنيه')
 LAST = re.compile(r'آخر قراية:\s*<b>([\d,]+) جنيه</b>')
 

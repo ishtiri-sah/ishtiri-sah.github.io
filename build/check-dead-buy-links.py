@@ -20,7 +20,7 @@ import re
 import subprocess
 import sys
 
-ROOT = '/workspace/site19'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'build', 'data', 'buy-link-status.json')
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/126 Safari/537.36')

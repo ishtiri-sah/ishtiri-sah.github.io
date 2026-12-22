@@ -130,7 +130,7 @@ def main():
             # drop the newline that came with the notice, so a re-run does not pile up blank lines
             k = i - 1 if i and s[i - 1] == '\n' else i
             s = s[:k] + s[j:]
-        box = s.find('<div class="pbx">')
+        box = s.find('<div class="pbx"')
         if box < 0:
             print('no price box:', slug)
             continue

@@ -19,7 +19,7 @@ import os
 import re
 import sys
 
-ROOT = '/workspace/site19'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRICED = re.compile(r'class="pnum"(?![^>]*data-stale)[^>]*>\s*[\d,]+\s*جنيه')
 PLAB = re.compile(r'class="plab">السعر على ([^<]+)<')
 PSRC = re.compile(r'class="psrc">([^<]{0,40})')

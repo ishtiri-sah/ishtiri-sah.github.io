@@ -13,7 +13,7 @@ key is built, and a row whose key is already there is a no-op.
 import json
 import os
 
-ROOT = '/workspace/site19'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 ALIAS = {
     'raneen': 'رنين',

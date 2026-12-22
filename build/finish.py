@@ -23,6 +23,8 @@ STEPS = [
     # an exclusion has to remove the page too: a generator only writes
     ('prune section pages', ['build/prune-section-pages.py', '--apply']),
     ('home sections', ['build/home-sections.py', '--apply']),
+    # data no one else has, on the pages Google crawls first: price movements and read coverage
+    ('flagged pages data', ['build/strengthen-flagged.py', '--apply']),
     ('hub rows filled', ['build/hub-rows-fill.py', '--apply']),
     # a filler can only guess which table a new row belongs in; this puts every row of a
     # price-band hub back under its own band before anything quotes those rows
@@ -95,11 +97,15 @@ STEPS = [
     # 4. the sitemap last, so its lastmod is the file's real mtime, then announce
     ('sitemaps', ['build/build-sitemaps.py']),
     ('indexnow ping', ['build/submit-indexnow.py']),
+    # the read lines on the hubs are written after the page dates were aligned: align again
+    ('page dates last', ['build/page-dates.py', '--apply']),
     # reports, not gates: an identical price block can be real, a hub mismatch can be one page
     ('duplicate price blocks', ['build/check-dup-prices.py']),
     ('hub audit', ['build/audit-hubs.py', '--json']),
 ]
 GATES = [
+    # a hub rewritten late in the run loses its row tags: retag it before the gates read it
+    ('hub filters last', ['build/apply-hub-filters.py', '--apply']),
     # the lines above a hub table are computed from its rows: they run last, after every step
     # that rewrites a row or a page, or they get overwritten by one of them
     ('hero + sitemap count', ['build/check-hero.py']),

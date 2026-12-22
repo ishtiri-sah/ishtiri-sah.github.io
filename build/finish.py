@@ -112,6 +112,12 @@ STEPS = [
     # reports, not gates: an identical price block can be real, a hub mismatch can be one page
     ('duplicate price blocks', ['build/check-dup-prices.py']),
     ('hub audit', ['build/audit-hubs.py', '--json']),
+    # the washers hub listed five prices and never answered «which size»: price per kilo
+    ('washers guide', ['build/add-washers-guide.py', '--apply']),
+    # the update-support page listed end dates and never priced them: cost per year of support
+    ('support value', ['build/add-support-value.py', '--apply']),
+    # the camera page listed megapixels and never priced what the money buys: say it
+    ('camera value', ['build/add-camera-value.py', '--apply']),
 ]
 GATES = [
     # c46/c60/c82 kept going back to 15 December: a tile quoted a product with no read in the

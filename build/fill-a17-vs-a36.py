@@ -54,7 +54,11 @@ def main():
         # the A17 page shows no price: the comparison says that instead of a number
         shown = 'مفيش سعر منشور دلوقتي'
         when = ('آخر قراية %s' % read.group(1)) if read else 'مفيش قراية'
+    # every build rewrites the marked spans, so the page follows the A17 page for good
     out = t.replace('{{A17_PRICE}}', shown).replace('{{A17_READ}}', when)
+    out = re.sub(r'(<b data-a17-price>)[^<]*(</b>)', lambda m: m.group(1) + shown + m.group(2), out)
+    out = re.sub(r'(<span data-a17-read>)[^<]*(</span>)', lambda m: m.group(1) + when + m.group(2), out)
+    out = re.sub(r'(<small data-a17-read>)[^<]*(</small>)', lambda m: m.group(1) + when + m.group(2), out)
     # the page may already carry a rendered answer from the day it was built: the A17 cell and
     # the description sentences are rewritten from the A17 page, so a fresh read reaches them
     if price and read:

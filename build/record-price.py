@@ -16,6 +16,7 @@ Availability comes from the page's own state, not from the wording of a notice: 
 the «المنتج اتشال من المتجر» headline is `delisted`, one carrying «غير متوفر حاليًا` is
 `out_of_stock`, and a page with neither is `in_stock`.
 """
+import importlib.util
 import glob, json, os, re, sys
 from datetime import datetime as _now
 

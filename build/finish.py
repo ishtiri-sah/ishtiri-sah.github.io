@@ -190,6 +190,8 @@ GATES = [
     ('price outliers', ['build/check-price-outliers.py']),
     # a step that quietly takes prices off pages: the count itself is a gate
     ('price coverage', ['build/check-price-coverage.py']),
+    # how many pages would go stale tomorrow: reported, never a gate
+    ('stale soon', ['build/stale-soon.py', '--limit', '5']),
     ('canonical price', ['build/check-canonical-price.py']),
     ('one price per page', ['build/check-one-price.py']),
     ('alternatives scope', ['build/check-alternatives-scope.py']),

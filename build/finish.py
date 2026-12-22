@@ -99,6 +99,8 @@ STEPS = [
     # 4. the sitemap last, so its lastmod is the file's real mtime, then announce
     ('sitemaps', ['build/build-sitemaps.py']),
     ('indexnow ping', ['build/submit-indexnow.py']),
+    # the generators still describe every price as read from the maker's own store: correct it
+    ('source claims', ['build/fix-source-claims.py', '--apply']),
     # the read lines on the hubs are written after the page dates were aligned: align again
     ('page dates last', ['build/page-dates.py', '--apply']),
     # reports, not gates: an identical price block can be real, a hub mismatch can be one page

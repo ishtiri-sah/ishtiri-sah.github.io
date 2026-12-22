@@ -201,18 +201,7 @@ def check(path):
                 # content changes, not when the calendar does: 30 days, and the review is
                 # about the guide still pointing at a product that exists.
                 limit = 7 if card_has_price(body) else 30
-                # A card whose page quotes no shop of its own (a buying guide, a comparison
-                # index) has no price of its own to re-read: its dates follow the pages it
-                # quotes, so the 7-day price rule does not apply to the card itself.
-                hm = re.search(r'<h3><a href="([^"]+)"', body)
-                if hm:
-                    tp = os.path.normpath(os.path.join(os.path.dirname(rel), hm.group(1)))
-                    try:
-                        th = open(os.path.join(ROOT, tp), encoding='utf-8').read()
-                    except Exception:
-                        th = ''
-                    if th and not re.search(r'https://(?:www\.)?(?:2b\.com\.eg|raneen\.com|samsung\.com)', th):
-                        limit = 400
+
                 if (datetime.date.today() - d).days > limit:
                     faults.append('%s: stale card date %s (older than %d days) — %s'
                                   % (rel, d.isoformat(), limit, title[:50]))

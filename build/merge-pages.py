@@ -30,7 +30,7 @@ STUB = '''<!doctype html>
 <meta http-equiv="refresh" content="0; url={target}">
 <style>body{{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f7f8f7;color:#1d2b23;margin:0;padding:40px 20px;line-height:1.8}}main{{max-width:640px;margin:0 auto;background:#fff;border:1px solid #e3e7e4;border-radius:14px;padding:26px}}a{{color:#1f7a4d}}</style>
 </head>
-<body>
+<body data-delisted="1">
 <main>
 <p>الصفحة دي اتنقلت. المنتج بقى في صفحة واحدة:</p>
 <p><a href="{target}">{target}</a></p>

@@ -24,6 +24,7 @@ from model_bidi import isolate_html
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 APPLY = '--apply' in sys.argv
+FORCE = '--force' in sys.argv
 
 spec = importlib.util.spec_from_file_location('bpb', os.path.join(HERE, 'build-phones-brands.py'))
 bpb = importlib.util.module_from_spec(spec)
@@ -211,16 +212,30 @@ def main():
     shell = open(os.path.join(ROOT, 'prices', 'audio', 'index.html'), encoding='utf-8').read()
     for rec in recs:
         page = bpb.build_page(rec, tpl)
+        # A page that already exists was not written by this builder: it is published and
+        # hand-maintained. Overwriting it with a template clone is how a Vivo Y05e record got
+        # into every microwave page on 22 Dec. Refuse unless --force.
+
         page = page.replace('https://ishtiri-sah.github.io/prices/mobiles/', f'https://ishtiri-sah.github.io/prices/{section}/')
         page = page.replace('../mobiles/', '../' + section + '/')
         page = page.replace('الأسعار</a> / موبايلات /', 'الأسعار</a> / ' + cfg['heading'] + ' /')
         page = page.replace('href="./">كل الموبايلات بأسعارها</a>', f'href="./">{cfg["heading"]}</a>')
         p = os.path.join(out_dir, rec['slug'] + '.html')
+        if os.path.exists(p) and not FORCE:
+            print('refuse (already published) ' + os.path.relpath(p, ROOT))
+            continue
+        bleed = [b for b in ('vivo-y05e-2b', 'فيفو Y05e', 'vivo y05e') if b in page]
+        if bleed:
+            sys.exit('template bleed: the page built for %s still carries the template product %r - refusing'
+                     % (rec['slug'], bleed[0]))
         print(('wrote ' if APPLY else 'would write ') + os.path.relpath(p, ROOT))
         if APPLY:
             open(p, 'w', encoding='utf-8').write(isolate_html(page))
     idx = build_index(section, cfg, recs, shell)
     ip = os.path.join(out_dir, 'index.html')
+    if os.path.exists(ip) and not FORCE:
+        print('refuse (already published) ' + os.path.relpath(ip, ROOT))
+        return
     print(('wrote ' if APPLY else 'would write ') + os.path.relpath(ip, ROOT))
     if APPLY:
         open(ip, 'w', encoding='utf-8').write(idx)

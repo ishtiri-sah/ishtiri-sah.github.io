@@ -47,6 +47,8 @@ STEPS = [
     # a page generated late in the run starts without the nav; top it up before measuring
     ('sections nav top-up', ['build/add-all-sections-nav.py', '--apply']),
     ('index answers', ['build/add-index-answer.py', '--apply']),
+    # a description that quotes a price without its read date promises a number it cannot stand behind
+    ('description dates', ['build/fix-description-dates.py', '--apply']),
     ('meta descriptions', ['build/sync-meta-descriptions.py', '--apply']),
     # one page, one title: rebuilt from the full h1, then the search index reads the new ones
     ('unique titles', ['build/fix-dup-meta.py', '--apply']),
@@ -112,6 +114,8 @@ STEPS = [
     # reports, not gates: an identical price block can be real, a hub mismatch can be one page
     ('duplicate price blocks', ['build/check-dup-prices.py']),
     ('hub audit', ['build/audit-hubs.py', '--json']),
+    # the title rule in code: a price in a title needs a read from the last three days
+    ('title price age', ['build/check-title-price-age.py']),
     # the washers hub listed five prices and never answered «which size»: price per kilo
     ('washers guide', ['build/add-washers-guide.py', '--apply']),
     # the update-support page listed end dates and never priced them: cost per year of support

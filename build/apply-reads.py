@@ -137,6 +137,10 @@ def main():
             # page it describes; the same page at the same read minute is not logged twice
             log = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
             stamp = '%sT%s' % (iso_date(date), clock24(r['clock'], r['half']))
+            # a stamp later than now means the half was read wrong (6:53 صباحاً written مساءً):
+            # record the real moment instead of a reading that has not happened yet
+            if stamp > datetime.datetime.now().isoformat()[:16]:
+                stamp = datetime.datetime.now().isoformat()[:16]
             row = dict(page=r['page'], store=(r.get('shop') or '').lower(), price=r['price'],
                        was=r.get('was'), available='in_stock', read_at=stamp,
                        source=r.get('source', ''), seller=r.get('seller'),

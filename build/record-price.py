@@ -94,6 +94,7 @@ def load_keys():
 def main():
     keys = load_keys()
     added, seen = 0, 0
+    future = []
     now = datetime.now().replace(microsecond=0).isoformat()
     out = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
@@ -105,6 +106,12 @@ def main():
         seen += 1
         if (r['page'], r['read_at']) in keys:
             continue
+        if _future(r['read_at']):
+            # a read time later than now is a page clock read as a wall clock (6:53 صباحاً written
+            # as 6:53 مساءً). Logging it would put a reading in the future and make every report
+            # that trusts the log wrong, so it is refused here and named.
+            future.append(r['page'] + ' ' + r['read_at'])
+            continue
         r['logged_at'] = now
         out.append(json.dumps(r, ensure_ascii=False))
         keys.add((r['page'], r['read_at']))
@@ -113,8 +120,10 @@ def main():
         with open(LOG, 'a', encoding='utf-8') as f:
             for line in out:
                 f.write(line + '\n')
-    print('price history: %d pages with a price, %d new readings%s' %
-          (seen, added, '' if APPLY else ' [dry]'))
+    for f in future[:10]:
+        print('refused a future read time:', f)
+    print('price history: %d pages with a price, %d new readings, %d future times refused%s' %
+          (seen, added, len(future), '' if APPLY else ' [dry]'))
     return 0
 
 

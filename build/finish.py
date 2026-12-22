@@ -170,7 +170,9 @@ GATES = [
     ('old prices hidden', ['build/strip-old-prices.py', '--apply']),
     # a hidden price must not leave a price or a read date in the snippet
     ('hidden price claims', ['build/clear-hidden-price-claims.py', '--apply']),
-    ('out-of-stock prices put back', ['build/revert-oos-prices.py', '--apply']),
+    # main, 22 Dec: an unavailable product shows no price at all — this reverses the step that
+    # put out-of-stock prices back. The old step stays on disk, unused, as the record of why.
+    ('out-of-stock prices cleared', ['build/clear-oos-prices.py', '--apply']),
     ('one read per page', ['build/sync-read-dates.py', '--apply']),
     ('one price per page fix', ['build/sync-price-mentions.py', '--apply']),
     ('page reads logged', ['build/log-page-reads.py', '--apply']),
@@ -181,6 +183,8 @@ GATES = [
     # a dead 2b product answers with a search page, never a 404: keep those urls off the site
     ('2b dead links', ['build/check-2b-dead-links.py']),
     ('history logged', ['build/check-history-logged.py']),
+    # a price that cannot be real is not published
+    ('price outliers', ['build/check-price-outliers.py']),
     ('canonical price', ['build/check-canonical-price.py']),
     ('one price per page', ['build/check-one-price.py']),
     ('alternatives scope', ['build/check-alternatives-scope.py']),

@@ -100,6 +100,9 @@ STEPS = [
     ('hub audit', ['build/audit-hubs.py', '--json']),
 ]
 GATES = [
+    # the lines above a hub table are computed from its rows: they run last, after every step
+    # that rewrites a row or a page, or they get overwritten by one of them
+    ('hub lines last', ['build/fix-hub-lines.py', '--apply']),
     ('hero + sitemap count', ['build/check-hero.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),
@@ -166,6 +169,11 @@ GATES = [
     # a quoted price carries the date it was read: when the source page is read again the quote
     # has to move with it, or one page shows two dates for the same price
     ('quoted read dates', ['build/check-quoted-read-dates.py']),
+    # steps after the top-up can still rewrite a page without the nav: run it again here
+    ('sections nav last', ['build/add-all-sections-nav.py', '--apply']),
+    # a page that opens another product's shop page gets that product's price written onto it
+    # every morning: the link has to name the product the page is about
+    ('buy link model', ['build/check-buy-link-model.py']),
 ]
 
 

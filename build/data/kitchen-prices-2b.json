@@ -5,9 +5,9 @@
    "slug": "toshiba-4b-60cm-2b",
    "brand": "توشيبا",
    "ar": "توشيبا بوتاجاز 4 شعلات، 60 سم، أمان كامل، RT260MG4GE",
-   "price": 13249,
+   "price": 13039,
    "was": 17649,
-   "ts": "2026-12-11T19:05:33+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/toshiba-gas-cooker-4-burner-60cm-with-full-safety-gray-rt260mg4ge-mg.html",
    "specs": [
@@ -50,7 +50,7 @@
    "ar": "بيكو بوتاجاز 5 شعلات، 90 سم، ديجيتال، أمان كامل، BGGR 11225 GX2",
    "price": 19669,
    "was": 27799,
-   "ts": "2026-12-11T19:05:52+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/beko-gas-cooker-5-burner-90cm-digital-full-safety-silver-bggr-11225-gx2.html",
    "specs": [
@@ -93,7 +93,7 @@
    "ar": "توشيبا بوتاجاز 5 شعلات، 90 سم، أمان كامل، RLA2-90MG5GE",
    "price": 24349,
    "was": 32499,
-   "ts": "2026-12-11T19:05:38+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/toshiba-gas-cooker-5-burner-90-cm-full-safety-gray-rla2-90mg5ge-mg-eg.html",
    "specs": [
@@ -136,7 +136,7 @@
    "ar": "أريستون بوتاجاز 5 شعلات، 90 سم، شبكة حديد، أمان كامل، ARR9GGF43129XEG",
    "price": 24849,
    "was": 33149,
-   "ts": "2026-12-11T19:05:42+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/ariston-gas-cooker-90-cm-5-burners-cast-iron-full-safety-silver-arr9ggf43129xeg.html",
    "specs": [
@@ -187,7 +187,7 @@
    "ar": "زانوسي تيست ماكس بوتاجاز 5 شعلات، 90 سم، إير فراير، ZCG7326XA",
    "price": 31989,
    "was": 46599,
-   "ts": "2026-12-11T19:05:56+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/zanussi-tastemax-air-fry-gas-cooker-90-cm-brushed-stainless-steel-zcg7326xa-6528.html",
    "specs": [
@@ -232,9 +232,9 @@
    "slug": "fresh-jampo-5b-90cm-raneen",
    "brand": "فريش",
    "ar": "فريش جامبو بوتاجاز غاز، 5 شعلات، 90×60 سم، بفرن — فضي",
-   "price": 13038,
+   "price": 13037,
    "was": 14663,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "store": "raneen",
    "url": "https://www.raneen.com/ar/fresh-jampo-gas-cooker-5-burners-90-60-cm-silver500003117slv-conf",
    "specs": [
@@ -290,7 +290,7 @@
    "ar": "زانوسي بوتاجاز بلت إن غاز، 4 شعلات، 60×60 سم، ZGH65414XA — فضي",
    "price": 11890,
    "was": 13312,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "store": "raneen",
    "url": "https://www.raneen.com/ar/zanussi-zgh65414xa-stainless-steel-gas-cooker-built-in-4-burner-60-60-cm-silver-1",
    "specs": [
@@ -347,7 +347,7 @@
    "ar": "فريش قلاية هوائية 7 لتر، 1800 وات، ميكانيكية، FAF-M1800",
    "price": 4549,
    "was": 6049,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/fresh-air-fryer-mechanical-1800-watt-7-liter-with-hand-silver-faf-m1800-18916.html",
    "specs": [
@@ -391,7 +391,7 @@
    "ar": "تيفال قلاية هوائية رقمية 5 لتر، 1600 وات، EY2458E2",
    "price": 6899,
    "was": 9199,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/tefal-digital-air-fryer-5-liters-1600-watt-ey2458e2-black.html",
    "specs": [
@@ -435,7 +435,7 @@
    "ar": "كيسليكت قلاية هوائية رقمية 8 لتر، 2000 وات، بشباك مشاهدة، AF800B_KS",
    "price": 7349,
    "was": 9799,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/kieslect-digital-air-fryer-with-viewing-window-8-liter-2000-watt-black-af800b-ks.html",
    "specs": [

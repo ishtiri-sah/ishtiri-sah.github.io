@@ -9,7 +9,7 @@
    "price": 769,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T11:54:04",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/chicco-ch10607-00-toothpaste-with-fluoride-for-6-years-and-o.jpg",
     "w": 700,
@@ -26,7 +26,7 @@
    "price": 149,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T11:54:10",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/eva-eva-skin-clinic-collagen-facial-cleanser-150ml.jpg",
     "w": 680,
@@ -43,7 +43,7 @@
    "price": 89,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T11:54:14",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/nivea-deep-black-carbon-espresso-48h-men-spray-150ml-black.jpg",
     "w": 100,
@@ -60,7 +60,7 @@
    "price": 109,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T11:54:15",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/sairo-apres-shampooing-hair-conditioner-normal-hair-750-ml-m.jpg",
     "w": 500,
@@ -77,7 +77,7 @@
    "price": 159,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:33",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/3000551.jpg",
     "w": 100,
@@ -94,7 +94,7 @@
    "price": 399,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:04:35",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/4005900908049.jpg",
     "w": 100,
@@ -111,7 +111,7 @@
    "price": 159,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:37",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/6624000181022.jpg",
     "w": 528,
@@ -125,10 +125,10 @@
    "brand": "فازلين",
    "kind": "مرطب",
    "url": "https://www.raneen.com/ar/adams-heaven-vaseline-medical-skin-moisturizer-with-cocoa-butter-100-ml-white",
-   "price": 89,
+   "price": 90,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:04:39",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/adams-heaven-vaseline-medical-skin-moisturizer-with-cocoa-bu.jpg",
     "w": 100,
@@ -145,7 +145,7 @@
    "price": 379,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:04:41",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/asquare-2151.jpg",
     "w": 100,
@@ -162,7 +162,7 @@
    "price": 579,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:43",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/avon-care-nourishing-and-moisturizing-cream-400ml.jpg",
     "w": 700,
@@ -179,7 +179,7 @@
    "price": 59,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:45",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/b-potato-banana-shampoo-for-kids-200ml.jpg",
     "w": 680,
@@ -196,7 +196,7 @@
    "price": 59,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:47",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/beauty-of-joseon-dynasty-cream-50ml-for-women.jpg",
     "w": 500,
@@ -213,7 +213,7 @@
    "price": 709,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:50",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/beesline-apitherapy-instant-bright-moisturizing-radiating-an.jpg",
     "w": 512,
@@ -230,7 +230,7 @@
    "price": 219,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:04:52",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/betadine-intimate-moisturizing-wash-for-women-250-ml.jpg",
     "w": 700,
@@ -247,7 +247,7 @@
    "price": 120,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:54",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/nivea-men-sensitive-shaving-cream-100-ml.jpg",
     "w": 100,
@@ -264,7 +264,7 @@
    "price": 99,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:56",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/nivea-soft-moisturizing-cream-with-berry-blossom-freshies-sc.jpg",
     "w": 100,
@@ -281,7 +281,7 @@
    "price": 509,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:04:58",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/sanosan-kids-2in1-shower-gel-and-shampoo-with-strawberry-sce.jpg",
     "w": 100,
@@ -298,7 +298,7 @@
    "price": 70,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:05:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/sensodyne-original-toothpaste-50-ml.jpg",
     "w": 700,
@@ -315,7 +315,7 @@
    "price": 70,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:05:02",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/signal-complete-8-nature-elements-clove-sensitive-toothpaste.jpg",
     "w": 700,
@@ -332,7 +332,7 @@
    "price": 119,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:04",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/sky-iveen-baby-shampoo-250ml-for-women.jpg",
     "w": 700,
@@ -349,7 +349,7 @@
    "price": 319,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:06",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/tola-baby-shampoo-250-ml-hair-oil-replacement-150-ml.jpg",
     "w": 680,
@@ -366,7 +366,7 @@
    "price": 139,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:05:08",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/vaseline-blue-seal-nourishing-skin-jelly-with-vitamin-e-100-.jpg",
     "w": 100,
@@ -383,7 +383,7 @@
    "price": 279,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:10",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/vaseline-intensive-care-aloe-soothe-non-greasy-lotion-for-dr.jpg",
     "w": 100,
@@ -400,7 +400,7 @@
    "price": 179,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:12",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/vaseline-lip-therapy-7g-for-women.jpg",
     "w": 100,
@@ -417,7 +417,7 @@
    "price": 71,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:15",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/vaseline-tamara-jelly-pure-to-deeply-protect-and-maintain-sk.jpg",
     "w": 100,
@@ -434,7 +434,7 @@
    "price": 90,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:05:19",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/beauty/wild-emoform-toothpaste-for-sensitive-teeth-50-ml.jpg",
     "w": 700,
@@ -451,7 +451,7 @@
    "price": 449,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:21",
+   "ts": "2026-12-21T20:26:00+02:00",
    "img": {
     "src": "img/beauty/xq-salicylic-acid-face-wash-for-oily-combination-skin-200ml.jpg",
     "w": 700,
@@ -468,7 +468,7 @@
    "price": 199,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:36",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/bobini-baby-shower-gel-shampoo-300ml-hypoallergenic-floral-s.jpg",
     "w": 700,
@@ -485,7 +485,7 @@
    "price": 409,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:05:39",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/cica-lab-life-soothing-cream-50-ml.jpg",
     "w": 700,
@@ -502,7 +502,7 @@
    "price": 129,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:44",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/cleo-cleo-vitamin-c-cleansing-gel-150ml.jpg",
     "w": 680,
@@ -519,7 +519,7 @@
    "price": 389,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:05:47",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/colgate-cavity-protection-fluoride-toothpaste-with-calcium-1.jpg",
     "w": 700,
@@ -536,7 +536,7 @@
    "price": 49,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:05:55",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/dabur-original-miswak-antibacterial-herbal-toothpaste-with-a.jpg",
     "w": 700,
@@ -553,7 +553,7 @@
    "price": 369,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:05:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/dove-dove-intensive-repair-shampoo-1l.jpg",
     "w": 100,
@@ -570,7 +570,7 @@
    "price": 279,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:03",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/dove-go-fresh-48h-antiperspirant-deodorant-spray-with-apple-.jpg",
     "w": 100,
@@ -587,7 +587,7 @@
    "price": 280,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:06:06",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/dove-go-fresh-antiperspirant-and-anti-transpirant-deodorant-.jpg",
     "w": 100,
@@ -604,7 +604,7 @@
    "price": 280,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:09",
+   "ts": "2026-12-19T20:20:00+02:00",
    "img": {
     "src": "img/beauty/dove-men-and-care-48h-antiperspirant-anti-yellow-stains-and-.jpg",
     "w": 100,
@@ -621,7 +621,7 @@
    "price": 279,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:12",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/dove-nourishing-secrets-restoring-ritual-body-lotion-with-co.jpg",
     "w": 100,
@@ -638,7 +638,7 @@
    "price": 409,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:16",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/emami-miracle-almond-double-conditioning-shampoo-with-nouris.jpg",
     "w": 700,
@@ -655,7 +655,7 @@
    "price": 89,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:06:19",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/eva-skin-care-cream-with-glycerin-for-dryskin-170-gm.jpg",
     "w": 680,
@@ -672,7 +672,7 @@
    "price": 62,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:25",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/eva-smokers-cleansing-tooth-powder-with-clove-40g.jpg",
     "w": 700,
@@ -689,7 +689,7 @@
    "price": 62,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:29",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/eva-smokers-cleansing-tooth-powder-with-miswak-40g.jpg",
     "w": 700,
@@ -706,7 +706,7 @@
    "price": 179,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:33",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/garnier-fast-clear-daily-exfoliating-face-wash-with-vitamin-.jpg",
     "w": 700,
@@ -723,7 +723,7 @@
    "price": 129,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:06:36",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/hepta-panthenol-face-body-cream-100ml.jpg",
     "w": 700,
@@ -740,7 +740,7 @@
    "price": 59,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:41",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/himalaya-hair-cream-210-ml.jpg",
     "w": 700,
@@ -757,7 +757,7 @@
    "price": 99,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:44",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/himalaya-protein-hair-cream-extra-nourishment-140ml-unisex-a.jpg",
     "w": 500,
@@ -774,7 +774,7 @@
    "price": 369,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:06:47",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/l-oreal-paris-smartbond-step-3-moisturizing-conditioner-afte.jpg",
     "w": 700,
@@ -791,7 +791,7 @@
    "price": 409,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:06:51",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/l-oreal-professional-expert-mythic-oil-shampoo-for-women-100.jpg",
     "w": 700,
@@ -808,7 +808,7 @@
    "price": 859,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:06:54",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/l-oreal-professionnel-serie-expert-vitamino-color-shampoo-fo.jpg",
     "w": 700,
@@ -825,7 +825,7 @@
    "price": 369,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:06:58",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/l-oreal-professionnel-smart-bond-step-1-additive-hair-streng.jpg",
     "w": 700,
@@ -842,7 +842,7 @@
    "price": 309,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:07:02",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/l-oreal-serre-expert-vitamino-colour-gentle-cleansing-shampo.jpg",
     "w": 700,
@@ -856,10 +856,10 @@
    "brand": "",
    "kind": "كريم",
    "url": "https://www.raneen.com/ar/lavie-high-porosity-cream-100gram",
-   "price": 61,
+   "price": 62,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:07:06",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/lavie-high-porosity-cream-100gram.jpg",
     "w": 700,
@@ -876,7 +876,7 @@
    "price": 92,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:07:10",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/lavie-low-porosity-cream-100gram.jpg",
     "w": 472,
@@ -893,7 +893,7 @@
    "price": 249,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:07:14",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/moisturizing-cream-for-skin-with-panthenol-hair-oil-multi-co.jpg",
     "w": 680,
@@ -910,7 +910,7 @@
    "price": 369,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:07:17",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/neutrogena-hydro-boost-water-gel-facial-cleanser-200-ml.jpg",
     "w": 100,
@@ -927,7 +927,7 @@
    "price": 459,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:07:21",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/neutrogena-spot-controlling-and-cleansing-facial-wash-with-s.jpg",
     "w": 100,
@@ -944,7 +944,7 @@
    "price": 379,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:07:25",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/nivea-48h-smoothing-body-lotion-with-deep-moisture-serum-and.jpg",
     "w": 100,
@@ -961,7 +961,7 @@
    "price": 41,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:07:29",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/beauty/nivea-cocoa-butter-body-cream-50-ml-gold.jpg",
     "w": 100,

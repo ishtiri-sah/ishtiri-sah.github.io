@@ -9,7 +9,7 @@
    "price": 260,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:07:32",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/8y-o03a-0md8.jpg",
     "w": 700,
@@ -26,7 +26,7 @@
    "price": 9819,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:07:36",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/alcoach-cast-iron-adjustable-dumbbell-50kg-set-hand-weight-w.jpg",
     "w": 700,
@@ -43,7 +43,7 @@
    "price": 2819,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:07:42",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/york-chrome-dumbbell-set-with-soft-coated-handle-up-to-20-kg.jpg",
     "w": 496,
@@ -60,7 +60,7 @@
    "price": 909,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:07:46",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/dumbbell-weight-range-weight-2k-in-2-light-blue.jpg",
     "w": 688,
@@ -77,7 +77,7 @@
    "price": 299,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:07:49",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-1047.jpg",
     "w": 700,
@@ -94,7 +94,7 @@
    "price": 499,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:07:53",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-1053.jpg",
     "w": 700,
@@ -111,7 +111,7 @@
    "price": 250,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:07:56",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-1117.jpg",
     "w": 700,
@@ -128,7 +128,7 @@
    "price": 789,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-956.jpg",
     "w": 700,
@@ -145,7 +145,7 @@
    "price": 2009,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:04",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-957.jpg",
     "w": 700,
@@ -162,7 +162,7 @@
    "price": 1209,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:09",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-960.jpg",
     "w": 700,
@@ -179,7 +179,7 @@
    "price": 729,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:08:12",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/non-slip-exercise-mat-pink-2.jpg",
     "w": 700,
@@ -196,7 +196,7 @@
    "price": 499,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:08:17",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/penguin-waterproof-sport-mat-60-180-cm-blue-1.jpg",
     "w": 700,
@@ -213,7 +213,7 @@
    "price": 11289,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:08:21",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/profit-weight-bench-kl-j-309a-2-black-grey.jpg",
     "w": 438,
@@ -230,7 +230,7 @@
    "price": 180,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:25",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/rubber-band-with-handle-for-training-yellow-black.jpg",
     "w": 700,
@@ -247,7 +247,7 @@
    "price": 359,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:08:28",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/sh1096818g53-1.jpg",
     "w": 700,
@@ -264,7 +264,7 @@
    "price": 1509,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:33",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/ta-sports-exercise-rubber-dumbbell-10-kg-td1210.jpg",
     "w": 700,
@@ -281,7 +281,7 @@
    "price": 36019,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:37",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/bh-g260-electromagnetic-fitness-bike-150kg-silver.jpg",
     "w": 700,
@@ -298,7 +298,7 @@
    "price": 6349,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:41",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/profit-klj-8-2a-fitness-bike-120kg-lcd-display-black.jpg",
     "w": 700,
@@ -315,7 +315,7 @@
    "price": 26199,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:45",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/super-active-treadmill-with-a-weight-capacity-of-up-to-160-k.jpg",
     "w": 680,
@@ -332,7 +332,7 @@
    "price": 450,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:08:48",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/double-ab-spinning-wheel-abdominal-exercise-roda-pull-up-coa.jpg",
     "w": 700,
@@ -349,7 +349,7 @@
    "price": 639,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:52",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-1033.jpg",
     "w": 700,
@@ -366,7 +366,7 @@
    "price": 6049,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:08:56",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-1034.jpg",
     "w": 700,
@@ -383,7 +383,7 @@
    "price": 1919,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:09:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-1037.jpg",
     "w": 700,
@@ -400,7 +400,7 @@
    "price": 1019,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:09:04",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-943.jpg",
     "w": 700,
@@ -417,7 +417,7 @@
    "price": 849,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:09:07",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/eg-scout-as-ms-946.jpg",
     "w": 700,
@@ -434,7 +434,7 @@
    "price": 199,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:09:11",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/exbrith-rubber-inflatable-basketball-6-cm-3-pieces-multicolo.jpg",
     "w": 700,
@@ -451,7 +451,7 @@
    "price": 8359,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:09:15",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/exercise-wheel-to-remove-sagging-abdomen-and-melt-fat-white-.jpg",
     "w": 700,
@@ -468,7 +468,7 @@
    "price": 2689,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:09:19",
+   "ts": "2026-12-21T20:30:00+02:00",
    "img": {
     "src": "img/sport/gorilla-sportsr-power-bag-5kg-10kg-15kg-20kg-25kg-30kg-fille.jpg",
     "w": 700,
@@ -485,7 +485,7 @@
    "price": 399,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:09:22",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/k0-2j9w-swa6.jpg",
     "w": 700,
@@ -502,7 +502,7 @@
    "price": 839,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:09:27",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/ld-3s3s-lga5.jpg",
     "w": 700,
@@ -519,7 +519,7 @@
    "price": 110,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T20:09:31",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/sport/liveup-ls3204-exersice-band-1200-15-0-5-cm-multicolor-2.jpg",
     "w": 556,
@@ -536,7 +536,7 @@
    "price": 1009,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T20:09:34",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/sport/mx-ezg9-u9mk.jpg",
     "w": 700,

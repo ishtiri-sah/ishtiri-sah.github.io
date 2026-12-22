@@ -9,7 +9,7 @@
    "price": 349,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:58",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/252-homepro.jpg",
     "w": 700,
@@ -26,7 +26,7 @@
    "price": 329,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:58",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/6224003525108.jpg",
     "w": 700,
@@ -43,7 +43,7 @@
    "price": 3829,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:58",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/6224010564794.jpg",
     "w": 700,
@@ -60,7 +60,7 @@
    "price": 3019,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:58",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/8806179656862-hnf.jpg",
     "w": 700,
@@ -77,7 +77,7 @@
    "price": 3529,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:58",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/8809533009441-hnf.jpg",
     "w": 700,
@@ -94,7 +94,7 @@
    "price": 309,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:58",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/al-rawey-1549-3.jpg",
     "w": 700,
@@ -111,7 +111,7 @@
    "price": 2509,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:58",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/berghoff-aluminum-frying-pan-with-handle-20-cm-black.jpg",
     "w": 100,
@@ -128,7 +128,7 @@
    "price": 3059,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:58",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/berghoff-stainless-steel-knife-set-3-pieces-brown.jpg",
     "w": 100,
@@ -145,7 +145,7 @@
    "price": 154,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/el-dahan-strainer-26-cm-silver-dhahom0m108.jpg",
     "w": 100,
@@ -162,7 +162,7 @@
    "price": 50,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1020826dgy.jpg",
     "w": 700,
@@ -179,7 +179,7 @@
    "price": 95,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1136408brn.jpg",
     "w": 700,
@@ -196,7 +196,7 @@
    "price": 849,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1137018clr.jpg",
     "w": 100,
@@ -213,7 +213,7 @@
    "price": 78,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1137139or1.jpg",
     "w": 700,
@@ -230,7 +230,7 @@
    "price": 225,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1137538mc1.jpg",
     "w": 100,
@@ -247,7 +247,7 @@
    "price": 799,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1138332ol1.jpg",
     "w": 700,
@@ -261,10 +261,10 @@
    "brand": "",
    "kind": "طقم أطباق",
    "url": "https://www.raneen.com/ar/ho1139384brn",
-   "price": 2599,
+   "price": 2499,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1139384brn.jpg",
     "w": 700,
@@ -281,7 +281,7 @@
    "price": 699,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1141091cl1.jpg",
     "w": 1000,
@@ -298,7 +298,7 @@
    "price": 599,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1141688bnb.jpg",
     "w": 700,
@@ -315,7 +315,7 @@
    "price": 142,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1142264sng.jpg",
     "w": 700,
@@ -332,7 +332,7 @@
    "price": 798,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1145583sl1.jpg",
     "w": 700,
@@ -346,10 +346,10 @@
    "brand": "",
    "kind": "حلة",
    "url": "https://www.raneen.com/ar/ho1147427slv",
-   "price": 4199,
+   "price": 3999,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1147427slv.jpg",
     "w": 100,
@@ -366,7 +366,7 @@
    "price": 65,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1148323clr.jpg",
     "w": 700,
@@ -383,7 +383,7 @@
    "price": 3299,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1148366slv.jpg",
     "w": 100,
@@ -400,7 +400,7 @@
    "price": 6549,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/kenwood-6l-electric-pressure-cooker-1000w-16-in-1-multifunct.jpg",
     "w": 100,
@@ -417,7 +417,7 @@
    "price": 3249,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/lia24ys01db2350.jpg",
     "w": 700,
@@ -434,7 +434,7 @@
    "price": 330,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/love-glass-cups-set-6-pieces-195-cc-clear-gold-hmdhom06928.jpg",
     "w": 700,
@@ -451,7 +451,7 @@
    "price": 251,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/nouval-knife-set-6-pieces-silver-novhom04587.jpg",
     "w": 700,
@@ -468,7 +468,7 @@
    "price": 1279,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/porcelain-dinnerware-set-7-pieces-dark-blue.jpg",
     "w": 700,
@@ -485,7 +485,7 @@
    "price": 9720,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/tefal-clipso-plus-pressure-cooker-12-liter-silver-ho1054080s.jpg",
     "w": 604,
@@ -502,7 +502,7 @@
    "price": 685,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/tobacco-stainless-steel-pressure-cooker-10-liter-silver-red-.jpg",
     "w": 700,
@@ -516,10 +516,10 @@
    "brand": "",
    "kind": "صينية تقديم",
    "url": "https://www.raneen.com/ar/ho1035497lgr",
-   "price": 120,
+   "price": 93,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1035497lgr.jpg",
     "w": 100,
@@ -536,7 +536,7 @@
    "price": 1675,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1039900slv.jpg",
     "w": 100,
@@ -553,7 +553,7 @@
    "price": 123,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1052748ma8.jpg",
     "w": 700,
@@ -570,7 +570,7 @@
    "price": 1223,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1058015ol1.jpg",
     "w": 100,
@@ -587,7 +587,7 @@
    "price": 58,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1058206trq.jpg",
     "w": 100,
@@ -604,7 +604,7 @@
    "price": 179,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1058272ptr.jpg",
     "w": 100,
@@ -621,7 +621,7 @@
    "price": 728,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:45:59",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1062836brz.jpg",
     "w": 700,
@@ -638,7 +638,7 @@
    "price": 599,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1062837dr1.jpg",
     "w": 700,
@@ -655,7 +655,7 @@
    "price": 100,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1067128mc1.jpg",
     "w": 100,
@@ -672,7 +672,7 @@
    "price": 200,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1074530clr.jpg",
     "w": 700,
@@ -689,7 +689,7 @@
    "price": 73,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1078701gr3.jpg",
     "w": 700,
@@ -706,7 +706,7 @@
    "price": 379,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1079074drd.jpg",
     "w": 700,
@@ -720,10 +720,10 @@
    "brand": "",
    "kind": "طقم حلل",
    "url": "https://www.raneen.com/ar/ho1079600blk",
-   "price": 6999,
+   "price": 6799,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1079600blk.jpg",
     "w": 100,
@@ -740,7 +740,7 @@
    "price": 108,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1081349lbl.jpg",
     "w": 700,
@@ -757,7 +757,7 @@
    "price": 2357,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1090771red.jpg",
     "w": 100,
@@ -774,7 +774,7 @@
    "price": 1299,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1096249slv.jpg",
     "w": 700,
@@ -788,10 +788,10 @@
    "brand": "",
    "kind": "طبق",
    "url": "https://www.raneen.com/ar/ho1101573gry",
-   "price": 147,
+   "price": 100,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1101573gry.jpg",
     "w": 700,
@@ -808,7 +808,7 @@
    "price": 230,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1102410mc2.jpg",
     "w": 700,
@@ -825,7 +825,7 @@
    "price": 57,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1104846drd.jpg",
     "w": 700,
@@ -842,7 +842,7 @@
    "price": 57,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1104846trq.jpg",
     "w": 700,
@@ -859,7 +859,7 @@
    "price": 8299,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1106785pnk.jpg",
     "w": 100,
@@ -876,7 +876,7 @@
    "price": 7499,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1109383brn.jpg",
     "w": 700,
@@ -893,7 +893,7 @@
    "price": 399,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1113433bg2.jpg",
     "w": 700,
@@ -907,10 +907,10 @@
    "brand": "",
    "kind": "طقم عشاء",
    "url": "https://www.raneen.com/ar/ho1114210mc1",
-   "price": 1849,
+   "price": 1749,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1114210mc1.jpg",
     "w": 100,
@@ -927,7 +927,7 @@
    "price": 9999,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1116690red.jpg",
     "w": 700,
@@ -944,7 +944,7 @@
    "price": 1213,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1118414snb.jpg",
     "w": 700,
@@ -961,7 +961,7 @@
    "price": 55,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1119878slv.jpg",
     "w": 700,
@@ -978,7 +978,7 @@
    "price": 215,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1121586sl2.jpg",
     "w": 700,
@@ -995,7 +995,7 @@
    "price": 549,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:01",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1122332blk.jpg",
     "w": 700,
@@ -1012,7 +1012,7 @@
    "price": 5445,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:01",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1125103bk1.jpg",
     "w": 700,
@@ -1029,7 +1029,7 @@
    "price": 150,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:01",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1125916snr.jpg",
     "w": 700,
@@ -1046,7 +1046,7 @@
    "price": 65,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:01",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1126031sl1.jpg",
     "w": 700,
@@ -1063,7 +1063,7 @@
    "price": 129,
    "state": "متوفر",
    "why": "availability=InStock",
-   "ts": "2026-12-19T18:46:01",
+   "ts": "2026-12-21T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1126035sl1.jpg",
     "w": 700,
@@ -1080,7 +1080,7 @@
    "price": 1390,
    "state": "ناقص",
    "why": "availability=OutOfStock في الـschema",
-   "ts": "2026-12-19T18:46:01",
+   "ts": "2026-12-19T00:00:00+02:00",
    "img": {
     "src": "img/kitchen/ho1127846mc1.jpg",
     "w": 100,

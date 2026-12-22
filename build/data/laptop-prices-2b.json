@@ -7,7 +7,7 @@
    "ar": "أسوس فيفوبوك X1504MA، كور 3، 8 جيجا رام، 512 جيجا SSD",
    "price": 32999,
    "was": 44999,
-   "ts": "2026-12-11T18:46:29+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/asus-vivobook-x1504ma-bq853w-intelr-coretm-3-304-8gb-512gb-ssd-intelr-graphics-15-6-fhd-60hz-win11-silver.html",
    "specs": [
@@ -58,7 +58,7 @@
    "ar": "لينوفو آيديا باد سليم 3 14IWC11، كور 5، 8 جيجا رام، 512 جيجا SSD",
    "price": 37699,
    "was": 52799,
-   "ts": "2026-12-11T18:46:33+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/lenovo-ideapad-slim-3-14iwc11-laptop-intelr-coretm-5-315-8gb-512gb-ssd-intelr-graphics-14-wuxga-win11-luna-grey.html",
    "specs": [
@@ -109,7 +109,7 @@
    "ar": "إتش بي 15fd2023، كور ألترا 5، 8 جيجا رام، 512 جيجا SSD",
    "price": 39199,
    "was": 54399,
-   "ts": "2026-12-11T18:46:36+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/hp-15fd2023-laptop-intelr-coretm-ultra-5-225u-8gb-512gb-ssd-intelr-graphics-15-6-fhd-60hz-silver.html",
    "specs": [
@@ -160,7 +160,7 @@
    "ar": "إتش بي 15-fd1062ne، كور ألترا 7، 8 جيجا رام، 512 جيجا SSD",
    "price": 42199,
    "was": 58999,
-   "ts": "2026-12-11T18:46:44+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/hp-15-fd1062ne-laptop-intelr-coretm-ultra-7-155h-16gb-512gb-ssd-intelr-arctm-graphics-15-6-fhd-silver.html",
    "specs": [
@@ -211,7 +211,7 @@
    "ar": "ديل لاتيتيود 5450، كور ألترا 5، 8 جيجا رام، 512 جيجا SSD",
    "price": 43199,
    "was": 59899,
-   "ts": "2026-12-11T18:46:48+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/dell-latitude-5450-laptop-intelr-coretm-ultra-5-125u-8gb-512gb-ssd-intel-hd-graphics-14-0-fhd-win11-gray.html",
    "specs": [
@@ -262,7 +262,7 @@
    "ar": "لينوفو LOQ 15IAX9E، كور i5-12450HX، رام 16 جيجا، 512 جيجا SSD، RTX 2050، شاشة 15.6 بوصة — رمادي",
    "price": 52102,
    "was": 60423,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "store": "raneen",
    "url": "https://www.raneen.com/ar/lenovo-loq-15iax9e-laptop-intelr-coretm-i5-12450hx-16gb-512gb-ssd-nvidiar-geforcetm-rtx-2050-4gb-15-6-fhd-gray-2",
    "specs": [
@@ -330,7 +330,7 @@
    "ar": "إتش بي أومني بوك 5 فليب 14-FP0023DX، كور 7 150U، رام 16 جيجا، 512 جيجا SSD، شاشة 14 بوصة 2K لمس — فضي",
    "price": 60724,
    "was": 69829,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "store": "raneen",
    "url": "https://www.raneen.com/ar/hp-b86q7ua-omnibook-5-flip-14-fp0023dx-2-in-1-intel-core-7-150u-laptop-512gb-ssd-16gb-ram-intel-graphics-14-inch-2k-touch-win-11-glacier-silver",
    "specs": [

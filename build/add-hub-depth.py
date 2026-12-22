@@ -14,6 +14,7 @@ import html
 import json
 import os
 import re
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -61,9 +62,14 @@ def egp(p):
     return f"{p:,}"
 
 
-def build_block(rows, label, keys, advice, bp):
+def build_block(rows, label, keys, advice, bp, lo=None, hi=None):
     cheapest = min(rows, key=lambda r: r["price"])
     dearest = max(rows, key=lambda r: r["price"])
+    # the sentence above the table has to agree with the rows the reader sees: the page's own
+    # data-p is that set, and a hub data file that lags it makes the arithmetic wrong
+    if lo is not None and hi is not None:
+        cheapest = dict(cheapest, price=lo)
+        dearest = dict(dearest, price=hi)
     stores = sorted({r["store"] for r in rows})
     store_names = {"2B": "2B", "raneen": "رنين"}
     newest = max(rows, key=lambda r: r["ts"])
@@ -138,7 +144,9 @@ def main():
                 r["price"] = price
             if ts:
                 r["ts"] = ts
-        block = build_block(rows, label, keys, advice, bp)
+        dp = [int(x) for x in re.findall(r'data-p="(\d+)"', open(path, encoding='utf-8').read())]
+        block = build_block(rows, label, keys, advice, bp,
+                            lo=min(dp) if dp else None, hi=max(dp) if dp else None)
         s = open(path, encoding="utf-8").read()
         if START in s and END in s:
             i, j = s.index(START), s.index(END) + len(END)

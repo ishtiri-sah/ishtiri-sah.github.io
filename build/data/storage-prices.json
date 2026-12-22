@@ -11,9 +11,9 @@
    "cat": "usb",
    "ar": "كينجستون DTX 256 جيجا فلاشة USB",
    "brand": "كينجستون",
-   "price": 1350,
-   "was": 1425,
-   "ts": "2026-12-11T14:18:22+02:00",
+   "price": 2009,
+   "was": 2309,
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/kingston-flash-memory-256-gb-dtx-256gb-usb-black",
    "specs": [
     [
@@ -47,7 +47,7 @@
    "brand": "ليكسار",
    "price": 899,
    "was": 1099,
-   "ts": "2026-12-11T14:18:22+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/lexar-ljdd35c128g-bnbng-jumpdrive-d35c-usb-data-storage-128gb-usb-c-100mb-s-grey",
    "specs": [
     [
@@ -80,9 +80,9 @@
    "cat": "usb",
    "ar": "كينجستون DTX 128 جيجا USB 3.2",
    "brand": "كينجستون",
-   "price": 750,
-   "was": 800,
-   "ts": "2026-12-11T14:18:22+02:00",
+   "price": 969,
+   "was": 1114,
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/el1079954blk-1",
    "specs": [
     [
@@ -116,7 +116,7 @@
    "brand": "ريد دراجون",
    "price": 379,
    "was": 491,
-   "ts": "2026-12-11T14:18:22+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/el1126659slv",
    "specs": [
     [
@@ -148,9 +148,9 @@
    "cat": "usb",
    "ar": "ريد دراجون Ru012D3 128 جيجا معدن",
    "brand": "ريد دراجون",
-   "price": 629,
+   "price": 786,
    "was": 786,
-   "ts": "2026-12-11T14:18:22+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/el1147982slv",
    "specs": [
     [
@@ -182,9 +182,9 @@
    "cat": "microsd",
    "ar": "كينجستون SDCS2 256 جيجا Class 10 مع محول",
    "brand": "كينجستون",
-   "price": 1900,
-   "was": 2050,
-   "ts": "2026-12-11T14:19:09+02:00",
+   "price": 2950,
+   "was": 3452,
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/256gb-class-10-select-plus-sd-sdcs2-256gb-2",
    "specs": [
     [
@@ -218,7 +218,7 @@
    "brand": "سان ديسك",
    "price": 3899,
    "was": 3999,
-   "ts": "2026-12-11T14:19:09+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/sandisk-sdsqxcg-032g-gn6ma-extreme-pro-microsdhc-32-gb-sd-adapter-100mb-s-black-redist619659155414blr-1",
    "specs": [
     [
@@ -250,9 +250,9 @@
    "cat": "microsd",
    "ar": "كينجستون SDCS2 64 جيجا قراءة 100 ميجا/ث",
    "brand": "كينجستون",
-   "price": 275,
-   "was": 439,
-   "ts": "2026-12-11T14:19:09+02:00",
+   "price": 1159,
+   "was": 1356,
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/ctosdcs2-64gb",
    "specs": [
     [
@@ -285,9 +285,9 @@
    "cat": "microsd",
    "ar": "كينجستون كانفاس سيليكت بلس 64 جيجا A1 C10",
    "brand": "كينجستون",
-   "price": 650,
-   "was": 700,
-   "ts": "2026-12-11T14:19:09+02:00",
+   "price": 1159,
+   "was": 1356,
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/el1079949blk-2",
    "specs": [
     [
@@ -321,7 +321,7 @@
    "brand": "سان ديسك",
    "price": 6029,
    "was": 7029,
-   "ts": "2026-12-17T17:58:00+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/sandisk-sdssde60-1t00-g25-extreme-portable-external-ssd-1-tb-550-mb-s-usb-c-black",
    "specs": [
     [
@@ -350,83 +350,13 @@
    "store": "raneen"
   },
   {
-   "slug": "gigabyte-gp-vsd1tb",
-   "cat": "ssd",
-   "ar": "جيجابايت GP-VSD1TB هارد SSD خارجي 1 تيرا USB 3.2",
-   "brand": "جيجابايت",
-   "price": 3999,
-   "was": 4500,
-   "ts": "2026-12-11T14:19:27+02:00",
-   "url": "https://www.raneen.com/en/gigabyte-gp-vsd1tb-ssd-portable-hard-disk-1-tb-usb3-2-type-c-shock-resistant-carbon-heatsink-white",
-   "specs": [
-    [
-     "البراند",
-     "جيجابايت"
-    ],
-    [
-     "السعة",
-     "1 تيرابايت"
-    ],
-    [
-     "الواجهة",
-     "USB 3.2 Type-C"
-    ],
-    [
-     "السرعات المعلنة",
-     "مش منشورة"
-    ],
-    [
-     "الضمان",
-     "مش منشورة"
-    ]
-   ],
-   "avail": "الصفحة كانت مكتوب عليها «Out of stock» وقت القراءة.",
-   "img": null,
-   "store": "raneen"
-  },
-  {
-   "slug": "wd-wdbyft0040bbk-4tb",
-   "cat": "ssd",
-   "ar": "دبليو دي WDBYFT0040BBK 4 تيرا هارد خارجي",
-   "brand": "دبليو دي",
-   "price": 5579,
-   "was": 9180,
-   "ts": "2026-12-11T14:19:27+02:00",
-   "url": "https://www.raneen.com/en/wd-wdbyft0040bbk-wesn-external-hard-disk-ssd-4tb-black",
-   "specs": [
-    [
-     "البراند",
-     "دبليو دي"
-    ],
-    [
-     "السعة",
-     "4 تيرابايت"
-    ],
-    [
-     "الواجهة",
-     "مش منشورة"
-    ],
-    [
-     "السرعات المعلنة",
-     "مش منشورة"
-    ],
-    [
-     "الضمان",
-     "مش منشورة"
-    ]
-   ],
-   "avail": "الصفحة كانت مكتوب عليها «Out of stock» وقت القراءة.",
-   "img": null,
-   "store": "raneen"
-  },
-  {
    "slug": "wd-my-passport-1tb",
    "cat": "ssd",
    "ar": "دبليو دي My Passport 1 تيرا هارد خارجي",
    "brand": "دبليو دي",
-   "price": 5859,
-   "was": 6999,
-   "ts": "2026-12-11T14:19:27+02:00",
+   "price": 4819,
+   "was": 5539,
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/western-digital-portable-my-passport-hard-drive-1tb-black-hd-50-6x23x",
    "specs": [
     [
@@ -458,9 +388,9 @@
    "cat": "ssd",
    "ar": "ترندسند 25 M3 1 تيرا هارد خارجي",
    "brand": "ترندسند",
-   "price": 6029,
+   "price": 5219,
    "was": 7999,
-   "ts": "2026-12-11T14:19:27+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "url": "https://www.raneen.com/en/trendsend-25-m3-1t-external-hard-disk-1-tb-usb-multi-color",
    "specs": [
     [
@@ -494,7 +424,7 @@
    "brand": "كينجستون",
    "price": 609,
    "was": 819,
-   "ts": "2026-12-11T16:18:10+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/kingston-datatraveler-exodia-128gb-usb-3-2-flash-drive-dtxs.html",
    "specs": [
@@ -543,7 +473,7 @@
    "brand": "سان ديسك",
    "price": 599,
    "was": 809,
-   "ts": "2026-12-11T16:18:14+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/sandisk-ultra-32-gb-microsdhc-class-10-uhs-1-memory-card.html",
    "specs": [
@@ -592,7 +522,7 @@
    "brand": "كروشال",
    "price": 7599,
    "was": 10099,
-   "ts": "2026-12-11T16:18:18+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/crucial-x9-1tb-ssd-portable-1050mb-s-usb-3-2-g2-black-ct1000x9ssd9.html",
    "specs": [
@@ -641,7 +571,7 @@
    "brand": "كينجستون",
    "price": 7299,
    "was": 9799,
-   "ts": "2026-12-11T16:18:40+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/kingston-xs1000-1tb-ssd-portable-external-1000mb-s-usb-3-2-g2-black-sxs1000-1000g.html",
    "specs": [
@@ -690,7 +620,7 @@
    "brand": "ترانسند",
    "price": 5189,
    "was": 6999,
-   "ts": "2026-12-11T16:18:44+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/transcend-hard-disk-1tb-slim-portable-external-usb-3-1-stor-jet-25-m3.html",
    "specs": [

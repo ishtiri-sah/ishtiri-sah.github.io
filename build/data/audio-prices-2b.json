@@ -7,7 +7,7 @@
    "ar": "أنكر ساوندكور R50i، سماعة بلوتوث، أزرق",
    "price": 999,
    "was": 1299,
-   "ts": "2026-12-11T18:53:55+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/anker-soundcore-r50i-vi-earphone-tws-a3969d31-blue.html",
    "specs": [
@@ -46,7 +46,7 @@
    "ar": "أنكر ساوندكور R50i NC، سماعة بلوتوث بعزل ضوضاء، أسود",
    "price": 1599,
    "was": 1999,
-   "ts": "2026-12-11T18:53:59+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/anker-soundcore-r50i-earphone-tws-a3959h11-black.html",
    "specs": [
@@ -85,7 +85,7 @@
    "ar": "هواوي فري بادز 7i، سماعة بلوتوث، أسود",
    "price": 4449,
    "was": 5899,
-   "ts": "2026-12-11T18:57:00+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/huawei-freebuds-7i-true-wireless-earphones-black.html",
    "specs": [
@@ -124,7 +124,7 @@
    "ar": "أنكر ساوندكور ليبرتي 4 برو، سماعة بلوتوث، أسود",
    "price": 5199,
    "was": 5999,
-   "ts": "2026-12-11T18:56:48+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/anker-soundcore-liberty-4-pro-earbuds-black.html",
    "specs": [
@@ -161,9 +161,9 @@
    "slug": "yango-yasmina-mini-3-2b",
    "brand": "يانجو",
    "ar": "يانجو ياسمينة ميني 3، سبيكر بلوتوث ذكي، رمادي غامق",
-   "price": 5999,
+   "price": 5499,
    "was": 6899,
-   "ts": "2026-12-11T18:56:51+02:00",
+   "ts": "2026-12-22T00:00:00+02:00",
    "store": "2B",
    "url": "https://2b.com.eg/en/yango-yasmina-mini-3-smart-speaker-y-eg-00027-dark-grey.html",
    "specs": [
@@ -202,7 +202,7 @@
    "ar": "ريدمي بادز 5 برو، سماعة لاسلكية في الأذن — أبيض",
    "price": 4199,
    "was": 4829,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "store": "raneen",
    "url": "https://www.raneen.com/ar/redmi-buds-5-pro-wireless-earbuds-white",
    "specs": [
@@ -250,7 +250,7 @@
    "ar": "هواوي فري بودز 6i، سماعة لاسلكية في الأذن — أبيض",
    "price": 3499,
    "was": 4024,
-   "ts": "2026-12-19T09:40:00+02:00",
+   "ts": "2026-12-21T00:00:00+02:00",
    "store": "raneen",
    "url": "https://www.raneen.com/ar/huawei-freebuds-6i-true-wireless-earphones-white",
    "specs": [

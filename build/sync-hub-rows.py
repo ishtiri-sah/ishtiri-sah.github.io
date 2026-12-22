@@ -52,6 +52,9 @@ def sync_row(row, f):
     """
     out = row
     if f['price']:
+        # the row's own data-p is what the hub's range line and the price gates read: leaving it
+        # behind keeps the old number in the sentence above the table after the cell moved
+        out = re.sub(r'data-p="\d+"', 'data-p="%s"' % f['price'].replace(',', ''), out, count=1)
         out = re.sub(r'(class="num"[^>]*>\s*)[\d,]+', lambda m: m.group(1) + f['price'], out, count=1)
         if out == row:
             out = re.sub(r'(data-label="السعر"[^>]*>\s*)[\d,]+', lambda m: m.group(1) + f['price'], out, count=1)

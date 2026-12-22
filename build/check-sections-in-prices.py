@@ -32,6 +32,8 @@ def main():
         t = open(path, encoding='utf-8').read()
         if 'class="cats"' in t and 'كل الأقسام' not in t:
             nav_faults += 1
+            if nav_faults <= 5:
+                print('  %s: nav without «كل الأقسام»' % os.path.relpath(path, ROOT))
     for f in faults:
         print(f)
     if nav_faults:

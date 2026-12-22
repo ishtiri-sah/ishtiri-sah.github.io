@@ -18,7 +18,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 PNUM = re.compile(r'<p class="pnum"(?![^>]*data-stale)[^>]*>\s*([\d,]+)\s*جنيه')
-NUMBER = re.compile(r'([\d,]{3,})\s*جنيه')
+# ASCII digits only: \d matches Arabic-Indic digits too, and the Arabic-Indic thousands
+# separator ٬ is not in the class, so '٢٣٬٩٩٩' matched as '٩٩٩' and became '٢٣٬22,999'
+NUMBER = re.compile(r'(?<![0-9٠-٩,٬])([0-9][0-9,]{2,})\s*جنيه')
 
 
 def main():

@@ -87,7 +87,17 @@ def main():
                 items.append((price, c[0], c[1], date))
         if not items:
             continue
-        prices = sorted(i[0] for i in items)
+        # the price lines must be computed from exactly the rows check-price-conflicts reads:
+        # a row that links a product page and carries a num price cell. Anything else — a
+        # comparison row, a row whose price is a spec number — makes the two disagree.
+        gate_prices = []
+        for _row in ROW.findall(text):
+            if not re.search(r'<a href="[^"#]+\.html"', _row):
+                continue
+            _m = re.search(r'class="num"[^>]*>\s*([\d,]+)', _row.translate(AR))
+            if _m:
+                gate_prices.append(int(_m.group(1).replace(',', '')))
+        prices = sorted(gate_prices or [i[0] for i in items])
         cheap = min(items, key=lambda i: i[0])
         dear = max(items, key=lambda i: i[0])
         n = len(prices)
@@ -100,8 +110,16 @@ def main():
                 t = (int(m.group(3)), M[m.group(2)], int(m.group(1)))
                 if not newest or t > newest[0]:
                     newest = (t, m.group(0))
+        # a model is a row that links to a product page, counted once: a row with no price is
+        # still a model the hub shows, and a model repeated in two tables is still one model
+        seen_links = []
+        for row in ROW.findall(text):
+            lk = re.search(r'<a href="([^"#]+\.html)"', row)
+            if lk and lk.group(1) not in seen_links:
+                seen_links.append(lk.group(1))
+        model_count = len(seen_links) or len(items)
         lines = ['<div class="depth">', '<h2>الصورة الكبيرة</h2>', '<ul>',
-                 '<li>عدد الموديلات المعروضة: %d</li>' % len(items),
+                 '<li>عدد الموديلات المعروضة: %d</li>' % model_count,
                  '<li>أرخص موديل: %s بسعر %s جنيه عند %s</li>' % (iso(cheap[1]), '{:,}'.format(cheap[0]), cheap[2]),
                  '<li>أغلى موديل: %s بسعر %s جنيه عند %s</li>' % (iso(dear[1]), '{:,}'.format(dear[0]), dear[2]),
                  '<li>نص المدى: %s جنيه — يعني نص الموديلات تحت الرقم ده ونصها فوقه</li>' % '{:,}'.format(mid)]

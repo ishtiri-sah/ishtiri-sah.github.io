@@ -73,9 +73,14 @@ def main():
             # so «أرخص اللي في القايمة» answers a question that page is not asking
             continue
         t = open(path, encoding='utf-8').read()
-        head = first_words(t)
-        if re.search(r'[\d,]{3,}\s*(جنيه|ج\.م)', head):
-            continue  # the number is already on the first screen
+        # the block this script writes is not evidence that «the number is already on the
+        # first screen»: measuring it made the sentence write itself once and never follow
+        # the price again, so every hub kept the price it had on the day it was built
+        head = first_words(re.sub(re.escape(START) + '.*?' + re.escape(END), '', t, flags=re.S))
+        if START not in t and re.search(r'[\d,]{3,}\s*(جنيه|ج\.م)', head):
+            continue  # the number is already on the first screen; an existing block is
+            # refreshed even when the table's own prices are in that window, because the
+            # sentence must follow the row it names
         best = cheapest(t)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
         if not best or not h1:

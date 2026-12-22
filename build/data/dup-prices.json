@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "store": "رنين",
+  "price": 1159,
+  "list": 1356,
+  "date": "21 ديسمبر 2026",
+  "pages": [
+   {
+    "file": "prices/storage/microsd/kingston-sdcs2-64gb-a1.html",
+    "store": "رنين",
+    "price": 1159,
+    "list": 1356,
+    "date": "21 ديسمبر 2026",
+    "name": "كينجستون كانفاس سيليكت بلس 64 جيجا A1 C10"
+   },
+   {
+    "file": "prices/storage/microsd/kingston-sdcs2-64gb.html",
+    "store": "رنين",
+    "price": 1159,
+    "list": 1356,
+    "date": "21 ديسمبر 2026",
+    "name": "كينجستون SDCS2 64 جيجا قراءة 100 ميجا/ث"
+   }
+  ]
+ }
+]

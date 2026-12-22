@@ -37,14 +37,36 @@ def main():
     if '--days' in sys.argv:
         days = int(sys.argv[sys.argv.index('--days') + 1])
     apply = '--apply' in sys.argv
+    restore_oos = '--restore-oos' in sys.argv
     now = datetime.datetime.now()
     saved = json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
+    # an out-of-stock page keeps its dated price: the reader needs to know what it cost, and
+    # the page already says the product is gone. Only a live product loses an old number.
+    oos = json.load(open(os.path.join(ROOT, 'build', 'data', 'unavailable-now.json'), encoding='utf-8'))
     stripped = restored = 0
+    if restore_oos:
+        # a page that is out of stock keeps its dated price: put back every block this pass
+        # would have hidden, so the reader still sees what the product cost
+        for key in oos:
+            rel = 'prices/%s.html' % key
+            path = os.path.join(ROOT, rel)
+            if not os.path.exists(path) or rel not in saved:
+                continue
+            t = open(path, encoding='utf-8').read()
+            if PLACE not in t:
+                continue
+            open(path, 'w', encoding='utf-8').write(t.replace(PLACE, saved.pop(rel), 1))
+            restored += 1
+        json.dump(saved, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('out-of-stock prices restored: %d' % restored)
+        return 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         if rel.endswith('/index.html'):
             continue
         t = open(path, encoding='utf-8').read()
+        if rel[len('prices/'):-len('.html')] in oos:
+            continue
         nr = newest_read(t)
         if nr is None:
             continue

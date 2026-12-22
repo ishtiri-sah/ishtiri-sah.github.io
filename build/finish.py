@@ -31,6 +31,10 @@ STEPS = [
     ('hub depth', ['build/add-hub-depth.py']),
     # the written numbers on a hub (title, description, opening sentence) follow its rows
     ('hub facts', ['build/hub-facts.py', '--apply']),
+    # the numbers written above a table follow the rows in it: computed, never typed
+    ('hub lines', ['build/fix-hub-lines.py', '--apply']),
+    # the record behind a page carries the newest read, or every hub quoting it is wrong
+    ('section records', ['build/sync-section-records.py', '--apply']),
     ('product notes', ['build/apply-product-notes.py']),
     ('availability row', ['build/add-availability-row.py', '--apply']),
     ('availability fix', ['build/fix-availability.py', '--apply']),
@@ -38,6 +42,8 @@ STEPS = [
     ('section depth', ['build/section-depth.py', '--apply']),
     ('index title claims', ['build/fix-index-claims.py', '--apply']),
     ('row buy links', ['build/add-row-buy-links.py', '--apply']),
+    # a page generated late in the run starts without the nav; top it up before measuring
+    ('sections nav top-up', ['build/add-all-sections-nav.py', '--apply']),
     ('index answers', ['build/add-index-answer.py', '--apply']),
     ('meta descriptions', ['build/sync-meta-descriptions.py', '--apply']),
     # one page, one title: rebuilt from the full h1, then the search index reads the new ones
@@ -191,18 +197,95 @@ def universe():
                 if '/.git/' not in p])
 
 
+STAGE_ORDER = ['build-hubs', 'build-sections', 'build-jsonld', 'build-tokens',
+               'build-misc', 'gates']
+
+
+def stage_of(command):
+    """Which stage a step belongs to. A stage is one run that fits in a tool window, and each
+    step inside it is idempotent on its own, so a stage that fails can be re-run alone.
+
+    The name is the thing the step writes, not the order it happens in: hubs own their rows and
+    tags, sections own the section pages and their links, jsonld owns every number that appears
+    in structured data or a dated price line, tokens own the generated indexes and nav, and the
+    gates own nothing at all — they only read.
+    """
+    base = command[0].split('/')[-1].replace('.py', '') if command else ''
+    if base.startswith('check-') or base.startswith('audit-'):
+        return 'gates'
+    hubs = ('hub-', '-hub', 'hub_', 'fix-hub-bands', 'fix-hero-facts', 'add-home-trust')
+    if any(k in base for k in hubs):
+        return 'build-hubs'
+    sections = ('section', 'prune-', 'link-orphans', 'sibling-links', 'cat-card-links',
+                'home-sections', 'home-moved', 'apply-editorial', 'apply-compare',
+                'apply-seo-boost', 'apply-query-answers', 'add-index-answer',
+                'fix-index-claims', 'add-guide-prices', 'add-row-buy-links',
+                'add-availability-row', 'fix-availability', 'add-stock-notice',
+                'mark-unavailable', 'merge-pages', 'add-video-block', 'add-amazon-',
+                'apply-product-notes', 'sync-meta-descriptions', 'fix-dup-meta')
+    if any(k in base for k in sections):
+        return 'build-sections'
+    jsonld = ('price', 'record-price', 'history', 'page-dates', 'card-dates', 'sync-read-dates',
+              'log-page-reads', 'after-30-days', 'availability', 'offer-availability',
+              'add-faq-schema', 'sync-comps', 'page-dates')
+    if any(k in base for k in jsonld):
+        return 'build-jsonld'
+    tokens = ('build-', 'submit-indexnow', 'add-crumbs', 'normalize-', 'fix-relative-links',
+              'ga-tag')
+    if any(k in base for k in tokens):
+        return 'build-tokens'
+    return 'build-misc'
+
+
+def stage_steps(stage):
+    steps = [(l, c) for l, c in STEPS if stage_of(c) == stage]
+    if stage == 'gates':
+        return steps + GATES
+    return steps
+
+
 def main():
+    args = sys.argv[1:]
+    stage = args[args.index('--stage') + 1] if '--stage' in args else 'all'
+    if '--list-stages' in args:
+        for s in STAGE_ORDER:
+            print(s)
+            for label, command in stage_steps(s):
+                print('   %-32s %s' % (label, ' '.join(command)))
+        return 0
+    if stage != 'all' and stage not in STAGE_ORDER:
+        print('unknown stage %r: %s' % (stage, ', '.join(STAGE_ORDER)))
+        return 2
     print('page universe             %d html pages' % universe())
-    failed = [l for l, c in present(STEPS) if run(l, c) != 0]
+    if stage == 'all':
+        failed = [l for l, c in present(STEPS) if run(l, c) != 0]
+        print('-' * 60)
+        gates = present(GATES)
+        bad = [l for l, c in gates if run('gate: ' + l, c) != 0]
+        print('-' * 60)
+        print('gates run                 %d, over %d html pages' % (len(gates), universe()))
+        if failed or bad:
+            print('FAILED:', ', '.join(failed + bad))
+            return 1
+        print('site is consistent')
+        return 0
+    steps = present(stage_steps(stage))
+    if stage == 'gates':
+        bad = [l for l, c in steps if run('gate: ' + l, c) != 0]
+        print('-' * 60)
+        print('stage %-16s gates run %d, %d failed' % (stage, len(steps), len(bad)))
+        if bad:
+            print('FAILED:', ', '.join(bad))
+            return 1
+        print('stage %s is green' % stage)
+        return 0
+    failed = [l for l, c in steps if run(l, c) != 0]
     print('-' * 60)
-    gates = present(GATES)
-    bad = [l for l, c in gates if run('gate: ' + l, c) != 0]
-    print('-' * 60)
-    print('gates run                 %d, over %d html pages' % (len(gates), universe()))
-    if failed or bad:
-        print('FAILED:', ', '.join(failed + bad))
+    print('stage %-16s %d steps, %d failed' % (stage, len(steps), len(failed)))
+    if failed:
+        print('FAILED:', ', '.join(failed))
         return 1
-    print('site is consistent')
+    print('stage %s done' % stage)
     return 0
 
 

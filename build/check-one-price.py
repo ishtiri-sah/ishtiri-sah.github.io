@@ -27,6 +27,9 @@ def main():
         if rel.endswith('/index.html') or rel not in hist:
             continue
         t = open(path, encoding='utf-8').read()
+        # the «تاريخ السعر» block exists to show the other prices this product had: counting
+        # them as a second price today makes every page with a price change fail its own gate
+        t = re.sub(r'<!--history:start-->.*?<!--history:end-->', '', t, flags=re.S)
         if len(PNUM.findall(t)) != 1:
             continue
         pages += 1

@@ -45,13 +45,22 @@ def main():
             logged.add((o['page'], o['read_at'][:10]))
     faults = []
     checked = 0
+    hidden_checked = 0
     for p in glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True):
         s = open(p, encoding='utf-8').read()
+        rel = os.path.relpath(p, ROOT)
         if 'data-delisted="1"' in s or 'class="pnum"' not in s:
             continue
         if 'data-stale="1"' in s:
+            # a hidden price must not promise one: no number and no read date in the snippet
+            hidden_checked += 1
+            desc = re.search(r'<meta name="description" content="([^"]*)"', s)
+            d = desc.group(1) if desc else ''
+            if re.search(r'[\d,]+\s*جنيه', d):
+                faults.append('%s hides its price but the description still prints a number' % rel)
+            if re.search(r'مقروء\s*\d{1,2}\s+\S+\s+\d{4}', d + s[s.find('class="psrc"'):s.find('class="psrc"') + 400]):
+                faults.append('%s hides its price but still prints a read date' % rel)
             continue
-        rel = os.path.relpath(p, ROOT)
         d = page_read_date(s)
         if not d:
             continue
@@ -60,7 +69,8 @@ def main():
             faults.append('%s prints a %s read that the history log never recorded' % (rel, d))
     for f in faults[:20]:
         print(f)
-    print('history logged: %d pages checked · %d faults' % (checked, len(faults)))
+    print('history logged: %d pages checked · %d hidden-price pages · %d faults'
+          % (checked, hidden_checked, len(faults)))
     return 1 if faults else 0
 
 

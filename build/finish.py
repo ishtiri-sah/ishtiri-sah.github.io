@@ -168,6 +168,8 @@ GATES = [
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
     ('old prices hidden', ['build/strip-old-prices.py', '--apply']),
+    # a hidden price must not leave a price or a read date in the snippet
+    ('hidden price claims', ['build/clear-hidden-price-claims.py', '--apply']),
     ('out-of-stock prices put back', ['build/revert-oos-prices.py', '--apply']),
     ('one read per page', ['build/sync-read-dates.py', '--apply']),
     ('one price per page fix', ['build/sync-price-mentions.py', '--apply']),

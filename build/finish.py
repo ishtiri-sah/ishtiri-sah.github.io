@@ -72,6 +72,9 @@ STEPS = [
     # a link that resolves to nothing but whose tail exists is rewritten to a root path
     ('relative links', ['build/fix-relative-links.py', '--apply']),
     ('delisted pages', ['build/check-delisted.py']),
+    # main, 22 Dec: a product needs a link from its own section, not only from all.html
+    ('section products', ['build/section-products.py', '--apply']),
+    ('orphan pages', ['build/check-orphan-pages.py']),
     ('orphans', ['build/check-orphans.py']),
     ('inbound links', ['build/check-inbound.py']),
     ('category cards', ['build/check-cat-cards.py']),

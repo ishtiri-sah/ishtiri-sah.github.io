@@ -19,6 +19,7 @@ ROOT = '/workspace/site19'
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 CHANGE = re.compile(r'آخر تغيير:\s*(نزل|طلع) من ([\d,]+) لـ([\d,]+) جنيه')
 FLOOR = 0.40
+CEILING = 2.50  # a one-step rise beyond this is a bad earlier row, not a price movement
 STORE_ALIAS = {'رنين': 'raneen', 'سامسونج': 'samsung', 'سامسونج مصر': 'samsung'}
 
 
@@ -63,6 +64,9 @@ def main():
         if direction == 'نزل' and old and new < FLOOR * old:
             faults.append('%s: claims a %.0f%% one-step fall (%d to %d) - a read like that needs confirming'
                           % (rel, 100.0 * (old - new) / old, old, new))
+        if direction == 'طلع' and old and new > CEILING * old:
+            faults.append('%s: claims a %.1fx one-step rise (%d to %d) - an earlier read like that is wrong'
+                          % (rel, 1.0 * new / old, old, new))
         rows = hist.get(rel, [])
         if len(rows) >= 2:
             a, b = rows[-2], rows[-1]

@@ -67,6 +67,8 @@ STEPS = [
     ('change claims', ['build/check-change-claim.py']),
     ('absolute claims queue', ['build/check-absolute-claims.py']),
     ('guide reads', ['build/apply-guide-reads.py', '--apply']),
+    # main, 22 Dec: a dead buy link on a price page is worse than no link
+    ('buy links', ['build/check-dead-buy-links.py', '--refresh', '40']),
     ('stale coverage', ['build/check-stale-coverage.py']),
     ('store counts', ['build/store-counts.py', '--apply']),
     ('store counts gate', ['build/check-store-counts.py']),

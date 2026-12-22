@@ -23,9 +23,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 APPLY = '--apply' in sys.argv
+AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 SHOP = re.compile(r'https://(?:www\.)?(?:2b\.com\.eg|samsung\.com)/[^"\s<]+')
-DATE = re.compile(r'((?:مقروءة?|بأسعار)[^.<]{0,60}?)(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})')
+DATE = re.compile(r'((?:مقروءة?|بأسعار|أسعار)[^.<]{0,60}?)([0-9\u0660-\u0669]{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+([0-9\u0660-\u0669]{4})')
 
 
 def newest_by_source():
@@ -65,7 +66,9 @@ def main():
         def fix(mm):
             nonlocal changed
             # Compare the dates, not their spelling: rewriting ١٥ to 15 is churn, not an update.
-            if (int(mm.group(2)), mm.group(3), mm.group(4)) == (int(d), AR[int(m) - 1], y):
+            g2 = int(mm.group(2).translate(AR_DIGITS))
+            g4 = int(mm.group(4).translate(AR_DIGITS))
+            if (g2, mm.group(3), g4) == (int(d), AR[int(m) - 1], int(y)):
                 return mm.group(0)
             changed += 1
             return mm.group(1) + new

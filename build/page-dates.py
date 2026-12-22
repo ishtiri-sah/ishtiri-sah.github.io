@@ -58,8 +58,12 @@ def main():
         # Never backwards: read the page's own stated update date through the shared module, so
         # every spelling (Arabic-Indic digits, with or without a time) counts.
         try:
-            cur = dates.parse_one(text[text.find('آخر تحديث'):text.find('آخر تحديث') + 80]) \
-                if 'آخر تحديث' in text else None
+            cands = []
+            for mm in re.finditer('آخر تحديث', text):
+                got = dates.parse_one(text[mm.start():mm.start() + 80])
+                if got:
+                    cands.append(got[0])
+            cur = (max(cands), True) if cands else None
         except dates.BadDate as e:
             # A page whose date line is not a date is reported, not silently skipped - but it
             # does not stop the run for every other page.

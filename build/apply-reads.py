@@ -10,6 +10,7 @@ it. A page-wide substitution once wrote dates over capacities, so nothing else i
     python3 build/apply-reads.py --file build/data/reads.json [--apply]
 """
 import datetime
+import importlib.util
 import json
 import os
 import re
@@ -145,21 +146,17 @@ def main():
                        was=r.get('was'), available='in_stock', read_at=stamp,
                        source=r.get('source', ''), seller=r.get('seller'),
                        logged_at=datetime.datetime.now().isoformat(timespec='seconds'))
-            seen = set()
-            if os.path.exists(log):
-                for line in open(log, encoding='utf-8'):
-                    try:
-                        o = json.loads(line)
-                    except ValueError:
-                        continue
-                    seen.add((o.get('page'), o.get('read_at')))
             # main, 22 Dec: a row for a price page that names neither a source nor a store is not
             # a read of a product page - it is a number nobody can trace. It never gets written.
             if row['page'].startswith('prices/') and not (row['source'] or '').strip() and not row['store'].strip():
                 print('UNTRACEABLE-SKIP', row['page'], row['price'])
-            elif (row['page'], row['read_at']) not in seen:
-                with open(log, 'a', encoding='utf-8') as fh:
-                    fh.write(json.dumps(row, ensure_ascii=False) + '\n')
+            else:
+                # every write goes through readlog: (page, price, minute) with the store normalised
+                # is the key, so the same read logged twice is a no-op, whoever logs it
+                _spec = importlib.util.spec_from_file_location('readlog', os.path.join(ROOT, 'build', 'readlog.py'))
+                _rl = importlib.util.module_from_spec(_spec)
+                _spec.loader.exec_module(_rl)
+                _rl.append([row])
             if APPLY:
                 open(p, 'w', encoding='utf-8').write(new)
     print('reads applied: %d of %d pages · %d refused%s'

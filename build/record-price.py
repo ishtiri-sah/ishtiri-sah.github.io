@@ -113,13 +113,18 @@ def main():
             future.append(r['page'] + ' ' + r['read_at'])
             continue
         r['logged_at'] = now
-        out.append(json.dumps(r, ensure_ascii=False))
-        keys.add((r['page'], r['read_at']))
-        added += 1
+        out.append(r)
     if APPLY and out:
-        with open(LOG, 'a', encoding='utf-8') as f:
-            for line in out:
-                f.write(line + '\n')
+        # the same read logged by apply-reads is the same key: (page, price, minute), store
+        # normalised first. Writing twice is a no-op, not a second row.
+        _spec = importlib.util.spec_from_file_location('readlog', os.path.join(ROOT, 'build', 'readlog.py'))
+        _rl = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_rl)
+        added, skipped_by_readlog = _rl.append(out)
+    else:
+        skipped_by_readlog = 0
+    if not APPLY:
+        added = len(out)
     for f in future[:10]:
         print('refused a future read time:', f)
     print('price history: %d pages with a price, %d new readings, %d future times refused%s' %

@@ -62,6 +62,7 @@ STEPS = [
     ('merged pages', ['build/merge-pages.py', '--apply']),
     # main, 22 Dec: the numbers on /prices/ are counted off the built pages, never typed by hand
     ('history blocks', ['build/apply-history-block.py', '--apply']),
+    ('duplicate reads', ['build/check-duplicate-reads.py']),
     ('price vs history', ['build/check-price-history-match.py']),
     ('change claims', ['build/check-change-claim.py']),
     ('absolute claims queue', ['build/check-absolute-claims.py']),

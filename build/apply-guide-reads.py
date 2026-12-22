@@ -25,7 +25,9 @@ AR = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'م
 AR2N = {v: k for k, v in AR.items()}
 BLOCK = re.compile(r'<div class="priceline">(.*?)</div>', re.S)
 PRICE = re.compile(r'<b>([\d,]+) ج\.م</b>')
-STAMP = re.compile(r'السعر مقروء (\d{1,2}) (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) (\d{4})، (\d{1,2}):(\d{2}) (صباحاً|مساءً|ص|م)')
+# A stamp may carry a time or only a date: both are a claim about when the price was read, and a
+# date-only stamp that STAMP could not parse was silently skipped, so its block never updated.
+STAMP = re.compile(r'السعر مقروء (\d{1,2}) (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) (\d{4})(?:، (\d{1,2}):(\d{2}) (صباحاً|مساءً|ص|م))?')
 LINK = re.compile(r'href="(https://[^"]+)"')
 
 
@@ -78,9 +80,14 @@ def main():
             if src not in best:
                 return m.group(0)
             read_at, new_price = best[src]
-            old_stamp = '%s %s %s، %s:%s %s' % (stamp_m.group(1), stamp_m.group(2), stamp_m.group(3),
-                                                stamp_m.group(4), stamp_m.group(5), stamp_m.group(6))
-            new_stamp = stamp_text(read_at)
+            if stamp_m.group(4):
+                old_stamp = '%s %s %s، %s:%s %s' % (stamp_m.group(1), stamp_m.group(2), stamp_m.group(3),
+                                                    stamp_m.group(4), stamp_m.group(5), stamp_m.group(6))
+            else:
+                old_stamp = '%s %s %s' % (stamp_m.group(1), stamp_m.group(2), stamp_m.group(3))
+            # A read logged without a real time (00:00) must not be stamped with a made-up hour.
+            new_stamp = (stamp_text(read_at) if not read_at.endswith('T00:00')
+                         else '%d %s %s' % (int(read_at[8:10]), AR[int(read_at[5:7])], read_at[:4]))
             if new_stamp == old_stamp and int(price_m.group(1).replace(',', '')) == new_price:
                 return m.group(0)
             body2 = body.replace(price_m.group(0), '<b>%s ج.م</b>' % format(new_price, ','), 1)

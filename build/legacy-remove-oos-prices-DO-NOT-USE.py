@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""An unavailable product carries no published price.
+"""DO NOT USE — this script implements a rule main reversed on 22 December 2026.
+
+It removes the price from out-of-stock pages. The live rule is the opposite: an unavailable
+product KEEPS its dated price and loses its buy button (build/clear-oos-buy-links.py). Running this
+took the price box off 186 pages on 22 Dec and no gate noticed, which is why check-price-coverage
+exists. Kept only as the record of what was tried.
+
+An unavailable product carries no published price.
 
 The newest read decides, and nothing else:
 
@@ -14,7 +21,7 @@ The same pass writes build/data/unavailable-now.json from the reads, so the list
 consequence of what we read, never a hand-kept file. A page the file already carries and no
 read has ever landed on stays listed: nothing there contradicts it.
 
-    python3 build/revert-oos-prices.py [--apply]
+    python3 build/legacy-remove-oos-prices-DO-NOT-USE.py [--apply]
 """
 import json
 import os

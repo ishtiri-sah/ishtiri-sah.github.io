@@ -189,7 +189,7 @@ GATES = [
     # a price that cannot be real is not published
     ('price outliers', ['build/check-price-outliers.py']),
     # a step that quietly takes prices off pages: the count itself is a gate
-    ('priced page count', ['build/check-priced-count.py']),
+    ('price coverage', ['build/check-price-coverage.py']),
     ('canonical price', ['build/check-canonical-price.py']),
     ('one price per page', ['build/check-one-price.py']),
     ('alternatives scope', ['build/check-alternatives-scope.py']),

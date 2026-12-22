@@ -178,6 +178,8 @@ GATES = [
     ('cheapest numbers', ['build/check-cheapest-numbers.py']),
     ('discounts', ['build/check-discounts.py']),
     # a round that applies reads but never runs record-price: the pages look right, the log is old
+    # a dead 2b product answers with a search page, never a 404: keep those urls off the site
+    ('2b dead links', ['build/check-2b-dead-links.py']),
     ('history logged', ['build/check-history-logged.py']),
     ('canonical price', ['build/check-canonical-price.py']),
     ('one price per page', ['build/check-one-price.py']),

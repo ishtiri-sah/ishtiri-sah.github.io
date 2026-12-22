@@ -14,7 +14,7 @@ import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 OOS = ('غير متوفر حاليًا', 'غير متوفر حاليآ', 'مش متوفر حاليًا')
-SHOP = re.compile(r'<a class="pbtn" href="https://www\.(?:raneen|2b|samsung)\.com[^"]*"[^>]*>.*?</a>', re.S)
+SHOP = re.compile(r'<a class="pbtn" href="https://(?:www\.)?(?:raneen|2b|samsung)\.com[^"]*"[^>]*>.*?</a>', re.S)
 
 
 def main():

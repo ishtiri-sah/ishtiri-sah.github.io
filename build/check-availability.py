@@ -37,6 +37,42 @@ def silent_offers():
     return faults, checked
 
 
+def live_disagreements():
+    """Pages that say in stock while the newest read of the merchant's page said it was not.
+
+    Main, 22 Dec: the two checks above compare the page with itself - the text and the schema are
+    written from the same source, so they always agree and the gate never touches the shop. The
+    only live evidence the site has is the read itself: price-history records `available` at the
+    moment of the read. A page that offers a price with a buy link while its own newest read says
+    out of stock is promising something the merchant was not selling.
+    """
+    import json
+    log = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
+    newest = {}
+    for line in open(log, encoding='utf-8'):
+        line = line.strip()
+        if not line:
+            continue
+        o = json.loads(line)
+        page, ra = o.get('page'), (o.get('read_at') or '')
+        if not page or not o.get('price'):
+            continue
+        if ra > newest.get(page, ('', None))[0]:
+            newest[page] = (ra, (o.get('available') or '').strip())
+    faults = []
+    for rel, (ra, avail) in sorted(newest.items()):
+        if avail not in ('out', 'out_of_stock', 'out-of-stock', 'oos', 'ناقص'):
+            continue
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding='utf-8').read()
+        offers = 'class="pbtn"' in s or '"availability": "https://schema.org/InStock"' in s
+        if offers:
+            faults.append('%s: read at %s said out of stock, the page still offers it' % (rel, ra))
+    return faults
+
+
 def main():
     bad = fa.scan()
     total = sum(len(v) for v in bad.values())
@@ -53,7 +89,15 @@ def main():
             print('  %-13s %d  e.g. %s' % (sec, len(pages), pages[0]))
         print('FAIL: the Offer must say what the page says')
         return 1
-    print('availability: every Offer matches its page state, %d pages checked' % checked)
+    live = live_disagreements()
+    if live:
+        print('availability: %d page(s) offer a product their own newest read found out of stock' % len(live))
+        for f in live[:10]:
+            print('  ' + f)
+        print('FAIL: the page must follow the read, not itself')
+        return 1
+    print('availability: every Offer matches its page state, %d pages checked · %d page(s) checked '
+          'against the live read' % (checked, checked))
     return 0
 
 

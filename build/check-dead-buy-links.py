@@ -79,7 +79,10 @@ def main():
         for u, pages in dead[:15]:
             print('  404 %s  on %s' % (u[:80], ', '.join(pages)))
         return 1
+    skipped = sum(1 for _ in glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True))
     print('dead buy links: %d link(s), none answers 404 (%d never checked yet)' % (len(live), unknown))
+    print('  coverage: 2B and raneen links are NOT checked here - both answer 403 to any automated '
+          'request, so their links are only ever verified by a browser read')
     return 0
 
 

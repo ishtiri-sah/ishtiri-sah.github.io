@@ -130,6 +130,7 @@ GATES = [
     ('out-of-stock prices put back', ['build/revert-oos-prices.py', '--apply']),
     ('one read per page', ['build/sync-read-dates.py', '--apply']),
     ('one price per page fix', ['build/sync-price-mentions.py', '--apply']),
+    ('page reads logged', ['build/log-page-reads.py', '--apply']),
     ('alternatives after 30 days', ['build/after-30-days.py', '--apply']),
     ('cheapest numbers', ['build/check-cheapest-numbers.py']),
     ('discounts', ['build/check-discounts.py']),
@@ -156,6 +157,9 @@ GATES = [
     # appear twice in one table: «أقل من 500 جنيه» over a 25,839 EGP cot is a broken page
     ('hub price bands', ['build/check-hub-bands.py']),
     ('duplicate rows', ['build/check-dup-rows.py']),
+    # a quoted price carries the date it was read: when the source page is read again the quote
+    # has to move with it, or one page shows two dates for the same price
+    ('quoted read dates', ['build/check-quoted-read-dates.py']),
 ]
 
 

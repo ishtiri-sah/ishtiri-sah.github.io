@@ -189,6 +189,9 @@ GATES = [
     # a price that cannot be real is not published
     ('price outliers', ['build/check-price-outliers.py']),
     # a price that collapses against the page's own history is a reading error, not a sale
+    # main, 22 Dec: a suspect number is not published before it is confirmed — the page keeps the
+    # last confirmed price with its own date, and the new number waits in suspect-prices.jsonl
+    ('suspect prices held', ['build/revert-suspect-prices.py', '--apply']),
     ('suspect prices', ['build/check-suspect-prices.py']),
     # a number written in two numeral systems at once is a broken number, not a style
     ('mixed numerals', ['build/check-mixed-numerals.py']),

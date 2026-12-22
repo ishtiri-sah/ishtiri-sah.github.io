@@ -173,6 +173,8 @@ GATES = [
     ('hidden price claims', ['build/clear-hidden-price-claims.py', '--apply']),
     # main, 22 Dec: an unavailable product keeps its dated price and loses the buy button
     ('out-of-stock buy links', ['build/clear-oos-buy-links.py', '--apply']),
+    # a page whose 2b source is dead keeps its dated price and loses the way to buy
+    ('dead 2b sources', ['build/mark-2b-dead.py', '--apply']),
     ('one read per page', ['build/sync-read-dates.py', '--apply']),
     ('one price per page fix', ['build/sync-price-mentions.py', '--apply']),
     ('page reads logged', ['build/log-page-reads.py', '--apply']),

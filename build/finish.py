@@ -190,6 +190,8 @@ GATES = [
     ('price outliers', ['build/check-price-outliers.py']),
     # a price that collapses against the page's own history is a reading error, not a sale
     ('suspect prices', ['build/check-suspect-prices.py']),
+    # a number written in two numeral systems at once is a broken number, not a style
+    ('mixed numerals', ['build/check-mixed-numerals.py']),
     # a step that quietly takes prices off pages: the count itself is a gate
     ('price coverage', ['build/check-price-coverage.py']),
     # how many pages would go stale tomorrow: reported, never a gate

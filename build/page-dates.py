@@ -11,6 +11,7 @@
     python3 build/check-dates.py          # the gate (runs inside build/finish.py)
 """
 import datetime, glob, os, re, sys
+import dates
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
@@ -54,19 +55,19 @@ def main():
             continue
         newest = max(reads) if reads else pub
         upd = max(pub, newest) if pub else newest
-        # Never backwards: the page's own stated update date is a fact about the past, and a
-        # recomputed date older than it is not evidence that the page changed earlier.
-        cur = UPD.search(text.translate(AR)) or UPD2.search(text.translate(AR))
-        if cur:
-            try:
-                g = cur.groups()
-                base = 2 if len(g) >= 6 else 2
-                cd = datetime.date(int(g[base + 2]), M[g[base + 1]], int(g[base]))
-                if cd > upd:
-                    print('kept the newer page date %s over %s: %s' % (cd, upd, rel))
-                    upd = cd
-            except Exception:
-                pass
+        # Never backwards: read the page's own stated update date through the shared module, so
+        # every spelling (Arabic-Indic digits, with or without a time) counts.
+        try:
+            cur = dates.parse_one(text[text.find('آخر تحديث'):text.find('آخر تحديث') + 80]) \
+                if 'آخر تحديث' in text else None
+        except dates.BadDate as e:
+            # A page whose date line is not a date is reported, not silently skipped - but it
+            # does not stop the run for every other page.
+            print('BAD DATE LINE %s: %s' % (rel, e))
+            cur = None
+        if cur and cur[0] > upd:
+            print('kept the newer page date %s over %s: %s' % (cur[0], upd, rel))
+            upd = cur[0]
         out = text
         if pub:
             out = DPUB.sub('"datePublished": "%s"' % pub.isoformat(), out, count=1)

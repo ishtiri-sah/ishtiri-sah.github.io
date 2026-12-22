@@ -9,6 +9,7 @@ read line or its own update line — so a card can never claim an older read tha
     python3 build/card-dates.py [--apply]
 """
 import glob, os, re, sys
+import dates
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
@@ -58,20 +59,17 @@ def main():
             d = cache[target]
             if not d:
                 return card
-            # A card's date never moves backwards: a page that once claimed a newer read is not
-            # evidence that an older one is right. Take the later of the two.
-            cur = re.search(r'<span class="mdate"[^>]*>آخر تحديث (\d{1,2})\s+(\S+)\s+(\d{4})', card)
+            # A card's date never moves backwards: compare through the shared date module, so an
+            # Arabic-Indic date is read as a date and not as "no date".
+            try:
+                cur = dates.parse_one(card)
+            except dates.BadDate as e:
+                raise SystemExit('card-dates: %s (%s)' % (e, link.group(1)))
             if cur:
-                import datetime as _dt
-                M = {'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'مايو':5,'يونيو':6,'يوليو':7,
-                     'أغسطس':8,'سبتمبر':9,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12}
-                try:
-                    old = _dt.date(int(cur.group(3)), M[cur.group(2)], int(cur.group(1)))
-                    if d < old:
-                        print('kept the newer card date %s over %s: %s' % (old, d, link.group(1)))
-                        d = old
-                except Exception:
-                    pass
+                ct = (cur[0].year, cur[0].month, cur[0].day)
+                if ct > d:
+                    print('kept the newer card date %s over %s: %s' % (ct, d, link.group(1)))
+                    d = ct
             new = re.sub(r'(<span class="mdate"[^>]*>آخر تحديث )[^<]*(</span>)',
                          lambda mm: mm.group(1) + fmt(d) + mm.group(2), card)
             if new != card:

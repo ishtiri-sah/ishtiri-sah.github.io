@@ -168,7 +168,8 @@ GATES = [
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
     ('old prices hidden', ['build/strip-old-prices.py', '--apply']),
-    ('out-of-stock prices put back', ['build/revert-oos-prices.py', '--apply']),
+    # main, 22 Dec: an unavailable product KEEPS its dated price (this step used to take it off,
+    # which is the rule main reversed). The buy button is what goes.
     # a hidden price must not leave a price or a read date in the snippet
     ('hidden price claims', ['build/clear-hidden-price-claims.py', '--apply']),
     # main, 22 Dec: an unavailable product keeps its dated price and loses the buy button

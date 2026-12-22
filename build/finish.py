@@ -60,6 +60,9 @@ STEPS = [
     ('home moved stubs', ['build/home-moved.py', '--apply']),
     # two URLs for one SKU: the loser is a noindex stub pointing at the page that stays
     ('merged pages', ['build/merge-pages.py', '--apply']),
+    # main, 22 Dec: the numbers on /prices/ are counted off the built pages, never typed by hand
+    ('store counts', ['build/store-counts.py', '--apply']),
+    ('store counts gate', ['build/check-store-counts.py']),
     ('hub rows', ['build/check-hub-rows.py']),
     # link checks run last: the steps above are what add the links they measure
     # a link that resolves to nothing but whose tail exists is rewritten to a root path

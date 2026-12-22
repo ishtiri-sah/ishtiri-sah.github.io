@@ -93,8 +93,13 @@ def main():
                 continue
             own = page_read(owner) or by_src_day.get(url, '')
             checked += 1
-            if quoted != own:
-                faults.append((rel, url, quoted, own or '(no read)'))
+            # main, 22 Dec: a block that lists several products states the OLDEST read among them,
+            # so an older date than the page it quotes is honest - the block is not claiming more
+            # than it knows. A date NEWER than the page's own read is the lie this gate is for.
+            if own and quoted and quoted > own:
+                faults.append((rel, url, quoted, own))
+            elif not own and quoted:
+                faults.append((rel, url, quoted, '(no read)'))
     for f in (faults if verbose else faults[:30]):
         print('  %s -> %s: quote says %s, page says %s' % f)
     if len(faults) > 30 and not verbose:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Gate: no page may show a price whose newest read is older than 48 hours.
+"""Gate: no page may show a price whose newest read is older than 7 days.
 
 strip-old-prices.py hides such a number; this gate is what stops it coming back through a build
 step that writes a price without a fresh read.
@@ -41,12 +41,12 @@ def main():
             continue
         shown += 1
         age = now - datetime.datetime.combine(max(ds), datetime.time())
-        if age > datetime.timedelta(days=2):
+        if age > datetime.timedelta(days=7):
             faults += 1
             if faults <= 15:
                 print(' %s: shows a price read %d days ago (%s)'
                       % (rel, age.days, max(ds).isoformat()))
-    print('old prices: %d pages show a price · %d pages hide one · %d faults (limit 48h)'
+    print('old prices: %d pages show a price · %d pages hide one · %d faults (limit 7d)'
           % (shown, hidden, faults))
     return 1 if faults else 0
 

@@ -24,7 +24,10 @@ PAGES = {
     'prices/mobiles/samsung-galaxy-a17.html': {
         # the number goes in the title only while the reading is today: a price in a search
         # result that the page can no longer stand behind is worse than no number at all
+        # the number goes in the title only while the reading is fresh: «النهاردة» needs today,
+        # a three-day-old read may still carry the number, an older one loses it
         'title_today': 'سعر تليفون سامسونج A17 في مصر النهاردة: {price} جنيه',
+        'title_recent': 'سعر تليفون سامسونج A17 في مصر: {price} جنيه',
         'title_old': 'سعر تليفون سامسونج A17 في مصر: آخر قراية بتاريخها',
         'name': 'سامسونج A17',
         'faq': [
@@ -78,7 +81,15 @@ for path, cfg in PAGES.items():
     s = re.sub(re.escape(OPEN) + r'.*?' + re.escape(CLOSE), '', s, flags=re.S)
     s = re.sub(re.escape(FOPEN) + r'.*?' + re.escape(FCLOSE) + r'\n?', '', s, flags=re.S)
     s = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>', '', s, flags=re.S)
-    title = cfg['title_today'].format(price=price) if same_day else cfg['title_old']
+    read_day = (datetime.date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))
+                if m and m.group(2) in MONTHS else None)
+    age = (today - read_day).days if read_day else 99
+    if age <= 0:
+        title = cfg['title_today'].format(price=price)
+    elif age <= 3:
+        title = cfg['title_recent'].format(price=price)
+    else:
+        title = cfg['title_old']
     s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % title, s, count=1)
     i = s.find('<div class="pbx">')
     if i > 0:

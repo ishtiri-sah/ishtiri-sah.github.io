@@ -14,7 +14,6 @@
  "prices/appliances/heaters/instant/fresh-instant-11kw.html": "<p class=\"pnum\">7,699 جنيه <span class=\"pold\">قبل الخصم 8,194 جنيه</span></p>",
  "prices/appliances/heaters/instant/fresh-instant-9kw.html": "<p class=\"pnum\">7,249 جنيه <span class=\"pold\">قبل الخصم 7,704 جنيه</span></p>",
  "prices/appliances/refrigerators/samsung-bottom-mount-freezer-340l.html": "<p class=\"pnum\">49,999 جنيه</p>",
- "prices/appliances/refrigerators/samsung-bottom-mount-freezer-344l.html": "<p class=\"pnum\">مش معروض دلوقتي</p>",
  "prices/appliances/tvs/samsung-43-m60h.html": "<p class=\"pnum\">21,599 جنيه</p>",
  "prices/appliances/tvs/samsung-55-qn70h.html": "<p class=\"pnum\">53,998.92 جنيه</p>",
  "prices/appliances/tvs/samsung-55-s85h.html": "<p class=\"pnum\">91,999 جنيه</p>",
@@ -202,8 +201,6 @@
  "prices/toys/wooden-beech-building-block-set-51-pieces-beige.html": "<p class=\"pnum\">149 جنيه</p>",
  "prices/toys/zerodis-educational-design-wood-sorting-cube-multicolor.html": "<p class=\"pnum\">279 جنيه</p>",
  "prices/toys/zl-x3pg-yuhg.html": "<p class=\"pnum\">99 جنيه</p>",
- "prices/appliances/refrigerators/samsung-bespoke-ai-sbs-641l.html": "<p class=\"pnum\">98,999 جنيه</p>",
- "prices/appliances/washers/samsung-bespoke-ai-combo-22kg.html": "<p class=\"pnum\">89,999 جنيه</p>",
  "prices/beauty/signal-complete-8-nature-elements-clove-sensitive-toothpaste.html": "<p class=\"pnum\">70 جنيه</p>",
  "prices/beauty/vaseline-blue-seal-nourishing-skin-jelly-with-vitamin-e-100-.html": "<p class=\"pnum\">139 جنيه</p>",
  "prices/beauty/vaseline-tamara-jelly-pure-to-deeply-protect-and-maintain-sk.html": "<p class=\"pnum\">71 جنيه</p>",
@@ -217,9 +214,5 @@
  "prices/chargers/raneen-el1125765blk.html": "<p class=\"pnum\">287 جنيه</p>",
  "prices/chargers/raneen-el1136390blk.html": "<p class=\"pnum\">913 جنيه</p>",
  "prices/chargers/raneen-joyroom-jr-t012-fast-power-bank-10000mah-2-1a-black.html": "<p class=\"pnum\">499 جنيه</p>",
- "prices/chargers/raneen-joyroom-jr-w050-fast-wireless-power-bank-10000mah-20w-black.html": "<p class=\"pnum\">1,499.99 جنيه</p>",
- "prices/chargers/raneen-usams-wired-power-bank-3-ports-4500-mah-black.html": "<p class=\"pnum\">842 جنيه</p>",
- "prices/shoes/go-men-filp-flop-slipper.html": "<p class=\"pnum\">259 جنيه</p>",
- "prices/shoes/onda-men-o2-new-slide-slipper.html": "<p class=\"pnum\">249 جنيه</p>",
- "prices/shoes/star-men.html": "<p class=\"pnum\">239 جنيه</p>"
+ "prices/chargers/raneen-usams-wired-power-bank-3-ports-4500-mah-black.html": "<p class=\"pnum\">842 جنيه</p>"
 }

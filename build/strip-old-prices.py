@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""A price older than 48 hours is not shown: the page says the price is being updated instead.
+"""A price older than 7 days is not shown: the page says the price is being updated instead.
 
 A two-day-old number is worse than no number, because the reader trusts it. This replaces the
 price block on any product page whose newest read is older than the limit with a plain line
@@ -33,7 +33,7 @@ def newest_read(text):
 
 
 def main():
-    days = 2
+    days = 7  # main, 22 Dec: a dated 3-day-old price is honest; a price with no date is not
     if '--days' in sys.argv:
         days = int(sys.argv[sys.argv.index('--days') + 1])
     apply = '--apply' in sys.argv

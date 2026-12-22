@@ -59,6 +59,10 @@ def check(page, rec, recs):
     h1m = re.search(r'<h1>(.*?)</h1>', s, re.S)
     h1 = norm(h1m.group(1) if h1m else '')
     desc = norm(re.search(r'<meta name="description" content="([^"]*)"', s).group(1) if re.search(r'<meta name="description" content="([^"]*)"', s) else '')
+    if 'data-delisted="1"' in s:
+        # a redirect stub for a merged duplicate names the target, not the product: the page
+        # it sends the reader to is the one that has to carry the record's name and price
+        return faults
     for label, text in (('title', title), ('h1', h1), ('description', desc)):
         if name and name not in text:
             faults.append('%s does not carry the record name (%r)' % (label, rec['name'][:40]))

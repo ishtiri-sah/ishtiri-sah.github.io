@@ -31,14 +31,28 @@ def main():
         d = (o.get('read_at') or '')[:10]
         if d > newest.get(p, ''):
             newest[p] = d
-    on_site = set()
-    for p in glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True):
+    # main, 22 Dec: the first version of this counted prices/**/*.html with a price box and nothing
+    # else, so 62 guide pages that print a price and a read date were invisible to it and it said
+    # "0 at six days" while 9 of them were a week old. Every page that shows a price is counted
+    # now, and the kind is reported so a wrong number can be traced to the pages it came from.
+    on_site, kinds = set(), {}
+    GUIDE_DATE = re.compile(r'مقروء \d{1,2} (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) \d{4}')
+    for p in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
         rel = os.path.relpath(p, ROOT)
+        if rel.startswith('build' + os.sep) or rel.startswith('.'):
+            continue
         s = open(p, encoding='utf-8').read()
         if 'data-delisted="1"' in s:
             continue
-        if re.search(r'class="pnum"', s):
-            on_site.add(rel)
+        has_box = 'class="pnum"' in s
+        has_guide_price = bool(GUIDE_DATE.search(s))
+        if not (has_box or has_guide_price):
+            continue
+        on_site.add(rel)
+        if rel.startswith('prices' + os.sep):
+            kinds[rel] = 'section' if rel.endswith('index.html') else 'product'
+        else:
+            kinds[rel] = 'guide'
     buckets = {}
     soon = []
     for p in sorted(on_site):
@@ -51,8 +65,18 @@ def main():
         if age >= 6:
             soon.append((age, p, d))
     soon.sort(reverse=True)
-    print('stale soon: %d pages on the site, %d at six days or more'
-          % (len(on_site), len(soon)))
+    by_kind = {}
+    for p in on_site:
+        k = kinds.get(p, 'other')
+        by_kind.setdefault(k, [0, 0])
+        by_kind[k][0] += 1
+    for age, p, d in soon:
+        by_kind.setdefault(kinds.get(p, 'other'), [0, 0])[1] += 1
+    print('stale soon: %d pages show a price (%s), %d at six days or more'
+          % (len(on_site), ', '.join('%s %d' % (k, v[0]) for k, v in sorted(by_kind.items())), len(soon)))
+    if soon:
+        print('  at six days or more by kind: %s'
+              % ', '.join('%s %d' % (k, v[1]) for k, v in sorted(by_kind.items()) if v[1]))
     for age, p, d in soon[:LIMIT]:
         print('  %d days  %s  (read %s)' % (age, p, d))
     if soon:

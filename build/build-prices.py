@@ -573,13 +573,55 @@ def appliance_links():
     return '<div class="sec-h" id="all-appliances"><h2>كل جهاز منزلي بسعره</h2></div><div class="pstrip">' + "".join(out) + "</div>" if out else ""
 
 
+def store_counts():
+    """Where the prices come from: the store column of the read log, never a sentence typed by hand."""
+    path = os.path.join(ROOT, "build", "data", "price-history.jsonl")
+    newest = {}
+    try:
+        for line in open(path, encoding="utf-8"):
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            page = o.get("page") or ""
+            if not page.startswith("prices/") or o.get("price") in (None, ""):
+                continue
+            if page not in newest or o["read_at"] > newest[page]["read_at"]:
+                newest[page] = o
+    except OSError:
+        return None
+    c = {}
+    for o in newest.values():
+        key = (o.get("store") or "?").lower()
+        c[key] = c.get(key, 0) + 1
+    return c
+
+
+def source_sentence():
+    """The sentence under the h1, built from the stores the log actually has."""
+    c = store_counts()
+    parts = []
+    if c:
+        for key, label in (("raneen", "رنين"), ("2b", "2B")):
+            if c.get(key):
+                parts.append("%s (%d صفحة)" % (label, c[key]))
+        others = sum(v for k, v in c.items() if k not in ("raneen", "2b"))
+        if others:
+            parts.append("متجر الماركة زي سامسونج (%d صفحة)" % others)
+    if not parts:
+        parts = ["رنين", "2B", "متجر الماركة زي سامسونج"]
+    return ("<p>كل سعر في القسم ده متقرؤ من صفحة المنتج على المتجر اللي مكتوب جنبه: "
+            + "، ".join(parts) + "، ومكتوب معاه التاريخ والوقت. "
+            "السعر من غير تاريخ مش معلومة، لأن المتجر بيغيّره من غير إشعار، وده اللي القسم ده اتبنى عليه.</p>")
+
+
 def hub_page(prices_all):
     latest = read_ts(max(prices_all[k]["ts"] for k in prices_all))
     n = len(prices_all)
     canon = "/prices/"
     title = "أسعار الأجهزة في مصر، بتاريخ القراءة | اشتري صح"
     app = os.path.exists(os.path.join(ROOT, "prices", "appliances", "index.html"))
-    desc = ("قسم الأسعار: كل جهاز بسعره وتاريخ قراءته من متجر الشركة نفسه. "
+    desc = ("قسم الأسعار: كل جهاز بسعره وتاريخ قراءته من المتجر اللي بنقرأ منه. "
             f"موبايلات سامسونج ({n} جهاز) آخر مراجعة {latest['date']}"
             + ("، وثلاجات وغسالات سامسونج بسعرها وتاريخه." if app else "، وباقي الأقسام لما تبدأ قراءتها."))
     assert len(title) <= 60, (len(title), title)
@@ -595,8 +637,7 @@ def hub_page(prices_all):
          f'<div class="meta">بقلم محمود صلاح | آخر تحديث {latest["date"]}</div>',
          f'<p class="updline">آخر مراجعة للأسعار: {latest["date"]}، {latest["clock"]} {latest["half"]} بتوقيت القاهرة.</p>',
          "<p>القسم ده مختلف عن باقي الموقع. باقي الصفحات بتقولك إيه اللي يفرق قبل ما تدفع، وهنا بنقولك السعر نفسه ومتى قرأناه.</p>",
-         "<p>كل سعر في القسم ده متقرؤ من صفحة المنتج على متجر الشركة نفسها، ومكتوب جنبه المتجر والتاريخ والوقت. "
-         "السعر من غير تاريخ مش معلومة، لأن المتجر بيغيّره من غير إشعار، وده اللي القسم ده اتبنى عليه.</p>",
+         source_sentence(),
          "<p>الموبايلات بتتراجع كل أسبوع، والأجهزة المنزلية والأجهزة الصغيرة كل شهر. ولو عدّى وقت المراجعة، "
          "السعر اللي على الصفحة بيبقى أقدم سعر مقروء، مش وعد بالسعر الحالي.</p>",
          '<div class="sec-h" id="all"><h2>الأقسام</h2></div>',
@@ -728,7 +769,7 @@ def hub_page(prices_all):
     h += [
          '</div>',
          '<div class="sec-h"><h2>إزاي بنقرأ السعر</h2></div>',
-         "<p>بنفتح صفحة المنتج على متجر الشركة، بنقرأ السعر اللي معروض على الجهاز نفسه، وبنكتب التاريخ والوقت مع القراءة. "
+         "<p>بنفتح صفحة المنتج على المتجر اللي بنقرأ منه، بنقرأ السعر اللي معروض على الجهاز نفسه، وبنكتب التاريخ والوقت مع القراءة. "
          "لو الصفحة مش عارضة سعر، الجهاز مش بيدخل القايمة، ومفيش رقم بيتحسب بالتقدير. "
          "والمواصفات بتتقرأ من نفس الصفحة، والرقم اللي الشركة مش ناشرة له مش بنكتبه.</p>",
          '<p>التفاصيل الكاملة في <a href="../methodology.html">منهجية التقييم</a>.</p>',

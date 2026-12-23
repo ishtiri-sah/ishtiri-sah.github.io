@@ -239,6 +239,8 @@ GATES = [
     ('images on disk', ['build/check-images.py']),
     # main, 23 Dec: a price in the schema the reader cannot see is a claim the site cannot keep
     ('schema price visible', ['build/check-price-visibility.py']),
+    # a Product naming another product is worse than no Product at all
+    ('schema product name', ['build/check-jsonld-name.py']),
     ('models', ['build/check-models.py']),
     # a dp/ASIN is a promise about one exact model: it needs a read on amazon.eg behind it
     ('amazon asins', ['build/check-asins.py']),

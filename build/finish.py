@@ -150,6 +150,8 @@ GATES = [
     # main, 23 Dec: a page in the sitemap that the site's own search cannot find
     # main, 23 Dec: a listing page carries the struck-through price - a read must name a product page
     ('price source', ['build/check-price-source.py']),
+    # main, 23 Dec: a comparison cell that holds only a punctuation mark looks broken
+    ('table cells', ['build/check-table-cells.py']),
     ('search index coverage', ['build/check-search-index.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),

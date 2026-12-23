@@ -45,6 +45,17 @@ def pages():
 PRICE = re.compile(r'[\d٠-٩][\d,٠-٩.]*\s*(?:جنيه|ج\.م)')
 
 
+def publishes_price(text):
+    """A page publishes a price when it states one. A difference between two prices
+    ("فرق 9,500 جنيه") is not a price the reader can be charged: a guide built on
+    thresholds and differences follows the 30-day content rule, not the 7-day one."""
+    for m in PRICE.finditer(text):
+        if re.search(r'(?:فرق|الفرق)\s*$', text[max(0, m.start() - 12):m.start()]):
+            continue
+        return True
+    return False
+
+
 def card_has_price(body):
     """True when the page the card points at publishes a price, so the 7-day rule applies."""
     m = re.search(r'<h3><a href="([^"]+)"', body)
@@ -54,7 +65,7 @@ def card_has_price(body):
     if not os.path.exists(target):
         return False
     try:
-        return bool(PRICE.search(open(target, encoding='utf-8', errors='replace').read()))
+        return publishes_price(open(target, encoding='utf-8', errors='replace').read())
     except Exception:
         return False
 

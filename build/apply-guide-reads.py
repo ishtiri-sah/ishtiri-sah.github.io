@@ -100,6 +100,21 @@ def main():
             return '<div class="priceline">' + body2 + '</div>'
 
         s2 = BLOCK.sub(fix, s)
+        # the page's own summary line («الأسعار مقروءة …» and the spec note) is the oldest read
+        # among the blocks it summarises: main, 23 Dec — two pricelines read today under a
+        # summary that still said yesterday is the same lie as a hub card dated a day late
+        stamps = re.findall(r'class="stamp">[^<]*?(\d{1,2})\s+(\S+)\s+(\d{4})', s2)
+        dated = [(int(y), AR2N[m], int(d)) for d, m, y in stamps if m in AR2N]
+        if dated:
+            oldest = min(dated)
+            olabel = '%d %s %d' % (oldest[2], AR[oldest[1]], oldest[0])
+            def summary(m):
+                return m.group(1) + olabel if m.group(1) + olabel != m.group(0) else m.group(0)
+            s3 = re.sub(r'(الأسعار مقروءة\s*)\d{1,2}\s+\S+\s+\d{4}', summary, s2)
+            s3 = re.sub(r'(class="sc-note">[\s\S]{0,240}?مقروءة\s*)\d{1,2}\s+\S+\s+\d{4}', summary, s3)
+            if s3 != s2:
+                page_changed = True
+                s2 = s3
         if page_changed:
             changed_pages += 1
             if apply:

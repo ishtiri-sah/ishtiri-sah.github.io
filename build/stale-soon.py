@@ -58,6 +58,20 @@ def main():
             kinds[rel] = 'section' if rel.endswith('index.html') else 'product'
         else:
             kinds[rel] = 'guide'
+    # a guide's age is the oldest stamp on the prices it shows, not its own history line: main,
+    # 23 Dec - c61.html was reported 8 days old while both of its pricelines had been read that
+    # morning, because the guide's own log entry was a week old and the prices were not
+    MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
+              'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+    STAMP = re.compile(r'class="stamp">[^<]*?(\d{1,2})\s+(\S+)\s+(\d{4})')
+    for rel in on_site:
+        if kinds.get(rel) != 'guide':
+            continue
+        text = open(os.path.join(ROOT, rel), encoding='utf-8').read()
+        shown = ['%s-%02d-%02d' % (y, MONTHS[m], int(d)) for d, m, y in STAMP.findall(text) if m in MONTHS]
+        if shown:
+            newest[rel] = min(shown)   # the oldest price the page still shows
+
     buckets = {}
     soon = []
     for p in sorted(on_site):

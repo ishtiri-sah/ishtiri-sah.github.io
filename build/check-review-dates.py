@@ -53,6 +53,28 @@ def main():
                 faults.append('%s: card «آخر مراجعة» %s-%02d-%02d but %s says %s-%02d-%02d'
                               % (hub, got[0], got[1] or 0, got[2], os.path.relpath(target, ROOT),
                                  want[0], want[1], want[2]))
+    # any «آخر مراجعة» anywhere in the page — visible text, meta description, og:image alt —
+    # is the same claim and is checked the same way: main, 23 Dec, the byline and the
+    # og:image description still said 19 December after every card had been corrected.
+    for hub in ('prices/index.html', 'prices/all.html'):
+        p = os.path.join(ROOT, hub)
+        if not os.path.exists(p):
+            continue
+        text = open(p, encoding='utf-8').read()
+        own = newest(p)
+        # a card's own line is the linked page's read, already checked above: skip it here
+        spans = [(c.start(), c.end()) for c in CARD.finditer(text)]
+        for m in re.finditer(r'آخر مراجعة(?: للأسعار)?:?\s*(\d{1,2})\s+(\S+)\s+(\d{4})', text):
+            if m.group(2) not in M:
+                continue
+            if any(a <= m.start() < b for a, b in spans):
+                continue
+            got = (int(m.group(3)), M[m.group(2)], int(m.group(1)))
+            if own and got != own:
+                faults.append('%s: «آخر مراجعة» %s-%02d-%02d elsewhere in the page but the page '
+                              'reads to %s-%02d-%02d' % (hub, got[0], got[1], got[2],
+                                                         own[0], own[1], own[2]))
+
     if faults:
         print('\n'.join(faults[:20]))
         print('review dates: %d card(s) disagree with the page they link to' % len(faults))

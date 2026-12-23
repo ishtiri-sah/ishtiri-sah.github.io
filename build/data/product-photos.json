@@ -1,0 +1,50 @@
+{
+ "prices/appliances/refrigerators/samsung-bespoke-ai-sbs-659l.html": {
+  "img": "img/appliances/samsung-bespoke-ai-sbs-659l.jpg",
+  "alt": "صورة سعر سامسونج ثلاجة بابين نوفروست إنفرتر، 659 لتر في مصر",
+  "source": "https://btech.com/ar/p/c0030646-d421-4039-bd43-a2c11442d24f",
+  "store_url": "https://btech.com/ar/p/c0030646-d421-4039-bd43-a2c11442d24f"
+ },
+ "prices/appliances/tvs/samsung-43-m60h.html": {
+  "img": "img/appliances/samsung-43-m60h.jpg",
+  "alt": "صورة سعر سامسونج تلفزيون 43 بوصة Mini LED M60H Full HD (2026) في مصر",
+  "source": "https://www.samsung.com/eg/tvs/mini-led-tv/m60h-43-inch-full-hd-smart-tv-ua43m60hauxeg/",
+  "store_url": "https://www.samsung.com/eg/tvs/mini-led-tv/m60h-43-inch-full-hd-smart-tv-ua43m60hauxeg/"
+ },
+ "prices/appliances/tvs/samsung-55-qn70h.html": {
+  "img": "img/appliances/samsung-55-qn70h.jpg",
+  "alt": "صورة سعر سامسونج تلفزيون 55 بوصة Neo QLED QN70H 4K (2026) في مصر",
+  "source": "https://www.samsung.com/eg/tvs/qled-tv/qn70h-55-inch-neo-qled-4k-mini-led-smart-tv-qa55qn70hauxeg/",
+  "store_url": "https://www.samsung.com/eg/tvs/qled-tv/qn70h-55-inch-neo-qled-4k-mini-led-smart-tv-qa55qn70hauxeg/"
+ },
+ "prices/appliances/tvs/samsung-55-s85h.html": {
+  "img": "img/appliances/samsung-55-s85h.jpg",
+  "alt": "صورة سعر سامسونج تلفزيون 55 بوصة OLED S85H 4K (2026) في مصر",
+  "source": "https://www.samsung.com/eg/tvs/oled-tv/s85h-55-inch-4k-smart-tv-qa55s85haexeg/",
+  "store_url": "https://www.samsung.com/eg/tvs/oled-tv/s85h-55-inch-4k-smart-tv-qa55s85haexeg/"
+ },
+ "prices/appliances/tvs/samsung-75-qn80h.html": {
+  "img": "img/appliances/samsung-75-qn80h.jpg",
+  "alt": "صورة سعر سامسونج تلفزيون 75 بوصة Neo QLED QN80H 4K (2026) في مصر",
+  "source": "https://www.samsung.com/eg/tvs/qled-tv/qn80h-75-inch-neo-qled-4k-mini-led-smart-tv-qa75qn80hauxeg/",
+  "store_url": "https://www.samsung.com/eg/tvs/qled-tv/qn80h-75-inch-neo-qled-4k-mini-led-smart-tv-qa75qn80hauxeg/"
+ },
+ "prices/appliances/tvs/samsung-85-u8000h.html": {
+  "img": "img/appliances/samsung-85-u8000h.jpg",
+  "alt": "صورة سعر سامسونج تلفزيون 85 بوصة Crystal UHD U8000H 4K (2026) في مصر",
+  "source": "https://www.samsung.com/eg/tvs/uhd-4k-tv/u8000h-85-inch-crystal-uhd-4k-smart-tv-ua85u8000huxeg/",
+  "store_url": "https://www.samsung.com/eg/tvs/uhd-4k-tv/u8000h-85-inch-crystal-uhd-4k-smart-tv-ua85u8000huxeg/"
+ },
+ "prices/appliances/washers/samsung-front-load-ww5000t-8kg.html": {
+  "img": "img/appliances/samsung-front-load-ww5000t-8kg.jpg",
+  "alt": "صورة سعر سامسونج غسالة أمامية WW5000T، 8 كجم في مصر",
+  "source": "https://www.samsung.com/eg/washers-and-dryers/washing-machines/ww5000t-front-loading-eco-bubble-hygiene-steam-dit-8kg-gray-ww80t4040cx1as/",
+  "store_url": "https://www.samsung.com/eg/washers-and-dryers/washing-machines/ww5000t-front-loading-eco-bubble-hygiene-steam-dit-8kg-gray-ww80t4040cx1as/"
+ },
+ "prices/appliances/refrigerators/samsung-bottom-mount-freezer-340l.html": {
+  "img": "img/appliances/samsung-bottom-mount-freezer-340l.jpg",
+  "alt": "صورة سعر سامسونج ثلاجة بفريزر سفلي SpaceMax، 340 لتر في مصر",
+  "source": "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300-340l-navy-rb34a6b0e41-mr/",
+  "store_url": "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300-340l-navy-rb34a6b0e41-mr/"
+ }
+}

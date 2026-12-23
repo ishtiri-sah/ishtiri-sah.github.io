@@ -82,8 +82,11 @@ def main():
         figure = FIGURE % (relative_to(page, img), item.get('alt') or '')
         k = text.find('<div class="priceline"')
         if k < 0:
-            k = text.find('<article')
-            k = text.find('>', k) + 1 if k >= 0 else -1
+            k = text.find('<div class="pbx"')
+        if k < 0:
+            # the simple product template: the photo goes straight after the headline
+            k = text.find('</h1>')
+            k = k + len('</h1>') if k >= 0 else -1
         if k < 0:
             print('no place for a photo: %s' % page); refused += 1; continue
         new = text[:k] + figure + text[k:]

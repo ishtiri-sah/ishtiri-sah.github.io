@@ -67,11 +67,36 @@ def live_disagreements():
         if not os.path.exists(path):
             continue
         s = open(path, encoding='utf-8').read()
-        # "offering it" means there is a way to buy: a buy button. A schema field that disagrees
-        # with the page is the first check's business, not this one's.
-        offers = 'class="pbtn"' in s
-        if offers:
-            faults.append('%s: read at %s said out of stock, the page still offers it' % (rel, ra))
+        # Main, 23 Dec: a page whose own read line says «مش متوفر وقت القراءة» is the same fault
+        # whether or not a buy button survived, and whether or not the schema was flipped. The
+        # gate asks the page: does it say, anywhere, that the product is not available?
+        marked = ('<!--unavailable-notice-->' in s or 'class="unavail"' in s
+                  or 'غير متوفر حاليًا' in s or 'مش معروض' in s)
+        if not marked:
+            faults.append('%s: read at %s said out of stock, the page is not marked unavailable'
+                          % (rel, ra))
+    return faults
+
+
+def read_line_says_unavailable():
+    """Pages whose own price line says the store was not offering it at read time, unmarked.
+
+    Main, 23 Dec: the read line is the page's own statement about the merchant. When it says the
+    store was not offering the product and the page carries no unavailable notice, the page is
+    contradicting itself whether or not a buy button survived and whatever the schema says.
+    """
+    import glob
+    faults = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+        if path.endswith('index.html'):
+            continue
+        s = open(path, encoding='utf-8').read()
+        if 'مش متوفر وقت القراءة' not in s:
+            continue
+        marked = ('<!--unavailable-notice-->' in s or 'class="unavail"' in s
+                  or 'غير متوفر حاليًا' in s or 'مش معروض' in s)
+        if not marked:
+            faults.append(os.path.relpath(path, ROOT))
     return faults
 
 
@@ -85,6 +110,12 @@ def main():
             print('  ' + rel)
         print('FAIL: an Offer with a price must say InStock or OutOfStock')
         return 1
+    unmarked = read_line_says_unavailable()
+    if unmarked:
+        print('availability: %d page(s) whose own read line says not available and carry no notice'
+              % len(unmarked))
+        for r in unmarked[:10]:
+            print('  ' + r)
     if total:
         print('availability: %d pages disagree with their own stock state' % total)
         for sec, pages in bad.items():

@@ -23,6 +23,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 APPLY = '--apply' in sys.argv
+ONLY = []
+for _i, _a in enumerate(sys.argv):
+    if _a == '--only' and _i + 1 < len(sys.argv):
+        ONLY.append(sys.argv[_i + 1])
 AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 SHOP = re.compile(r'https://(?:www\.)?(?:2b\.com\.eg|samsung\.com)/[^"\s<]+')
@@ -48,6 +52,8 @@ def main():
     noisy = []
     for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
         rel = os.path.basename(p)
+        if ONLY and rel not in ONLY:
+            continue
         h = open(p, encoding='utf-8').read()
         urls = sorted(set(SHOP.findall(h)))
         if not urls:

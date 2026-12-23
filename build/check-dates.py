@@ -25,6 +25,11 @@ def main():
         pub, reads = pd.page_dates(text)
         if not pub and not reads:
             continue
+        # On a page of cards, every date belongs to a card and check-card-dates-internal owns
+        # the comparison; the page-level rule would compare one card's read with another's date.
+        import re as _re
+        if '<article class="card"' in text or '<article class="mcard"' in text:
+            flat = _re.sub(r'<article class="(?:card|mcard)"[^>]*>.*?</article>', '', flat, flags=_re.S)
         upd = pd.UPD.search(flat)
         if not upd:
             # an index or listing page carries no page-level date line; its cards carry their

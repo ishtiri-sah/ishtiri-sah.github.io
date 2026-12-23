@@ -41,12 +41,23 @@ def page_dates(text):
     return pub, reads
 
 
+def only_pages():
+    out = []
+    for i, a in enumerate(sys.argv):
+        if a == '--only' and i + 1 < len(sys.argv):
+            out.append(sys.argv[i + 1])
+    return out
+
+
 def main():
     apply = '--apply' in sys.argv
+    only = only_pages()
     changed = 0
     for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))) + \
             sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if only and rel not in only:
+            continue
         if rel in ('404.html',):
             continue
         text = open(path, encoding='utf-8').read()

@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "set_by": "main, 23 Dec 2026",
+    "min_seconds_between_pages": 4,
+    "max_pages_per_session": 20,
+    "pause_after_session_minutes": 60,
+    "stop_on_status": [403, 405, 429],
+    "retry_after_block_hours": 6,
+    "retry_first_pages": 1,
+    "store_order": ["2b", "btech", "samsung", "raneen"],
+    "note": "raneen is read last. No parallel reads at all. A block stops the store for the day."
+  },
+  "incidents": [
+    {
+      "at": "2026-12-23T14:00:00+02:00",
+      "store": "raneen",
+      "what": "three product pages fetched from inside one page session (fetch loop) returned 405 Not allowed from Varnish; a plain navigation to a product page then also returned 405",
+      "cause": "my own burst: three page fetches in one session with no pause",
+      "effect": "no prices lost; the photo round for the 85 raneen pages was abandoned and the browser lease released",
+      "next": "no raneen reads before 2026-12-23T20:00:00+02:00, then one page only, then the normal 4-5 second cadence"
+    }
+  ]
+}

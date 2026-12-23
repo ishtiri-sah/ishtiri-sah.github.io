@@ -72,6 +72,15 @@ def main():
         if cur and cur[0] > upd:
             print('kept the newer page date %s over %s: %s' % (cur[0], upd, rel))
             upd = cur[0]
+        # A card's date is its price read date (check-card-dates-internal owns it). The page's
+        # own update line is a different statement, so the card blocks are held out of every
+        # substitution here and put back unchanged.
+        import re as _re
+        cards = []
+        def _hold(mm):
+            cards.append(mm.group(0))
+            return '\x00CARD%d\x00' % (len(cards) - 1)
+        text = _re.sub(r'<article class="(?:card|mcard)"[^>]*>.*?</article>', _hold, text, flags=_re.S)
         out = text
         if pub:
             out = DPUB.sub('"datePublished": "%s"' % pub.isoformat(), out, count=1)
@@ -97,6 +106,8 @@ def main():
                 return '%s%s، %d:%02d:%02d %s' % (m.group(1), iso_to_ar(d), hh2, now.minute, now.second, ap)
             return m.group(0)
         out = UPD2T.sub(_fix, out)
+        for i, card in enumerate(cards):
+            out = out.replace('\x00CARD%d\x00' % i, card)
         if out != text:
             changed += 1
             if apply:

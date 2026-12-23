@@ -1,145 +1,150 @@
 {
  "prices/appliances/refrigerators/samsung-bespoke-ai-sbs-659l.html": {
-  "img": "img/appliances/samsung-bespoke-ai-sbs-659l.jpg",
   "alt": "صورة سعر سامسونج ثلاجة بابين نوفروست إنفرتر، 659 لتر في مصر",
+  "img": "img/appliances/samsung-bespoke-ai-sbs-659l.jpg",
   "source": "https://btech.com/ar/p/c0030646-d421-4039-bd43-a2c11442d24f",
   "store_url": "https://btech.com/ar/p/c0030646-d421-4039-bd43-a2c11442d24f"
  },
+ "prices/appliances/refrigerators/samsung-bottom-mount-freezer-340l.html": {
+  "alt": "صورة سعر سامسونج ثلاجة بفريزر سفلي SpaceMax، 340 لتر في مصر",
+  "img": "img/appliances/samsung-bottom-mount-freezer-340l.jpg",
+  "source": "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300-340l-navy-rb34a6b0e41-mr/",
+  "store_url": "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300-340l-navy-rb34a6b0e41-mr/"
+ },
+ "prices/appliances/refrigerators/samsung-bottom-mount-freezer-344l.html": {
+  "alt": "صورة سامسونج ثلاجة بفريزر سفلي 344 لتر",
+  "img": "img/appliances/samsung-bottom-mount-freezer-344l.jpg",
+  "source": "https://btech.com/en/p/samsung-no-frost-refrigerator-340liters-silver-rb34c671es9-mr"
+ },
  "prices/appliances/tvs/samsung-43-m60h.html": {
-  "img": "img/appliances/samsung-43-m60h.jpg",
   "alt": "صورة سعر سامسونج تلفزيون 43 بوصة Mini LED M60H Full HD (2026) في مصر",
+  "img": "img/appliances/samsung-43-m60h.jpg",
   "source": "https://www.samsung.com/eg/tvs/mini-led-tv/m60h-43-inch-full-hd-smart-tv-ua43m60hauxeg/",
   "store_url": "https://www.samsung.com/eg/tvs/mini-led-tv/m60h-43-inch-full-hd-smart-tv-ua43m60hauxeg/"
  },
  "prices/appliances/tvs/samsung-55-qn70h.html": {
-  "img": "img/appliances/samsung-55-qn70h.jpg",
   "alt": "صورة سعر سامسونج تلفزيون 55 بوصة Neo QLED QN70H 4K (2026) في مصر",
+  "img": "img/appliances/samsung-55-qn70h.jpg",
   "source": "https://www.samsung.com/eg/tvs/qled-tv/qn70h-55-inch-neo-qled-4k-mini-led-smart-tv-qa55qn70hauxeg/",
   "store_url": "https://www.samsung.com/eg/tvs/qled-tv/qn70h-55-inch-neo-qled-4k-mini-led-smart-tv-qa55qn70hauxeg/"
  },
  "prices/appliances/tvs/samsung-55-s85h.html": {
-  "img": "img/appliances/samsung-55-s85h.jpg",
   "alt": "صورة سعر سامسونج تلفزيون 55 بوصة OLED S85H 4K (2026) في مصر",
+  "img": "img/appliances/samsung-55-s85h.jpg",
   "source": "https://www.samsung.com/eg/tvs/oled-tv/s85h-55-inch-4k-smart-tv-qa55s85haexeg/",
   "store_url": "https://www.samsung.com/eg/tvs/oled-tv/s85h-55-inch-4k-smart-tv-qa55s85haexeg/"
  },
  "prices/appliances/tvs/samsung-75-qn80h.html": {
-  "img": "img/appliances/samsung-75-qn80h.jpg",
   "alt": "صورة سعر سامسونج تلفزيون 75 بوصة Neo QLED QN80H 4K (2026) في مصر",
+  "img": "img/appliances/samsung-75-qn80h.jpg",
   "source": "https://www.samsung.com/eg/tvs/qled-tv/qn80h-75-inch-neo-qled-4k-mini-led-smart-tv-qa75qn80hauxeg/",
   "store_url": "https://www.samsung.com/eg/tvs/qled-tv/qn80h-75-inch-neo-qled-4k-mini-led-smart-tv-qa75qn80hauxeg/"
  },
  "prices/appliances/tvs/samsung-85-u8000h.html": {
-  "img": "img/appliances/samsung-85-u8000h.jpg",
   "alt": "صورة سعر سامسونج تلفزيون 85 بوصة Crystal UHD U8000H 4K (2026) في مصر",
+  "img": "img/appliances/samsung-85-u8000h.jpg",
   "source": "https://www.samsung.com/eg/tvs/uhd-4k-tv/u8000h-85-inch-crystal-uhd-4k-smart-tv-ua85u8000huxeg/",
   "store_url": "https://www.samsung.com/eg/tvs/uhd-4k-tv/u8000h-85-inch-crystal-uhd-4k-smart-tv-ua85u8000huxeg/"
  },
- "prices/appliances/washers/samsung-front-load-ww5000t-8kg.html": {
-  "img": "img/appliances/samsung-front-load-ww5000t-8kg.jpg",
-  "alt": "صورة سعر سامسونج غسالة أمامية WW5000T، 8 كجم في مصر",
-  "source": "https://www.samsung.com/eg/washers-and-dryers/washing-machines/ww5000t-front-loading-eco-bubble-hygiene-steam-dit-8kg-gray-ww80t4040cx1as/",
-  "store_url": "https://www.samsung.com/eg/washers-and-dryers/washing-machines/ww5000t-front-loading-eco-bubble-hygiene-steam-dit-8kg-gray-ww80t4040cx1as/"
- },
- "prices/appliances/refrigerators/samsung-bottom-mount-freezer-340l.html": {
-  "img": "img/appliances/samsung-bottom-mount-freezer-340l.jpg",
-  "alt": "صورة سعر سامسونج ثلاجة بفريزر سفلي SpaceMax، 340 لتر في مصر",
-  "source": "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300-340l-navy-rb34a6b0e41-mr/",
-  "store_url": "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300-340l-navy-rb34a6b0e41-mr/"
- },
- "prices/mobiles/samsung-galaxy-a08.html": {
-  "img": "img/mobiles/samsung-galaxy-a08.jpg",
-  "alt": "صورة سامسونج Galaxy A08",
-  "source": "https://btech.com/en/p/samsung-galaxy-a08-128-gb-4-gb-4g-dual-sim-dark-blue"
- },
- "prices/mobiles/samsung-galaxy-a17-5g.html": {
-  "img": "img/mobiles/samsung-galaxy-a17-5g.jpg",
-  "alt": "صورة سامسونج Galaxy A17 5G",
-  "source": "https://btech.com/en/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3"
- },
- "prices/mobiles/samsung-galaxy-a07s.html": {
-  "img": "img/mobiles/samsung-galaxy-a07s.jpg",
-  "alt": "صورة سامسونج Galaxy A07s",
-  "source": "https://btech.com/en/p/samsung-galaxy-a07s-64-gb-4-gb-4g-lte-dual-sim-light-violet"
- },
- "prices/mobiles/samsung-galaxy-a26-5g.html": {
-  "img": "img/mobiles/samsung-galaxy-a26-5g.jpg",
-  "alt": "صورة سامسونج Galaxy A26 5G",
-  "source": "https://btech.com/en/p/samsung-galaxy-a26-256gb-8gb-ram-4g-lte-dual-sim-white"
- },
- "prices/mobiles/samsung-galaxy-a17.html": {
-  "img": "img/mobiles/samsung-galaxy-a17.jpg",
-  "alt": "صورة سامسونج Galaxy A17",
-  "source": "https://btech.com/en/p/samsung-galaxy-a17-256gb-8gb-ram-4g-dual-sim-light-blue"
- },
- "prices/mobiles/samsung-galaxy-a07.html": {
-  "img": "img/mobiles/samsung-galaxy-a07.jpg",
-  "alt": "صورة سامسونج Galaxy A07",
-  "source": "https://btech.com/en/p/samsung-galaxy-a07-128gb-4gb-ram-4g-dual-sim-light-violet"
- },
- "prices/mobiles/samsung-galaxy-a27-5g.html": {
-  "img": "img/mobiles/samsung-galaxy-a27-5g.jpg",
-  "alt": "صورة سامسونج Galaxy A27 5G",
-  "source": "https://btech.com/en/p/ae1b7e85-850f-4d69-ac8b-b5fc3cb903d0"
- },
- "prices/mobiles/samsung-galaxy-a37-5g.html": {
-  "img": "img/mobiles/samsung-galaxy-a37-5g.jpg",
-  "alt": "صورة سامسونج Galaxy A37 5G",
-  "source": "https://btech.com/en/p/959e5361-a757-48d4-926c-50c95ace0d5b"
- },
- "prices/mobiles/samsung-galaxy-s25-ultra.html": {
-  "img": "img/mobiles/samsung-galaxy-s25-ultra.jpg",
-  "alt": "صورة سامسونج Galaxy S25 Ultra",
-  "source": "https://btech.com/en/p/samsung-galaxy-s25-ultra-256gb-12gb-5g-dual-sim-titanium-black1"
- },
- "prices/mobiles/samsung-galaxy-s26-fe.html": {
-  "img": "img/mobiles/samsung-galaxy-s26-fe.jpg",
-  "alt": "صورة سامسونج Galaxy S26 FE",
-  "source": "https://btech.com/en/p/samsung-galaxy-s26-fe-256-gb-8-gb-5g-dual-sim-pistachio"
- },
- "prices/mobiles/samsung-galaxy-s26.html": {
-  "img": "img/mobiles/samsung-galaxy-s26.jpg",
-  "alt": "صورة سامسونج Galaxy S26",
-  "source": "https://btech.com/en/p/34499382-1bfa-45dd-bed4-2e8cfd4456d3"
- },
- "prices/mobiles/samsung-galaxy-s26-plus.html": {
-  "img": "img/mobiles/samsung-galaxy-s26-plus.jpg",
-  "alt": "صورة سامسونج Galaxy S26 Plus",
-  "source": "https://btech.com/en/p/2e3cd2fb-b86e-475f-8097-008057deb03d"
- },
- "prices/mobiles/samsung-galaxy-s26-ultra.html": {
-  "img": "img/mobiles/samsung-galaxy-s26-ultra.jpg",
-  "alt": "صورة سامسونج Galaxy S26 Ultra",
-  "source": "https://btech.com/en/p/0e05b0ef-9b5a-4cb6-92f0-19416f079f3b"
- },
- "prices/appliances/refrigerators/samsung-bottom-mount-freezer-344l.html": {
-  "img": "img/appliances/samsung-bottom-mount-freezer-344l.jpg",
-  "alt": "صورة سامسونج ثلاجة بفريزر سفلي 344 لتر",
-  "source": "https://btech.com/en/p/samsung-no-frost-refrigerator-340liters-silver-rb34c671es9-mr"
- },
  "prices/appliances/washers/samsung-bespoke-ai-combo-25-15kg.html": {
-  "img": "img/appliances/samsung-bespoke-ai-combo-25-15kg.jpg",
   "alt": "صورة سامسونج غسالة بمجفف Bespoke AI Combo 25 كجم",
+  "img": "img/appliances/samsung-bespoke-ai-combo-25-15kg.jpg",
   "source": "https://btech.com/en/p/274e62d0-4c30-498f-9e39-a7db12157d0e"
  },
  "prices/appliances/washers/samsung-front-load-quickdrive-11kg.html": {
-  "img": "img/appliances/samsung-front-load-quickdrive-11kg.jpg",
   "alt": "صورة سامسونج غسالة أمامية إنفرتر 11 كجم WW11B1534DAP",
+  "img": "img/appliances/samsung-front-load-quickdrive-11kg.jpg",
   "source": "https://btech.com/en/p/samsung-inverter-washing-machine-11kg-black-ww11b1534dap"
  },
+ "prices/appliances/washers/samsung-front-load-ww5000t-8kg.html": {
+  "alt": "صورة سعر سامسونج غسالة أمامية WW5000T، 8 كجم في مصر",
+  "img": "img/appliances/samsung-front-load-ww5000t-8kg.jpg",
+  "source": "https://www.samsung.com/eg/washers-and-dryers/washing-machines/ww5000t-front-loading-eco-bubble-hygiene-steam-dit-8kg-gray-ww80t4040cx1as/",
+  "store_url": "https://www.samsung.com/eg/washers-and-dryers/washing-machines/ww5000t-front-loading-eco-bubble-hygiene-steam-dit-8kg-gray-ww80t4040cx1as/"
+ },
+ "prices/mobiles/samsung-galaxy-a07.html": {
+  "alt": "صورة سامسونج Galaxy A07",
+  "img": "img/mobiles/samsung-galaxy-a07.jpg",
+  "source": "https://btech.com/en/p/samsung-galaxy-a07-128gb-4gb-ram-4g-dual-sim-light-violet"
+ },
+ "prices/mobiles/samsung-galaxy-a07s.html": {
+  "alt": "صورة سامسونج Galaxy A07s",
+  "img": "img/mobiles/samsung-galaxy-a07s.jpg",
+  "source": "https://btech.com/en/p/samsung-galaxy-a07s-64-gb-4-gb-4g-lte-dual-sim-light-violet"
+ },
+ "prices/mobiles/samsung-galaxy-a08.html": {
+  "alt": "صورة سامسونج Galaxy A08",
+  "img": "img/mobiles/samsung-galaxy-a08.jpg",
+  "source": "https://btech.com/en/p/samsung-galaxy-a08-128-gb-4-gb-4g-dual-sim-dark-blue"
+ },
+ "prices/mobiles/samsung-galaxy-a17-5g.html": {
+  "alt": "صورة سامسونج Galaxy A17 5G",
+  "img": "img/mobiles/samsung-galaxy-a17-5g.jpg",
+  "source": "https://btech.com/en/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3"
+ },
+ "prices/mobiles/samsung-galaxy-a17.html": {
+  "alt": "صورة سامسونج Galaxy A17",
+  "img": "img/mobiles/samsung-galaxy-a17.jpg",
+  "source": "https://btech.com/en/p/samsung-galaxy-a17-256gb-8gb-ram-4g-dual-sim-light-blue"
+ },
+ "prices/mobiles/samsung-galaxy-a26-5g.html": {
+  "alt": "صورة سامسونج Galaxy A26 5G",
+  "img": "img/mobiles/samsung-galaxy-a26-5g.jpg",
+  "source": "https://btech.com/en/p/samsung-galaxy-a26-256gb-8gb-ram-4g-lte-dual-sim-white"
+ },
+ "prices/mobiles/samsung-galaxy-a27-5g.html": {
+  "alt": "صورة سامسونج Galaxy A27 5G",
+  "img": "img/mobiles/samsung-galaxy-a27-5g.jpg",
+  "source": "https://btech.com/en/p/ae1b7e85-850f-4d69-ac8b-b5fc3cb903d0"
+ },
+ "prices/mobiles/samsung-galaxy-a37-5g.html": {
+  "alt": "صورة سامسونج Galaxy A37 5G",
+  "img": "img/mobiles/samsung-galaxy-a37-5g.jpg",
+  "source": "https://btech.com/en/p/959e5361-a757-48d4-926c-50c95ace0d5b"
+ },
  "prices/mobiles/samsung-galaxy-a57-5g.html": {
-  "img": "img/mobiles/samsung-galaxy-a57-5g.jpg",
   "alt": "صورة سامسونج Galaxy A57 5G",
+  "img": "img/mobiles/samsung-galaxy-a57-5g.jpg",
   "source": "https://btech.com/en/p/27e67c58-ae62-49ae-915d-a14b3f9744be"
  },
+ "prices/mobiles/samsung-galaxy-s25-ultra.html": {
+  "alt": "صورة سامسونج Galaxy S25 Ultra",
+  "img": "img/mobiles/samsung-galaxy-s25-ultra.jpg",
+  "source": "https://btech.com/en/p/samsung-galaxy-s25-ultra-256gb-12gb-5g-dual-sim-titanium-black1"
+ },
+ "prices/mobiles/samsung-galaxy-s26-fe.html": {
+  "alt": "صورة سامسونج Galaxy S26 FE",
+  "img": "img/mobiles/samsung-galaxy-s26-fe.jpg",
+  "source": "https://btech.com/en/p/samsung-galaxy-s26-fe-256-gb-8-gb-5g-dual-sim-pistachio"
+ },
+ "prices/mobiles/samsung-galaxy-s26-plus.html": {
+  "alt": "صورة سامسونج Galaxy S26 Plus",
+  "img": "img/mobiles/samsung-galaxy-s26-plus.jpg",
+  "source": "https://btech.com/en/p/2e3cd2fb-b86e-475f-8097-008057deb03d"
+ },
+ "prices/mobiles/samsung-galaxy-s26-ultra.html": {
+  "alt": "صورة سامسونج Galaxy S26 Ultra",
+  "img": "img/mobiles/samsung-galaxy-s26-ultra.jpg",
+  "source": "https://btech.com/en/p/0e05b0ef-9b5a-4cb6-92f0-19416f079f3b"
+ },
+ "prices/mobiles/samsung-galaxy-s26.html": {
+  "alt": "صورة سامسونج Galaxy S26",
+  "img": "img/mobiles/samsung-galaxy-s26.jpg",
+  "source": "https://btech.com/en/p/34499382-1bfa-45dd-bed4-2e8cfd4456d3"
+ },
  "prices/models/realme-c75-128.html": {
-  "img": "img/models/realme-c75-128.jpg",
   "alt": "صورة ريلمي C75، 128 جيجابايت",
+  "img": "img/models/realme-c75-128.jpg",
   "source": "https://btech.com/en/p/realme-c75-128gb-8gb-4g-lte-dual-sim-lightning-gold"
  },
+ "prices/models/samsung-galaxy-a36-5g-128.html": {
+  "alt": "سامسونج جالكسي A36 5G 128 جيجا",
+  "img": "img/models/samsung-galaxy-a36-5g-128.jpg",
+  "source": "https://btech.com/ar/p/samsung-galaxy-a36-128gb-8gb-5g-dual-sim-awesome-lavender"
+ },
  "prices/models/samsung-galaxy-tab-a9-plus.html": {
-  "img": "img/models/samsung-galaxy-tab-a9-plus.jpg",
   "alt": "صورة سامسونج جالكسي تاب A9 بلس، 11 بوصة",
+  "img": "img/models/samsung-galaxy-tab-a9-plus.jpg",
   "source": "https://btech.com/ar/p/samsung-galaxytaba9plus-11in-128gb-8gb-5g-graphite-middleast"
  }
 }

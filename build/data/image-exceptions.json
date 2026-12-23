@@ -4,6 +4,10 @@
   {
    "path": "prices/accessories/cardo-power-bank-5000mah-capacity-20w-type-c-pd-charging-15w-wireless-charging-power-bank-5k-gold.html",
    "why": "the gallery image on raneen is a phone ring holder, not the power bank"
+  },
+  {
+   "path": "prices/accessories/micro-torras-cable-1-5m-data-charging-and-sync-pink.html",
+   "why": "the shop page carries no catalog product image at 400px or larger; nothing to verify against"
   }
  ]
 }

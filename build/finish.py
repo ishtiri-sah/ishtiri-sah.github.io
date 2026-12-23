@@ -146,6 +146,7 @@ GATES = [
     ('hub filters last', ['build/apply-hub-filters.py', '--apply']),
     # the lines above a hub table are computed from its rows: they run last, after every step
     # that rewrites a row or a page, or they get overwritten by one of them
+    ('schema seller', ['build/sync-schema-seller.py', '--apply']),
     ('hero + sitemap count', ['build/check-hero.py']),
     # main, 23 Dec: a page in the sitemap that the site's own search cannot find
     # main, 23 Dec: a listing page carries the struck-through price - a read must name a product page
@@ -155,6 +156,8 @@ GATES = [
     # main, 23 Dec: a dash pass refilled 127 empty cells with a comma on one build, so the
     # check runs the pass over a sample cell and reads it back, then looks for the symptoms
     ('cell marker at the writer', ['build/check-cell-marker.py']),
+    # main, 23 Dec: the schema names the seller the page names
+    ('schema seller agrees', ['build/check-schema-seller.py']),
     # main, 23 Dec: a link to a product page that lands on a search page is a dead end
     ('product links', ['build/check-product-links.py']),
     ('search index coverage', ['build/check-search-index.py']),

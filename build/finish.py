@@ -152,6 +152,8 @@ GATES = [
     ('price source', ['build/check-price-source.py']),
     # main, 23 Dec: a comparison cell that holds only a punctuation mark looks broken
     ('table cells', ['build/check-table-cells.py']),
+    # main, 23 Dec: a link to a product page that lands on a search page is a dead end
+    ('product links', ['build/check-product-links.py']),
     ('search index coverage', ['build/check-search-index.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),

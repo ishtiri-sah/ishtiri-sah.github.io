@@ -69,13 +69,10 @@ def main():
             continue
         new = open(p, encoding='utf-8', errors='replace').read()
         checked += 1
-        o, n = cards(old), cards(new)
-        for title, od in o.items():
-            nd = n.get(title)
-            if nd and nd < od:
-                bad += 1
-                print('%s: card %r went back from %s to %s' % (rel, title[:40], od, nd))
-        if not o and not n:
+        # Card dates are not compared here any more: main, 23 Dec, a card's date is its price
+        # read date, which can be older than a page edit date it used to copy. check-card-dates-
+        # internal owns that rule. This gate owns page-level dates only.
+        if True:
             od, nd = dates(old), dates(new)
             if od and nd and max(nd) < max(od):
                 bad += 1

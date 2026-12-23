@@ -167,6 +167,9 @@ GATES = [
     ('price source', ['build/check-price-source.py']),
     # main, 23 Dec: a comparison cell that holds only a punctuation mark looks broken
     ('table cells', ['build/check-table-cells.py']),
+    # main, 23 Dec: c47 quoted the Mienta blender at 2,599 in the summary and 2,499 in the
+    # card under it. One product, one price, on one page.
+    ('one price per product', ['build/check-price-conflicts.py']),
     # main, 23 Dec: a dash pass refilled 127 empty cells with a comma on one build, so the
     # check runs the pass over a sample cell and reads it back, then looks for the symptoms
     ('cell marker at the writer', ['build/check-cell-marker.py']),

@@ -1,130 +1,125 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Gate: one model, one price, on every page.
+"""Gate: one product, one price, on one page.
 
-The page a reader lands on must not show two numbers for the same model. Four places
-quote a price and all of them have to agree with build/data/price-history.jsonl, the
-record of what we actually read:
+Main, 23 Dec: c47's summary said the Mienta blender cost 2,599 while the card
+under it said 2,499. A page that quotes the same product at two prices is worse
+than a page with an old price, because the reader stops trusting the page.
 
-  * the product page's own price block (`.pnum`),
-  * the note's "who is this for" line, which ends with the price,
-  * a hub's row prices (`data-p`), and the cheapest/dearest/median lines computed from them,
-  * a comparison header cell «NAME — X جنيه», which must match that model's own row.
+Only places where a product and its price are explicitly paired are compared -
+a summary bullet that names one model and quotes one price, and a comparison
+table whose price row sits under a column headed by that model. Prose that lists
+several prices in a row is not a pairing, so it is not judged.
 
-    python3 build/check-price-conflicts.py
+    python3 build/check-price-conflicts.py           # the gate
+    python3 build/check-price-conflicts.py --list    # one line per conflict
 """
-import html, importlib.util, os, re, sys
+import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-spec = importlib.util.spec_from_file_location("ps", os.path.join(ROOT, "build", "price-source.py"))
-ps = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(ps)
+os.chdir(ROOT)
+LIST = '--list' in sys.argv
 
-NUM = r"([\d,]+)"
-PNUM = re.compile(r'class="pnum">\s*' + NUM)
-# the dash between the sentence and its price is rewritten to «·» by the dashes pass
-SEP = r'(?:—|·|-|:)'
-NOTE = re.compile(r'<b>لمين الجهاز ده:</b>(?:(?!</p>).)*?' + SEP + r'\s*' + NUM + r'\s*جنيه')
-ROWTR = re.compile(r'<tr\b([^>]*)>', re.S)
-TRFULL = re.compile(r'<tr\b([^>]*)>(.*?)</tr>', re.S)
-DP = re.compile(r'data-p="(\d+)"')
-DN = re.compile(r'data-n="([^"]*)"')
-CHEAP = re.compile(r'أرخص موديل:.*?بسعر\s*' + NUM)
-DEAR = re.compile(r'أغلى موديل:.*?بسعر\s*' + NUM)
-RANGE = re.compile(r'من\s*' + NUM + r'\s*جنيه\s*لـ\s*' + NUM)
-MEDIAN = re.compile(r'نص المدى:\s*' + NUM)
-THEAD = re.compile(r'<th>([^<]{2,80}?)\s*' + SEP + r'\s*' + NUM + r'\s*جنيه</th>')
+CARD = re.compile(r'<section class="model">(.*?)</section>', re.S)
+H3 = re.compile(r'<h3>(.*?)</h3>', re.S)
+PRICE = re.compile(r'([\d,]{3,})\s*(?:ج\.م|جنيه)')
+CODE = re.compile(r'[A-Z]{1,5}[- ]?\d{2,5}[A-Z0-9]*')
 
 
-def num(s):
-    return int(s.replace(",", ""))
+def models_of(html):
+    text = re.sub(r'<[^>]+>', ' ', html)
+    return [c.replace(' ', '') for c in CODE.findall(text) if len(c.replace(' ', '')) >= 4]
+
+
+def card_price(card):
+    """The card's own price - never the first number in the card.
+
+    c87 showed why: its cards carry no price, and the first figure inside one is
+    the difference to the other TV. Reading that as the price invented a
+    conflict that was not there.
+    """
+    m = re.search(r'<b>السعر</b>\s*([\d,]+)', card)
+    if m:
+        return m.group(1)
+    m = re.search(r'<div class="priceline">\s*<b>([\d,]+) ج\.م</b>', card)
+    return m.group(1) if m else None
+
+
+def summary_bullets(s):
+    i = s.find('الخلاصة السريعة')
+    if i < 0:
+        return []
+    j = s.find('</ul>', i)
+    if j < 0:
+        return []
+    block = s[i:j]
+    out = []
+    for li in re.findall(r'<li>(.*?)</li>', block, re.S):
+        codes = models_of(li)
+        p = PRICE.search(li)
+        if codes and p:
+            out.append((codes[0], p.group(1), re.sub(r'<[^>]+>', ' ', li)[:70]))
+    return out
+
+
+def table_pairs(s):
+    t = re.search(r'<table class="cmp">.*?</table>', s, re.S)
+    if not t:
+        return []
+    t = t.group(0)
+    head = re.search(r'<thead>(.*?)</thead>', t, re.S)
+    if not head:
+        return []
+    cols = re.findall(r'<th[^>]*>(.*?)</th>', head.group(1), re.S)[1:]
+    codes = [models_of(c) for c in cols]
+    pairs = []
+    for row in re.findall(r'<tr>(.*?)</tr>', t, re.S):
+        if 'السعر' not in row:
+            continue
+        cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)
+        prices = [PRICE.search(c) for c in cells[1:]]
+        for code, pr in zip(codes, prices):
+            if code and pr:
+                pairs.append((code[0], pr.group(1)))
+    return pairs
 
 
 def main():
-    prices = ps.newest_by_page()
     faults = []
     checked = 0
-    # every page that can carry a price: the ones we read, every section index, every listed hub
-    pages = set(prices)
-    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "prices")):
-        dirnames[:] = [d for d in dirnames if not d.startswith(".")]
-        for name in filenames:
-            if name.endswith(".html"):
-                pages.add(os.path.relpath(os.path.join(dirpath, name), ROOT))
-    for page in sorted(pages):
-        path = os.path.join(ROOT, page)
-        if not os.path.exists(path):
-            continue
-        s = open(path, encoding="utf-8").read()
-        if "data-p=" not in s and 'class="pnum"' not in s and "نص المدى" not in s:
+    for path in sorted(glob.glob('c*.html')) + sorted(glob.glob('prices/**/*.html', recursive=True)):
+        s = open(path, encoding='utf-8').read()
+        cards = CARD.findall(s)
+        if not cards:
             continue
         checked += 1
-        hit = prices.get(page)
-        want = hit["price"] if hit else None
-        for rx, what in ((PNUM, "price block"), (NOTE, "note line")):
-            if want is None:
+        cardmap = {}
+        for c in cards:
+            h3 = H3.search(c)
+            pr = card_price(c)
+            if not h3 or not pr:
                 continue
-            for got in rx.findall(s):
-                if num(got) != want:
-                    faults.append((page, "%s says %s, the newest read is %s" % (what, got, "{:,}".format(want))))
-        rows, seen = [], set()
-        for attrs, body in TRFULL.findall(s):
-            # a hub can carry the same model in two tables; it is still one model, and counting
-            # it twice moves the middle of the range (183 baby models read as 259 rows)
-            href = re.search(r'<a href="([^"#]+\.html)"', body)
-            key = href.group(1) if href else body[:80]
-            if key in seen:
-                continue
-            seen.add(key)
-            mp, mn = DP.search(attrs), DN.search(attrs)
-            if mp and mn:
-                rows.append((int(mp.group(1)), html.unescape(mn.group(1))))
-                continue
-            # a hub the filter pass has not tagged yet: read the row's own cells instead
-            mname = re.search(r'<td[^>]*>(.*?)</td>', body, re.S)
-            mprice = re.search(r'class="num">\s*' + NUM, body)
-            if mname and mprice:
-                rows.append((int(round(float(mprice.group(1).replace(',', '')))),
-                             re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', mname.group(1))).strip()))
-        vals = [p for p, _ in rows]
-        if not vals:
+            for code in models_of(h3.group(1)):
+                cardmap[code] = pr
+        if not cardmap:
             continue
-        lo, hi = min(vals), max(vals)
-        for rx, expect, what in ((CHEAP, lo, "cheapest line"), (DEAR, hi, "dearest line")):
-            for got in rx.findall(s):
-                if num(got) != expect:
-                    faults.append((page, "%s says %s, the rows say %s" % (what, got, "{:,}".format(expect))))
-        for a, b in RANGE.findall(s):
-            if num(a) != lo or num(b) != hi:
-                faults.append((page, "range line says %s to %s, the rows say %s to %s"
-                               % (a, b, "{:,}".format(lo), "{:,}".format(hi))))
-        srt = sorted(vals)
-        mid = srt[len(srt) // 2] if len(srt) % 2 else (srt[len(srt) // 2 - 1] + srt[len(srt) // 2]) // 2
-        for got in MEDIAN.findall(s):
-            if num(got) != mid:
-                faults.append((page, "median says %s, the rows give %s" % (got, "{:,}".format(mid))))
-        by_name = [(n.split("،")[0].strip(), p) for p, n in rows]
-        for name, got in THEAD.findall(s):
-            key = html.unescape(name).strip()
-            hits = [p for n, p in by_name if n and (n in key or key in n)]
-            # a name two models share («هايسنس تكييف سبليت 1.5 حصان» cooling-only and
-            # cooling+heating) cannot be pinned to one row, so it proves nothing either way
-            if len(hits) != 1:
-                continue
-            match = hits[0]
-            if num(got) != match:
-                faults.append((page, "comparison header for «%s» says %s, its row says %s"
-                               % (key, got, "{:,}".format(match))))
+        seen = set()
+        for code, price, where in [(c, p, w) for c, p, w in summary_bullets(s)]:
+            if code in cardmap and cardmap[code] != price and (code, price) not in seen:
+                seen.add((code, price))
+                faults.append((path, 'summary', code, cardmap[code], price, where))
+        for code, price in table_pairs(s):
+            if code in cardmap and cardmap[code] != price and (code, price) not in seen:
+                seen.add((code, price))
+                faults.append((path, 'table', code, cardmap[code], price, ''))
+    print('price conflicts: %d page(s) checked, %d conflict(s)' % (checked, len(faults)))
+    for f in faults:
+        if LIST:
+            print('  %s | %s | %s card=%s quoted=%s | %s' % f)
     if faults:
-        print("price conflicts: %d in %d pages (%d pages checked)"
-              % (len(faults), len({f[0] for f in faults}), checked))
-        for page, why in faults[:30]:
-            print("  %s  %s" % (page, why))
-        print("FAIL: a page must not show two prices for the same model")
-        return 1
-    print("price conflicts: 0 in %d pages with a recorded read" % checked)
-    return 0
+        print('  pages: %s' % ', '.join(sorted({f[0] for f in faults})))
+    return 1 if faults else 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main())

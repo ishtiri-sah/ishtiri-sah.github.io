@@ -19,6 +19,9 @@ M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ماي
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
 NAME = {v: k for k, v in M.items()}
 PH = re.compile(r'أقدم قراية: <b>[^<]*</b>')
+# the same number, said in words: «آخر مراجعة كاملة للأسعار» is the oldest read among the
+# products the page shows, not the generator's saved date — main, 23 Dec
+REVIEW = re.compile(r'(آخر مراجعة(?: كاملة)? للأسعار:)\s*\d{1,2}\s+\S+\s+\d{4}')
 READ = re.compile(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})')
 PNUM = re.compile(r'class="pnum"[^>]*>\s*([^<]*)')
 
@@ -57,7 +60,7 @@ def main():
         if '/.git/' in path:
             continue
         t = open(path, encoding='utf-8').read()
-        if not PH.search(t):
+        if not (PH.search(t) or REVIEW.search(t)):
             continue
         pages += 1
         # the products the page itself lists, resolved through its own links: a section index
@@ -78,11 +81,12 @@ def main():
         oldest = min(products[p] for p in scope)
         label = '%d %s %d' % (oldest[2], NAME[oldest[1]], oldest[0])
         new = PH.sub('أقدم قراية: <b>%s</b>' % label, t, count=1)
+        new = REVIEW.sub(lambda m: '%s %s' % (m.group(1), label), new)
         if new != t:
             changed += 1
             if APPLY:
                 open(path, 'w', encoding='utf-8').write(new)
-    print('oldest read: %d index pages carry the line · %d changed · %d live products dated'
+    print('oldest read: %d index pages carry a date line · %d changed · %d live products dated'
           % (pages, changed, len(products)))
     return 0
 

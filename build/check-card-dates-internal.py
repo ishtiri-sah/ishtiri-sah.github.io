@@ -31,35 +31,30 @@ def main():
             continue
         rel = os.path.basename(path)
         for card in CARD.findall(h):
-            sm = SENT.search(card)
-            if not sm:
+            md = MDATE.search(card)
+            if not md:
+                continue            # a card with no header date makes no freshness claim
+            body = MDATE.sub('', card)
+            try:
+                found = [d for _, d, _ in dates.find_all(re.sub(r'<[^>]+>', ' ', body))]
+            except dates.BadDate as e:
+                faults += 1
+                print('%s: a date in the card cannot be read: %s' % (rel, e))
                 continue
+            if not found:
+                continue            # no price sentence, nothing to contradict
             checked += 1
             t = TITLE.search(card)
             title = re.sub(r'<[^>]+>', '', t.group(1)).strip()[:40] if t else '?'
-            try:
-                sd = dates.parse_one(sm.group(1))
-            except dates.BadDate:
-                faults += 1
-                print('%s: %s: the price sentence is not a date' % (rel, title))
-                continue
-            md = MDATE.search(card)
-            if not md:
-                # Main, 23 Dec: a card with no header date is not a fault - 662 navigation and
-                # guide cards carry no date at all. Only a card that states two dates must not
-                # contradict itself.
-                checked -= 1
-                continue
             try:
                 hd = dates.parse_one(md.group(1))
             except dates.BadDate:
                 faults += 1
                 print('%s: %s: the header date is not a date' % (rel, title))
                 continue
-            if not hd or not sd or hd[0] != sd[0]:
+            if not hd or hd[0] != max(found):
                 faults += 1
-                print('%s: %s: header %s, sentence %s' % (rel, title, hd[0] if hd else '?',
-                                                          sd[0] if sd else '?'))
+                print('%s: %s: header %s, the card says %s' % (rel, title, hd[0] if hd else '?', max(found)))
     print('card dates internal: %d price card(s) checked, %d disagree with themselves'
           % (checked, faults))
     return 1 if faults else 0

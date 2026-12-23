@@ -52,9 +52,6 @@ def main():
         def fix(m):
             nonlocal changed
             card = m.group(0)
-            sm = SENT.search(card)
-            if not sm:
-                return card          # a card with no price sentence makes no price claim
             lm = LINK.search(card)
             if not lm:
                 return card
@@ -63,12 +60,29 @@ def main():
                 target = os.path.join(target, 'index.html')
             if not os.path.exists(target):
                 return card
-            d = price_date(open(target, encoding='utf-8').read())
+            body = MDATE.sub('', card)
+            try:
+                found = [d for _, d, _ in dates.find_all(re.sub(r'<[^>]+>', ' ', body))]
+            except dates.BadDate as e:
+                print('BAD CARD DATE %s: %s' % (rel, e))
+                return card
+            if not found:
+                return card
+            page_d = price_date(open(target, encoding='utf-8').read())
+            d = min([x for x in (min(found), page_d) if x] or [])
             if not d:
                 return card
             new_date = dates.fmt_ar(d)
-            out = SENT.sub(lambda mm: mm.group(1) + new_date, card, count=1)
-            md = MDATE.search(out)
+            out = card
+            # rewrite each date the card states in a price context, then the header
+            def sub_date(mm):
+                try:
+                    got = dates.parse_one(mm.group(0))
+                except dates.BadDate:
+                    return mm.group(0)
+                return new_date if got else mm.group(0)
+            out = dates.DATE.sub(sub_date, MDATE.sub('', out))
+            md = MDATE.search(card)
             if md:
                 out = MDATE.sub(lambda mm: mm.group(1) + new_date + mm.group(3), out, count=1)
             else:

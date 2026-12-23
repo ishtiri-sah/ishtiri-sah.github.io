@@ -41,6 +41,12 @@ def main():
         anchor2 = s.find('الأسئلة الشائعة')
         if anchor2 > 0 and parts.get('verdict'):
             head2 = s.rfind('<', 0, anchor2)
+            # main, 23 Dec: every page now shows its FAQ, and the verdict belongs above that
+            # section, not inside its heading: when the anchor sits inside the rendered block,
+            # step back to the block's own marker.
+            faq = s.rfind('<!--faq-visible:start-->', 0, anchor2)
+            if faq > 0 and s.find('<!--faq-visible:end-->', faq, anchor2) < 0:
+                head2 = faq
             s = s[:head2] + '<!--compare-verdict:start-->' + parts['verdict'] + '<!--compare-verdict:end-->' + s[head2:]
         if APPLY:
             open(path, 'w', encoding='utf-8').write(s)

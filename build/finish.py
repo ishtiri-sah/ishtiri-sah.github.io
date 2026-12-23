@@ -201,6 +201,9 @@ GATES = [
     ('year-first dates gate', ['build/fix-year-first-dates.py', '--check']),
     # written copy goes on before the price gate, so a price that leaked into it is caught
     ('editorial', ['build/apply-editorial.py', '--apply']),
+    # main, 23 Dec: the FAQ a page claims to answer is a section the reader can read, open,
+    # with the same questions as the schema (check-card-names fails a question that is not shown)
+    ('visible faq', ['build/render-faq.py', '--apply']),
     ('compare', ['build/apply-compare.py', '--apply']),
     ('seo boost', ['build/apply-seo-boost.py', '--apply']),
     # price history last of the writes: any read that reached a page this run is recorded here

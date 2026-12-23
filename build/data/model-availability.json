@@ -360,24 +360,8 @@
    "merchant": "2B",
    "price": 13299,
    "list": 17749,
-   "read_at": "2026-12-15T22:10:00+02:00",
+   "read_at": "2026-12-23T11:37:00+02:00",
    "url": "https://2b.com.eg/ar/fresh-fdf-270-extra-chest-deep-freezer-defrost-200-liters-up-to-32-c-freezing-black-8332.html"
-  },
-  "RFNM200E20S": {
-   "status": "available",
-   "merchant": "2B",
-   "price": 22189,
-   "list": 31349,
-   "read_at": "2026-12-15T22:10:00+02:00",
-   "url": "https://2b.com.eg/ar/5-168-rfnm200e20s.html"
-  },
-  "FNU-MT270T": {
-   "status": "available",
-   "merchant": "2B",
-   "price": 25549,
-   "list": 34099,
-   "read_at": "2026-12-15T22:10:00+02:00",
-   "url": "https://2b.com.eg/ar/fresh-upright-deep-freezer-6-drawers-200-liter-stainless-fnu-mt270t-nd-4o-500019855.html"
   },
   "LV-DWED2RC-DI14": {
    "status": "available",
@@ -1661,6 +1645,14 @@
    "list": 12199,
    "read_at": "2026-12-17T11:25:00+02:00",
    "url": "https://2b.com.eg/ar/lenovo-legion-25-10-24-5-ips-gaming-monitor-fhd-320hz-67d4gac3eu.html"
+  },
+  "GR-RU312WE": {
+   "status": "available",
+   "merchant": "2B",
+   "price": 28449,
+   "list": 40049,
+   "read_at": "2026-12-23T12:55:00+02:00",
+   "url": "https://2b.com.eg/ar/toshiba-vertical-deep-freezer-238-liter-no-frost-silver-gr-ru312we-dmn-57.html"
   }
  }
 }

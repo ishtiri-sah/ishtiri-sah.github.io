@@ -29,13 +29,8 @@ BUILD = re.compile(r'آخر بناء:?\s*\d{1,2}\s+\S+\s+\d{4}')
 META = re.compile(r'(<div class="meta">)(.*?)(</div>)', re.S)
 
 
-def build_date():
-    try:
-        from zoneinfo import ZoneInfo
-        today = datetime.datetime.now(ZoneInfo('Africa/Cairo')).date()
-    except Exception:
-        today = datetime.date.today()
-    return '%d %s %d' % (today.day, MONTHS[today.month - 1], today.year)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from builddate import build_date, build_line  # noqa: E402  one owner for the build day
 
 
 def pages():
@@ -56,7 +51,7 @@ def relabel(text):
 
 
 def stamp(text, date):
-    line = '<div class="wrap"><p class="buildline">آخر بناء: %s</p></div>' % date
+    line = build_line()
     if BUILD.search(text):
         return BUILD.sub('آخر بناء: %s' % date, text, count=1)
     if '</footer>' not in text:

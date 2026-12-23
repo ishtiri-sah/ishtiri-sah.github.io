@@ -7,6 +7,9 @@ Data: build/data/prices/<latest>.tsv (store, name, source, price, read-at, url)
 Rules: no Amazon link anywhere in this section; every price carries the store and the
        date+time it was read; a figure we did not read is left out, never estimated.
 """
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from builddate import build_line  # one owner for the build day
 import glob, json, os, re, sys
 import time
 
@@ -379,7 +382,7 @@ def footer(depth):
         '<a href="https://www.tiktok.com/@ishtiri_sah" target="_blank" rel="noopener">تابعنا على تيك توك <span class="tt-handle" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">@ishtiri_sah</span></a> | <a href="https://www.facebook.com/people/%D8%A7%D8%B4%D8%AA%D8%B1%D9%8A-%D8%B5%D8%AD/61596985396547/" target="_blank" rel="noopener">تابعنا على فيسبوك</a> | <a href="https://www.youtube.com/@ishtirisah" target="_blank" rel="noopener">تابعنا على يوتيوب <span class="yt-handle" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">@ishtirisah</span></a>'])
     return ('<footer class="f"><div class="wrap"><div class="row"><div><b>اشتري صح</b><br>'
             'أدلة شراء ومقارنات بالعامية المصرية. بنقولك إيه اللي يفرق قبل ما تدفع.</div>'
-            f'<div>{links}</div></div></div></footer>')
+            f'<div>{links}</div></div></div></footer>' + build_line())
 
 # ---------------------------------------------------------------- pages
 def ld_blocks(*objs):

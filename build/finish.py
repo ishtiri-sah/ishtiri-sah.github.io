@@ -212,6 +212,8 @@ GATES = [
     ('mixed numerals', ['build/check-mixed-numerals.py']),
     # a price sentence with two numbers welded together is a number no store quoted
     ('doubled numbers', ['build/check-doubled-numbers.py']),
+    # main, 23 Dec: a struck-through price published as the current one is worse than an old price
+    ('price vs old price', ['build/check-price-vs-was.py']),
     ('structured data matches the page', ['build/check-jsonld.py']),
     ('every product page is in a sitemap', ['build/check-sitemap-coverage.py']),
     ('a card does not contradict its own price sentence', ['build/check-card-dates-internal.py']),

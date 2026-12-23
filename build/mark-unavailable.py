@@ -100,6 +100,10 @@ def out_of_stock_schema(s):
     def add(m):
         block = m.group(0)
         if '"availability"' in block:
+            # main, 23 Dec: a page that says «غير متوفر» cannot offer InStock. A stale InStock
+            # is the same lie as a missing field, so it is replaced, not respected.
+            block = re.sub(r'"availability"\s*:\s*"[^"]*"',
+                           '"availability": "https://schema.org/OutOfStock"', block, count=1)
             return block
         return block.replace('"price"', '"availability": "https://schema.org/OutOfStock", "price"', 1)
 

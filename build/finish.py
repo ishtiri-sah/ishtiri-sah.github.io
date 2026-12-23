@@ -230,6 +230,9 @@ GATES = [
     ('page identity', ['build/check-page-identity.py']),
     ('hub crumbs', ['build/add-crumbs.py']),
     ('internal links', ['build/check-links.py']),
+    # main, 23 Dec: zero pages unreachable from the home page and zero deeper than three
+    # clicks. Measured from the link graph itself, not from the sitemap.
+    ('page depth', ['build/link-depth.py']),
     ('stock notice', ['build/check-stock-notice.py']),
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),

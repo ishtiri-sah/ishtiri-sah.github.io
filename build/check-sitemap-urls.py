@@ -52,6 +52,11 @@ def main():
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', lm):
             faults.append('index: lastmod «%s» is not YYYY-MM-DD' % lm)
 
+    # main, 23 Dec: sitemap-all.xml is a complete flat mirror of every other sitemap, submitted
+    # by hand because Google could not read the index. Its whole point is to repeat the URLs, so
+    # the one-URL-one-sitemap rule does not apply to it: it is checked for live, indexable pages
+    # and nothing else.
+    MIRROR = 'sitemap-all.xml'
     seen = {}
     total = 0
     for sm in sorted(glob.glob(os.path.join(ROOT, 'sitemap-*.xml'))):
@@ -65,9 +70,11 @@ def main():
                 faults.append('%s: %s is not absolute https on our domain' % (rel, u))
                 continue
             if u in seen:
-                faults.append('%s: %s is already in %s' % (rel, u, seen[u]))
+                if rel != MIRROR:
+                    faults.append('%s: %s is already in %s' % (rel, u, seen[u]))
                 continue
-            seen[u] = rel
+            if rel != MIRROR:
+                seen[u] = rel
             path = os.path.join(ROOT, u[len(BASE):])
             if u.endswith('/'):
                 path = os.path.join(path, 'index.html')

@@ -1,6 +1,6 @@
 {
  "indexes": 65,
- "rows": 1507,
+ "rows": 1508,
  "faults": [
   "prices/accessories/index.html: row read date 21/12/2026، the page says 22/12/2026 — كابل مزدوج من Female الي 3.5mm توبي، CV113 - اسود raneen 79 ",
   "prices/accessories/index.html: row read date 21/12/2026، the page says 22/12/2026 — كابل AUX ايكونز، 1 متر، JCS1V - بنفسجى raneen 89 جنيه شوفه ع",
@@ -138,6 +138,7 @@
   "prices/appliances/washers/index.html: the same product listed 2 times — samsung-front-load-ww5000t-8kg.html",
   "prices/appliances/washers/index.html: the same product listed 2 times — samsung-top-load-19kg.html",
   "prices/appliances/washers/index.html: the same product listed 2 times — samsung-front-load-quickdrive-11kg.html",
+  "prices/appliances/washers/index.html: the same product listed 2 times — samsung-bespoke-ai-combo-22kg.html",
   "prices/appliances/washers/index.html: the same product listed 2 times — samsung-bespoke-ai-combo-25-15kg.html",
   "prices/audio/index.html: row read date 20/12/2026، the page says 22/12/2026 — ايربودز ايتل، خاصية الغاء الضوضاء، منفذ Type-C ، T31 TWS - ا",
   "prices/audio/index.html: row read date 20/12/2026، the page says 22/12/2026 — سماعة أذن سلكية أوي، ميكرفون، عزل للضوضاء، 3.5 ملم، PC-24 BL",

@@ -3,47 +3,40 @@
 """A comparison article that says when its prices were read must say the truth.
 
 Comparison pages carry no <div class="priceline"> blocks: their prices sit in a sentence
-("بأسعار 2B يوم 15 ديسمبر 2026: …", "المقروءة 15 ديسمبر 2026"). apply-guide-reads only knows the
-block shape, so those sentences never moved even after every product behind them was re-read.
+("بأسعار 2B يوم 15 ديسمبر 2026: …", "المقروءة 15 ديسمبر 2026") and in the search snippet, which is
+the same sentence in the <meta>. apply-guide-reads only knows the block shape, so those sentences
+never moved even after every product behind them was re-read. Main, 23 Dec: the description is
+generated from a source that does not follow the reads — so this writer and the gate now share one
+definition of the date a page may claim (build/readdates.py).
 
 The date a page may claim is the oldest of the newest reads of the products it quotes: on that
 day, every price on the page had been read at least once. If a quoted product has never been
 read, the page cannot claim a newer date and is reported instead of guessed.
 
+--check turns the writer into a gate: it changes nothing and fails when a page is out of date.
 Fails loudly: a page that quotes prices but has no date sentence is printed, not skipped.
 
-    python3 build/apply-article-reads.py [--apply]
+    python3 build/apply-article-reads.py [--apply | --check] [--only c55.html]
 """
 import glob
-import json
 import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from readdates import (AR, AR_DIGITS, DATE, claim, claim_text,  # noqa: E402
+                       newest_by_source)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 APPLY = '--apply' in sys.argv
+CHECK = '--check' in sys.argv
 ONLY = []
 for _i, _a in enumerate(sys.argv):
     if _a == '--only' and _i + 1 < len(sys.argv):
         ONLY.append(sys.argv[_i + 1])
-AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
-AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
-SHOP = re.compile(r'https://(?:www\.)?(?:2b\.com\.eg|samsung\.com)/[^"\s<]+')
-DATE = re.compile(r'((?:مقروءة?|بأسعار|أسعار|السعر يوم)[^.<]{0,60}?)([0-9\u0660-\u0669]{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+([0-9\u0660-\u0669]{4})')
-
-
-def newest_by_source():
-    best = {}
-    for line in open(LOG, encoding='utf-8'):
-        if not line.strip():
-            continue
-        o = json.loads(line)
-        src = (o.get('source') or '').strip()
-        ra = o.get('read_at') or ''
-        if src.startswith('http') and ra > best.get(src, ''):
-            best[src] = ra
-    return best
+PRICE = re.compile(r'\d[\d,]{2,}\s*(?:جنيه|ج\.م)')
+# the HTML sitemap's numbers are the titles of the pages it lists, not a claim of its own
+SKIP = {'sitemap.html'}
 
 
 def main():
@@ -52,22 +45,21 @@ def main():
     noisy = []
     for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
         rel = os.path.basename(p)
-        if ONLY and rel not in ONLY:
+        if (ONLY and rel not in ONLY) or rel in SKIP:
             continue
         h = open(p, encoding='utf-8').read()
-        urls = sorted(set(SHOP.findall(h)))
-        if not urls:
-            continue
         if not DATE.search(h):
-            if re.search(r'\d[\d,]{2,}\s*(?:جنيه|ج\.م)', h):
+            if PRICE.search(h):
                 noisy.append(rel)
             continue
-        dates = [best.get(u) for u in urls]
-        if any(d is None for d in dates):
+        want, missing = claim(h, best)
+        if want is None:
+            if missing:
+                print('NO READ for a quoted product, date left alone: %s (%d url(s))'
+                      % (rel, len(missing)))
             continue
-        claim = min(dates)[:10]          # every quoted price had been read by this day
-        y, m, d = claim.split('-')
-        new = '%d %s %s' % (int(d), AR[int(m) - 1], y)
+        new = claim_text(want)
+        y, m, d = want.split('-')
 
         def fix(mm):
             nonlocal changed
@@ -93,6 +85,8 @@ def main():
         print('NO DATE SENTENCE but the page quotes prices: ' + rel)
     print('article reads: %d date(s) on %d page(s)%s; %d page(s) quote prices with no date sentence'
           % (changed, pages, '' if APPLY else ' (dry run)', len(noisy)))
+    if CHECK:
+        return 1 if (changed or noisy) else 0
     return 0
 
 

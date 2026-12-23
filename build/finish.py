@@ -57,6 +57,9 @@ STEPS = [
     ('amazon on comparison cards', ['build/add-amazon-cards.py', '--apply']),
     # 2. dates flow one way: page, then the card that quotes it
     ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
+    # main, 23 Dec: c55 offered a fridge 2B had stopped selling. A guide card quotes the same
+    # store page a prices/ page does, and had no writer for that state at all.
+    ('guide cards unavailable', ['build/mark-guide-unavailable.py', '--apply']),
     ('home moved stubs', ['build/home-moved.py', '--apply']),
     # two URLs for one SKU: the loser is a noindex stub pointing at the page that stays
     ('merged pages', ['build/merge-pages.py', '--apply']),
@@ -67,6 +70,11 @@ STEPS = [
     ('change claims', ['build/check-change-claim.py']),
     ('absolute claims queue', ['build/check-absolute-claims.py']),
     ('guide reads', ['build/apply-guide-reads.py', '--apply']),
+    # main, 23 Dec: the description is generated from a source that does not follow the reads.
+    # The body sentence and the search snippet take their date from the same module now.
+    ('article reads', ['build/apply-article-reads.py', '--apply']),
+    # page-dates could not parse 25 dates because they were written year-first («2026 ديسمبر 23»)
+    ('year-first dates', ['build/fix-year-first-dates.py', '--apply']),
     # main, 22 Dec: a dead buy link on a price page is worse than no link
     ('buy links', ['build/check-dead-buy-links.py', '--refresh', '40']),
     ('stale coverage', ['build/check-stale-coverage.py']),
@@ -102,6 +110,9 @@ STEPS = [
     ('search index', ['build/build-search-index.py']),
     # the read line is added to the hub pages including all.html and sitemap.html, so it has to
     # come after those two are built or the rebuild wipes it
+    # main, 23 Dec: a hub's «أقدم قراية» line is computed from the pages it reaches, so it is
+    # recomputed by the pass that owns it, not by the one that only formats it
+    ('oldest read on a hub', ['build/hub-oldest-read.py', '--apply']),
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
     # 3b. internal links, after every builder that rewrites a page body, before the sitemap
     ('category card links', ['build/cat-card-links.py', '--apply']),
@@ -176,6 +187,10 @@ GATES = [
     ('cards', ['build/check-cards.py']),
     ('page IDs', ['build/check-page-ids.py']),
     ('page dates', ['build/check-dates.py']),
+    # the writer above runs early so later steps see fresh dates; this proves it covered them
+    ('read dates agree', ['build/apply-article-reads.py', '--check']),
+    ('guide availability', ['build/check-guide-availability.py']),
+    ('year-first dates gate', ['build/fix-year-first-dates.py', '--check']),
     # written copy goes on before the price gate, so a price that leaked into it is caught
     ('editorial', ['build/apply-editorial.py', '--apply']),
     ('compare', ['build/apply-compare.py', '--apply']),

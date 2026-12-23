@@ -56,5 +56,20 @@
   "img": "img/mobiles/samsung-galaxy-a17-5g.jpg",
   "alt": "صورة سامسونج Galaxy A17 5G",
   "source": "https://btech.com/en/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3"
+ },
+ "prices/mobiles/samsung-galaxy-a07s.html": {
+  "img": "img/mobiles/samsung-galaxy-a07s.jpg",
+  "alt": "صورة سامسونج Galaxy A07s",
+  "source": "https://btech.com/en/p/samsung-galaxy-a07s-64-gb-4-gb-4g-lte-dual-sim-light-violet"
+ },
+ "prices/mobiles/samsung-galaxy-a26-5g.html": {
+  "img": "img/mobiles/samsung-galaxy-a26-5g.jpg",
+  "alt": "صورة سامسونج Galaxy A26 5G",
+  "source": "https://btech.com/en/p/samsung-galaxy-a26-256gb-8gb-ram-4g-lte-dual-sim-white"
+ },
+ "prices/mobiles/samsung-galaxy-a17.html": {
+  "img": "img/mobiles/samsung-galaxy-a17.jpg",
+  "alt": "صورة سامسونج Galaxy A17",
+  "source": "https://btech.com/en/p/samsung-galaxy-a17-256gb-8gb-ram-4g-dual-sim-light-blue"
  }
 }

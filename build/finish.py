@@ -113,6 +113,8 @@ STEPS = [
     # main, 23 Dec: a hub's «أقدم قراية» line is computed from the pages it reaches, so it is
     # recomputed by the pass that owns it, not by the one that only formats it
     ('oldest read on a hub', ['build/hub-oldest-read.py', '--apply']),
+    # main, 23 Dec: the line above prices/all.html promises a date next to every price
+    ('every listed price is dated', ['build/check-all-rows-dated.py']),
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
     # 3b. internal links, after every builder that rewrites a page body, before the sitemap
     ('category card links', ['build/cat-card-links.py', '--apply']),

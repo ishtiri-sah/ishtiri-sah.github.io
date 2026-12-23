@@ -9,6 +9,7 @@ catalogue and gives a reader a place to see everything we track.
     python3 build/build-all-products.py
 """
 import glob
+import json
 import html
 import os
 import re
@@ -54,9 +55,51 @@ LABELS = [
 ]
 
 
+LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس',
+             'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def newest_read_by_page():
+    """{page: its newest read} — the same source the product page's own date comes from.
+
+    main, 23 Dec: the line above the list promises «آخر سعر قريناه وتاريخه» and no row carried a
+    date. The promise is the rule the whole site is built on, so the row gets the date from the
+    read that produced the price, not from a second guess at the page's own sentence.
+    """
+    out = {}
+    if not os.path.exists(LOG):
+        return out
+    with open(LOG, encoding='utf-8') as f:
+        for line in f:
+            if not line.strip():
+                continue
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            page = o.get('page') or ''
+            if not page.startswith('prices/') or o.get('price') in (None, ''):
+                continue
+            if page not in out or o['read_at'] > out[page]['read_at']:
+                out[page] = o
+    return out
+
+
+def read_date(rec):
+    """«23 ديسمبر 2026» from a read's ISO stamp; '' when the page has no read."""
+    stamp = (rec or {}).get('read_at') or ''
+    try:
+        y, m, d = stamp[:10].split('-')
+        return '%d %s %s' % (int(d), AR_MONTHS[int(m) - 1], y)
+    except (ValueError, IndexError):
+        return ''
+
+
 def product_rows():
     groups = []
     seen = set()
+    reads = newest_read_by_page()
     for prefix, label in LABELS:
         rows = []
         for p in sorted(glob.glob(os.path.join(ROOT, prefix, '**', '*.html'), recursive=True)):
@@ -73,8 +116,13 @@ def product_rows():
             name = html.unescape(re.sub('<[^>]+>', '', h1.group(1))).strip() if h1 else rel
             price = re.search(r'class="pnum"[^>]*>(.*?)</p>', page, re.S)
             price = html.unescape(re.sub('<[^>]+>', '', price.group(1))).strip() if price else ''
+            # a page whose price was hidden for age prints a sentence in the same element:
+            # «السعر بيتحدّث، شوفه على المتجر» is not a price and must not be listed as one
+            if not re.search(r'[0-9٠-٩]', price):
+                price = ''
             price = price.translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
-            rows.append((rel.replace('prices/', '../', 1) if False else rel, name, price))
+            rows.append((rel.replace('prices/', '../', 1) if False else rel, name, price,
+                         read_date(reads.get(rel))))
         if rows:
             groups.append((label, rows))
     return groups
@@ -116,11 +164,16 @@ def main():
     for label, rows in groups:
         parts.append('<h2>%s <span class="meta">(%s)</span></h2>' % (label, ar(len(rows))))
         parts.append('<ul class="alllist">')
-        for rel, name, price in rows:
+        for rel, name, price, day in rows:
             href = rel.split('/', 1)[1] if rel.startswith('prices/') else rel
+            tail = ''
+            if price:
+                tail = ' <b>%s</b>' % html.escape(price)
+                # main, 23 Dec: a price with no date next to it is the one thing this site does
+                # not publish; the row carries the read that produced the number
+                tail += ' <span class="rd">مقروء %s</span>' % html.escape(day) if day else ''
             parts.append('<li><a href="%s">%s</a>%s</li>' % (
-                html.escape(href), html.escape(name),
-                (' <b>%s</b>' % html.escape(price)) if price else ''))
+                html.escape(href), html.escape(name), tail))
         parts.append('</ul>')
     parts.append('</div></div>')
     parts.append(tail)

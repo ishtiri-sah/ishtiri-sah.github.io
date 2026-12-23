@@ -152,6 +152,9 @@ GATES = [
     ('price source', ['build/check-price-source.py']),
     # main, 23 Dec: a comparison cell that holds only a punctuation mark looks broken
     ('table cells', ['build/check-table-cells.py']),
+    # main, 23 Dec: a dash pass refilled 127 empty cells with a comma on one build, so the
+    # check runs the pass over a sample cell and reads it back, then looks for the symptoms
+    ('cell marker at the writer', ['build/check-cell-marker.py']),
     # main, 23 Dec: a link to a product page that lands on a search page is a dead end
     ('product links', ['build/check-product-links.py']),
     ('search index coverage', ['build/check-search-index.py']),

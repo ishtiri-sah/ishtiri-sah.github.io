@@ -148,6 +148,8 @@ GATES = [
     # that rewrites a row or a page, or they get overwritten by one of them
     ('hero + sitemap count', ['build/check-hero.py']),
     # main, 23 Dec: a page in the sitemap that the site's own search cannot find
+    # main, 23 Dec: a listing page carries the struck-through price - a read must name a product page
+    ('price source', ['build/check-price-source.py']),
     ('search index coverage', ['build/check-search-index.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),

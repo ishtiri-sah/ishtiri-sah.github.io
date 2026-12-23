@@ -46,5 +46,15 @@
   "alt": "صورة سعر سامسونج ثلاجة بفريزر سفلي SpaceMax، 340 لتر في مصر",
   "source": "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300-340l-navy-rb34a6b0e41-mr/",
   "store_url": "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300-340l-navy-rb34a6b0e41-mr/"
+ },
+ "prices/mobiles/samsung-galaxy-a08.html": {
+  "img": "img/mobiles/samsung-galaxy-a08.jpg",
+  "alt": "صورة سامسونج Galaxy A08",
+  "source": "https://btech.com/en/p/samsung-galaxy-a08-128-gb-4-gb-4g-dual-sim-dark-blue"
+ },
+ "prices/mobiles/samsung-galaxy-a17-5g.html": {
+  "img": "img/mobiles/samsung-galaxy-a17-5g.jpg",
+  "alt": "صورة سامسونج Galaxy A17 5G",
+  "source": "https://btech.com/en/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3"
  }
 }

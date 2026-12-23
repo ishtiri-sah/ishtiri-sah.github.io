@@ -147,6 +147,8 @@ GATES = [
     # the lines above a hub table are computed from its rows: they run last, after every step
     # that rewrites a row or a page, or they get overwritten by one of them
     ('hero + sitemap count', ['build/check-hero.py']),
+    # main, 23 Dec: a page in the sitemap that the site's own search cannot find
+    ('search index coverage', ['build/check-search-index.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('one document per page', ['build/check-single-doc.py']),
     ('no throwaway paths', ['build/check-hardcoded-paths.py']),

@@ -171,7 +171,13 @@ GATES = [
     # check runs the pass over a sample cell and reads it back, then looks for the symptoms
     ('cell marker at the writer', ['build/check-cell-marker.py']),
     # main, 23 Dec: the schema names the seller the page names
+    # main, 23 Dec: the products in the structured data are the products on the page, and a
+    # name that is not a card fails the page (check-card-names is the gate right below)
+    ('item lists from cards', ['build/sync-itemlist.py', '--apply']),
+    ('faq wording', ['build/fix-faq-wording.py', '--apply']),
+    ('foreign faq', ['build/drop-foreign-faq.py', '--apply']),
     ('schema seller agrees', ['build/check-schema-seller.py']),
+    ('card names', ['build/check-card-names.py']),
     ('schema image', ['build/check-schema-image.py']),
     # main, 23 Dec: a link to a product page that lands on a search page is a dead end
     ('product links', ['build/check-product-links.py']),

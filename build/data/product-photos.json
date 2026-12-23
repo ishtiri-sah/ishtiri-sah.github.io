@@ -131,5 +131,15 @@
   "img": "img/mobiles/samsung-galaxy-a57-5g.jpg",
   "alt": "صورة سامسونج Galaxy A57 5G",
   "source": "https://btech.com/en/p/27e67c58-ae62-49ae-915d-a14b3f9744be"
+ },
+ "prices/models/realme-c75-128.html": {
+  "img": "img/models/realme-c75-128.jpg",
+  "alt": "صورة ريلمي C75، 128 جيجابايت",
+  "source": "https://btech.com/en/p/realme-c75-128gb-8gb-4g-lte-dual-sim-lightning-gold"
+ },
+ "prices/models/samsung-galaxy-tab-a9-plus.html": {
+  "img": "img/models/samsung-galaxy-tab-a9-plus.jpg",
+  "alt": "صورة سامسونج جالكسي تاب A9 بلس، 11 بوصة",
+  "source": "https://btech.com/ar/p/samsung-galaxytaba9plus-11in-128gb-8gb-5g-graphite-middleast"
  }
 }

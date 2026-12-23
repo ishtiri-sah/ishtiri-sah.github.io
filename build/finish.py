@@ -179,6 +179,9 @@ GATES = [
     ('schema seller agrees', ['build/check-schema-seller.py']),
     # main, 23 Dec: 37 pages never closed their <article> and the browser closed it for them;
     # the repair proves itself, a page it cannot balance is reported and left alone; the gate is right below
+    # main, 23 Dec: a row that opens with <th> and a close tag with nothing to close; the
+    # repair is proved by rendering the page before and after (17 pages, byte-identical)
+    ('markup faults', ['build/fix-markup-faults.py', '--apply']),
     ('close open tags', ['build/close-open-tags.py', '--apply']),
     ('card names', ['build/check-card-names.py']),
     ('articles closed', ['build/check-article-closed.py']),

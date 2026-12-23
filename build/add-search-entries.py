@@ -36,16 +36,23 @@ def main():
     if not pages:
         sys.exit('usage: build/add-search-entries.py <page.html> ...')
     data = json.load(open(IDX, encoding='utf-8'))
-    have = {e['u'] for e in data}
-    added = 0
+    at = {e['u']: i for i, e in enumerate(data)}
+    added = updated = 0
     for rel in pages:
-        if rel in have:
+        if rel in at:
+            # main, 23 Dec: c55 was rebuilt and the search still offered its old title. An entry
+            # that exists is not automatically right, so a page named here is refreshed.
+            new = entry_for(rel)
+            if data[at[rel]] != new:
+                data[at[rel]] = new
+                updated += 1
             continue
         data.append(entry_for(rel))
+        at[rel] = len(data) - 1
         added += 1
-    if added:
+    if added or updated:
         json.dump(data, open(IDX, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(f'search-index.json: {added} added, {len(data)} entries')
+    print(f'search-index.json: {added} added, {updated} refreshed, {len(data)} entries')
 
 
 if __name__ == '__main__':

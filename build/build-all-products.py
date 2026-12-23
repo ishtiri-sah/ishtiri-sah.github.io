@@ -166,14 +166,14 @@ def main():
         parts.append('<ul class="alllist">')
         for rel, name, price, day in rows:
             href = rel.split('/', 1)[1] if rel.startswith('prices/') else rel
-            tail = ''
+            extra = ''
             if price:
-                tail = ' <b>%s</b>' % html.escape(price)
+                extra = ' <b>%s</b>' % html.escape(price)
                 # main, 23 Dec: a price with no date next to it is the one thing this site does
                 # not publish; the row carries the read that produced the number
-                tail += ' <span class="rd">مقروء %s</span>' % html.escape(day) if day else ''
+                extra += ' <span class="rd">مقروء %s</span>' % html.escape(day) if day else ''
             parts.append('<li><a href="%s">%s</a>%s</li>' % (
-                html.escape(href), html.escape(name), tail))
+                html.escape(href), html.escape(name), extra))
         parts.append('</ul>')
     parts.append('</div></div>')
     parts.append(tail)

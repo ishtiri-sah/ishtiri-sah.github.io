@@ -126,5 +126,10 @@
   "img": "img/appliances/samsung-front-load-quickdrive-11kg.jpg",
   "alt": "صورة سامسونج غسالة أمامية إنفرتر 11 كجم WW11B1534DAP",
   "source": "https://btech.com/en/p/samsung-inverter-washing-machine-11kg-black-ww11b1534dap"
+ },
+ "prices/mobiles/samsung-galaxy-a57-5g.html": {
+  "img": "img/mobiles/samsung-galaxy-a57-5g.jpg",
+  "alt": "صورة سامسونج Galaxy A57 5G",
+  "source": "https://btech.com/en/p/27e67c58-ae62-49ae-915d-a14b3f9744be"
  }
 }

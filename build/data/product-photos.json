@@ -111,5 +111,15 @@
   "img": "img/mobiles/samsung-galaxy-s26-ultra.jpg",
   "alt": "صورة سامسونج Galaxy S26 Ultra",
   "source": "https://btech.com/en/p/0e05b0ef-9b5a-4cb6-92f0-19416f079f3b"
+ },
+ "prices/appliances/refrigerators/samsung-bottom-mount-freezer-344l.html": {
+  "img": "img/appliances/samsung-bottom-mount-freezer-344l.jpg",
+  "alt": "صورة سامسونج ثلاجة بفريزر سفلي 344 لتر",
+  "source": "https://btech.com/en/p/samsung-no-frost-refrigerator-340liters-silver-rb34c671es9-mr"
+ },
+ "prices/appliances/washers/samsung-bespoke-ai-combo-25-15kg.html": {
+  "img": "img/appliances/samsung-bespoke-ai-combo-25-15kg.jpg",
+  "alt": "صورة سامسونج غسالة بمجفف Bespoke AI Combo 25 كجم",
+  "source": "https://btech.com/en/p/274e62d0-4c30-498f-9e39-a7db12157d0e"
  }
 }

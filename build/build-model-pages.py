@@ -102,13 +102,29 @@ def page(slug, m):
             % (name, '، '.join('%s %s جنيه' % (s['store'], money(s['price'])) for s in priced)))
     canonical = 'https://ishtiri-sah.github.io/prices/models/%s.html' % slug
     rows = ''.join(row(s) for s in m['stores'])
-    ld = {
+    product = {
         '@context': 'https://schema.org', '@type': 'Product', 'name': name,
         'brand': {'@type': 'Brand', 'name': m['brand']},
-        'offers': [{'@type': 'Offer', 'price': str(s['price']), 'priceCurrency': 'EGP',
-                    'availability': 'https://schema.org/InStock', 'url': s['url'],
-                    'seller': {'@type': 'Organization', 'name': s['store']}} for s in priced],
     }
+    if priced:
+        # a Product with no priced store is not an offer: leave the offers out entirely
+        product['offers'] = [{'@type': 'Offer', 'price': str(s['price']), 'priceCurrency': 'EGP',
+                              'availability': 'https://schema.org/InStock', 'url': s['url'],
+                              'seller': {'@type': 'Organization', 'name': s['store']}} for s in priced]
+    # the breadcrumb is built from this page's own product name, never copied from a sample
+    crumb = {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية',
+             'item': 'https://ishtiri-sah.github.io/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'الأسعار',
+             'item': 'https://ishtiri-sah.github.io/prices/'},
+            {'@type': 'ListItem', 'position': 3, 'name': 'موديلات',
+             'item': 'https://ishtiri-sah.github.io/prices/models/'},
+            {'@type': 'ListItem', 'position': 4, 'name': name, 'item': canonical},
+        ],
+    }
+    ld = [product, crumb]
     body = f'''<div class="wrap"><div class="simple">
 <span class="meta"><a href="../../index.html">الرئيسية</a> / <a href="../../prices/">الأسعار</a> / <a href="./">موديلات</a> / {esc(name)}</span>
 <h1>سعر {esc(name)} في مصر{': مقارنة بين المتاجر' if multi else ''}</h1>

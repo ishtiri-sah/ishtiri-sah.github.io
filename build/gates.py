@@ -16,7 +16,9 @@ spec = importlib.util.spec_from_file_location('finish', os.path.join(ROOT, 'buil
 fin = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fin)
 
-if '--reset' in sys.argv:
+# a cached result is a stale result: a gate that reports a failure for a file already fixed
+# sends the next run chasing a defect that is not there. Start clean unless resuming.
+if '--resume' not in sys.argv and os.path.exists(RES):
     open(RES, 'w').close()
 budget = float(sys.argv[sys.argv.index('--budget') + 1]) if '--budget' in sys.argv else 100.0
 done = {}
@@ -24,6 +26,12 @@ if os.path.exists(RES):
     for line in open(RES, encoding='utf-8'):
         if line.strip():
             r = json.loads(line)
+            # a result for a script that has changed since is not a result: the fix is in the
+            # file and the cached verdict is about the old code
+            script = r.get('script')
+            if script and os.path.exists(os.path.join(ROOT, script)) and \
+                    os.path.getmtime(os.path.join(ROOT, script)) > r.get('at', 0):
+                continue
             done[r['label']] = r
 
 gates = fin.present(fin.GATES)
@@ -35,7 +43,9 @@ for label, command in gates:
         break
     p = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
     tail = (p.stdout or p.stderr or '').strip().splitlines()
-    rec = {'label': label, 'rc': p.returncode, 'tail': tail[-1][:200] if tail else ''}
+    script = command[0][len('build/'):] if command and command[0].startswith('build/') else None
+    rec = {'label': label, 'rc': p.returncode, 'tail': tail[-1][:200] if tail else '',
+           'script': script, 'at': time.time()}
     done[label] = rec
     with open(RES, 'a', encoding='utf-8') as f:
         f.write(json.dumps(rec, ensure_ascii=False) + '\n')

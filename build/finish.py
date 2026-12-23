@@ -210,6 +210,8 @@ GATES = [
     ('suspect prices', ['build/check-suspect-prices.py']),
     # a number written in two numeral systems at once is a broken number, not a style
     ('mixed numerals', ['build/check-mixed-numerals.py']),
+    # a price sentence with two numbers welded together is a number no store quoted
+    ('doubled numbers', ['build/check-doubled-numbers.py']),
     ('structured data matches the page', ['build/check-jsonld.py']),
     ('every product page is in a sitemap', ['build/check-sitemap-coverage.py']),
     ('a card does not contradict its own price sentence', ['build/check-card-dates-internal.py']),
@@ -241,6 +243,9 @@ GATES = [
     ('footer build date', ['build/add-build-date.py', '--apply']),
     ('footer dates', ['build/check-build-date.py']),
     # a section card's «آخر مراجعة» is the newest read of the page it links to
+    # the hub-card writer that gate never had: «آخر مراجعة» on the site-wide indexes went
+    # stale after every read round because nothing wrote it
+    ('hub card dates', ['build/sync-card-dates.py', '--apply']),
     ('review dates', ['build/check-review-dates.py']),
     # a page that asks for a picture that is not in the tree shows a broken image
     ('images on disk', ['build/check-images.py']),

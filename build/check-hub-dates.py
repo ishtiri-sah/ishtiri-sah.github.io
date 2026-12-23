@@ -47,8 +47,13 @@ def main():
         seen.add(rel)
         text = open(os.path.join(ROOT, rel), encoding='utf-8').read().translate(AR)
         real = priceread.hub_date(rel, text, products)
+        # on the two site-wide indexes the «آخر مراجعة» line follows the review-date rule
+        # (the newest read), so only «أقدم قراية» is checked against hub_date there
+        sitewide = rel in priceread.SITEWIDE
         present = []
         for name, pattern in (('أقدم قراية', STATED), ('آخر مراجعة للأسعار', REVIEW)):
+            if sitewide and name == 'آخر مراجعة للأسعار':
+                continue
             stated = parse(pattern.search(text))
             if stated:
                 present.append(name)

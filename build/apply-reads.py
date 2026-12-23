@@ -73,6 +73,13 @@ def main():
                     open(p, 'w', encoding='utf-8').write(new)
             continue
         price = '{:,}'.format(r['price'])
+        # a price with a fractional part welded itself into the page's own sentence and published
+        # «53,998.53,998 جنيه» (main, 23 Dec). Until the sentence rewrite handles decimals, refuse
+        # the read rather than publish a number no store quoted.
+        if '.' in price:
+            print('refused (decimal price): %s %s' % (r['page'], price))
+            refused += 1
+            continue
         # storage stays on the browser: the fetcher sees Raneen's own single-unit offer there, so a
         # row that does not say it came from a browser read is refused rather than published
         if r['page'].startswith('prices/storage/') and not r.get('verified'):

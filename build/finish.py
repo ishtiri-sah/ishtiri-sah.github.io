@@ -236,6 +236,10 @@ GATES = [
     ('stock notice', ['build/check-stock-notice.py']),
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),
+    # main, 23 Dec: the footer names two different facts — the day the content changed and
+    # the day the page was built — so neither date can pass for the other
+    ('footer build date', ['build/add-build-date.py', '--apply']),
+    ('footer dates', ['build/check-build-date.py']),
     # a section card's «آخر مراجعة» is the newest read of the page it links to
     ('review dates', ['build/check-review-dates.py']),
     # a page that asks for a picture that is not in the tree shows a broken image

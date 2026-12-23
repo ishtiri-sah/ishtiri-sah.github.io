@@ -71,5 +71,45 @@
   "img": "img/mobiles/samsung-galaxy-a17.jpg",
   "alt": "صورة سامسونج Galaxy A17",
   "source": "https://btech.com/en/p/samsung-galaxy-a17-256gb-8gb-ram-4g-dual-sim-light-blue"
+ },
+ "prices/mobiles/samsung-galaxy-a07.html": {
+  "img": "img/mobiles/samsung-galaxy-a07.jpg",
+  "alt": "صورة سامسونج Galaxy A07",
+  "source": "https://btech.com/en/p/samsung-galaxy-a07-128gb-4gb-ram-4g-dual-sim-light-violet"
+ },
+ "prices/mobiles/samsung-galaxy-a27-5g.html": {
+  "img": "img/mobiles/samsung-galaxy-a27-5g.jpg",
+  "alt": "صورة سامسونج Galaxy A27 5G",
+  "source": "https://btech.com/en/p/ae1b7e85-850f-4d69-ac8b-b5fc3cb903d0"
+ },
+ "prices/mobiles/samsung-galaxy-a37-5g.html": {
+  "img": "img/mobiles/samsung-galaxy-a37-5g.jpg",
+  "alt": "صورة سامسونج Galaxy A37 5G",
+  "source": "https://btech.com/en/p/959e5361-a757-48d4-926c-50c95ace0d5b"
+ },
+ "prices/mobiles/samsung-galaxy-s25-ultra.html": {
+  "img": "img/mobiles/samsung-galaxy-s25-ultra.jpg",
+  "alt": "صورة سامسونج Galaxy S25 Ultra",
+  "source": "https://btech.com/en/p/samsung-galaxy-s25-ultra-256gb-12gb-5g-dual-sim-titanium-black1"
+ },
+ "prices/mobiles/samsung-galaxy-s26-fe.html": {
+  "img": "img/mobiles/samsung-galaxy-s26-fe.jpg",
+  "alt": "صورة سامسونج Galaxy S26 FE",
+  "source": "https://btech.com/en/p/samsung-galaxy-s26-fe-256-gb-8-gb-5g-dual-sim-pistachio"
+ },
+ "prices/mobiles/samsung-galaxy-s26.html": {
+  "img": "img/mobiles/samsung-galaxy-s26.jpg",
+  "alt": "صورة سامسونج Galaxy S26",
+  "source": "https://btech.com/en/p/34499382-1bfa-45dd-bed4-2e8cfd4456d3"
+ },
+ "prices/mobiles/samsung-galaxy-s26-plus.html": {
+  "img": "img/mobiles/samsung-galaxy-s26-plus.jpg",
+  "alt": "صورة سامسونج Galaxy S26 Plus",
+  "source": "https://btech.com/en/p/2e3cd2fb-b86e-475f-8097-008057deb03d"
+ },
+ "prices/mobiles/samsung-galaxy-s26-ultra.html": {
+  "img": "img/mobiles/samsung-galaxy-s26-ultra.jpg",
+  "alt": "صورة سامسونج Galaxy S26 Ultra",
+  "source": "https://btech.com/en/p/0e05b0ef-9b5a-4cb6-92f0-19416f079f3b"
  }
 }

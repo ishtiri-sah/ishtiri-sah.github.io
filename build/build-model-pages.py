@@ -77,6 +77,9 @@ def shell(title, desc, canonical, body):
     s = open(SAMPLE, encoding='utf-8').read()
     head_prefix = s[:s.index('<title>')]
     tail = s[s.index('<meta name="theme-color"'):s.index('</head>')]
+    # the sample page's own structured data describes the sample's product, not this one:
+    # it must never be copied into a page about another model
+    tail = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>', '', tail)
     tail = re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>', '', tail)
     head = (head_prefix + '<title>%s</title>\n<meta name="description" content="%s">\n'
             '<link rel="canonical" href="%s">\n' % (esc(title), esc(desc), canonical)

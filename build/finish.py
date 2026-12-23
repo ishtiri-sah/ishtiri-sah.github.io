@@ -177,7 +177,11 @@ GATES = [
     ('faq wording', ['build/fix-faq-wording.py', '--apply']),
     ('foreign faq', ['build/drop-foreign-faq.py', '--apply']),
     ('schema seller agrees', ['build/check-schema-seller.py']),
+    # main, 23 Dec: 37 pages never closed their <article> and the browser closed it for them;
+    # the repair proves itself, a page it cannot balance is reported and left alone; the gate is right below
+    ('close open tags', ['build/close-open-tags.py', '--apply']),
     ('card names', ['build/check-card-names.py']),
+    ('articles closed', ['build/check-article-closed.py']),
     ('schema image', ['build/check-schema-image.py']),
     # main, 23 Dec: a link to a product page that lands on a search page is a dead end
     ('product links', ['build/check-product-links.py']),

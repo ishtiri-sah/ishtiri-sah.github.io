@@ -148,7 +148,7 @@ def tag_rows(tbody, hub_dir='', cache=None):
         nl = ''
         if cache is not None:
             # the row's own product link: a bare file name, never a nav link like ../../index.html
-            link = re.search(r'href="((?:\.\./)*[a-z0-9][a-z0-9\-]*\.html)"', body)
+            link = re.search(r'href="((?:\.\./)*(?:[a-z0-9][a-z0-9\-]*/)*[a-z0-9][a-z0-9\-]*\.html)"', body)
             ext = re.search(r'href="(https?://[^"]+)"', body)
             if link or ext:
                 nl = latin_key(hub_dir, link.group(1) if link else '',

@@ -1,0 +1,9 @@
+{
+ "note": "pages where the shop gallery image was not the product: photo removed, page left without one",
+ "pages": [
+  {
+   "path": "prices/accessories/cardo-power-bank-5000mah-capacity-20w-type-c-pd-charging-15w-wireless-charging-power-bank-5k-gold.html",
+   "why": "the gallery image on raneen is a phone ring holder, not the power bank"
+  }
+ ]
+}

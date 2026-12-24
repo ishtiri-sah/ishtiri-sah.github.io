@@ -66,7 +66,7 @@ def main():
         print('no photo manifest yet (%s)' % MANIFEST)
         return 0
     manifest = json.load(open(MANIFEST, encoding='utf-8'))
-    done = refused = 0
+    done = refused = have = 0
     for page, item in sorted(manifest.items()):
         if not os.path.exists(page):
             print('missing page: %s' % page); refused += 1; continue
@@ -78,7 +78,7 @@ def main():
             refused += 1; continue
         text = open(page, encoding='utf-8').read()
         if IMG.search(text):
-            print('page already has a photo: %s' % page); refused += 1; continue
+            print('page already has a photo: %s' % page); have += 1; continue
         figure = FIGURE % (relative_to(page, img), item.get('alt') or '')
         k = text.find('<div class="priceline"')
         if k < 0:
@@ -94,7 +94,8 @@ def main():
         if APPLY:
             open(page, 'w', encoding='utf-8').write(new)
         done += 1
-    print('photos placed: %d, refused: %d%s' % (done, refused, '' if APPLY else ' [dry]'))
+    print('photos placed: %d, already had one: %d, refused: %d%s'
+          % (done, have, refused, '' if APPLY else ' [dry]'))
     return 1 if refused else 0
 
 

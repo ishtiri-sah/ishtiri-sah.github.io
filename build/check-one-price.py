@@ -20,7 +20,7 @@ def main():
             o = json.loads(line)
         except ValueError:
             continue
-        hist.setdefault(o['page'], set()).add(int(o['price']))
+        hist.setdefault(o['page'], set()).add(float(o['price']))  # a price may carry piastres
     faults = pages = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
@@ -34,7 +34,7 @@ def main():
             continue
         pages += 1
         cur = int(PNUM.search(t).group(1).replace(',', ''))
-        stale = [n for n in (int(x.replace(',', '')) for x in NUMBER.findall(t))
+        stale = [n for n in (float(x.replace(',', '')) for x in NUMBER.findall(t))
                  if n in hist[rel] and n != cur]
         if stale:
             faults += 1

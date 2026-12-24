@@ -18,10 +18,9 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from availability import out_of_stock  # noqa: E402
+from availability import SHOP, out_of_stock  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOP = re.compile(r'https://(?:www\.)?(?:2b\.com\.eg|samsung\.com)/[^"\s<]+')
 BOX = re.compile(r'<div class="unavail"[^>]*data-src="([^"]*)"')
 SKIP = {'404.html', 'index.html', 'sitemap.html'}
 

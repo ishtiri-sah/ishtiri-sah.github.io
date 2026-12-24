@@ -31,7 +31,7 @@ def main():
             o = json.loads(line)
         except ValueError:
             continue
-        hist.setdefault(o['page'], set()).add(int(o['price']))
+        hist.setdefault(o['page'], set()).add(float(o['price']))  # a price may carry piastres
     changed = pages = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')

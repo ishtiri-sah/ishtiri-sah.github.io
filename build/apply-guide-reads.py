@@ -24,7 +24,7 @@ AR = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'م
       8: 'أغسطس', 9: 'سبتمبر', 10: 'أكتوبر', 11: 'نوفمبر', 12: 'ديسمبر'}
 AR2N = {v: k for k, v in AR.items()}
 BLOCK = re.compile(r'<div class="priceline">(.*?)</div>', re.S)
-PRICE = re.compile(r'<b>([\d,]+) ج\.م</b>')
+PRICE = re.compile(r'<b>([\d,]+(?:\.\d+)?) ج\.م</b>')
 # A stamp may carry a time or only a date: both are a claim about when the price was read, and a
 # date-only stamp that STAMP could not parse was silently skipped, so its block never updated.
 STAMP = re.compile(r'السعر مقروء (\d{1,2}) (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) (\d{4})(?:، (\d{1,2}):(\d{2}) (صباحاً|مساءً|ص|م))?')
@@ -43,8 +43,16 @@ def newest_by_source():
             continue
         ra = (o.get('read_at') or '')
         if ra > best.get(src, ('', 0))[0]:
-            best[src] = (ra, int(price))
+            # a price may carry piastres (fresh.com.eg quotes 8,318.69): int() here silently
+            # dropped those blocks from every guide, so their date never moved again.
+            best[src] = (ra, float(price) if '.' in str(price) else int(price))
     return best
+
+
+def money(v):
+    """A whole pound prints without decimals; piastres print as the store shows them."""
+    v = float(v)
+    return format(int(round(v)), ',') if abs(v - round(v)) < 0.005 else format(round(v, 2), ',')
 
 
 def stamp_text(read_at):
@@ -88,15 +96,15 @@ def main():
             # A read logged without a real time (00:00) must not be stamped with a made-up hour.
             new_stamp = (stamp_text(read_at) if not read_at.endswith('T00:00')
                          else '%d %s %s' % (int(read_at[8:10]), AR[int(read_at[5:7])], read_at[:4]))
-            if new_stamp == old_stamp and int(price_m.group(1).replace(',', '')) == new_price:
+            if new_stamp == old_stamp and float(price_m.group(1).replace(',', '')) == float(new_price):
                 return m.group(0)
-            body2 = body.replace(price_m.group(0), '<b>%s ج.م</b>' % format(new_price, ','), 1)
+            body2 = body.replace(price_m.group(0), '<b>%s ج.م</b>' % money(new_price), 1)
             body2 = body2.replace(old_stamp, new_stamp, 1)
             if body2 == body:
                 return m.group(0)
             changed_blocks += 1
             page_changed = True
-            print('  %s: %s -> %s (%s)' % (rel, price_m.group(1), format(new_price, ','), new_stamp))
+            print('  %s: %s -> %s (%s)' % (rel, price_m.group(1), money(new_price), new_stamp))
             return '<div class="priceline">' + body2 + '</div>'
 
         s2 = BLOCK.sub(fix, s)

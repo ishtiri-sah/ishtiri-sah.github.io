@@ -22,12 +22,13 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from availability import (MARK, neutral_priceline, notice,  # noqa: E402
+from availability import (MARK, SHOP, neutral_priceline, notice,  # noqa: E402
                           out_of_stock)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
-SHOP = re.compile(r'https://(?:www\.)?(?:2b\.com\.eg|samsung\.com)/[^"\s<]+')
+# any store a guide quotes, not just the two it started with: a btech or fresh.com.eg card that
+# went out of stock was invisible to this script and kept offering the product.
 CARD = re.compile(r'<section class="model">.*?</section>', re.S)
 BOX = re.compile(r'<div class="unavail"[^>]*data-src="([^"]*)"[^>]*>.*?</div>', re.S)
 PICK = '<p class="pick">'

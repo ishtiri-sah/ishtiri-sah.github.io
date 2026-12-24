@@ -15,6 +15,11 @@ import json
 import os
 import re
 
+# Every store a guide may quote. The writer that marks an out-of-stock card and the gate that
+# checks it must read the same list, or the gate reports a box the writer was told not to write.
+SHOP = re.compile(r'https://(?:www\.)?(?:2b\.com\.eg|samsung\.com|btech\.com|fresh\.com\.eg'
+                  r'|raneen\.com)/[^"\s<]+')
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
 MARK = '<!--unavailable-notice-->'

@@ -29,6 +29,16 @@
   "img": "img/watches/zero-b019q652ag1-adapter-1-8-meter-black-2.jpg",
   "source": "https://www.raneen.com/ar/zero-b019q652ag1-adapter-1-8-meter-black-2"
  },
+ "prices/accessories/zero-hdmi-cable-b091cmvyhx-10-meter-black.html": {
+  "alt": "سعر كابل اتش دي ام اي زيرو، 10 متر - أسود في مصر",
+  "img": "img/watches/zero-hdmi-cable-b091cmvyhx-10-meter-black.jpg",
+  "source": "https://www.raneen.com/ar/zero-hdmi-cable-b091cmvyhx-10-meter-black"
+ },
+ "prices/accessories/zero-vga-to-hdmi-adapter-b07q1wtd3f-white-2.html": {
+  "alt": "سعر محول فيجا الى اتش دي ام اي زيرو - أبيض في مصر",
+  "img": "img/watches/zero-vga-to-hdmi-adapter-b07q1wtd3f-white-2.jpg",
+  "source": "https://www.raneen.com/ar/zero-vga-to-hdmi-adapter-b07q1wtd3f-white-2"
+ },
  "prices/appliances/refrigerators/samsung-bespoke-ai-sbs-659l.html": {
   "alt": "صورة سعر سامسونج ثلاجة بابين نوفروست إنفرتر، 659 لتر في مصر",
   "img": "img/appliances/samsung-bespoke-ai-sbs-659l.jpg",
@@ -366,5 +376,15 @@
   "alt": "سعر ساعة سمارت،T10 الترا 2 في مصر",
   "img": "img/watches/t10-ultra-2-smart-watch-wireless-charging-red-1.jpg",
   "source": "https://www.raneen.com/ar/t10-ultra-2-smart-watch-wireless-charging-red-1"
+ },
+ "prices/watches/women/4549526132735slv-conf.html": {
+  "alt": "سعر ساعة رسمية أنالوج للنساء كاسيو، سوار ستانلس ستيل، LTP - V300D - 4A - فضي في ",
+  "img": "img/watches/4549526132735slv-conf.jpg",
+  "source": "https://www.raneen.com/ar/4549526132735slv-conf"
+ },
+ "prices/watches/women/4549526221545slv-conf.html": {
+  "alt": "سعر ساعة رسمية أنالوج للنساء كاسيو، سوار ستانلس ستيل، LTP - V005D - 1B2UDF - فضي",
+  "img": "img/watches/4549526221545slv-conf.jpg",
+  "source": "https://www.raneen.com/ar/4549526221545slv-conf"
  }
 }

@@ -81,7 +81,17 @@ def live(url):
 
 def main():
     k = key()
-    if '--all' in sys.argv:
+    if '--file' in sys.argv:
+        # a named list: the pages Search Console already shows impressions for, plus the hubs a
+        # visitor lands on. Announcing 1,497 URLs of a young domain is noise, not a signal.
+        path = sys.argv[sys.argv.index('--file') + 1]
+        known = set(sitemap_urls())
+        want = [l.strip() for l in open(path, encoding='utf-8') if l.strip()]
+        urls = [u for u in want if u in known]
+        missing = [u for u in want if u not in known]
+        if missing:
+            print('indexnow: %d url(s) are not in any sitemap and were not sent' % len(missing))
+    elif '--all' in sys.argv:
         urls = sorted(set(sitemap_urls()))
     else:
         known = set(sitemap_urls())

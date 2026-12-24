@@ -23,6 +23,12 @@ PNUM = re.compile(r'<p class="pnum"(?![^>]*data-stale)[^>]*>\s*([\d,]+)\s*جني
 NUMBER = re.compile(r'(?<![0-9٠-٩,٬])([0-9][0-9,]{2,})\s*جنيه')
 
 
+def money(v):
+    """A whole pound prints without decimals; piastres print as the store shows them."""
+    v = float(v)
+    return format(int(round(v)), ',') if abs(v - round(v)) < 0.005 else format(round(v, 2), ',')
+
+
 def main():
     apply = '--apply' in sys.argv
     hist = {}
@@ -44,10 +50,16 @@ def main():
         olds = hist[rel] - {cur}
         if not olds:
             continue
-        out = t
-        for old in olds:
-            s = '{:,}'.format(old)
-            out = re.sub(r'(?<![\d,])' + re.escape(s) + r'(?=\s*جنيه)', '{:,}'.format(cur), out)
+        # the price-history block is meant to show the OLD numbers: rewriting them there would
+        # delete the very history it exists to show, so only the text outside it is touched.
+        parts = re.split(r'(<!--history:start-->.*?<!--history:end-->)', t, flags=re.S)
+        for i, part in enumerate(parts):
+            if part.startswith('<!--history:start-->'):
+                continue
+            for old in olds:
+                part = re.sub(r'(?<![\d,])' + re.escape(money(old)) + r'(?=\s*جنيه)', money(cur), part)
+            parts[i] = part
+        out = ''.join(parts)
         if out != t:
             pages += 1
             changed += len(re.findall(r'[\d,]{3,}\s*جنيه', t)) - len(re.findall(r'[\d,]{3,}\s*جنيه', out))

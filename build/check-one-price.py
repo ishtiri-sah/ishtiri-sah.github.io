@@ -13,6 +13,12 @@ PNUM = re.compile(r'<p class="pnum"(?![^>]*data-stale)[^>]*>\s*([\d,]+)\s*جني
 NUMBER = re.compile(r'(?<![\d,])([\d,]{3,})\s*جنيه')
 
 
+def money(v):
+    """A whole pound prints without decimals; piastres print as the store shows them."""
+    v = float(v)
+    return format(int(round(v)), ',') if abs(v - round(v)) < 0.005 else format(round(v, 2), ',')
+
+
 def main():
     hist = {}
     for line in open(LOG, encoding='utf-8'):

@@ -65,7 +65,8 @@ def main():
     relabelled = added = 0
     for rel, path in pages():
         text = open(path, encoding='utf-8').read()
-        new = stamp(relabel(text), date)
+        new = re.sub(r'<div class="wrap"><p class="buildline">[^<]*</p></div>', '', relabel(text))
+        new = stamp(new, date)
         if new != text:
             if apply:
                 open(path, 'w', encoding='utf-8').write(new)

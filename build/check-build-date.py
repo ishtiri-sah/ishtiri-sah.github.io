@@ -40,11 +40,11 @@ def main():
             # a noindex redirect stub has no footer to date: it exists only to point at a page
             continue
         m = BUILD.search(text)
-        if not m:
-            bad.append('%s: no build line' % rel)
-        elif '%s %s %s' % (m.group(1), m.group(2), m.group(3)) != want:
-            bad.append('%s: build line says %s, build is %s'
-                       % (rel, m.group(0).split(':')[1].strip(), want))
+        # main, 24 Dec: the build line is gone from the site — it told a reader nothing and was
+        # the whole source of 1,450 phantom "changed" pages. A page that still carries one is the
+        # fault now, not a page without it.
+        if m:
+            bad.append('%s: still carries a build line, which was removed on 24 Dec' % rel)
         elif BARE.search(text):
             bad.append('%s: byline date is not labelled as the content date' % rel)
     if bad:

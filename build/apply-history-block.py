@@ -87,13 +87,19 @@ def main():
         if not os.path.exists(path):
             continue
         s = open(path, encoding='utf-8').read()
-        s = re.sub(re.escape(START) + '.*?' + re.escape(END), '', s, flags=re.S)
-        m = re.search(r'<p class="updline">', s)
+        old = re.search(re.escape(START) + '.*?' + re.escape(END), s, flags=re.S)
+        body = re.sub(re.escape(START) + '.*?' + re.escape(END), '', s, flags=re.S)
+        m = re.search(r'<p class="updline">', body)
         if not m:
             continue
-        s = s[:m.start()] + START + block(readings) + END + s[m.start():]
+        new_block = START + block(readings) + END
+        # main, 24 Dec: no new read and no price change means the block stays exactly as it is.
+        # Rewriting an identical block made every page look changed on every build.
+        if old and old.group(0) == new_block:
+            continue
+        body = body[:m.start()] + new_block + body[m.start():]
         if APPLY:
-            open(path, 'w', encoding='utf-8').write(s)
+            open(path, 'w', encoding='utf-8').write(body)
         n += 1
     print('history blocks %s: %d pages' % ('written' if APPLY else 'would write', n))
     return 0

@@ -21,4 +21,8 @@ def build_date():
 
 
 def build_line():
-    return '<div class="wrap"><p class="buildline">آخر بناء: %s</p></div>' % build_date()
+    """Nothing. Main, 24 Dec: the build stamp is on every page every day, tells a reader
+    nothing, and was the single source of 1,450 phantom "changed" pages in the IndexNow ping."""
+    return ''
+
+BUILDLINE = '<div class="wrap"><p class="buildline">آخر بناء: [^<]*</p></div>' 

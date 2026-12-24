@@ -402,6 +402,39 @@ def stage_steps(stage):
     return steps
 
 
+LOCK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.build.lock')
+
+
+def take_lock():
+    """Refuse to run two builds at once: two writers on the same pages produce lies, not speed."""
+    try:
+        fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, str(os.getpid()).encode())
+        os.close(fd)
+        return True
+    except FileExistsError:
+        pass
+    try:
+        other = int(open(LOCK).read().strip() or 0)
+    except Exception:
+        other = 0
+    if other:
+        try:
+            os.kill(other, 0)
+            print('refusing to build: another build is running (pid %d). Two builders on one tree write each other\'s pages.' % other)
+            return False
+        except OSError:
+            pass
+    try:
+        os.remove(LOCK)
+    except OSError:
+        pass
+    fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    os.write(fd, str(os.getpid()).encode())
+    os.close(fd)
+    return True
+
+
 def main():
     args = sys.argv[1:]
     stage = args[args.index('--stage') + 1] if '--stage' in args else 'all'
@@ -414,6 +447,10 @@ def main():
     if stage != 'all' and stage not in STAGE_ORDER:
         print('unknown stage %r: %s' % (stage, ', '.join(STAGE_ORDER)))
         return 2
+    if not take_lock():
+        return 3
+    import atexit
+    atexit.register(lambda: os.path.exists(LOCK) and os.remove(LOCK))
     print('page universe             %d html pages' % universe())
     if stage == 'all':
         failed = [l for l, c in present(STEPS) if run(l, c) != 0]

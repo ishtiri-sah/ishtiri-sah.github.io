@@ -109,7 +109,11 @@ def main():
         if new != t:
             changed.append((rel, n))
             if APPLY:
-                open(path, 'w', encoding='utf-8').write(new)
+                # atomic: a killed run must never leave a half-written hub behind
+                tmp = path + '.tmp'
+                with open(tmp, 'w', encoding='utf-8') as fh:
+                    fh.write(new)
+                os.replace(tmp, path)
     for rel, n in changed:
         print('%s: %d rows synced%s' % (rel, n, '' if APPLY else ' [dry]'))
     print('hub rows synced: %d rows across %d indexes' % (sum(n for _, n in changed), len(changed)))

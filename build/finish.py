@@ -324,6 +324,7 @@ GATES = [
     # a page that opens another product's shop page gets that product's price written onto it
     # every morning: the link has to name the product the page is about
     ('buy link model', ['build/check-buy-link-model.py']),
+    ('hub line prices', ['build/check-hub-line-prices.py']),
 ]
 
 

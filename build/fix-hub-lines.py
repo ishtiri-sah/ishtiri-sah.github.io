@@ -22,6 +22,7 @@ NUM = r'([\d,]+)'
 CHEAP = re.compile(r'(أرخص موديل:.*?بسعر\s*)' + NUM)
 DEAR = re.compile(r'(أغلى موديل:.*?بسعر\s*)' + NUM)
 MEDIAN = re.compile(r'(نص المدى:\s*)' + NUM)
+PRICE = re.compile(r'[\d,]+\s*جنيه')
 
 
 def rows_of(text):
@@ -58,10 +59,19 @@ def main():
         new = CHEAP.sub(lambda m: m.group(1) + format(lo, ','), t)
         new = DEAR.sub(lambda m: m.group(1) + format(hi, ','), new)
         new = MEDIAN.sub(lambda m: m.group(1) + format(mid, ','), new)
+        # every price in the line moves together: a line that says "بسعر 8,499 عند 36"
+        # contradicts itself, and replacing only the first number leaves the lie behind
+        for marker, val in (('أرخص موديل', lo), ('أغلى موديل', hi), ('نص المدى', mid)):
+            new = re.sub(marker + r'[^<\n]*',
+                         lambda m, v=val: PRICE.sub(format(v, ',') + ' جنيه', m.group(0)),
+                         new)
         if new != t:
             changed += 1
             if apply:
-                open(path, 'w', encoding='utf-8').write(new)
+                tmp = path + '.tmp'
+                with open(tmp, 'w', encoding='utf-8') as fh:
+                    fh.write(new)
+                os.replace(tmp, path)
     print('hub lines recomputed: %d pages%s' % (changed, '' if apply else ' (dry run)'))
     return 0
 

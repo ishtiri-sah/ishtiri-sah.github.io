@@ -71,6 +71,33 @@ def changed_urls():
     return sorted(urls)
 
 
+def content_changed_urls():
+    """URLs whose text actually changed since the last build, ignoring dates and build stamps.
+
+    Main, 24 Dec: the git-based list announced 1,497 URLs because every page carries a build
+    stamp and a rewritten price-history block. A ping that fires for a date change teaches the
+    engine to ignore the ping. Only a hash of the text that a reader would notice counts.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('ch', os.path.join(ROOT, 'build', 'content-hash.py'))
+    ch = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ch)
+    old = json.load(open(ch.STORE, encoding='utf-8')) if os.path.exists(ch.STORE) else {}
+    out = []
+    for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))) + \
+            sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if old.get(rel) == ch.digest(path):
+            continue
+        if rel == 'index.html':
+            out.append(BASE)
+        elif rel.endswith('/index.html'):
+            out.append(BASE + rel[:-len('index.html')])
+        else:
+            out.append(BASE + rel)
+    return out
+
+
 def live(url):
     try:
         req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'Mozilla/5.0'})
@@ -95,7 +122,7 @@ def main():
         urls = sorted(set(sitemap_urls()))
     else:
         known = set(sitemap_urls())
-        cand = [u for u in changed_urls() if u in known]
+        cand = [u for u in content_changed_urls() if u in known]
         with ThreadPoolExecutor(max_workers=16) as pool:
             urls = [u for u, ok in zip(cand, pool.map(live, cand)) if ok]
     if not urls:
@@ -118,6 +145,10 @@ def main():
         except Exception as e:
             print('indexnow %-38s %s' % (ep, str(e)[:80]))
             bad += 1
+    if not bad and '--file' not in sys.argv and '--all' not in sys.argv:
+        # the announced pages are now the known state: the next ping must not repeat them
+        subprocess.run([sys.executable, os.path.join(ROOT, 'build', 'content-hash.py'), '--write'],
+                       cwd=ROOT, capture_output=True)
     log = os.path.join(ROOT, 'build', 'data', 'indexnow-%s.json' % datetime.date.today())
     json.dump({'at': datetime.datetime.now().isoformat(timespec='seconds'), 'count': len(urls),
                'urls': urls}, open(log, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

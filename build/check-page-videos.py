@@ -21,7 +21,8 @@ BLOCK = re.compile(r'<!-- video:start -->.*?<!-- video:end -->', re.S)
 def main():
     data = json.load(open(MAP, encoding='utf-8'))
     faults = []
-    for page, vid in sorted(data.items()):
+    for page, spec in sorted(data.items()):
+        vid = spec['vid'] if isinstance(spec, dict) else spec
         path = os.path.join(ROOT, page)
         if not os.path.exists(path):
             faults.append('%s: named in page-videos.json but the page does not exist' % page)

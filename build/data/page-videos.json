@@ -1,8 +1,55 @@
 {
- "c48.html": "1_3CefmwG7k",
- "c69.html": "FC10nUy4-dM",
- "c82.html": "lm5ET44Myl0",
- "c01.html": "dtUpXg91Fbo",
- "c98.html": "2GxGNOxt7OE",
- "c26.html": "c9kO7bquV6Q"
+ "c01.html": {
+  "line": "تلات قلايات هوائية من ٤٬٥٠٠ لـ٧٬٥٠٠ جنيه: مين يناسبه إيه",
+  "shape": "wide",
+  "vid": "dtUpXg91Fbo"
+ },
+ "c26.html": {
+  "line": "شوف المقارنة دي بالفيديو",
+  "vid": "c9kO7bquV6Q"
+ },
+ "c48.html": {
+  "line": "تلات ميكروويفات في حدود ٧٠٠٠ جنيه: السعة ولا الشواية؟",
+  "shape": "wide",
+  "vid": "1_3CefmwG7k"
+ },
+ "c69.html": {
+  "line": "دوبلكس طباعة مش دوبلكس سكان: الفرق اللي بيخدع في الطابعات",
+  "shape": "wide",
+  "vid": "FC10nUy4-dM"
+ },
+ "c82.html": {
+  "line": "الواي فاي بيقطع في آخر أوضة؟ مكان وحدة المِش هو اللي بيفرق",
+  "shape": "wide",
+  "vid": "lm5ET44Myl0"
+ },
+ "c98.html": {
+  "line": "شوف المقارنة دي بالفيديو",
+  "shape": "wide",
+  "vid": "2GxGNOxt7OE"
+ },
+ "prices/monitors/lenovo-legion-25-10-2b.html": {
+  "line": "شوف المقارنة دي بالفيديو",
+  "shape": "wide",
+  "vid": "2GxGNOxt7OE"
+ },
+ "prices/monitors/lenovo-legion-27-10-2b.html": {
+  "line": "شوف المقارنة دي بالفيديو",
+  "shape": "wide",
+  "vid": "2GxGNOxt7OE"
+ },
+ "prices/monitors/samsung-odyssey-g55c-27-2b.html": {
+  "line": "شوف المقارنة دي بالفيديو",
+  "shape": "wide",
+  "vid": "2GxGNOxt7OE"
+ },
+ "prices/printers/index.html": {
+  "line": "دوبلكس طباعة مش دوبلكس سكان: شوف الفيديو",
+  "note": "الفيديو بيشرح الفرق بمثال من براذر، والقاعدة تنطبق على أي طابعة.",
+  "vid": "FC10nUy4-dM"
+ },
+ "prices/routers/index.html": {
+  "line": "الواي فاي بيقطع في آخر أوضة؟ نصيحة المِش",
+  "vid": "lm5ET44Myl0"
+ }
 }

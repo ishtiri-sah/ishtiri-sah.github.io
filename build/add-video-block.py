@@ -15,7 +15,7 @@ table of new prices is a contradiction the reader sees before any caption.
 
     python3 build/add-video-block.py [--apply]
 """
-import glob, os
+import glob, json, os
 import re
 import sys
 
@@ -131,6 +131,15 @@ def anchor_index(t):
         return None
     end = t.find('</div>', t.find('</ul>', m.end()))
     return end + len('</div>') if end > 0 else None
+
+
+# the map is the truth: a page in it gets a block, a page outside it never gets one.
+# (main, 25 Dec) A second list inside this file is how four pages were assigned a video and
+# never carried it.
+VIDEOS = {}
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'page-videos.json'), encoding='utf-8') as _fh:
+    for _page, _spec in json.load(_fh).items():
+        VIDEOS[_page] = (_spec['vid'], _spec['line'], _spec.get('note'), _spec.get('shape'))
 
 
 def main():

@@ -44,10 +44,31 @@ def newest_by_source(log=LOG):
     return best
 
 
+DELISTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'delisted.json')
+
+
+def delisted():
+    """{url: record} for products we confirmed the store no longer has a page for.
+
+    Main, 24 Dec: c28 and c73 compared products btech had removed, passed all 108 gates, and
+    offered a live price. A page that is gone is not "out of stock", so it gets its own file and
+    its own wording - and the writer and the gate read this one file.
+    """
+    try:
+        d = json.load(open(DELISTED, encoding='utf-8'))
+    except Exception:
+        return {}
+    return {k: v for k, v in d.items() if not k.startswith('_')}
+
+
 def out_of_stock(newest=None):
     """{source url: read} for every product whose newest read came back out of stock."""
     newest = newest if newest is not None else newest_by_source()
-    return {s: r for s, r in newest.items() if (r.get('available') or '') == 'out_of_stock'}
+    dead = {s: r for s, r in newest.items() if (r.get('available') or '') == 'out_of_stock'}
+    for url, rec in delisted().items():
+        dead.setdefault(url, {'available': 'delisted', 'note': rec.get('why', ''),
+                              'read_at': rec.get('checked', '')})
+    return dead
 
 
 def notice(meta, src=None):

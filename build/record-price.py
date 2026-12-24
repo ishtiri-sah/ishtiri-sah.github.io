@@ -93,8 +93,13 @@ def load_keys():
 
 
 def main():
-    keys = load_keys()
-    added, seen = 0, 0
+    # the identity of a reading is readlog's, not this file's: keying on the raw stored read_at
+    # made the dry run count 899 readings the apply then wrote none of (22 Dec 21:39 vs 21:39:00)
+    spec = importlib.util.spec_from_file_location('readlog', os.path.join(ROOT, 'build', 'readlog.py'))
+    rl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rl)
+    keys = rl.load_keys()
+    added, seen, already = 0, 0, 0
     future = []
     now = datetime.now().replace(microsecond=0).isoformat()
     out = []
@@ -105,7 +110,8 @@ def main():
         if not r:
             continue
         seen += 1
-        if (r['page'], r['read_at']) in keys:
+        if rl.key(r) in keys:
+            already += 1
             continue
         if _future(r['read_at']):
             # a read time later than now is a page clock read as a wall clock (6:53 صباحاً written
@@ -118,18 +124,16 @@ def main():
     if APPLY and out:
         # the same read logged by apply-reads is the same key: (page, price, minute), store
         # normalised first. Writing twice is a no-op, not a second row.
-        _spec = importlib.util.spec_from_file_location('readlog', os.path.join(ROOT, 'build', 'readlog.py'))
-        _rl = importlib.util.module_from_spec(_spec)
-        _spec.loader.exec_module(_rl)
-        added, skipped_by_readlog = _rl.append(out)
+        added, skipped_by_readlog = rl.append(out)
     else:
         skipped_by_readlog = 0
     if not APPLY:
         added = len(out)
     for f in future[:10]:
         print('refused a future read time:', f)
-    print('price history: %d pages with a price, %d new readings, %d future times refused%s' %
-          (seen, added, len(future), '' if APPLY else ' [dry]'))
+    print('price history: %d pages with a price, %d new readings, %d already logged, '
+          '%d future times refused%s' %
+          (seen, added, already + skipped_by_readlog, len(future), '' if APPLY else ' [dry]'))
     return 0
 
 

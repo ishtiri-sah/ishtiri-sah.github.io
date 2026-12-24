@@ -9,6 +9,9 @@ the prices it shows. This writes that line after the h1 and keeps it idempotent.
 """
 import glob, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import priceread  # noqa: E402  one definition of a hub's date, shared with check-hub-dates
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
@@ -43,6 +46,7 @@ def is_hub(path, text):
 
 def main():
     done = 0
+    products = priceread.all_products()  # computed once: asking per page took minutes
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)) + \
             sorted(glob.glob(os.path.join(ROOT, '*.html'))) + [os.path.join(ROOT, 'sitemap.html')]:
         if not os.path.exists(path):
@@ -55,23 +59,11 @@ def main():
         body = re.sub(r'<p class="sub readline">.*?</p>', '', text, flags=re.S)
         # the hub's date is the oldest price read among the product pages under it —
         # never a saved field on the page, never a guide's publication date (16 Dec fix)
-        oldest = None
+        # the date is priceread.hub_date's answer, the same call check-hub-dates makes: this
+        # file used to scan product text itself and the two disagreed on 17 hubs
         base = os.path.dirname(path)
-        rel_base = os.path.relpath(base, ROOT).replace(os.sep, '/')
-        for prod in glob.glob(os.path.join(base, '**', '*.html'), recursive=True):
-            rel = os.path.relpath(prod, ROOT).replace(os.sep, '/')
-            if os.path.basename(prod) in ('index.html', 'all.html'):
-                continue
-            if not rel.startswith('prices/'):
-                continue
-            try:
-                if 'http-equiv="refresh"' in open(prod, encoding='utf-8').read():
-                    continue
-            except OSError:
-                continue
-            d = newest(prod)
-            if d and (not oldest or d < oldest):
-                oldest = d
+        rel_self = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        oldest = priceread.hub_date(rel_self, body, products)
         if not oldest:
             # a hub whose products live in other sections (prices/models): use the pages it links
             for href in set(re.findall(r'href="([^"#?]+\.html)"', body)):

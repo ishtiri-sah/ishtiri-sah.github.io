@@ -1,8 +1,31 @@
 {
  "_note": "منتجات أكدنا إن صفحتها مش موجودة على المتجر (مش «خلصت» — اتشالت). كل دخول لازم يقول إمتى واتأكد إزاي.",
- "https://btech.com/ar/p/samsung-galaxy-s25-ultra-256gb-12gb-5g-dual-sim": {"checked": "2026-12-24", "why": "page returns the generic shell with «لم يتم العثور» and 404 markers, 305KB vs 439KB for a live product page"},
- "https://btech.com/ar/p/samsung-galaxy-s26-ultra-256-gb-12-gb-5g-dual-sim": {"checked": "2026-12-24", "why": "same: generic shell, «لم يتم العثور»"},
- "https://btech.com/ar/p/xiaomi-robot-vacuum-h50-pro-with-self-clean-station": {"checked": "2026-12-24", "why": "same: generic shell, «لم يتم العثور»"},
- "https://btech.com/ar/p/xiaomi-robot-vacuum-s40-pro-white-ov71gl": {"checked": "2026-12-24", "why": "same: generic shell, «لم يتم العثور»"},
- "https://btech.com/ar/p/xiaomi-robot-vacuum-x20-max-black-5200mah": {"checked": "2026-12-24", "why": "same: generic shell, «لم يتم العثور»"}
+ "https://btech.com/ar/p/samsung-galaxy-s25-ultra-256gb-12gb-5g-dual-sim": {
+  "checked": "2026-12-24",
+  "why": "page returns the generic shell with «لم يتم العثور» and 404 markers, 305KB vs 439KB for a live product page"
+ },
+ "https://btech.com/ar/p/samsung-galaxy-s26-ultra-256-gb-12-gb-5g-dual-sim": {
+  "checked": "2026-12-24",
+  "why": "same: generic shell, «لم يتم العثور»"
+ },
+ "https://btech.com/ar/p/xiaomi-robot-vacuum-h50-pro-with-self-clean-station": {
+  "checked": "2026-12-24",
+  "why": "same: generic shell, «لم يتم العثور»"
+ },
+ "https://btech.com/ar/p/xiaomi-robot-vacuum-s40-pro-white-ov71gl": {
+  "checked": "2026-12-24",
+  "why": "same: generic shell, «لم يتم العثور»"
+ },
+ "https://btech.com/ar/p/xiaomi-robot-vacuum-x20-max-black-5200mah": {
+  "checked": "2026-12-24",
+  "why": "same: generic shell, «لم يتم العثور»"
+ },
+ "https://btech.com/ar/p/ariete-vintage-oil-heater-1500-watt-green-837-14": {
+  "checked": "2026-12-24",
+  "why": "generic shell: 305KB, title «بي.تك», «لم يتم العثور» (a live product page here is 350-440KB with its own title and a price)"
+ },
+ "https://btech.com/ar/p/mienta-oil-heater-11-fin-2300-watt-black-or37719b": {
+  "checked": "2026-12-24",
+  "why": "generic shell: 305KB, title «بي.تك», «لم يتم العثور» (a live product page here is 350-440KB with its own title and a price)"
+ }
 }

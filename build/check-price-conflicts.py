@@ -84,6 +84,71 @@ def table_pairs(s):
     return pairs
 
 
+
+UNIT = re.compile(r'^(?:\d+(?:\.\d+)?|سم|بوصة|لتر|وات|كجم|مل|جيجا|تيرا|بوصه)$')
+
+
+def name_words(h3_text):
+    """The words that name a model in Arabic, when the card carries no latin code.
+
+    c95 slipped through this gate: its summary said «فريش باريس 90 سم بـ8,900 جنيه» and the
+    card under it said 9,089, and neither carried a latin model code for the pairing to use.
+    """
+    text = re.sub(r'<[^>]+>', ' ', h3_text)
+    return {w for w in re.split(r'[\s,،/]+', text) if len(w) >= 2 and not UNIT.match(w)}
+
+
+def summary_pairs_by_name(s, cards):
+    """Summary bullets with no latin code, paired to the one card whose name they repeat."""
+    i = s.find('الخلاصة السريعة')
+    if i < 0:
+        return []
+    j = s.find('</ul>', i)
+    if j < 0:
+        return []
+    out = []
+    for li in re.findall(r'<li>(.*?)</li>', s[i:j], re.S):
+        if models_of(li):
+            continue
+        p = PRICE.search(li)
+        if not p:
+            continue
+        plain = re.sub(r'<[^>]+>', ' ', li)
+        hits = []
+        for card in cards:
+            h3 = H3.search(card)
+            if not h3:
+                continue
+            words = name_words(h3.group(1))
+            if words and all(w in plain for w in words):
+                hits.append(card)
+        if len(hits) == 1:
+            pr = card_price(hits[0])
+            if pr:
+                out.append((pr, p.group(1), plain.strip()[:70]))
+    return out
+
+
+def card_self_claims(card):
+    """Prices a card states about itself: its pick line, its price mark, its cheapest bullet."""
+    out = []
+    m = re.search(r'<p class="pick">(.*?)</p>', card, re.S)
+    if m:
+        p = PRICE.search(m.group(1))
+        if p:
+            out.append((p.group(1), 'pick'))
+    m = re.search(r'<div class="mrow"><span>السعر</span><span class="mk[^"]*">\s*([\d,]{3,})', card)
+    if m:
+        out.append((m.group(1), 'marks'))
+    for li in re.findall(r'<li>(.*?)</li>', card, re.S):
+        plain = re.sub(r'<[^>]+>', ' ', li)
+        if 'الأرخص' in plain or 'أرخص سعر' in plain:
+            p = PRICE.search(plain)
+            if p:
+                out.append((p.group(1), 'pros'))
+    return out
+
+
 def main():
     faults = []
     checked = 0
@@ -108,6 +173,18 @@ def main():
             if code in cardmap and cardmap[code] != price and (code, price) not in seen:
                 seen.add((code, price))
                 faults.append((path, 'summary', code, cardmap[code], price, where))
+        for price, quoted, where in summary_pairs_by_name(s, cards):
+            if price != quoted and (price, quoted) not in seen:
+                seen.add((price, quoted))
+                faults.append((path, 'summary-name', '-', price, quoted, where))
+        for c in cards:
+            own = card_price(c)
+            if not own:
+                continue
+            for quoted, where in card_self_claims(c):
+                if quoted != own and (own, quoted) not in seen:
+                    seen.add((own, quoted))
+                    faults.append((path, where, '-', own, quoted, ''))
         for code, price in table_pairs(s):
             if code in cardmap and cardmap[code] != price and (code, price) not in seen:
                 seen.add((code, price))

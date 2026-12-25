@@ -88,6 +88,9 @@ def main():
             continue
         pages += 1
         text = open(path, encoding='utf-8').read()
+        if 'السعر مش منشور' in text:
+            # the store does not allow publishing this price: writing one here publishes it
+            continue
         new, n = rewrite(text, int(rec['price']), rec.get('date'))
         if n:
             written += 1

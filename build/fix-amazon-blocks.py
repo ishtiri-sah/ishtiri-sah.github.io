@@ -61,7 +61,7 @@ def h3_of(block):
 
 def amz_block(asin, label):
     return (MARK_A + '<div class="amz"><div class="amz-h">متاح على أمازون مصر</div>' + LEAD +
-            '<a href="https://www.amazon.eg/dp/%s?tag=%s" target="_blank" '
+            '<a href="https://www.amazon.eg/s?k=%s&tag=%s" target="_blank" '
             'rel="sponsored nofollow noopener">صفحة المنتج على أمازون مصر — %s</a></div>'
             % (asin, TAG, label) + MARK_B)
 

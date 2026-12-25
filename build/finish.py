@@ -275,6 +275,8 @@ GATES = [
     ('structured data matches the page', ['build/check-jsonld.py']),
     ('every product page is in a sitemap', ['build/check-sitemap-coverage.py']),
     ('a card does not contradict its own price sentence', ['build/check-card-dates-internal.py']),
+    # a static page may not claim something the pages contradict (main, 25 Dec)
+    ('static claims', ['build/check-static-claims.py']),
     # a step that quietly takes prices off pages: the count itself is a gate
     ('price coverage', ['build/check-price-coverage.py']),
     # how many pages would go stale tomorrow: reported, never a gate
@@ -307,9 +309,12 @@ GATES = [
     # stale after every read round because nothing wrote it
     ('hub card dates', ['build/sync-card-dates.py', '--apply']),
     ('card dates reconciled last', ['build/fix-card-dates.py', '--apply']),
+    ('amazon links are searches', ['build/amazon-links-to-search.py', '--apply']),
     # a price that moved puts its row in another band; the passes that rewrite hub rows
     # run after the first band repair, so the bands are repaired again at the end (25 Dec)
     ('hub bands repaired last', ['build/fix-hub-bands.py', '--apply']),
+    # a band repair can move a row off a hub, and the line must not keep naming it
+    ('hub lines last', ['build/fix-hub-lines.py', '--apply']),
     ('review dates', ['build/check-review-dates.py']),
     # a page that asks for a picture that is not in the tree shows a broken image
     ('images on disk', ['build/check-images.py']),

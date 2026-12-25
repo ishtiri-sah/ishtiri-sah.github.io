@@ -92,7 +92,9 @@ def query_of(t):
 
 def block(q, asin=None, colour=None):
     if asin:
-        href = 'https://www.amazon.eg/dp/%s?tag=%s' % (asin, TAG)
+        # main, 25 Dec: methodology says every Amazon link is a search link with no price.
+        # The verified ASIN still drives the search, so the click lands on the same model.
+        href = 'https://www.amazon.eg/s?k=%s&tag=%s' % (asin, TAG)
     else:
         href = 'https://www.amazon.eg/s?k=%s&tag=%s' % (urllib.parse.quote_plus(q), TAG)
     note = ('<p class="amz-colour">اللينك بيفتح على اللون %s.</p>' % colour) if colour else ''

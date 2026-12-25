@@ -188,11 +188,22 @@ def main():
             mid = prices[n // 2] if n % 2 else (prices[n // 2 - 1] + prices[n // 2]) // 2
             cheap = min(facts, key=lambda f: f['price'])
             dear = max(facts, key=lambda f: f['price'])
+            # main, 25 Dec: the line and the row must take the name from one field. The row
+            # carries its own label in data-n; the record's name is a different string for the
+            # same product («سامسونج بيسپوك ... 659 لتر» vs the page title), and the hub gate is
+            # right to fail when the line names a model no row shows.
+            row_names = {}
+            for m in re.finditer(r'data-n="([^"]*)"(.*?)</tr>', new, re.S):
+                pz = re.search(r'([\d,]+)\s*(?:جنيه|ج\.م)', m.group(2))
+                if pz:
+                    row_names[int(pz.group(1).replace(',', ''))] = m.group(1)
+            cheap_name = row_names.get(cheap['price'], cheap['name'])
+            dear_name = row_names.get(dear['price'], dear['name'])
             dated = [f for f in facts if f['sort']]
             lines = ['<div class="depth">', '<h2>الصورة الكبيرة</h2>', '<ul>',
                      '<li>عدد الموديلات المعروضة: %d</li>' % n_products,
-                     '<li>أرخص موديل: %s بسعر %s جنيه</li>' % (iso(cheap['name']), '{:,}'.format(cheap['price'])),
-                     '<li>أغلى موديل: %s بسعر %s جنيه</li>' % (iso(dear['name']), '{:,}'.format(dear['price'])),
+                     '<li>أرخص موديل: %s بسعر %s جنيه</li>' % (iso(cheap_name), '{:,}'.format(cheap['price'])),
+                     '<li>أغلى موديل: %s بسعر %s جنيه</li>' % (iso(dear_name), '{:,}'.format(dear['price'])),
                      '<li>نص المدى: %s جنيه — يعني نص الموديلات تحت الرقم ده ونصها فوقه</li>'
                      % '{:,}'.format(mid)]
             if dated:

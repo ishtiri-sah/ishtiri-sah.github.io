@@ -49,20 +49,14 @@ def main():
         if len(price_stores) > 1:
             faults.append('%s: price links to %d stores (%s)'
                           % (rel, len(price_stores), ', '.join(sorted(price_stores))))
-        # an amazon link carries the site's own affiliate tag and no price. It may be a product
-        # page or a search: main, 25 Dec — a product page converts better, so a pass that turned
-        # every /dp/ into /s?k= cost the site its product links. What matters here is the tag.
-        for u in AMZ.findall(h):
-            if 'tag=' not in u:
-                faults.append('%s: amazon link carries no affiliate tag (%s)' % (rel, u[:60]))
-            elif 'tag=ishtirisah-21' not in u:
-                faults.append('%s: amazon link carries another tag (%s)' % (rel, u[:60]))
+        # the affiliate tag is checked once, by build/check-amazon-tag.py, over every page that
+        # links amazon — not here, where only the pages carrying the claim sentence are opened
     if faults:
         print('\n'.join(faults[:15]))
         print('static claims: %d page(s) checked, %d fault(s)' % (pages, len(faults)))
         return 1
-    print('static claims: %d page(s) checked, one store per price link, every amazon link carries '
-          'the site tag, and the claim sentence matches' % pages)
+    print('static claims: %d page(s) checked, one store per price link, and the claim sentence '
+          'matches what the pages do' % pages)
     return 0
 
 

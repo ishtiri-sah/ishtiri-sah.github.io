@@ -45,3 +45,19 @@ hidden carries no price and no read date in its snippet either.
 A read time later than now means the page clock was read as a wall clock (6:53 صباحاً written as
 6:53 مساءً). `record-price` refuses such a row and names it; `apply-reads` clamps it to now;
 `check-future-reads` fails the build.
+
+## 6. Amazon links: the product page, and the site's own tag
+
+A product that has a page on amazon.eg links that page — `/dp/ASIN?tag=ishtirisah-21`. A search
+link (`/s?k=`) is for a product with no page, and it carries the same tag. Two rules, two gates:
+
+- `check-amazon-dp.py` — a search link for an ASIN whose record in `verified-asins.json` we can
+  vouch for is a fault. On 25 Dec a pass rewrote every `/dp/` into `/s?k=` and the site lost all
+  29 product links; nothing failed, because nothing checked.
+- `check-amazon-tag.py` — every Amazon link on every page carries `tag=ishtirisah-21` and no other
+  tag. A link with no tag, or with a near-miss tag, pays somebody else and looks like a working
+  link: nothing on the page, nothing in the build, nothing in a report. One restore pass wrote
+  «istirisah-21» (one letter short) onto 28 links.
+
+There is no pass that converts a product link into a search link. If one is ever needed, it needs
+a gate in the same commit that says when.

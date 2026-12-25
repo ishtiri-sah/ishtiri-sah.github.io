@@ -123,6 +123,10 @@ def main():
         if not offs and not pnum:
             continue
         checked += 1
+        d = re.search(r'<meta name="description" content="([^"]*)"', html)
+        if d and shows_number and not claims_hidden and any(w in d.group(1) for w in HIDDEN_WORDS):
+            faults.append('%s: the description says the price is not published while the page shows %s'
+                          % (rel, 'a price'))
         if claims_hidden and shows_number:
             faults.append('%s: the price box shows a number while the page says the price is not published' % rel)
         if (claims_hidden or not shows_number):

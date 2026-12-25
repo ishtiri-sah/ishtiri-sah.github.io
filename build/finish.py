@@ -320,6 +320,9 @@ GATES = [
     ('review dates', ['build/check-review-dates.py']),
     # a page that asks for a picture that is not in the tree shows a broken image
     ('images on disk', ['build/check-images.py']),
+    # a description written the day the price was withdrawn, kept after it came back: the reader
+    # sees the number and Google reads «not published» (25 Dec, 28 pages)
+    ('meta price matches the page', ['build/sync-meta-price.py', '--apply']),
     # main, 23 Dec: a price in the schema the reader cannot see is a claim the site cannot keep
     ('schema price visible', ['build/check-price-visibility.py']),
     # the same claim one layer down: the Offer, the Product name and the trail must agree

@@ -88,6 +88,7 @@ SECTION_WORDS = {
     'vacuums': 'مكنسة مكنسات',
     'irons': 'مكواة مكاوي',
     'fans': 'مروحة مراوح',
+    'dishwashers': 'غسالة أطباق غسالات أطباق',
     'dispensers': 'كولر مبرد مياه',
     'furniture': 'أثاث',
     'blenders': 'خلاط',

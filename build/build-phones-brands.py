@@ -16,6 +16,7 @@ Also inserts a row per model into the matching price band of /prices/mobiles/ind
     python3 build/build-phones-brands.py [--apply]
 """
 import glob, html, json, os, re, sys
+from urllib.parse import quote_plus
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
@@ -156,6 +157,21 @@ def build_page(rec, tpl):
     h = re.sub(r'"brand": \{"@type": "Brand", "name": "فيفو"\}', f'"brand": {{"@type": "Brand", "name": "{brand}"}}', h)
     h = re.sub(r'"price": "8599"', f'"price": "{price}"', h)
     h = h.replace('https://2b.com.eg/en/vivo-y05e-4gb-ram-64gb-teal.html', url)
+    # the template's own product also sits in the schema image, in the Amazon search link and in
+    # the meta description's price. Each one is a claim about this page, so each one is rebuilt
+    # from the record: a page that names one product in its title and another in its schema, or
+    # one price in its box and another in its meta, is the contradiction the gates exist for.
+    h = re.sub(r'"image": "https://ishtiri-sah\.github\.io/img/[^"]*"',
+               '"image": "https://ishtiri-sah.github.io/%s"' % img, h)
+    h = re.sub(r'href="https://www\.amazon\.eg/s\?k=[^"]*"',
+               lambda m: 'href="https://www.amazon.eg/s?k=' + quote_plus(name) + '"', h)
+    h = re.sub(r'(<meta name="description" content=")([^"]*)(")',
+               lambda m: m.group(1) + desc + m.group(3), h, count=1)
+    h = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), h, count=1)
+    h = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), h, count=1)
+    # whatever still carries the template's own product name is bleed: og/twitter titles, the
+    # schema name, the breadcrumb span. Sweep it before the page leaves the builder.
+    h = h.replace('فيفو Y05e، 4 جيجا رام، 64 جيجا', name).replace('فيفو Y05e', name)
     return h
 
 

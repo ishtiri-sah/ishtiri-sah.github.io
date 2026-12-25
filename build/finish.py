@@ -320,6 +320,8 @@ GATES = [
     ('review dates', ['build/check-review-dates.py']),
     # a page that asks for a picture that is not in the tree shows a broken image
     ('images on disk', ['build/check-images.py']),
+    # a page that hides its price must not keep publishing one in its schema, its meta or a notice
+    ('hidden price pages normalised', ['build/normalize-hidden-price-pages.py', '--apply']),
     # a description written the day the price was withdrawn, kept after it came back: the reader
     # sees the number and Google reads «not published» (25 Dec, 28 pages)
     ('meta price matches the page', ['build/sync-meta-price.py', '--apply']),

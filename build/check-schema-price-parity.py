@@ -25,6 +25,20 @@ read, or it is absent — from the page and from the schema alike.
   6. the last BreadcrumbList item has to name the page's own product: a trail
      whose last crumb is another product tells Google this page is a child of it.
 
+  7. a raneen page may not hide its price. The store renders its price in the
+     browser, so a page whose HTML carries no price is not evidence that there is
+     none: it has to be read in a browser and the price written, not shipped with
+     «السعر بيتحدّث». One page shipped that way and the store was selling at 449.
+
+  8. a page that publishes a price may not say in its meta description that the
+     price is not published. The meta is what Google and every share card show, and
+     the MK10 page kept «مش منشور دلوقتي» there after the price box got 449.
+
+  9. the price in the meta description is the price in the box, and the date beside
+     it is the read date. A page built from a template kept the template's 8,599 in
+     its meta while the box said 26,049: the search result quoted a price the page
+     does not show.
+
     python3 build/check-schema-price-parity.py [--report]
 """
 import glob
@@ -108,6 +122,30 @@ def main():
             if pc and not (lc & pc):
                 faults.append('%s: the last breadcrumb «%s» does not carry the model the title names (%s)'
                               % (rel, last_name[:40], ', '.join(sorted(pc))))
+        marked_unavailable = bool(re.search(r'class="unavail"|data-delisted', html))
+        if shows_number:
+            box = re.search(r'<p class="pnum"[^>]*>\s*([\d,]+)', html)
+            box_n = box.group(1) if box else ''
+            read = re.search(r'مقروء\s*(\d{1,2}\s+\S+\s+\d{4})', html)
+            for m in re.finditer(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"', html):
+                meta_price = re.search(r'([\d,]+)\s*جنيه', m.group(1))
+                if meta_price and box_n and meta_price.group(1) != box_n:
+                    faults.append('%s: the meta description says %s جنيه, the price box says %s'
+                                  % (rel, meta_price.group(1), box_n))
+                    break
+                meta_date = re.search(r'مقروء\s*(\d{1,2}\s+\S+\s+\d{4})', m.group(1))
+                if meta_date and read and meta_date.group(1) != read.group(1):
+                    faults.append('%s: the meta description says مقروء %s, the page read is %s'
+                                  % (rel, meta_date.group(1), read.group(1)))
+                    break
+            for m in re.finditer(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"', html):
+                if 'مش منشور' in m.group(1):
+                    faults.append('%s: the meta description says the price is not published while the page shows one' % rel)
+                    break
+        if ('raneen.com' in html and (claims_hidden or not shows_number) and pnum
+                and not marked_unavailable):
+            faults.append('%s: a raneen page may not ship with the price hidden — read it in a browser'
+                          % rel)
         offs = offers(html)
         for m in LD.finditer(html):
             try:
@@ -123,10 +161,6 @@ def main():
         if not offs and not pnum:
             continue
         checked += 1
-        d = re.search(r'<meta name="description" content="([^"]*)"', html)
-        if d and shows_number and not claims_hidden and any(w in d.group(1) for w in HIDDEN_WORDS):
-            faults.append('%s: the description says the price is not published while the page shows %s'
-                          % (rel, 'a price'))
         if claims_hidden and shows_number:
             faults.append('%s: the price box shows a number while the page says the price is not published' % rel)
         if (claims_hidden or not shows_number):

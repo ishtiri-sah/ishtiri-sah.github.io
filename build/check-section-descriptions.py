@@ -30,6 +30,7 @@ CATS = {
     'air-conditioners': r'تكييف|تكييفات',
     'appliances': r'ثلاج|غسال|تلفزيون',
     'fans': r'مروح',
+    'dishwashers': r'غسالة أطباق|غسالات أطباق',
     'blenders': r'خلاط',
     'furniture': r'أثاث|اثاث',
     'watches': r'ساع(ة|ات)',

@@ -744,6 +744,7 @@ def hub_page(prices_all):
         ('printers', 'طابعات', None, None, 'بتتراجع كل شهر'),
         ('routers', 'راوترات', None, None, 'بتتراجع كل شهر'),
         ('vacuums', 'مكانس', None, None, 'بتتراجع كل شهر'),
+        ('dishwashers', 'غسالات أطباق', None, None, 'بتتراجع كل شهر'),
     ]
     # mobiles and appliances already have their own cards above
     for slug, lab, title_s, blurb, cadence in SECTIONS:

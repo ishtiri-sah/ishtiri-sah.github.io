@@ -62,4 +62,15 @@ if bad:
     print('FAILED: ' + ', '.join(sorted(bad)))
     for l in sorted(bad):
         print('  %s: %s' % (l, done[l]['tail']))
+# a complete, green run stamps the exact tree it measured. Publishing checks the stamp against
+# the tree being pushed, so a tree that never passed all gates cannot be published — not by
+# accident, and not by publishing a copy that was green earlier.
+STAMP = os.path.join(ROOT, '.gate-stamp.json')
+if not bad and not left:
+    tree = subprocess.run(['git', 'rev-parse', 'HEAD^{tree}'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    with open(STAMP, 'w', encoding='utf-8') as f:
+        json.dump({'tree': tree, 'at': time.time(), 'gates': len(gates), 'clean': not dirty}, f)
+    print('stamped: %d gates green on tree %s%s' % (len(gates), tree[:12], '' if not dirty else ' (working tree has uncommitted changes — the stamp does not cover them)'))
+
 sys.exit(1 if bad else 0)

@@ -77,6 +77,12 @@ def main():
                 skipped.append('%s: %s' % (rec.get('page'), err))
                 continue
             s, before = out
+            if s == before:
+                # a page whose price markup this writer does not recognise is not an applied
+                # read: it is a page this writer cannot write (comparison pages have a table,
+                # not a price block). Say so instead of counting it as done.
+                skipped.append('%s: the page has no price block this writer can write' % rec.get('page'))
+                continue
             if apply and s != before:
                 open(os.path.join(ROOT, rec['page']), 'w', encoding='utf-8').write(s)
             done += 1

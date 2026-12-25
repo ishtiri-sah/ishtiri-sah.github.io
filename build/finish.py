@@ -235,6 +235,8 @@ GATES = [
     ('hub tags', ['build/check-hub-tags.py']),
     # the lines above a table are computed from its rows: recompute right before measuring
     ('hub lines last', ['build/fix-hub-lines.py', '--apply']),
+    # a pass that writes a heading must not add one more every build
+    ('duplicate headings', ['build/check-duplicate-headings.py']),
     ('price conflicts', ['build/check-price-conflicts.py']),
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
@@ -320,6 +322,9 @@ GATES = [
     ('images on disk', ['build/check-images.py']),
     # main, 23 Dec: a price in the schema the reader cannot see is a claim the site cannot keep
     ('schema price visible', ['build/check-price-visibility.py']),
+    # the same claim one layer down: the Offer, the Product name and the trail must agree
+    # with what the page shows (25 Dec, from the expansion team's pass)
+    ('schema price parity', ['build/check-schema-price-parity.py']),
     # a Product naming another product is worse than no Product at all
     ('schema product name', ['build/check-jsonld-name.py']),
     ('models', ['build/check-models.py']),

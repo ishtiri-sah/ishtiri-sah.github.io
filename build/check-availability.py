@@ -116,6 +116,8 @@ def main():
               % len(unmarked))
         for r in unmarked[:10]:
             print('  ' + r)
+        print('FAIL: the read line says the store was not offering it; the page must say so too')
+        return 1
     if total:
         print('availability: %d pages disagree with their own stock state' % total)
         for sec, pages in bad.items():

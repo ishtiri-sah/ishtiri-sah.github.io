@@ -72,8 +72,19 @@ def history_map():
         # overrule the page's own state either way (main, 25 Dec)
         if not page or not av or av == 'unknown':
             continue
-        if page not in out or (r.get('read_at') or '') >= out[page][0]:
-            out[page] = (r.get('read_at') or '', av)
+        # A row with no source URL records no evidence of where the number came from. It may
+        # never outrank a row that names its source, however late it was written: the 07:28 rows
+        # of 25 Dec overruled 69 sourced reads and turned out-of-stock products back to in stock.
+        sourced = bool(r.get('source'))
+        prev = out.get(page)
+        if prev is None:
+            out[page] = (r.get('read_at') or '', av, sourced)
+            continue
+        prev_at, _, prev_sourced = prev
+        if sourced and not prev_sourced:
+            out[page] = (r.get('read_at') or '', av, sourced)
+        elif sourced == prev_sourced and (r.get('read_at') or '') >= prev_at:
+            out[page] = (r.get('read_at') or '', av, sourced)
     return {k: v[1] for k, v in out.items()}
 
 

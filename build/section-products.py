@@ -15,9 +15,23 @@ a band table or an intro the way a rebuild from data could.
 """
 import glob
 import html
+import importlib.util
 import os
 import re
 import sys
+
+
+def labels():
+    """The Arabic section names, from the one file that already holds them.
+
+    A second copy of this map would drift from build-brands.py the first time a section
+    is renamed (25 Dec: the hub printed the folder name «home» on an Arabic page).
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build-brands.py')
+    spec = importlib.util.spec_from_file_location('build_brands', path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.NOUN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 START = '<!-- all-products:start -->'
@@ -100,10 +114,17 @@ def main():
             h = open(hub, encoding='utf-8').read()
             marker = '<!-- hub-products:%s:start -->' % os.path.basename(section)
             endm = '<!-- hub-products:%s:end -->' % os.path.basename(section)
-            sec_block = ('<div class="sec-h"><h2>%s</h2></div>' % rel.split('/')[-1]) + block(rows, rel.split('/')[-1] + '/')
+            slug = rel.split('/')[-1]
+            label = labels().get(slug, slug)
+            sec_block = ('<div class="sec-h"><h2>%s</h2></div>' % label) + block(rows, slug + '/')
             sec_block = sec_block.replace(START, marker).replace(END, endm)
             if marker in h:
-                h = re.sub(re.escape(marker) + r'.*?' + re.escape(endm), sec_block, h, flags=re.S)
+                # the heading this pass writes sits above the marker, so it has to be part of
+                # the region replaced; matching the marker alone left one more copy per build
+                # (31 copies of <h2>home</h2> on prices/index.html, 25 Dec)
+                pat = (r'(?:<div class="sec-h"><h2>[^<]*</h2></div>\s*)*'
+                       + re.escape(marker) + r'.*?' + re.escape(endm))
+                h = re.sub(pat, lambda m: sec_block, h, flags=re.S)
             else:
                 h = h.replace('<footer', sec_block + '\n<footer', 1)
             open(hub, 'w', encoding='utf-8').write(h)

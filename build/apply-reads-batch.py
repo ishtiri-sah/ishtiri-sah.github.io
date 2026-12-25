@@ -43,11 +43,15 @@ def apply_one(rec, store_default):
     if not os.path.exists(path):
         return None, 'missing page'
     price = int(rec['price'])
-    avail = (rec.get('available') or '').lower()
+    avail = (rec.get('available') or rec.get('stock') or '').lower()
+    # three states, not two: a store page that came back without a stock line is not proof of
+    # anything, so its page keeps the availability it already has (main, 25 Dec)
     if avail in ('out', 'out_of_stock', 'out-of-stock', 'oos', 'ناقص'):
         state, schema = 'مش متوفر وقت القراءة', 'OutOfStock'
-    else:
+    elif avail in ('in', 'in_stock', 'available', 'متوفر'):
         state, schema = 'متوفر وقت القراءة', 'InStock'
+    else:
+        state, schema = None, None
     when = cairo(rec.get('read_at') or '')
     if not when:
         return None, 'no read time'
@@ -55,9 +59,21 @@ def apply_one(rec, store_default):
     s = open(path, encoding='utf-8').read()
     before = s
     s = PNUM.sub(lambda m: m.group(1) + format(price, ',') + ' جنيه ' + m.group(2), s, count=1)
-    s = PSRC.sub(lambda m: m.group(1) + '%s · %s جنيه · %s · مقروء %s، ' % (store, format(price, ','), state, when) + m.group(2), s, count=1)
+    mid = state if state else 'حالة المخزون مش مقروءة'
+    s = PSRC.sub(lambda m: m.group(1) + '%s · %s جنيه · %s · مقروء %s، ' % (store, format(price, ','), mid, when) + m.group(2), s, count=1)
     s = JPRICE.sub('"price": "%d"' % price, s, count=1)
-    s = re.sub(r'"availability"\s*:\s*"https://schema\.org/\w+"', '"availability": "https://schema.org/%s"' % schema, s, count=1)
+    if schema:
+        s = re.sub(r'"availability"\s*:\s*"https://schema\.org/\w+"', '"availability": "https://schema.org/%s"' % schema, s, count=1)
+        if schema == 'OutOfStock':
+            if '<!--unavailable-notice-->' not in s:
+                notice = ('<!--unavailable-notice--><div class="unavail" style="border:2px solid #b45309;'
+                          'background:#fff7ed;border-radius:12px;padding:12px 14px;margin:10px 0 14px">'
+                          '<b style="color:#b45309">غير متوفر حاليًا</b> — المتجر مش عارضه للبيع. '
+                          'السعر اللي تحت هو آخر سعر مقروء من صفحة المنتج بتاريخه، مش سعر بيع دلوقتي.</div> ')
+                s = s.replace('<div class="pbx"', notice + '<div class="pbx"', 1)
+        else:
+            s = re.sub(r'<!--unavailable-notice--><div class="unavail".*?</div>\s*', '', s, flags=re.S)
+            s = s.replace('<!--unavailable-notice-->', '')
     d = re.match(r'(\d{4})-(\d{2})-(\d{2})', rec.get('read_at') or '')
     if d:
         s = JDATE.sub('آخر تحديث للمحتوى: %d %s %s' % (int(d.group(3)), AR_MONTHS[int(d.group(2)) - 1], d.group(1)), s, count=1)

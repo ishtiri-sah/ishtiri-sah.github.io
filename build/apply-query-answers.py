@@ -138,6 +138,12 @@ def main():
         else:
             new = html
         if new == html:
+            # one answer per question: add-index-answer.py may already answer the same query
+            # in its own block, and a second copy of the same sentence reads as a template
+            # glitch on the page Google shows for that query (25 Dec, samsung-galaxy-a17)
+            if text[:60] in html:
+                skipped += 1
+                continue
             anchor = (re.search(r'<p class="sub readline">.*?</p>', html, re.S)
                       or re.search(r'<p class="pnum">.*?</p>', html, re.S)
                       or re.search(r'</h1>', html, re.S))

@@ -57,7 +57,8 @@ def main():
             start = s.rfind('<div class="priceline">', 0, m.start())
             block = s[start:m.end()] if start >= 0 else s[max(0, m.start() - 700):m.start()]
             links = LINK.findall(block)
-            if not links:
+            # a block with more than one product link cannot say which product the stamp is about
+            if len(links) != 1:
                 return m.group(0)
             url = links[0].split('?')[0]
             page = by_url.get(url)

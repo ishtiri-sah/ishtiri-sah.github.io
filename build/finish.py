@@ -307,6 +307,9 @@ GATES = [
     # stale after every read round because nothing wrote it
     ('hub card dates', ['build/sync-card-dates.py', '--apply']),
     ('card dates reconciled last', ['build/fix-card-dates.py', '--apply']),
+    # a price that moved puts its row in another band; the passes that rewrite hub rows
+    # run after the first band repair, so the bands are repaired again at the end (25 Dec)
+    ('hub bands repaired last', ['build/fix-hub-bands.py', '--apply']),
     ('review dates', ['build/check-review-dates.py']),
     # a page that asks for a picture that is not in the tree shows a broken image
     ('images on disk', ['build/check-images.py']),

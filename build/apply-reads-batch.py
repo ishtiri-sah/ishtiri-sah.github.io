@@ -110,7 +110,7 @@ def main():
                 open(os.path.join(ROOT, rec['page']), 'w', encoding='utf-8').write(s)
             done += 1
             rows.append({'page': rec['page'], 'store': (rec.get('shop') or '2B').lower(),
-                         'price': int(rec['price']), 'available': rec.get('available') or 'in_stock',
+                         'price': int(rec['price']), 'available': rec.get('available') or 'unknown',
                          'read_at': (rec.get('read_at') or '')[:16], 'source': rec.get('url')})
     if apply and rows:
         with open(os.path.join(ROOT, 'build', 'data', 'price-history.jsonl'), 'a', encoding='utf-8') as f:

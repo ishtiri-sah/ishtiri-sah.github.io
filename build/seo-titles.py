@@ -30,11 +30,13 @@ def facts(html):
 def hub(html):
     """Count, cheapest and dearest for a section hub, read off its own page."""
     flat = html.translate(AR)
-    n = re.search(r'عدد الموديلات المعروضة:\s*(\d+)', flat)
+    # the count and the two prices are counted off the table itself: the page's own summary line
+    # went stale the moment a row moved, and a title that repeats it promises the wrong number
     cheap = re.search(r'أرخص موديل:[^<]*?([\d,]{3,})\s*جنيه', flat)
     dear = re.search(r'أغلى موديل:[^<]*?([\d,]{3,})\s*جنيه', flat)
-    if n and cheap and dear:
-        return n.group(1), cheap.group(1), dear.group(1)
+    rows = [r for r in re.findall(r'<tr[^>]*>(.*?)</tr>', flat, re.S) if 'جنيه' in r]
+    if rows and cheap and dear:
+        return str(len(rows)), cheap.group(1), dear.group(1)
     prices = []
     for r in re.findall(r'<tr>(.*?)</tr>', flat, re.S):
         cells = re.sub(r'<[^>]+>', ' ', r)

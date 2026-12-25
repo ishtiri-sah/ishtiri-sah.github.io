@@ -27,7 +27,9 @@ OFFER = re.compile(r'("@type"\s*:\s*"Offer"\s*,\s*)')
 
 def wanted(state):
     s = state.strip()
-    if page_says_out_of_stock(s):
+    # the specs cell says «غير متوفر», which contains «متوفر»: testing the positive first read
+    # every out-of-stock page as in stock and flagged 119 pages against their own schema
+    if page_says_out_of_stock(s) or 'غير متوفر' in s or 'مش متوفر' in s:
         return 'OutOfStock'
     if 'متوفر' in s:
         return 'InStock'
@@ -66,7 +68,9 @@ def history_map():
         except Exception:
             continue
         page, av = r.get('page'), (r.get('available') or '')
-        if not page or not av:
+        # a read that came back without a stock line is not information about stock: it must not
+        # overrule the page's own state either way (main, 25 Dec)
+        if not page or not av or av == 'unknown':
             continue
         if page not in out or (r.get('read_at') or '') >= out[page][0]:
             out[page] = (r.get('read_at') or '', av)

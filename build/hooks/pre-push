@@ -1,23 +1,5 @@
 #!/bin/sh
-# Publishing is a step that has to be earned: the tree being pushed must be the tree a complete
-# gate run measured and passed. A missing stamp, a failed run, or a stamp for another tree all
-# stop the push. (main, 25 Dec: every defect today walked through the same open door.)
+# Publishing is earned: the content being pushed must be the content a complete gate run measured.
 ROOT=$(git rev-parse --show-toplevel)
-STAMP="$ROOT/.gate-stamp.json"
-TREE=$(git rev-parse 'HEAD^{tree}')
-if [ ! -f "$STAMP" ]; then
-  echo "publish refused: no gate stamp. Run: python3 build/gates.py --reset then --resume until it prints a total." >&2
-  exit 1
-fi
-python3 - "$STAMP" "$TREE" <<'PY' || exit 1
-import json, subprocess, sys
-stamp, tree = sys.argv[1], sys.argv[2]
-d = json.load(open(stamp))
-if d.get('tree') != tree:
-    print('publish refused: the gate stamp is for tree %s, this is %s — run the gates on this tree' % (str(d.get('tree'))[:12], tree[:12]), file=sys.stderr)
-    raise SystemExit(1)
-if not d.get('clean'):
-    print('publish refused: the gate run that stamped this tree saw uncommitted changes', file=sys.stderr)
-    raise SystemExit(1)
-print('gate stamp ok: %s gates green on tree %s' % (d.get('gates'), tree[:12]), file=sys.stderr)
-PY
+cd "$ROOT" || exit 1
+exec python3 build/content-stamp.py --check

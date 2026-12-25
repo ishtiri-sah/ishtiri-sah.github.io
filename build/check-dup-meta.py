@@ -26,6 +26,13 @@ def main():
         text = open(p, encoding='utf-8', errors='replace').read()
         if NOINDEX.search(text):
             continue
+        # a page that declares another page as its canonical is not a competitor for that
+        # description: it is the same product pointing at its own original (main, 25 Dec)
+        c = re.search(r'<link rel="canonical" href="([^"]+)"', text)
+        if c:
+            here = 'https://ishtiri-sah.github.io/' + rel
+            if c.group(1).rstrip('/') != here.rstrip('/'):
+                continue
         m = re.search(r'<title>(.*?)</title>', text, re.S)
         if m:
             t = re.sub(r'\s+', ' ', m.group(1)).strip()

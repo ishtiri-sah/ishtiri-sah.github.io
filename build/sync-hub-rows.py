@@ -24,6 +24,15 @@ LINK = re.compile(r'<a href="([^"#]+\.html)"')
 DATE = re.compile(r'(\d{1,2}\s+\S+\s+\d{4})(?:،\s*[\d:]+\s*(?:صباحًا|مساءً))?')
 
 
+def _record_date(path):
+    """The row's date is the product's newest logged read, not a copy of its printed line."""
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from read_date import page_read_date, arabic_date
+    rel = _os.path.relpath(path, ROOT).replace(_os.sep, '/')
+    return arabic_date(page_read_date(rel))
+
+
 def facts(path):
     try:
         flat = open(path, encoding='utf-8', errors='replace').read().translate(AR)
@@ -32,8 +41,10 @@ def facts(path):
     price = re.search(r'class="pnum">\s*([\d,]+)', flat)
     date = re.search(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})', flat)
     clock = re.search(r'الساعة\s*([\d:]+)\s*(صباحًا|مساءً)', flat)
+    rec = _record_date(path)
     return dict(price=price.group(1) if price else None,
                 date=date.groups() if date else None,
+                record_date=rec,
                 clock=clock.groups() if clock else None)
 
 

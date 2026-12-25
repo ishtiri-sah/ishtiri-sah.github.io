@@ -421,5 +421,21 @@
   "alt": "سعر ساعة رسمية أنالوج للنساء كاسيو، سوار ستانلس ستيل، LTP - 1302D - 1A2VDF - فضي في مصر",
   "img": "img/watches/4971850446040slv-conf.jpg",
   "source": "https://www.raneen.com/media/catalog/product/c/a/casio-orologio-uomo-digitale-mtp-1302d-1a2vdf_u10sc1cgqgypsfys_1_1.jpg"
+ },
+ "_rule": "الصورة تبان حادة بالحجم اللي بنعرضها بيه (٤٢٠px عرض). الحد: أطول ضلع >= 800 و أقصر ضلع >= 480، ومن غير أي باراميتر تصغير في الرابط. الصورة الضعيفة أوحش من الفراغ المقصود. (main، 25 ديسمبر 2026)",
+ "prices/watches/men/fashion-casio-digital-sport-watch-for-men-rubber-strap-black.html": {
+  "alt": "سعر ساعة رياضية ديجيتال كاسيو للرجال، سوار مطاط - أسود في مصر",
+  "img": "img/watches/fashion-casio-digital-sport-watch-for-men-rubber-strap-black.jpg",
+  "source": "https://www.raneen.com/media/catalog/product/b/0/b000j34hn4_5us2fyaemxqdjzpi.jpg"
+ },
+ "prices/watches/smart/mobiles-wearable-1-95-sw01.html": {
+  "alt": "سعر ساعة سمارت ويوو، شاشة اتش دي، 1.95 بوصة، مقاومة للماء، SW01 - اسود في مصر",
+  "img": "img/watches/mobiles-wearable-1-95-sw01.jpg",
+  "source": "https://www.raneen.com/media/catalog/product/6/9/6936686409148_1_lnny9qesolzojvpt.jpg"
+ },
+ "prices/storage/usb/kingston-dtx-128gb.html": {
+  "alt": "سعر كينجستون DTX 128 جيجا USB 3.2 في مصر",
+  "img": "img/storage/kingston-dtx-128gb.jpg",
+  "source": "https://www.raneen.com/media/catalog/product/7/1/712hdnw7hul._ac_sl1500__2gs7cq6fnlaw3rfo_1.jpg"
  }
 }

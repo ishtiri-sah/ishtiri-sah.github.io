@@ -68,6 +68,8 @@ def main():
     manifest = json.load(open(MANIFEST, encoding='utf-8'))
     done = refused = have = 0
     for page, item in sorted(manifest.items()):
+        if page.startswith('_'):
+            continue  # «_rule» carries the size rule a photo has to meet, not a photo
         if not os.path.exists(page):
             print('missing page: %s' % page); refused += 1; continue
         img = item.get('img') or ''
@@ -76,6 +78,16 @@ def main():
         if not item.get('source'):
             print('no source recorded for %s - a photo must name the page it came from' % page)
             refused += 1; continue
+        # the size rule from product-photos.json, checked instead of remembered: a photo has to
+        # stay sharp at the 420px it is shown at, and a soft one is worse than an empty space
+        try:
+            from PIL import Image
+            w, h = Image.open(img).size
+            if max(w, h) < 800 or min(w, h) < 480:
+                print('too small for %s: %dx%d (needs a side >= 800 and a side >= 480)' % (page, w, h))
+                refused += 1; continue
+        except ImportError:
+            pass
         text = open(page, encoding='utf-8').read()
         if IMG.search(text):
             print('page already has a photo: %s' % page); have += 1; continue

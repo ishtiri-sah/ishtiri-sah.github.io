@@ -56,13 +56,21 @@ def main():
         # which is how the model pages print it (no price block, a sentence instead)
         for n in re.findall(r'([\d٠-٩][\d,٠-٩.]*)\s*(?:جنيه|ج\.م)', body):
             shown_nums.add(n.replace(',', '').rstrip('.'))
-        box = re.search(r'<div class="pbx">([\s\S]*?)</div>', body)
+        box = re.search(r'<div class="pbx"[^>]*>([\s\S]*?)</div>', body)
         box_nums = set()
         if box:
             box_nums = {n.replace(',', '').rstrip('.') for n in
                         re.findall(r'([\d][\d,\.]*)\s*(?:جنيه|ج\.م)', box.group(1))}
         if box and box_nums and NOTPUB.search(box.group(1)):
             faults.append('%s: the price block shows a price and says «السعر مش منشور»' % rel)
+        # main, 25 Dec: 11 charger pages stopped publishing a price and the Offer kept the old
+        # number with InStock. A price anywhere else on the page (a history row, a «آخر سعر
+        # مقروء» sentence) is not a price the reader can see, so it does not count as shown.
+        stale_box = bool(box) and ('data-stale' in box.group(0) or NOTPUB.search(box.group(1)))
+        if stale_box:
+            for price in offer_prices(text):
+                faults.append('%s: the price box says the price is not published, the Offer still '
+                              'carries %s' % (rel, price))
         for price in offer_prices(text):
             key = price.replace(',', '').rstrip('.')
             if key not in shown_nums:

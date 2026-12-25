@@ -69,9 +69,13 @@ def check(path):
             # a delisted product has no price to give, and inventing one is worse than the
             # silence: Discontinued is the whole statement (main, 25 Dec)
             discontinued = 'Discontinued' in str(off.get('availability', ''))
-            if 'price' not in off and not discontinued:
+            # a page that hides its price («السعر بيتحدّث، شوفه على المتجر») must not lend the
+            # search engine a number the reader cannot see; no price is the honest Offer there
+            # (main, 25 Dec — 11 charger pages published an old price with InStock)
+            hidden = 'data-stale' in h or 'السعر مش منشور' in h
+            if 'price' not in off and not discontinued and not hidden:
                 faults.append('Offer has no price')
-            if 'priceCurrency' not in off and not discontinued:
+            if 'priceCurrency' not in off and not discontinued and not hidden:
                 faults.append('Offer has no priceCurrency')
             sp = off.get('price')
             if sp is not None and visible is not None:

@@ -25,6 +25,22 @@ PAST = ('نزل من', 'طلع لـ', 'أعلى سعر', 'أقل سعر', 'كا�
 DATE = re.compile(r'\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+\d{4}')
 
 
+
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def style_of(text, pos):
+    """A number keeps the page's own numeral style: Arabic-Indic stays Arabic-Indic."""
+    window = text[max(0, pos - 12):pos]
+    return 'ar' if any('\u0660' <= ch <= '\u0669' for ch in window) else 'lat'
+
+
+def render(value, style):
+    if style == 'ar':
+        return format(value, ',').replace(',', '\u066c').translate(AR_DIGITS)
+    return format(value, ',')
+
+
 def records(section):
     path = os.path.join(ROOT, 'build', 'data', 'section-%s.json' % section)
     if not os.path.exists(path):
@@ -47,7 +63,7 @@ def rewrite(text, want, when):
             if val == want or any(p in ctx for p in PAST):
                 return m.group(0)
             changed += 1
-            return format(want, ',') + m.group(2)
+            return render(want, style_of(part, m.start())) + m.group(2)
         part = PRICE.sub(one, part)
         if when:
             new_part = DATE.sub(when, part)

@@ -46,9 +46,9 @@ def apply_one(rec, store_default):
     avail = (rec.get('available') or rec.get('stock') or '').lower()
     # three states, not two: a store page that came back without a stock line is not proof of
     # anything, so its page keeps the availability it already has (main, 25 Dec)
-    if avail in ('out', 'out_of_stock', 'out-of-stock', 'oos', 'ناقص'):
+    if avail in ('out', 'out_of_stock', 'out-of-stock', 'oos', 'outofstock', 'ناقص'):
         state, schema = 'مش متوفر وقت القراءة', 'OutOfStock'
-    elif avail in ('in', 'in_stock', 'available', 'متوفر'):
+    elif avail in ('in', 'in_stock', 'instock', 'available', 'متوفر'):
         state, schema = 'متوفر وقت القراءة', 'InStock'
     else:
         state, schema = None, None
@@ -62,6 +62,11 @@ def apply_one(rec, store_default):
     mid = state if state else 'حالة المخزون مش مقروءة'
     s = PSRC.sub(lambda m: m.group(1) + '%s · %s جنيه · %s · مقروء %s، ' % (store, format(price, ','), mid, when) + m.group(2), s, count=1)
     s = JPRICE.sub('"price": "%d"' % price, s, count=1)
+    # the specs table states availability too: a page in stock with «التوفر: غير متوفر» in its
+    # own table contradicts itself and the stock-notice gate is right to fail it
+    if state:
+        word = 'غير متوفر' if schema == 'OutOfStock' else 'متوفر'
+        s = re.sub(r'(<th>التوفر</th><td>\s*)[^<]*(\s*</td>)', lambda m: m.group(1) + word + m.group(2), s, count=1)
     if schema:
         s = re.sub(r'"availability"\s*:\s*"https://schema\.org/\w+"', '"availability": "https://schema.org/%s"' % schema, s, count=1)
         if schema == 'OutOfStock':

@@ -72,7 +72,9 @@ def apply_one(rec, store_default):
                           'السعر اللي تحت هو آخر سعر مقروء من صفحة المنتج بتاريخه، مش سعر بيع دلوقتي.</div> ')
                 s = s.replace('<div class="pbx"', notice + '<div class="pbx"', 1)
         else:
-            s = re.sub(r'<!--unavailable-notice--><div class="unavail".*?</div>\s*', '', s, flags=re.S)
+            # the notice and its badge are two separate things: a comment and a div. Removing
+            # only the comment left the badge saying «غير متوفر» on a page that is in stock.
+            s = re.sub(r'<div class="unavail".*?</div>\s*', '', s, flags=re.S)
             s = s.replace('<!--unavailable-notice-->', '')
     d = re.match(r'(\d{4})-(\d{2})-(\d{2})', rec.get('read_at') or '')
     if d:

@@ -19,7 +19,11 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس',
              'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
-PNUM = re.compile(r'(<p class="pnum">)[^<]*(</p>)')
+# a page whose price was withdrawn carries <p class="pnum" data-stale="1">السعر بيتحدّث…</p>.
+# A fresh read that finds the price back has to be able to write it, and writing it has to take
+# the flag off: the flag is the claim "this page has no price", and it stops being true
+# (main, 25 Dec — 11 charger pages were left hidden after the store had a price again).
+PNUM = re.compile(r'(<p class="pnum")([^>]*>)[^<]*(</p>)')
 PSRC = re.compile(r'(<p class="psrc">).*?(</p>)', re.S)
 JPRICE = re.compile(r'"price"\s*:\s*"[\d.]+"')
 JDATE = re.compile(r'آخر تحديث للمحتوى: \d+ \S+ \d{4}')
@@ -58,10 +62,15 @@ def apply_one(rec, store_default):
     store = rec.get('shop') or store_default or '2B'
     s = open(path, encoding='utf-8').read()
     before = s
-    s = PNUM.sub(lambda m: m.group(1) + format(price, ',') + ' جنيه ' + m.group(2), s, count=1)
+    s = PNUM.sub(lambda m: m.group(1) + '>' + format(price, ',') + ' جنيه ' + m.group(3), s, count=1)
     mid = state if state else 'حالة المخزون مش مقروءة'
     s = PSRC.sub(lambda m: m.group(1) + '%s · %s جنيه · %s · مقروء %s، ' % (store, format(price, ','), mid, when) + m.group(2), s, count=1)
     s = JPRICE.sub('"price": "%d"' % price, s, count=1)
+    # a price that was taken out of the Offer (a page that hid it) comes back with the read
+    # that found it: an Offer with no amount on a page that shows one is the same lie in reverse
+    if '"price"' not in s:
+        s = re.sub(r'("offers":\s*\{\s*"@type":\s*"Offer")',
+                   lambda m: m.group(1) + ', "price": "%d", "priceCurrency": "EGP"' % price, s, count=1)
     # the specs table states availability too: a page in stock with «التوفر: غير متوفر» in its
     # own table contradicts itself and the stock-notice gate is right to fail it
     if state:
@@ -113,9 +122,18 @@ def main():
                          'price': int(rec['price']), 'available': rec.get('available') or 'unknown',
                          'read_at': (rec.get('read_at') or '')[:16], 'source': rec.get('url')})
     if apply and rows:
+        # one key for one read: a second run of the same batch is a no-op, not a second row
+        import importlib.util
+        _spec = importlib.util.spec_from_file_location('readlog', os.path.join(ROOT, 'build', 'readlog.py'))
+        _rl = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_rl)
+        known = _rl.load_keys()
         with open(os.path.join(ROOT, 'build', 'data', 'price-history.jsonl'), 'a', encoding='utf-8') as f:
             for r in rows:
+                if _rl.key(r) in known:
+                    continue
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
+                known.add(_rl.key(r))
     print('batch: %d page(s) %s · %d skipped · %d unreadable left alone'
           % (done, 'applied' if apply else 'would apply', len(skipped),
              len(data.get('unreadable') or [])))

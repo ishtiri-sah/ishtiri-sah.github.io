@@ -49,16 +49,20 @@ def main():
         if len(price_stores) > 1:
             faults.append('%s: price links to %d stores (%s)'
                           % (rel, len(price_stores), ', '.join(sorted(price_stores))))
-        # an amazon link must be a search link and must not carry a price
+        # an amazon link carries the site's own affiliate tag and no price. It may be a product
+        # page or a search: main, 25 Dec — a product page converts better, so a pass that turned
+        # every /dp/ into /s?k= cost the site its product links. What matters here is the tag.
         for u in AMZ.findall(h):
-            if '/s?' not in u and '/s/' not in u:
-                faults.append('%s: amazon link is not a search link (%s)' % (rel, u[:60]))
+            if 'tag=' not in u:
+                faults.append('%s: amazon link carries no affiliate tag (%s)' % (rel, u[:60]))
+            elif 'tag=ishtirisah-21' not in u:
+                faults.append('%s: amazon link carries another tag (%s)' % (rel, u[:60]))
     if faults:
         print('\n'.join(faults[:15]))
         print('static claims: %d page(s) checked, %d fault(s)' % (pages, len(faults)))
         return 1
-    print('static claims: %d page(s) checked, one store per price link, every amazon link is a '
-          'search link, and the claim sentence matches' % pages)
+    print('static claims: %d page(s) checked, one store per price link, every amazon link carries '
+          'the site tag, and the claim sentence matches' % pages)
     return 0
 
 

@@ -311,7 +311,8 @@ GATES = [
     # stale after every read round because nothing wrote it
     ('hub card dates', ['build/sync-card-dates.py', '--apply']),
     ('card dates reconciled last', ['build/fix-card-dates.py', '--apply']),
-    ('amazon links are searches', ['build/amazon-links-to-search.py', '--apply']),
+    # a product with its own Amazon page links that page; a search link is for what has none
+    ('amazon product links', ['build/amazon-links-product.py', '--apply']),
     # a price that moved puts its row in another band; the passes that rewrite hub rows
     # run after the first band repair, so the bands are repaired again at the end (25 Dec)
     ('hub bands repaired last', ['build/fix-hub-bands.py', '--apply']),
@@ -338,6 +339,9 @@ GATES = [
     ('models', ['build/check-models.py']),
     # a dp/ASIN is a promise about one exact model: it needs a read on amazon.eg behind it
     ('amazon asins', ['build/check-asins.py']),
+    # the reverse of the pass that cost every product link on 25 Dec: a search link where a
+    # product page exists is a fault now
+    ('amazon dp links', ['build/check-amazon-dp.py']),
     # a row under a price-band heading has to be inside that band, and a product may not
     # appear twice in one table: «أقل من 500 جنيه» over a 25,839 EGP cot is a broken page
     ('hub price bands', ['build/check-hub-bands.py']),

@@ -10,6 +10,8 @@ published to a search engine, not a cosmetic bug.
     python3 build/fix-availability.py [--apply]
 """
 import glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from availability_truth import page_says_out_of_stock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
@@ -25,7 +27,7 @@ OFFER = re.compile(r'("@type"\s*:\s*"Offer"\s*,\s*)')
 
 def wanted(state):
     s = state.strip()
-    if 'ناقص' in s or 'غير متوفر' in s or 'مش متوفر' in s or 'اتشال' in s:
+    if page_says_out_of_stock(s):
         return 'OutOfStock'
     if 'متوفر' in s:
         return 'InStock'

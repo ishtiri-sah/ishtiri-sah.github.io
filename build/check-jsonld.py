@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 PRICE = re.compile(r'class="pnum">([\d,]+) جنيه')
-UNAVAIL = ('<!--unavailable-notice-->', 'class="unavail"', 'غير متوفر حاليًا')
+from availability_truth import page_says_out_of_stock
 
 
 def offers_of(obj):
@@ -43,7 +43,7 @@ def offers_of(obj):
 def check(path):
     h = open(path, encoding='utf-8').read()
     faults = []
-    unavailable = any(m in h for m in UNAVAIL)
+    unavailable = page_says_out_of_stock(h)
     pm = PRICE.search(h)
     visible = int(pm.group(1).replace(',', '')) if pm else None
     blocks = LD.findall(h)

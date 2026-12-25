@@ -17,11 +17,11 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 OFFER = re.compile(r'"@type"\s*:\s*"Offer".{0,600}?\}', re.S)
-UNAVAIL = '<!--unavailable-notice-->'
+from availability_truth import page_says_out_of_stock
 
 
 def fix(text):
-    out_of_stock = UNAVAIL in text
+    out_of_stock = page_says_out_of_stock(text)
     want = ('"availability": "https://schema.org/OutOfStock", '
             if out_of_stock else '"availability": "https://schema.org/InStock", ')
 

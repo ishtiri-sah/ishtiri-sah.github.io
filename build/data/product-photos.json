@@ -467,5 +467,15 @@
   "alt": "سعر سامسونج جالاكسي Z Fold8 Ultra في مصر",
   "img": "img/mobiles/samsung-galaxy-z-fold8-ultra.jpg",
   "source": "https://images.samsung.com/ae_ar/smartphones/galaxy-z-fold8-ultra/images/galaxy-z-fold8-ultra-share-image.jpg"
+ },
+ "prices/storage/ssd/wd-my-passport-1tb.html": {
+  "alt": "سعر دبليو دي My Passport 1 تيرا هارد خارجي في مصر",
+  "img": "img/storage/wd-my-passport-1tb.jpg",
+  "source": "https://www.raneen.com/media/catalog/product/h/d/hd-50-6_pbgbnzflziz2coyj.jpg"
+ },
+ "prices/appliances/heaters/electric-15l/ariston-rubis15veg.html": {
+  "alt": "سعر أريستون روبيس RUBIS15VEG، 15 لتر في مصر",
+  "img": "img/appliances/ariston-rubis15veg.jpg",
+  "source": "https://www.raneen.com/media/catalog/product/5/0/50ccbfc9ce0fadcf24e2ae8697d182dbb5befff9-1sarheelrubis15vl001-1_29flfp7aomhzmftd.jpg"
  }
 }

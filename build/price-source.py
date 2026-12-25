@@ -32,7 +32,7 @@ def newest_by_page():
             continue
         read_at = row.get("read_at") or ""
         if page not in out or read_at > out[page]["read_at"]:
-            out[page] = {"price": int(price), "read_at": read_at,
+            out[page] = {"price": int(round(float(price))), "read_at": read_at,
                          "was": row.get("was"), "available": row.get("available"),
                          "source": row.get("source")}
     return out

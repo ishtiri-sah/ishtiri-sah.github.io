@@ -326,6 +326,7 @@ GATES = [
     ('buy link model', ['build/check-buy-link-model.py']),
     ('hub line prices', ['build/check-hub-line-prices.py']),
     ('store labels', ['build/check-store-labels.py']),
+    ('internal links', ['build/check-internal-links.py']),
 ]
 
 

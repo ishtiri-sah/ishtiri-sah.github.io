@@ -325,6 +325,7 @@ GATES = [
     # every morning: the link has to name the product the page is about
     ('buy link model', ['build/check-buy-link-model.py']),
     ('hub line prices', ['build/check-hub-line-prices.py']),
+    ('store labels', ['build/check-store-labels.py']),
 ]
 
 

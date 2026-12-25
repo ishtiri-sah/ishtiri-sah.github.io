@@ -105,7 +105,10 @@ def main():
         m = DESC.search(text)
         if not m:
             continue
-        desc = m.group(2).strip()
+        # the description is read back from the page, where it is already escaped: escaping it
+        # again on every build multiplied «eSIM &amp; SIM» into 200 copies of «&amp;amp;amp;…»
+        # on prices/mobiles/raneen-el1141274org-1.html (25 Dec)
+        desc = html.unescape(m.group(2).strip())
         if desc.startswith('سعر هذا المنتج') or desc[:30].find('راجع صفحة المنتج') >= 0:
             date = re.search(r'مقروء(?:ة)?\s*(?:في)?\s*(\d{1,2}\s+\S+\s+\d{4})', text)
             desc = '%s: راجع صفحة المنتج على المتجر، لأن السعر بيتغير من غير إشعار.%s' % (

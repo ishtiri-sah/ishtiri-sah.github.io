@@ -13,6 +13,7 @@ Run from the repo root: python3 build/mark-unavailable.py [--apply]
 import glob
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -21,9 +22,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from availability import (MARK, delisted_schema, neutral_box,  # noqa: E402
                           notice, out_of_stock_schema)
 
+import importlib.util
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_spec = importlib.util.spec_from_file_location('price_source', os.path.join(ROOT, 'build', 'price-source.py'))
+_ps = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_ps)
+NEWEST = _ps.newest_by_page()   # the price record: the one place a read is recorded
 DATA = os.path.join(ROOT, 'build', 'data', 'unavailable-now.json')
 APPLY = '--apply' in sys.argv
+# The page's own read is the other half of the truth: a page whose structured data says
+# OutOfStock is not available, whether or not anyone typed it into the JSON. Before this,
+# the JSON alone decided, so 56 pages whose schema said OutOfStock had their notice
+# stripped by this pass and were left claiming a price with no notice (main, 25 Dec).
+OOS = re.compile(r'"availability"\s*:\s*"https://schema\.org/OutOfStock"')
+# the other half of the same fact: the page's own read line
+OOS_READ = re.compile(r'مش متوفر وقت القراءة')
 
 
 def strip(path):
@@ -53,12 +66,32 @@ def main():
         slug = rel[len('prices/'):-len('.html')]
         if slug in data or rel.endswith('index.html'):
             continue
-        if MARK in open(path, encoding='utf-8').read() and strip(path):
-            print('notice removed:', slug)
+        s = open(path, encoding='utf-8').read()
+        if MARK in s:
+            if OOS.search(s):
+                continue          # the page's own read says out of stock: the notice stays
+            if strip(path):
+                print('notice removed:', slug)
+            continue
+        if OOS.search(s):
+            box = s.find('<div class="pbx"')
+            if box < 0:
+                print('no price box:', slug)
+                continue
+            if APPLY:
+                open(path, 'w', encoding='utf-8').write(s[:box] + notice({}) + '\n' + s[box:])
+            print(('notice added from the read: ' if APPLY else 'would add: ') + slug)
     for slug, meta in data.items():
         path = os.path.join(ROOT, 'prices', slug + '.html')
         if not os.path.exists(path):
             print('missing page:', slug)
+            continue
+        # a newer read that found the product in stock outranks this list: the list carries the
+        # day the store stopped stocking it, not the last thing we saw (main, 25 Dec)
+        hit = NEWEST.get('prices/' + slug + '.html')
+        if (hit and not meta.get('headline')
+                and str(hit.get('available', '')).lower() in ('in', 'in_stock', 'instock', 'available')):
+            print('record says it is back, list not applied:', slug, hit.get('read_at'))
             continue
         s = open(path, encoding='utf-8').read()
         i = s.find(MARK)
@@ -69,6 +102,14 @@ def main():
             s = s[:k] + s[j:]
         box = s.find('<div class="pbx"')
         if box < 0:
+            # a delisted page often has no price box left. The structured data still has to
+            # say what happened, or the page reads as a live offer with no price (25 Dec)
+            if meta.get('headline'):
+                fixed = delisted_schema(s)
+                if fixed != s:
+                    if APPLY:
+                        open(path, 'w', encoding='utf-8').write(fixed)
+                    print('schema marked discontinued:', slug)
             print('no price box:', slug)
             continue
         s = s[:box] + notice(meta) + '\n' + s[box:]

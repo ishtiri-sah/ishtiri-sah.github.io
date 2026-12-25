@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 CARD = re.compile(r'<article class="(?:card|mcard)"[^>]*>.*?</article>', re.S)
 LINK = re.compile(r'<h3[^>]*>.*?href="([^"]+)"', re.S)
-SENT = re.compile(r'(الأسعار:\s*مقروءة?\s*)(\d{1,2}\s+\S+\s+\d{4})')
+SENT = re.compile(r"(الأسعار:?\s*مقروءة?\s*)(\d{1,2}\s+\S+\s+\d{4})")
 MDATE = re.compile(r'(<span class="mdate"[^>]*>آخر تحديث )([^<]*)(</span>)')
 PRICE_WORDS = re.compile(r'مقروءة?|أسعار')
 

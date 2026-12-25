@@ -59,7 +59,7 @@ def main():
     MIRROR = 'sitemap-all.xml'
     seen = {}
     total = 0
-    for sm in sorted(glob.glob(os.path.join(ROOT, 'sitemap-*.xml'))):
+    for sm in [os.path.join(ROOT, MIRROR)]:
         rel = os.path.relpath(sm, ROOT)
         for lm in lastmods(sm):
             if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', lm):

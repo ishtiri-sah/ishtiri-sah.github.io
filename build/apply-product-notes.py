@@ -14,6 +14,9 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, 'build'))
+from numfmt import normalize_number  # one definition of a number: build/numfmt.py
 NOTES = os.path.join(ROOT, 'build', 'data', 'product-notes.json')
 START = '<!-- note:start -->'
 END = '<!-- note:end -->'
@@ -37,6 +40,10 @@ def main():
     done = 0
     APPLY_WRITE = True
     for rel, html_block in notes.items():
+        # the whole note in one number system, not just the price paragraph: the note also
+        # carries a second price line («أرخص … في الصفحة: ١٬1,199 جنيه») that the paragraph
+        # substitution never saw, and 46 pages came out with half a number in each system
+        html_block = normalize_number(html_block)
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             print('missing page:', rel)

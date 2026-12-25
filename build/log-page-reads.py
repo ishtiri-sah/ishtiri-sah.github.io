@@ -65,9 +65,23 @@ def main():
         seen.add((rel, read_at[:10], (src.group(0) if src else '')))
         added += 1
     if apply and rows:
+        # one key for one read, whoever logs it: readlog decides, so this pass cannot write the
+        # same read a second time next to the row apply-reads already wrote (25 Dec)
+        import importlib.util
+        _spec = importlib.util.spec_from_file_location('readlog', os.path.join(ROOT, 'build', 'readlog.py'))
+        _rl = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_rl)
+        known = _rl.load_keys()
+        written = 0
         with open(LOG, 'a', encoding='utf-8') as fh:
             for row in rows:
+                if _rl.key(row) in known:
+                    continue
                 fh.write(json.dumps(row, ensure_ascii=False) + '\n')
+                known.add(_rl.key(row))
+                written += 1
+        if written != added:
+            print('page reads logged: %d rows, %d already in the log' % (written, added - written))
     print('page reads logged: %d rows%s' % (added, '' if apply else ' (dry run)'))
     return 0
 

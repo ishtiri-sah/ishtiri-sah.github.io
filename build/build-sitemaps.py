@@ -68,13 +68,30 @@ def lastmod(path):
     return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
 
 
+CANON = re.compile(r'<link rel="canonical" href="([^"]+)"')
+
+
+def points_elsewhere(path):
+    """True when the page's canonical names a different URL.
+
+    Such a page is not offered to Google: the sitemap asks for it to be indexed while the page
+    itself says "index that other one instead", and check-canonical fails the build for it. The
+    duplicate resolution left three charger pages canonically pointing at their accessories
+    original, and a plain glob put them straight back into the sitemap.
+    """
+    m = CANON.search(open(path, encoding='utf-8', errors='replace').read())
+    if not m:
+        return False
+    return m.group(1).rstrip('/') != loc(os.path.relpath(path, ROOT).replace(os.sep, '/')).rstrip('/')
+
+
 def collect():
     front, rest = [], []
     for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         if rel == '404.html':
             continue
-        if is_redirect(p) or is_noindex(p):
+        if is_redirect(p) or is_noindex(p) or points_elsewhere(p):
             continue
         if rel in FRONT or rel.startswith('cat-'):
             front.append(rel)
@@ -82,7 +99,7 @@ def collect():
             rest.append(rel)
     for p in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
-        if is_redirect(p) or is_noindex(p):
+        if is_redirect(p) or is_noindex(p) or points_elsewhere(p):
             continue
         if os.path.basename(rel) == 'index.html' and rel.count('/') == 1:
             front.append(rel)
@@ -128,14 +145,23 @@ def main():
             os.remove(old)
     for name, rows in files.items():
         open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(urlset(rows))
-    # the index's lastmod is the newest lastmod inside each child, not the day we ran the build:
-    # a lastmod that is always today is a lastmod Google learns to ignore
+    # main, 25 Dec: one sitemap only. Google has never read any of the shapes it was offered
+    # (four overlapping submissions, "Couldn't fetch", 0 discovered pages), and the product
+    # pages are "unknown to Google" with "No referring sitemaps detected". So the index now
+    # points at the flat sitemap-all.xml alone; the chunked children stay on disk for the HTML
+    # sitemap page and the live checks, but Google is offered exactly one file.
+    flat = [(r, lastmod(os.path.join(ROOT, r))) for r in front] + \
+           [(r, lastmod(os.path.join(ROOT, r))) for r in rest]
+    assert len(flat) == len(set(r for r, _ in flat)), 'a URL may not appear twice in the flat sitemap'
+    assert flat, 'refusing to write an empty sitemap'
+    open(os.path.join(ROOT, 'sitemap-all.xml'), 'w', encoding='utf-8').write(urlset(flat))
+    # the index's lastmod is the newest lastmod inside what it lists, not the day we ran the
+    # build: a lastmod that is always today is a lastmod Google learns to ignore
     idx = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for name, rows in files.items():
-        child = max((lm for _, lm in rows), default=datetime.date.today().isoformat())
-        idx.append('<sitemap><loc>%s%s</loc><lastmod>%s</lastmod></sitemap>' % (BASE, name, child))
-    idx.append('</sitemapindex>')
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+           '<sitemap><loc>%s%s</loc><lastmod>%s</lastmod></sitemap>'
+           % (BASE, 'sitemap-all.xml', max((lm for _, lm in flat), default=datetime.date.today().isoformat())),
+           '</sitemapindex>']
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
     print('main %d · %d children · total %d URLs'
           % (len(files['sitemap-main.xml']), len(files),

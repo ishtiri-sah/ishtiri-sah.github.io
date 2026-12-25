@@ -106,6 +106,12 @@ def delisted_schema(s):
         if isinstance(off, dict):
             off['availability'] = 'https://schema.org/Discontinued'
             off.pop('url', None)
+        elif off is None:
+            # a delisted product often has no offers object left at all (the shop URL was
+            # dropped). Silence is not "no offer": it reads as a live product, so the state
+            # has to be stated explicitly (check-delisted, 25 Dec)
+            obj['offers'] = {'@type': 'Offer',
+                             'availability': 'https://schema.org/Discontinued'}
         return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>'
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, s, flags=re.S)
 

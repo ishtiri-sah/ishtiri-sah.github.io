@@ -66,9 +66,12 @@ def check(path):
                 faults.append('availability says %s but the page says غير متوفر' % (av.split('/')[-1] or 'nothing'))
             if not unavailable and 'OutOfStock' in av:
                 faults.append('availability says OutOfStock but the page shows a price with no unavailable notice')
-            if 'price' not in off:
+            # a delisted product has no price to give, and inventing one is worse than the
+            # silence: Discontinued is the whole statement (main, 25 Dec)
+            discontinued = 'Discontinued' in str(off.get('availability', ''))
+            if 'price' not in off and not discontinued:
                 faults.append('Offer has no price')
-            if 'priceCurrency' not in off:
+            if 'priceCurrency' not in off and not discontinued:
                 faults.append('Offer has no priceCurrency')
             sp = off.get('price')
             if sp is not None and visible is not None:

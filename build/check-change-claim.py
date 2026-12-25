@@ -69,7 +69,17 @@ def main():
                           % (rel, 1.0 * new / old, old, new))
         rows = hist.get(rel, [])
         if len(rows) >= 2:
-            a, b = rows[-2], rows[-1]
+            # «آخر تغيير» is the last change, not the last two rows: a page read twice at the
+            # same price has two rows and no change between them (25 Dec, after the log was
+            # deduplicated and every one of these sentences started to look wrong)
+            b = rows[-1]
+            a = None
+            for o in reversed(rows[:-1]):
+                if o.get('price') != b.get('price'):
+                    a = o
+                    break
+            if a is None:
+                a = rows[-2]
             if store_of(a) and store_of(b) and store_of(a) != store_of(b):
                 faults.append('%s: the change mixes two stores (%s then %s)'
                               % (rel, a.get('store'), b.get('store')))

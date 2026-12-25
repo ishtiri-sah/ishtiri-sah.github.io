@@ -99,6 +99,7 @@ STEPS = [
     # a comparison tile's date is the linked product's newest logged read, never the page's own
     ('tile dates', ['build/sync-tile-dates.py', '--apply']),
     ('card dates', ['build/card-dates.py', '--apply']),
+    ('card dates reconciled', ['build/fix-card-dates.py', '--apply']),
     ('hero facts', ['build/fix-hero-facts.py', '--apply']),
     ('home trust block', ['build/add-home-trust.py']),
     ('ga4 tag', ['build/ga-tag.py', '--apply']),
@@ -112,10 +113,12 @@ STEPS = [
     # come after those two are built or the rebuild wipes it
     # main, 23 Dec: a hub's «أقدم قراية» line is computed from the pages it reaches, so it is
     # recomputed by the pass that owns it, not by the one that only formats it
-    ('oldest read on a hub', ['build/hub-oldest-read.py', '--apply']),
     # main, 23 Dec: the line above prices/all.html promises a date next to every price
     ('every listed price is dated', ['build/check-all-rows-dated.py']),
     ('index read dates', ['build/hub-read-dates.py', '--apply']),
+    # 25 Dec: hub-read-dates formats the line and put it back on the three hubs whose products
+    # are all unavailable, so the pass that decides whether the line belongs at all runs after it
+    ('oldest read on a hub', ['build/hub-oldest-read.py', '--apply']),
     # 3b. internal links, after every builder that rewrites a page body, before the sitemap
     ('category card links', ['build/cat-card-links.py', '--apply']),
     ('section more links', ['build/section-more-links.py', '--apply']),
@@ -303,6 +306,7 @@ GATES = [
     # the hub-card writer that gate never had: «آخر مراجعة» on the site-wide indexes went
     # stale after every read round because nothing wrote it
     ('hub card dates', ['build/sync-card-dates.py', '--apply']),
+    ('card dates reconciled last', ['build/fix-card-dates.py', '--apply']),
     ('review dates', ['build/check-review-dates.py']),
     # a page that asks for a picture that is not in the tree shows a broken image
     ('images on disk', ['build/check-images.py']),

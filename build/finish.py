@@ -161,6 +161,10 @@ GATES = [
     # log after that day, so every build rewrote it. The log decides, and this fails if not.
     ('tile dates', ['build/sync-tile-dates.py', '--check']),
     ('page videos', ['build/check-page-videos.py']),
+    # main, 26 Dec: a Jumia page carried the Amazon Associate line while holding no Amazon
+    # link. The block names the programs the page actually earns from, and the gate below
+    # proves it from the page's own links.
+    ('disclosure blocks', ['build/disclosure.py', '--apply']),
     # a hub rewritten late in the run loses its row tags: retag it before the gates read it
     ('hub filters last', ['build/apply-hub-filters.py', '--apply']),
     # the lines above a hub table are computed from its rows: they run last, after every step
@@ -199,6 +203,7 @@ GATES = [
     ('product links', ['build/check-product-links.py']),
     ('search index coverage', ['build/check-search-index.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
+    ('disclosure agrees', ['build/check-disclosure.py']),
     ('one document per page', ['build/check-single-doc.py']),
     ('no throwaway paths', ['build/check-hardcoded-paths.py']),
     ('index title claims', ['build/check-index-claims.py']),

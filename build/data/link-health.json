@@ -1834,5 +1834,1505 @@
   "ok": true,
   "why": "matched h50,شاومي",
   "at": 1798316417.192322
+ },
+ "https://2b.com.eg/ar/samsung-galaxy-a16-4gb-ram-128gb-grey.html": {
+  "page": "c07.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316792.7565043
+ },
+ "https://2b.com.eg/ar/samsung-galaxy-a17-5g-8gb-ram-256gb-gray.html": {
+  "page": "c08.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316792.754379
+ },
+ "https://2b.com.eg/ar/zanussi-electric-water-heater-50-liter-digital-display-termo-smart-white-5441.html": {
+  "page": "c41.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316792.752864
+ },
+ "https://2b.com.eg/ar/toshiba-inverter-refrigerator-gross-388-liter-net-338-liter-2-doors-no-frost-starry-silver-gr-rt468we-pmn-49-pro.html": {
+  "page": "c55.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316792.7602625
+ },
+ "https://www.mi.com/eg/product/xiaomi-smart-air-purifier-4/": {
+  "page": "c74.html",
+  "name": "",
+  "status": "200",
+  "title": "جميع المواصفات والميزات الخاصة بـ Xiaomi Smart Air Purifier 4 | Xiaomi مصر",
+  "og": "جميع المواصفات والميزات الخاصة بـ Xiaomi Smart Air Purifier 4 | Xiaomi مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316794.5733192
+ },
+ "https://www.mi.com/eg/product/mi-air-purifier-pro-h/": {
+  "page": "c74.html",
+  "name": "",
+  "status": "200",
+  "title": "Mi Air Purifier Pro H - Xiaomi مصر",
+  "og": "Mi Air Purifier Pro H - Xiaomi مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316793.7353609
+ },
+ "https://www.philips.com.eg/ar/c-p/BRI955_40/lumea-ipl-9000-series-ipl-hair-removal-device-with-senseiq": {
+  "page": "c83.html",
+  "name": "",
+  "status": "200",
+  "title": "Lumea IPL 9000 Series جهاز إزالة الشعر بتقنية IPL مع SenseIQ BRI955/40 | Philips",
+  "og": "Lumea IPL 9000 Series",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316793.9396753
+ },
+ "https://www.mi.com/eg/product/xiaomi-tv-a-pro-55-2026/specs/": {
+  "page": "c84.html",
+  "name": "",
+  "status": "200",
+  "title": "Xiaomi Tv A Pro 55 2026 المواصفات والميزات | Xiaomi مصر",
+  "og": "Xiaomi Tv A Pro 55 2026 المواصفات والميزات | Xiaomi مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316793.3187556
+ },
+ "https://www.mi.com/eg/product/xiaomi-tv-a-55-2025/specs/": {
+  "page": "c84.html",
+  "name": "",
+  "status": "200",
+  "title": "Xiaomi TV A 55 2025 تخصيص - Xiaomi مصر",
+  "og": "Xiaomi TV A 55 2025 تخصيص - Xiaomi مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.50835
+ },
+ "https://beurer.eg/products/ts-17": {
+  "page": "c85.html",
+  "name": "",
+  "status": "429",
+  "title": "",
+  "og": "",
+  "ok": null,
+  "why": "blocked 429",
+  "at": 1798316792.9025576
+ },
+ "https://www.beurer.com/global/p/20017/": {
+  "page": "c85.html",
+  "name": "",
+  "status": "ERR",
+  "title": "'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte",
+  "og": "",
+  "ok": false,
+  "why": "status ERR",
+  "at": 1798316793.8219764
+ },
+ "https://beurer.eg/products/hk-145-cosy-weight": {
+  "page": "c85.html",
+  "name": "",
+  "status": "429",
+  "title": "",
+  "og": "",
+  "ok": null,
+  "why": "blocked 429",
+  "at": 1798316793.3809605
+ },
+ "https://www.aristonchannel.com/eg-en/products/built-in-ovens/built-in-oven-60-cm-72-l-aroe-6r253h-xna": {
+  "page": "c90.html",
+  "name": "",
+  "status": "403",
+  "title": "Access Denied",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316793.6339233
+ },
+ "https://www.aristonchannel.com/eg-en/products/built-in-ovens/built-in-oven-60-cm-72-l-aroe-6r395c-xna": {
+  "page": "c90.html",
+  "name": "",
+  "status": "403",
+  "title": "Access Denied",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316794.1086893
+ },
+ "https://fresh.com.eg/ar/products/fresh-built-in-oven-60-c-m-geofr60cms": {
+  "page": "c90.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : Fresh Built-In Oven 60 c.m - GEOFR60CMS",
+  "og": "Fresh Built-In Oven 60 c.m - GEOFR60CMS",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316794.2410645
+ },
+ "https://fresh.com.eg/": {
+  "page": "credits.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : فريش للأجهزة المنزلية - تسوق الأن عروض الأونلاين",
+  "og": "فريش للأجهزة المنزلية - تسوق الأن عروض الأونلاين",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316794.1634214
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-ceramic-heater-2000-watt-16-meter-remote-black-tph-2000df": {
+  "page": "p20.html",
+  "name": "",
+  "status": "200",
+  "title": "Tornado Ceramic Heater 16m Remote TPH-2000DF | Elaraby Group",
+  "og": "Tornado Ceramic Heater 16m Remote TPH-2000DF | Elaraby Group",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.7797556
+ },
+ "https://www.delonghi.com/en/p/oil-filled-radiators-trrs0920c-radia-s-oil-filled-radiator/TRRS0920C.html?pid=0185390302": {
+  "page": "p20.html",
+  "name": "",
+  "status": "200",
+  "title": "Radia S TRRS0920C | De&#x27;Longhi EN",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.4363124
+ },
+ "https://www.delonghi.com/en-gb/p/radias-trrs0715e-radia-s-oil-filled-radiator/TRRS0715E.html": {
+  "page": "p20.html",
+  "name": "",
+  "status": "200",
+  "title": "Radia S Oil filled radiator 1.5KW Electric Timer TRRS0715E | Radiator| De&#x27;Longhi GB",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.4999075
+ },
+ "https://www.ariston.com/ar-me/muntajat/sakhanat-miyah-kehrubaiya/khazzan-mutawassit/pro1-eco/": {
+  "page": "p21.html",
+  "name": "",
+  "status": "200",
+  "title": "Pro1 Eco - سخان مياه كهربائي متوسط السعة | Ariston",
+  "og": "Pro1 Eco - سخان مياه كهربائي متوسط السعة | Ariston",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.711362
+ },
+ "https://devicecheck.gsma.com/rtlapp/index": {
+  "page": "p76.html",
+  "name": "",
+  "status": "ERR",
+  "title": "'utf-8' codec can't decode byte 0xf1 in position 10308: invalid continuation byt",
+  "og": "",
+  "ok": false,
+  "why": "status ERR",
+  "at": 1798316794.92885
+ },
+ "https://www.mi.com/global/product/redmi-note-14-pro/specs/": {
+  "page": "c06.html",
+  "name": "",
+  "status": "200",
+  "title": "Redmi Note 14 Pro Specs - Xiaomi Global",
+  "og": "Redmi Note 14 Pro Specs - Xiaomi Global",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.7037158
+ },
+ "https://www.realme.com/global/realme-16-5g/specs": {
+  "page": "c06.html",
+  "name": "",
+  "status": "200",
+  "title": "realme 16 5G Full Specifications &amp; Features | realme Global",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316796.8437104
+ },
+ "https://2b.com.eg/ar/samsung-galaxy-a07-4gb-ram-64gb-black.html": {
+  "page": "c07.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316795.5670133
+ },
+ "https://2b.com.eg/ar/samsung-galaxy-a08-4gb-ram-128gb-green.html": {
+  "page": "c07.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316795.570953
+ },
+ "https://2b.com.eg/ar/xiaomi-redmi-note-14-pro-plus-12gb-ram-512gb-black.html": {
+  "page": "c16.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316795.6290073
+ },
+ "https://2b.com.eg/ar/realme-16-pro-12gb-ram-256gb-grey.html": {
+  "page": "c16.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316795.6353464
+ },
+ "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbdeub/": {
+  "page": "c17.html",
+  "name": "",
+  "status": "200",
+  "title": "Samsung Galaxy S25 FE | Features &amp; Specs | Samsung UK",
+  "og": "Buy Galaxy S25, S25 Plus &amp; S25 FE | Price | Samsung UK",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316796.1666603
+ },
+ "https://www.oppo.com/en/smartphones/series-reno/reno16/specs/": {
+  "page": "c17.html",
+  "name": "",
+  "status": "200",
+  "title": "OPPO Reno16 5G Specs | OPPO Global",
+  "og": "OPPO Reno16 5G Specs | OPPO Global",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.7449074
+ },
+ "https://support.apple.com/en-us/111831": {
+  "page": "c17.html",
+  "name": "",
+  "status": "200",
+  "title": "iPhone 15 - Tech Specs - Apple Support",
+  "og": "iPhone 15 - Tech Specs - Apple Support",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.7886713
+ },
+ "https://www.apple.com/iphone-16/specs/": {
+  "page": "c17.html",
+  "name": "",
+  "status": "200",
+  "title": "iPhone 16 - Technical Specifications - Apple",
+  "og": "iPhone 16 - Technical Specifications",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316796.21757
+ },
+ "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a56-5g-awesome-olive-256gb-sm-a566bzgymea/": {
+  "page": "c20.html",
+  "name": "",
+  "status": "200",
+  "title": "سامسونج جالكسي A56 5G - أخضر زيتوني 256GB | سامسونج مصر",
+  "og": "سعر ومواصفات سامسونج A56 5G أخضر زيتوني 256GB | سامسونج مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316798.547498
+ },
+ "https://www.honor.com/global/phones/honor-600/": {
+  "page": "c20.html",
+  "name": "",
+  "status": "200",
+  "title": "HONOR 600, Turn Moments into Motion - HONOR Global",
+  "og": "HONOR 600, Turn Moments into Motion - HONOR Global",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316797.2246292
+ },
+ "https://www.oppo.com/en/smartphones/series-reno/reno16-f/specs/": {
+  "page": "c20.html",
+  "name": "",
+  "status": "200",
+  "title": "OPPO Reno16 F 5G Specs | OPPO Global",
+  "og": "OPPO Reno16 F 5G Specs | OPPO Global",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316795.875536
+ },
+ "https://btech.com/ar/p/samsung-galaxy-s25-ultra-256gb-12gb-5g-dual-sim-titanium-grey1": {
+  "page": "c28.html",
+  "name": "",
+  "status": "200",
+  "title": "سامسونج جالكسي S25 الترا ، سعة 256 جيجا بايت - رمادي تيتانيوم | بي تك",
+  "og": "سامسونج جالكسي S25 الترا ، سعة 256 جيجا بايت - رمادي تيتانيوم | بي تك",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316796.2901194
+ },
+ "https://fresh.com.eg/ar/products/fresh-heater-2000-watt-3d-1": {
+  "page": "c30.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : دفاية فريش 1200 وات - ثنائية الأبعاد/ 3 شمعة",
+  "og": "دفاية فريش 1200 وات - ثنائية الأبعاد/ 3 شمعة",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316796.8597047
+ },
+ "https://2b.com.eg/ar/samsung-tv-43-inch-led-fhd-smart-built-in-receiver-black-ua43f6000.html": {
+  "page": "c44.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.26385
+ },
+ "https://2b.com.eg/ar/ultra-tv-43-inch-smart-fhd-led-ut43sel4.html": {
+  "page": "c44.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.3129947
+ },
+ "https://2b.com.eg/ar/xiaomi-tv-43-inch-led-fhd-smart-google-tv-with-built-in-receiver-l43mb-afme-2026.html": {
+  "page": "c44.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.3343503
+ },
+ "https://2b.com.eg/ar/fresh-microwave-20-liter-700-watt-silver-fmw-20mc-s-23231.html": {
+  "page": "c48.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.3650231
+ },
+ "https://2b.com.eg/ar/midea-digital-solo-microwave-25-liter-900-watt-inverter-black-am9p022vb.html": {
+  "page": "c48.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.3870895
+ },
+ "https://2b.com.eg/ar/toshiba-microwave-25-liter-1000-watt-inverter-with-grill-black-mw3eg25pei-bk.html": {
+  "page": "c48.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.4209769
+ },
+ "https://2b.com.eg/ar/ariston-front-loading-washing-machine-8-kg-1400-rpm-inverter-15-program-grey-wfst8gwhr.html": {
+  "page": "c50.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.4417646
+ },
+ "https://2b.com.eg/en/samsung-galaxy-a27-5g-8gb-ram-128gb-black.html": {
+  "page": "c57.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.4766648
+ },
+ "https://2b.com.eg/ar/samsung-galaxy-tab-a11-plus-5g-6gb-ram-128gb-gray.html": {
+  "page": "c79.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.487847
+ },
+ "https://2b.com.eg/ar/apple-ipad-a16-wi-fi-6gb-ram-128gb-blue.html": {
+  "page": "c79.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316796.532361
+ },
+ "https://www.philips.com.eg/ar/c-p/_30/protectiveclean-5100-sonic-electric-toothbrush": {
+  "page": "c81.html",
+  "name": "",
+  "status": "404",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 404",
+  "at": 1798316797.2473197
+ },
+ "https://www.philips.com.eg/ar/c-p/_23/protectiveclean-6100-sonic-electric-toothbrush": {
+  "page": "c81.html",
+  "name": "",
+  "status": "404",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 404",
+  "at": 1798316797.3006527
+ },
+ "https://www.philips.com.eg/ar/c-p/_04/diamondclean-sonic-electric-toothbrush": {
+  "page": "c81.html",
+  "name": "",
+  "status": "404",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 404",
+  "at": 1798316798.180054
+ },
+ "https://www.beurer.com/global/p/30083/": {
+  "page": "c85.html",
+  "name": "",
+  "status": "ERR",
+  "title": "'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte",
+  "og": "",
+  "ok": false,
+  "why": "status ERR",
+  "at": 1798316797.8029873
+ },
+ "https://beurer.eg/products/hk-123-xxl-cosy-grey-green-planet": {
+  "page": "c85.html",
+  "name": "",
+  "status": "429",
+  "title": "",
+  "og": "",
+  "ok": null,
+  "why": "blocked 429",
+  "at": 1798316797.304029
+ },
+ "https://www.samsung.com/eg/tvs/uhd-4k-tv/u8000h-65-inch-crystal-uhd-4k-smart-tv-ua65u8000huxeg/": {
+  "page": "c87.html",
+  "name": "",
+  "status": "200",
+  "title": "سعر ومواصفات تلفزيون Crystal UHD 4K 65 بوصة | سامسونج مصر",
+  "og": "سعر ومواصفات تلفزيون Crystal UHD 4K 65 بوصة | سامسونج مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316797.8679209
+ },
+ "https://2b.com.eg/ar/samsung-u8000h-tv-65-inch-4k-uhd-smart-led-built-in-receiver-ua65u8000h.html": {
+  "page": "c87.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316797.3569322
+ },
+ "https://2b.com.eg/ar/kajito-tv-65-inch-4k-smart-frameless-mini-led-with-built-in-receiver-k65ma500d.html": {
+  "page": "c87.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316797.3674617
+ },
+ "https://consumer.huawei.com/uk/headphones/freebuds7i/specs/": {
+  "page": "c92.html",
+  "name": "",
+  "status": "200",
+  "title": "HUAWEI FreeBuds 7i Specifications – HUAWEI UK",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316798.707321
+ },
+ "https://www.soundcore.com/products/a3954-liberty-4-pro-tws-earbuds": {
+  "page": "c92.html",
+  "name": "",
+  "status": "200",
+  "title": "Liberty 4 Pro Noise Cancelling Earbuds - soundcore US",
+  "og": "Liberty 4 Pro Noise Cancelling Earbuds - soundcore US",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316797.7823215
+ },
+ "https://2b.com.eg/": {
+  "page": "credits.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316797.8597507
+ },
+ "https://www.lg.com/eg_en/": {
+  "page": "credits.html",
+  "name": "",
+  "status": "200",
+  "title": "Shop Electronics &amp; Home Appliances at the Best Price | LG Egypt",
+  "og": "Shop LG Electronics: TVs, Home Entertainment &amp; Appliances at the Best Price | LG Egypt",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316798.2883394
+ },
+ "https://www.samsung.com/eg/": {
+  "page": "credits.html",
+  "name": "",
+  "status": "200",
+  "title": "سامسونج مصر | موبايلات | تلفزيونات | أجهزة كهربائية ومنزلية",
+  "og": "سامسونج مصر | موبايلات | تلفزيونات | أجهزة كهربائية ومنزلية",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316798.195051
+ },
+ "https://www.jumia.com.eg/": {
+  "page": "credits.html",
+  "name": "",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316797.9419947
+ },
+ "https://www.tp-link.com/": {
+  "page": "credits.html",
+  "name": "",
+  "status": "200",
+  "title": "TP-Link: Your Smart Home, Simplified",
+  "og": "TP-Link: Your Smart Home, Simplified",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316798.3853524
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-electric-water-heater-80-liter-enamel-led-lamp-white-teee-80mw": {
+  "page": "p21.html",
+  "name": "",
+  "status": "200",
+  "title": "Tornado Water Heater 80 Liter Price TEEE-80MW | Elaraby Group",
+  "og": "Tornado Water Heater 80 Liter Price TEEE-80MW | Elaraby Group",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316798.3602798
+ },
+ "https://fresh.com.eg/ar/products/fresh-electric-water-heater-relax-50-liters": {
+  "page": "p21.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : سخان مياة كهرباء فريش ريلاكس 50 لتر / تسوق الأن",
+  "og": "سخان مياة كهرباء فريش ريلاكس 50 لتر / تسوق الأن",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316798.7621548
+ },
+ "https://www.elarabygroup.com/ar/tornado-gas-water-heater-10-l-petroleum-gas-white-ghe-10ctemp-w": {
+  "page": "p23.html",
+  "name": "",
+  "status": "200",
+  "title": "سخان تورنيدو غاز 10 لتر ديجيتال GHE-10CTEMP-W | العربى جروب",
+  "og": "سخان تورنيدو غاز 10 لتر ديجيتال GHE-10CTEMP-W | العربى جروب",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316800.232372
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-gas-water-heater-10-l-natural-gas-white-gh-mp10sn-w": {
+  "page": "p23.html",
+  "name": "",
+  "status": "200",
+  "title": "Tornado Water Heater Gas 10 Liter GH-MP10SN-W | Elaraby Group",
+  "og": "Tornado Water Heater Gas 10 Liter GH-MP10SN-W | Elaraby Group",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316800.827014
+ },
+ "https://fresh.com.eg/ar/products/fresh-gas-water-heater-6-liters-silver-f-lng": {
+  "page": "p23.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : Fresh Gas Water Heater 6 Liters Silver F LNG",
+  "og": "Fresh Gas Water Heater 6 Liters Silver F LNG",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316798.9306996
+ },
+ "https://fresh.com.eg/ar/products/fresh-washing-machine-08-kgs-inverter-direct-drive-pc-bls": {
+  "page": "p24.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : Fresh Washing Machine 08 Kgs Inverter Direct Drive PC-BLS",
+  "og": "Fresh Washing Machine 08 Kgs Inverter Direct Drive PC-BLS",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316799.0991037
+ },
+ "https://www.lg.com/eg_ar/washer-dryers/front-loading-washing-machines/fh4g6tdy6/": {
+  "page": "p24.html",
+  "name": "",
+  "status": "200",
+  "title": "غسالة 8 كيلو تتميز بخاصية البخار و باب كروم - FH4G6TDY6 | إل جي مصر",
+  "og": "غسالة 8 كيلو تتميز بخاصية البخار و باب كروم - FH4G6TDY6 | إل جي مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316799.4124155
+ },
+ "https://www.elarabygroup.com/pub/en/toshiba-43-inch-4k-smart-frameless-led-tv-built-in-receiver-3-hdmi-2-usb-inputs-43u5965ea": {
+  "page": "p25.html",
+  "name": "",
+  "status": "404",
+  "title": "404 Not Found",
+  "og": "404 Not Found",
+  "ok": false,
+  "why": "status 404",
+  "at": 1798316800.2041726
+ },
+ "https://www.samsung.com/eg/tvs/uhd-4k-tv/u8000f-43-inch-crystal-uhd-4k-smart-tv-ua43u8000fuxeg/": {
+  "page": "p25.html",
+  "name": "",
+  "status": "200",
+  "title": "سعر ومواصفات تلفزيون سامسونج U8000F 43 بوصة | سامسونج مصر",
+  "og": "سعر ومواصفات تلفزيون سامسونج U8000F 43 بوصة | سامسونج مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316799.3316555
+ },
+ "https://www.tcl.com/eg/ar/tvs/s5k": {
+  "page": "p25.html",
+  "name": "",
+  "status": "200",
+  "title": "تلفزيون TCL S5K-2K QLED - 32/43 بوصة Google TV | TCL Egypt",
+  "og": "تلفزيون TCL S5K-2K QLED - 32/43 بوصة Google TV | TCL Egypt",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316800.4221652
+ },
+ "https://www.elarabygroup.com/pub/en/sharp-split-air-conditioner-1-5hp-cool-heat-inverter-digital-plasmacluster-silver-color-ay-xp12uhe": {
+  "page": "p26.html",
+  "name": "",
+  "status": "200",
+  "title": "Sharp Air Conditioner 1.5 HP AY-XP12UHE | Elaraby Group",
+  "og": "Sharp Air Conditioner 1.5 HP AY-XP12UHE | Elaraby Group",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316801.8522956
+ },
+ "https://www.lg.com/eg_ar/residential-air-conditioners/single-split-inverter-air-conditioners/s3-w121a1ca/": {
+  "page": "p26.html",
+  "name": "",
+  "status": "200",
+  "title": "إل جيInverter 1.5 AIحصان تبريد وتدفئة | إل جي مصر",
+  "og": "إل جيInverter 1.5 AIحصان تبريد وتدفئة | إل جي مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316802.7460065
+ },
+ "https://www.lg.com/eg_ar/residential-air-conditioners/single-split-inverter-air-conditioners/s4-q12ja3ae/": {
+  "page": "p26.html",
+  "name": "",
+  "status": "200",
+  "title": "إل جي1.5 STD حصان تبريد فقط Inverter DUALCOOL - S4-Q12JA3AE | إل جي مصر",
+  "og": "إل جيInverter 1.5 STDحصان تبريد فقط | إل جي مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316800.6863997
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-steam-iron-2200-watt-ceramic-non-stick-soleplate-blue-orange-colors-tst-2200": {
+  "page": "p27.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316800.2622051
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-steam-iron-1800-watt-teflon-non-stick-soleplate-red-baby-blue-or-violet-colors-tst-1800": {
+  "page": "p27.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316800.2947617
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-stand-steam-iron-2200-2600-watt-white-x-black-color-tst-ss2600": {
+  "page": "p27.html",
+  "name": "",
+  "status": "200",
+  "title": "Buy Tornado Stand Steam Iron TST-SS2600 | Elaraby Group",
+  "og": "Buy Tornado Stand Steam Iron TST-SS2600 | Elaraby Group",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316802.1301286
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-electric-blender-600-watt-1-5-liter-mill-chopper-white-tbl-500w": {
+  "page": "p28.html",
+  "name": "",
+  "status": "200",
+  "title": "Tornado Electric Blender with Chopper TBL-500W | Elaraby Group",
+  "og": "Tornado Electric Blender with Chopper TBL-500W | Elaraby Group",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316802.401781
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-hand-blender-600-watt-chopper-whisk-white-hb-600gwt": {
+  "page": "p28.html",
+  "name": "",
+  "status": "200",
+  "title": "Tornado Hand Blender best price HB-600GWT | Elaraby Group",
+  "og": "Tornado Hand Blender best price HB-600GWT | Elaraby Group",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316802.8457592
+ },
+ "https://fresh.com.eg/en/products/fresh-turbo-mix-blender-with-2-mill": {
+  "page": "p28.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : Fresh Turbo Mix Blender with 2 Mill",
+  "og": "Fresh Turbo Mix Blender with 2 Mill",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316801.4547284
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-microwave-solo-25-litre-900-watt-silver-color-tm-25ms": {
+  "page": "p29.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316801.4854364
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-microwave-grill-25-litre-900-watt-silver-color-grill-10-cooking-menus-mom-c25bbe-s": {
+  "page": "p29.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316801.518486
+ },
+ "https://fresh.com.eg/en/products/fresh-microwave-oven-25-l-black-with-grill-fmw-25kcg": {
+  "page": "p29.html",
+  "name": "",
+  "status": "404",
+  "title": "Fresh.com : Fresh",
+  "og": "Fresh",
+  "ok": false,
+  "why": "status 404",
+  "at": 1798316802.008272
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-toaster-2-slices-850-watt-black-color-tt-852-b": {
+  "page": "p30.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316801.884619
+ },
+ "https://www.elarabygroup.com/ar/tornado-pail-can-vacuum-cleaner-2200-watt-burgundy-tvc-2200b": {
+  "page": "p31.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316801.916522
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-vacuum-cleaner-1800-watt-anti-bacteria-filter-grey-tvc-180sg": {
+  "page": "p31.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316801.9505117
+ },
+ "https://fresh.com.eg/en/products/fresh-vacuum-cleaner-power-2000-watt-bagless-red-black": {
+  "page": "p31.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : Fresh Vacuum Cleaner Power 2000 Watt Bagless - Red/Black",
+  "og": "Fresh Vacuum Cleaner Power 2000 Watt Bagless - Red/Black",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316802.5486531
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-stainless-steel-kettle-1-7-liter-1850-2200-watt-stainless-color-tks-2217e": {
+  "page": "p32.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316802.0410297
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-glass-kettle-1-7-liter-1850-2200-watt-glass-transparent-color-tkg-2117": {
+  "page": "p32.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316802.0738268
+ },
+ "https://fresh.com.eg/en/products/fresh-kettle-egk17000-1-7-liter-glass": {
+  "page": "p32.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : Fresh Kettle - EGK17000 - 1.7 Liters Glass",
+  "og": "Fresh Kettle - EGK17000 - 1.7 Liters Glass",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316802.62007
+ },
+ "https://www.asus.com/eg-en/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/": {
+  "page": "p33.html",
+  "name": "",
+  "status": "200",
+  "title": "ASUS Vivobook 15 (X1504) - Tech Specs｜Laptops For Home｜ASUS Egypt",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316803.8397481
+ },
+ "https://www.asus.com/eg/laptops/for-home/vivobook/vivobook-15-m1502/techspec/": {
+  "page": "p33.html",
+  "name": "",
+  "status": "200",
+  "title": "ASUS Vivobook 15 (M1502) | لابتوب الاستخدام اليومي| ASUS مصر - المواصفات",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316803.3774283
+ },
+ "https://psref.lenovo.com/Detail/IdeaPad_Slim_3_15IRU8?M=82X700EGFE": {
+  "page": "p33.html",
+  "name": "",
+  "status": "200",
+  "title": "Lenovo PSREF",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316802.976543
+ },
+ "https://www.lg.com/eg_ar/dishwashers/dfb325hs/": {
+  "page": "p34.html",
+  "name": "",
+  "status": "200",
+  "title": "غسالة أطباق سعة 14 فرد فضية - DFB325HS | إل جي مصر",
+  "og": "غسالة صحون إل جي بالبخار ™QuadWash ،إعداد المكان14، تقنية EasyRack™ Plus، محرك الدفع المباشر، تقنية ™ThinQ - DFB325HS | ",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316802.8580644
+ },
+ "https://www.lg.com/eg_ar/dishwashers/dfc287hvs/": {
+  "page": "p34.html",
+  "name": "",
+  "status": "200",
+  "title": "غسالة أطباق بـ 14مكان تخزين- DFC287HVS | إل جي مصر",
+  "og": "غسالة أطباق ™QuadWash بـ 14 مكان تخزين- فضي - DFC287HVS | إل جي مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316807.156185
+ },
+ "https://www.bosch-home.com/eg/en/product/dishwashers/freestandingdishwashers/fsdishwasherswith60cmwidth/SMS6ECI83T": {
+  "page": "p34.html",
+  "name": "",
+  "status": "200",
+  "title": "SMS6ECI83T free-standing dishwasher | BOSCH EG",
+  "og": "SMS6ECI83T free-standing dishwasher | BOSCH EG",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316803.6578586
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-hair-straightener-straightening-curling-avocado-oil-infused-plates-green-x-grey-color-tsl-ang": {
+  "page": "p35.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316802.8960485
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-curling-iron-waving-hair-ceramic-plates-maroon-color-try-2sm": {
+  "page": "p35.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316802.9268444
+ },
+ "https://www.philips.com.eg/ar/c-p/BHS377_00/straightcare-essential-thermoprotect-straightener": {
+  "page": "p35.html",
+  "name": "",
+  "status": "200",
+  "title": "StraightCare Essential جهاز تمليس الشعر مع ThermoProtect BHS377/00 | Philips",
+  "og": "StraightCare Essential",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316803.008597
+ },
+ "https://www.samsung.com/eg/refrigerators/bottom-mount-freezer/rb7300t-spacemax-340l-silver-rb34t671fs9-mr/": {
+  "page": "p36.html",
+  "name": "",
+  "status": "200",
+  "title": "ثلاجة سامسونج RB7300T بسعة 340 لتر فضي | سامسونج مصر",
+  "og": "ثلاجة سامسونج RB7300T بسعة 340 لتر فضي | سامسونج مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316803.309217
+ },
+ "https://www.elarabygroup.com/pub/en/toshiba-refrigerator-no-frost-350-liter-2-doors-in-silver-color-gr-ef37-s": {
+  "page": "p36.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316803.0374064
+ },
+ "https://fresh.com.eg/en/products/fresh-refrigerator-fnt-b400-kt-369-liters-stainless": {
+  "page": "p36.html",
+  "name": "",
+  "status": "404",
+  "title": "Fresh.com : Fresh",
+  "og": "Fresh",
+  "ok": false,
+  "why": "status 404",
+  "at": 1798316803.449478
+ },
+ "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a16-black-128gb-sm-a165fzkdmea/": {
+  "page": "p38.html",
+  "name": "",
+  "status": "200",
+  "title": "جميع هواتف سامسونج جالكسي الذكية | سامسونج مصر",
+  "og": "جميع هواتف سامسونج جالكسي الذكية | سامسونج مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316803.9758651
+ },
+ "https://www.mi.com/eg/product/redmi-note-14/specs/": {
+  "page": "p38.html",
+  "name": "",
+  "status": "200",
+  "title": "REDMI Note 14 المواصفات والميزات | Xiaomi مصر",
+  "og": "REDMI Note 14 المواصفات والميزات | Xiaomi مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316804.7692385
+ },
+ "https://www.realme.com/eg/more-products/realme-c75/specs": {
+  "page": "p38.html",
+  "name": "",
+  "status": "200",
+  "title": "مواصفات ريلمي C75 - ريلمي العراق",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316804.7165892
+ },
+ "https://www.lg.com/eg_en/monitors/full-hd-qhd/24mp400-b/": {
+  "page": "p41.html",
+  "name": "",
+  "status": "200",
+  "title": "23.8&quot; IPS Full HD Monitor with 3-Side Virtually Borderless Design - 24MP400-B | LG Egypt",
+  "og": "23.8&quot; IPS Full HD Monitor with 3-Side Virtually Borderless Design - 24MP400-B | LG Egypt",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316806.8213584
+ },
+ "https://www.samsung.com/eg/monitors/gaming/odyssey-g3-g30d-24-inch-180hz-freesync-ls24dg300euxen/": {
+  "page": "p41.html",
+  "name": "",
+  "status": "200",
+  "title": "شاشة الألعاب Odyssey G3 بحجم 24 بوصة 180Hz | سامسونج مصر",
+  "og": "اشتر شاشة الألعاب Odyssey G3 بحجم 24 بوصة 180Hz | سامسونج مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316804.1945477
+ },
+ "https://www.samsung.com/eg/business/monitors/high-resolution/s60ua-24-inch-ips-uhd-4k-ls24a600ucmxeg/": {
+  "page": "p41.html",
+  "name": "",
+  "status": "200",
+  "title": "شاشة سامسونج S60UA 24 بوصة UHD 4K | سامسونج مصر للأعمال",
+  "og": "سعر ومواصفات شاشة S60UA 24 بوصة UHD 4K | سامسونج مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316804.2238925
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-ceiling-fan-56-inch-led-3-blades-white-tcf56l": {
+  "page": "p43.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316804.2296872
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-ceiling-fan-56-inch-3-metal-blades-5-speeds-white-color-tcf56ww": {
+  "page": "p43.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316804.2729256
+ },
+ "https://fresh.com.eg/ar/products/fresh-fan-ceiling-typhoon-56-inch": {
+  "page": "p43.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : Fresh Fan Ceiling Typhoon 56 Inch",
+  "og": "Fresh Fan Ceiling Typhoon 56 Inch",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316804.8193185
+ },
+ "https://www.philips.com.eg/ar/c-p/SCF286_01/4-in-1-electric-steam-sterilizer": {
+  "page": "p44.html",
+  "name": "",
+  "status": "200",
+  "title": "Avent جهاز تعقيم كهربائي بالبخار 4 في 1 SCF286/01 | Philips",
+  "og": "Philips Avent",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316805.1080391
+ },
+ "https://www.philips.com.eg/ar/c-p/SCF285_01/3-in-1-electric-steam-sterilizer": {
+  "page": "p44.html",
+  "name": "",
+  "status": "200",
+  "title": "Avent جهاز تعقيم بالبخار كهربائي 3 في 1 SCF285/01 | Philips",
+  "og": "Philips Avent",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316805.6321142
+ },
+ "https://www.philips.com.eg/ar/c-p/SCF271_20/microwave-steam-sterilizer": {
+  "page": "p44.html",
+  "name": "",
+  "status": "200",
+  "title": "Avent جهاز التعقيم بالبخار - يوضع بالمايكرويف SCF271/20 | Philips",
+  "og": "Philips Avent",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316805.5667753
+ },
+ "https://www.logitechg.com/ar-eg/shop/p/g335-gaming-headset": {
+  "page": "p45.html",
+  "name": "",
+  "status": "200",
+  "title": "سماعة رأس سلكية G335 للألعاب | Logitech G",
+  "og": "سماعة رأس سلكية G335 للألعاب | Logitech G",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316805.1027293
+ },
+ "https://www.logitechg.com/ar-eg/shop/p/g432-7-1-surround-sound-gaming-headset": {
+  "page": "p45.html",
+  "name": "",
+  "status": "200",
+  "title": "سماعة رأس G432 للألعاب بصوت محيطي 7.1 من Logitech | Logitech G",
+  "og": "سماعة رأس G432 للألعاب بصوت محيطي 7.1 من Logitech | Logitech G",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316805.3941677
+ },
+ "https://www.logitechg.com/ar-sa/shop/p/g435-wireless-bluetooth-gaming-headset": {
+  "page": "p45.html",
+  "name": "",
+  "status": "200",
+  "title": "سماعة الرأس اللاسلكية Logitech G435 للألعاب | Logitech G",
+  "og": "سماعة الرأس اللاسلكية Logitech G435 للألعاب | Logitech G",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316805.4213617
+ },
+ "https://www.elarabygroup.com/pub/ar/tornado-kitchen-machine-800w-5-liter-stainless-bowl-red-sm5l-800rt": {
+  "page": "p46.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316805.4278057
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-kitchen-machine-700-watt-4-5-liter-stainless-steel-bowl-sm-700": {
+  "page": "p46.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316805.464591
+ },
+ "https://www.elarabygroup.com/pub/en/tornado-hand-mixer-400-watt-5-speeds-chopper-white-color-thm-400ss": {
+  "page": "p46.html",
+  "name": "",
+  "status": "202",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 202",
+  "at": 1798316805.4745092
+ },
+ "https://fresh.com.eg/en/products/fresh-gas-cooker-rock-90x60-safety-digital": {
+  "page": "p47.html",
+  "name": "",
+  "status": "404",
+  "title": "Fresh.com : Fresh",
+  "og": "Fresh",
+  "ok": false,
+  "why": "status 404",
+  "at": 1798316805.9522657
+ },
+ "https://fresh.com.eg/ar/products/fresh-gas-cooker-jumbo-stainless-90-60": {
+  "page": "p47.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : بوتاجاز فريش جامبو مروحة نحاس - 90 × 60 / 5 شعلة",
+  "og": "بوتاجاز فريش جامبو مروحة نحاس - 90 × 60 / 5 شعلة",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316805.9090474
+ },
+ "https://fresh.com.eg/ar/products/fresh-gas-cooker-professional-stainless-93": {
+  "page": "p47.html",
+  "name": "",
+  "status": "200",
+  "title": "Fresh.com : بوتاجاز فريش بروفيشنال أسود 90 سم - تسوق الأن",
+  "og": "بوتاجاز فريش بروفيشنال أسود 90 سم - تسوق الأن",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316806.0623646
+ },
+ "https://www.hp.com/sa-ar/products/printers/product-details/34443716": {
+  "page": "p50.html",
+  "name": "",
+  "status": "404",
+  "title": "404 | HP® المملكة العربية السعودية",
+  "og": "404",
+  "ok": false,
+  "why": "status 404",
+  "at": 1798316825.9209566
+ },
+ "https://support.hp.com/us-en/product/product-specs/hp-laserjet-mfp-m141w-printer-series/34443714": {
+  "page": "p50.html",
+  "name": "",
+  "status": "000",
+  "title": "",
+  "og": "",
+  "ok": false,
+  "why": "status 000",
+  "at": 1798316806.055315
+ },
+ "https://www.hp.com/emea_middle_east-ar/products/printers/product-details/34385647": {
+  "page": "p50.html",
+  "name": "",
+  "status": "200",
+  "title": "طابعة HP LaserJet MFP M236sdw‎‏ | HP® الشرق الأوسط",
+  "og": "",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316830.0203831
+ },
+ "https://en.canon-cna.com/business/products/office-printers/multifunction/black-and-white/i-sensys-mf440-series/specifications/": {
+  "page": "p50.html",
+  "name": "",
+  "status": "403",
+  "title": "Access Denied",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798316806.1663568
+ },
+ "https://www.tp-link.com/eg/home-networking/wifi-router/archer-c64/": {
+  "page": "p51.html",
+  "name": "",
+  "status": "200",
+  "title": "Archer C64 | AC1200 Wireless MU-MIMO WiFi Router | TP-Link Egypt",
+  "og": "AC1200 Wireless MU-MIMO WiFi Router",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316806.1672733
+ },
+ "https://www.tp-link.com/eg/home-networking/wifi-router/archer-c80/": {
+  "page": "p51.html",
+  "name": "",
+  "status": "200",
+  "title": "Archer C80 | AC1900 Wireless MU-MIMO Wi-Fi Router | TP-Link Egypt",
+  "og": "AC1900 Wireless MU-MIMO Wi-Fi Router",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316806.324527
+ },
+ "https://www.tp-link.com/eg/home-networking/wifi-router/archer-ax10/": {
+  "page": "p51.html",
+  "name": "",
+  "status": "200",
+  "title": "Archer AX10 | AX1500 Wi-Fi 6 Router | TP-Link Egypt",
+  "og": "AX1500 Wi-Fi 6 Router",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316806.3453557
+ },
+ "https://www.logitechg.com/ar-eg/shop/p/g502-hero-gaming-mouse": {
+  "page": "p52.html",
+  "name": "",
+  "status": "200",
+  "title": "ماوس الألعاب عالي الأداء G502 HERO‏ | Logitech G",
+  "og": "ماوس الألعاب عالي الأداء G502 HERO‏ | Logitech G",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316806.5727317
+ },
+ "https://www.logitechg.com/ar-eg/shop/p/g305-lightspeed-wireless-gaming-mouse": {
+  "page": "p52.html",
+  "name": "",
+  "status": "200",
+  "title": "ماوس الألعاب اللاسلكي G305 بتقنية Lightspeed اللاسلكية من Logitech",
+  "og": "ماوس الألعاب اللاسلكي G305 بتقنية Lightspeed اللاسلكية من Logitech",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316806.6265955
+ },
+ "https://www.logitechg.com/ar-eg/shop/p/g502-x-wired-lightforce": {
+  "page": "p52.html",
+  "name": "",
+  "status": "200",
+  "title": "ماوس الألعاب G502 X | ‏Logitech G",
+  "og": "ماوس الألعاب G502 X | ‏Logitech G",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316806.9597313
+ },
+ "https://www.philips.com.eg/ar/c-p/S3122_51/shaver-series-3000-wet-or-dry-electric-shaver": {
+  "page": "p53.html",
+  "name": "",
+  "status": "200",
+  "title": "Shaver series 3000 آلة حلاقة كهربائية للاستخدام الرطب أو الجاف S3122/51 | Philips",
+  "og": "Shaver series 3000",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316808.253392
+ },
+ "https://www.philips.com.eg/ar/c-p/S3144_00/shaver-3000-series-wet-dry-electric-shaver": {
+  "page": "p53.html",
+  "name": "",
+  "status": "200",
+  "title": "Shaver 3000 Series ماكينة الحلاقة الكهربائية للحلاقة الرطبة والجافة S3144/00 | Philips",
+  "og": "Shaver 3000 Series",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316807.8056116
+ },
+ "https://www.philips.com.eg/ar/c-p/S5588_30/shaver-series-5000-wet-dry-electric-shaver": {
+  "page": "p53.html",
+  "name": "",
+  "status": "200",
+  "title": "Shaver series 5000 آلة حلاقة كهربائية لحلاقة رطبة وجافة S5588/30 | Philips",
+  "og": "Shaver series 5000",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316807.967342
+ },
+ "https://www.mi.com/eg/product/xiaomi-robot-vacuum-e5/": {
+  "page": "p54.html",
+  "name": "",
+  "status": "200",
+  "title": "جميع المواصفات والميزات الخاصة بـ Xiaomi Robot Vacuum E5 | Xiaomi مصر",
+  "og": "جميع المواصفات والميزات الخاصة بـ Xiaomi Robot Vacuum E5 | Xiaomi مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316808.488538
+ },
+ "https://www.mi.com/eg/product/xiaomi-robot-vacuum-s40/": {
+  "page": "p54.html",
+  "name": "",
+  "status": "200",
+  "title": "جميع المواصفات والميزات الخاصة بـ Xiaomi Robot Vacuum S40 | Xiaomi مصر",
+  "og": "جميع المواصفات والميزات الخاصة بـ Xiaomi Robot Vacuum S40 | Xiaomi مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316809.1848154
+ },
+ "https://www.mi.com/eg/product/xiaomi-robot-vacuum-h50-pro/": {
+  "page": "p54.html",
+  "name": "",
+  "status": "200",
+  "title": "جميع المواصفات والميزات الخاصة بـ Xiaomi Robot Vacuum H50 Pro | Xiaomi مصر",
+  "og": "جميع المواصفات والميزات الخاصة بـ Xiaomi Robot Vacuum H50 Pro | Xiaomi مصر",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316809.3171518
+ },
+ "https://www.logitechg.com/ar-eg/shop/p/g213-rgb-gaming-keyboard": {
+  "page": "p56.html",
+  "name": "",
+  "status": "200",
+  "title": "لوحة مفاتيح الألعاب Logitech G213 Prodigy | Logitech G",
+  "og": "لوحة مفاتيح الألعاب Logitech G213 Prodigy | Logitech G",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316808.586431
+ },
+ "https://www.logitechg.com/ar-eg/shop/p/g413-mechanical-gaming-keyboard": {
+  "page": "p56.html",
+  "name": "",
+  "status": "200",
+  "title": "لوحة مفاتيح ألعاب G413 الميكانيكية ذات الإضاءة الخلفية من Logitech G",
+  "og": "لوحة مفاتيح ألعاب G413 الميكانيكية ذات الإضاءة الخلفية من Logitech G",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316808.7601192
+ },
+ "https://www.logitechg.com/ar-eg/shop/p/g512-x-75-gaming-keyboard": {
+  "page": "p56.html",
+  "name": "",
+  "status": "200",
+  "title": "لوحة المفاتيح ‎G512 X 75",
+  "og": "لوحة المفاتيح ‎G512 X 75",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316808.8581269
+ },
+ "https://www.philips.com.eg/ar/c-p/EP1221_20/series-1200-fully-automatic-espresso-machines": {
+  "page": "p57.html",
+  "name": "",
+  "status": "200",
+  "title": "Series 1200 آلات تحضير الإسبريسو الأوتوماتيكية بالكامل EP1221/20 | Philips",
+  "og": "Series 1200",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316809.641979
+ },
+ "https://www.philips.com.eg/ar/c-p/EP3241_50/series-3200-fully-automatic-espresso-machines": {
+  "page": "p57.html",
+  "name": "",
+  "status": "200",
+  "title": "السلسلة 3200 آلات تحضير الإسبريسو الأوتوماتيكية بالكامل EP3241/50 | Philips",
+  "og": "السلسلة 3200",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316809.8333426
+ },
+ "https://www.philips.com.eg/ar/c-p/BT1233_14/beardtrimmer-series-1000-beard-trimmer": {
+  "page": "p58.html",
+  "name": "",
+  "status": "200",
+  "title": "Beardtrimmer series 1000 آلة تقصير اللحية BT1233/14 | Philips",
+  "og": "Beardtrimmer series 1000",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316809.9768612
+ },
+ "https://www.philips.com.eg/ar/c-p/BT3208_13/beardtrimmer-series-3000-beard-trimmer": {
+  "page": "p58.html",
+  "name": "",
+  "status": "200",
+  "title": "Beardtrimmer series 3000 آلة تقصير اللحية BT3208/13 | Philips",
+  "og": "Beardtrimmer series 3000",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316810.4602895
+ },
+ "https://www.philips.com.eg/ar/c-p/MG5930_15/all-in-one-trimmer-series-5000": {
+  "page": "p58.html",
+  "name": "",
+  "status": "200",
+  "title": "All-in-One Trimmer Series 5000 MG5930/15 | Philips",
+  "og": "All-in-One Trimmer",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316810.6301587
+ },
+ "https://www.philips.com.eg/ar/c-p/SCD603_01/digital-video-baby-monitor": {
+  "page": "p59.html",
+  "name": "",
+  "status": "200",
+  "title": "Avent جهاز رقمي لمراقبة الأطفال بالفيديو SCD603/01 | Philips",
+  "og": "Philips Avent",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316810.8154154
+ },
+ "https://www.philips.com.eg/ar/c-p/SCD560_01/audio-monitors-dect-baby-monitor": {
+  "page": "p59.html",
+  "name": "",
+  "status": "200",
+  "title": "Avent Audio Monitors جهاز مراقبة الطفل بتقنية DECT SCD560/01 | Philips",
+  "og": "Philips Avent Audio Monitors",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316810.8617203
+ },
+ "https://www.philips.com.eg/ar/c-p/SCD486_00/analogue-baby-monitor-2-parent-units": {
+  "page": "p59.html",
+  "name": "",
+  "status": "200",
+  "title": "Avent جهاز مراقبة الطفل التناظري مع وحدتين خاصتين بالأهل SCD486/00 | Philips",
+  "og": "Philips Avent",
+  "ok": true,
+  "why": "no token to compare",
+  "at": 1798316811.1763597
  }
 }

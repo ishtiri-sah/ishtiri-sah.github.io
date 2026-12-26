@@ -64,6 +64,28 @@ def main():
                 continue
             name = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h.group(1))).strip()
             jobs.append((page, name, url))
+    if '--all' in sys.argv:
+        # main, 26 Dec: the gate only ever looked at the 207 links inside cards, while the site
+        # carries 3,207 distinct store URLs. --all sweeps every external link that points at a
+        # shop or a product page, most-used first, so coverage grows from the links that matter.
+        SKIP = ('fonts.googleapis.com', 'fonts.gstatic.com', 'www.youtube.com', 'www.tiktok.com',
+                'www.facebook.com', 'ishtiri-sah.github.io', 'creativecommons.org',
+                'commons.wikimedia.org', 'www.flickr.com', 'res.cloudinary.com', 'www.usb.org',
+                'www.amazon.')
+        counts = {}
+        for page in sorted(glob.glob('*.html')):
+            t = open(page, encoding='utf-8').read()
+            for m in re.finditer(r'href="(https?://[^"]+)"', t):
+                u = m.group(1)
+                if any(sk in u for sk in SKIP):
+                    continue
+                counts.setdefault(u, [page, 0])[1] += 1
+        extra = sorted(counts.items(), key=lambda kv: -kv[1][1])
+        for u, (page, n) in extra:
+            rec = health.get(u)
+            if rec and now - rec.get('at', 0) < DAYS * 86400:
+                continue
+            jobs.append((page, '', u))
     jobs = jobs[:MAXN]
     print('links to check now: %d' % len(jobs))
 

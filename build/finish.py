@@ -387,6 +387,8 @@ GATES = [
     ('blank runs collapse', ['build/fix-blank-runs.py', '--apply']),
     # Google wants a full instant in the schema's dates, not a bare day (Rich Results Test, 26 Dec)
     ('schema dates', ['build/fix-schema-dates.py', '--apply']),
+    # main, 26 Dec: we do not sell, so the schema may not describe a merchant
+    ('merchant fields out', ['build/strip-merchant-fields.py', '--apply']),
     ('cards', ['build/check-cards.py']),
     ('internal links', ['build/check-internal-links.py']),
     ('no page grows blank lines', ['build/check-blank-runs.py']),

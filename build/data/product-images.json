@@ -22,5 +22,22 @@
       "src": "/assets/img/products/c08-a56.webp",
       "alt": "سامسونج جالاكسي A56 ذاكرة 256 جيجا رام 8 جيجا"
     }
+  ],
+  "c20.html": [
+    {
+      "model": "A56",
+      "src": "/assets/img/products/c08-a56.webp",
+      "alt": "سامسونج جالاكسي A56 ذاكرة 256 جيجا رام 8 جيجا"
+    },
+    {
+      "model": "هونر 600",
+      "src": "/assets/img/products/c20-honor-600.webp",
+      "alt": "هونر 600 ذاكرة 256 جيجا رام 8 جيجا أسود"
+    },
+    {
+      "model": "Reno16",
+      "src": "/assets/img/products/c20-oppo-reno16f.webp",
+      "alt": "أوبو رينو 16 F 5G ذاكرة 256 جيجا رام 12 جيجا بنفسجي"
+    }
   ]
 }

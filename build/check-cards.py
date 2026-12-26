@@ -129,7 +129,9 @@ def check(path):
         src = m.group(1)
         if src.startswith(('http://', 'https://', 'data:')):
             continue
-        if not os.path.exists(os.path.normpath(os.path.join(page_dir, src))):
+        target = (os.path.join(ROOT, src.lstrip('/')) if src.startswith('/')
+                  else os.path.join(page_dir, src))
+        if not os.path.exists(os.path.normpath(target)):
             faults.append('%s: image does not resolve from this page — %s' % (rel, src))
         if src.endswith('.svg') and not re.fullmatch(r'[a-z0-9./-]+', src):
             faults.append('%s: icon name has characters that are not [a-z0-9-] — %s'

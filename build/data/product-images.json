@@ -245,5 +245,79 @@
       "src": "/assets/img/products/c21-mophie-409909304.webp",
       "alt": "موفي شاحن جداري 67 وات 409909304"
     }
+  ],
+  "c41.html": [
+    {
+      "model": "5411",
+      "src": "/assets/img/products/c41-olympic-electric.webp",
+      "alt": "أوليمبك Hero 5411"
+    },
+    {
+      "model": "5422",
+      "src": "/assets/img/products/c41-zanussi-electric.webp",
+      "alt": "زانوسي Termo Plus ++ 5422"
+    }
+  ],
+  "c42.html": [
+    {
+      "model": "5580",
+      "src": "/assets/img/products/c42-olympic-gas.webp",
+      "alt": "أوليمبك 5580"
+    }
+  ],
+  "c43.html": [
+    {
+      "model": "WFST87XA",
+      "src": "/assets/img/products/c43-beko-washing.webp",
+      "alt": "بيكو WFST87XA"
+    }
+  ],
+  "c46.html": [
+    {
+      "model": "SI181740A",
+      "src": "/assets/img/products/c46-mienta-steam.webp",
+      "alt": "ميانتا SI181740A"
+    },
+    {
+      "model": "NIJW650T",
+      "src": "/assets/img/products/c46-panasonic-steam.webp",
+      "alt": "باناسونيك NIJW650T"
+    },
+    {
+      "model": "SK-12012",
+      "src": "/assets/img/products/c46-sokany-garment.webp",
+      "alt": "سوكاني SK-12012"
+    }
+  ],
+  "c47.html": [
+    {
+      "model": "HB11938A",
+      "src": "/assets/img/products/c47-mienta-essentials.webp",
+      "alt": "ميانتا HB11938A"
+    },
+    {
+      "model": "BL1221A",
+      "src": "/assets/img/products/c47-mienta-countertop.webp",
+      "alt": "ميانتا BL1221A"
+    }
+  ],
+  "c49.html": [
+    {
+      "model": "UKS15EE1",
+      "src": "/assets/img/products/c49-ultra-kettle.webp",
+      "alt": "ألترا UKS15EE1"
+    },
+    {
+      "model": "TKS-2217E",
+      "src": "/assets/img/products/c49-tornado-kettle.webp",
+      "alt": "تورنيدو TKS-2217E"
+    }
+  ],
+  "c51.html": [
+    {
+      "model": "TSF01PKAU",
+      "src": "/assets/img/products/c51-smeg-toaster.webp",
+      "alt": "سميج TSF01PKAU"
+    }
   ]
 }

@@ -343,6 +343,11 @@
    "model": "TSF01PKAU",
    "src": "/assets/img/products/c51-smeg-toaster.webp",
    "alt": "سميج TSF01PKAU"
+  },
+  {
+   "model": "سميج TSF02PKUK",
+   "src": "/assets/img/products/c51-smeg-toaster-50-s-style-4-slice-1500-wat.webp",
+   "alt": "سميج TSF02PKUK"
   }
  ],
  "c52.html": [
@@ -442,6 +447,11 @@
    "model": "ML3-EM45PFI",
    "src": "/assets/img/products/c61-toshiba.webp",
    "alt": "توشيبا ML3-EM45PFI"
+  },
+  {
+   "model": "إل جي MH8265CIS",
+   "src": "/assets/img/products/c61-lg-microwave-neo-chef-technology-42-lite.webp",
+   "alt": "إل جي MH8265CIS"
   }
  ],
  "c62.html": [
@@ -776,6 +786,85 @@
    "model": "A08",
    "src": "/assets/img/products/c26-a08.webp",
    "alt": "سامسونج جالاكسي A08 ذاكرة 128 جيجا رام 6 جيجا"
+  }
+ ],
+ "c27.html": [
+  {
+   "model": "سامسونج جالكسي S26 FE 256 جيجا",
+   "src": "/assets/img/products/c27-samsung-galaxy-s26-fe-256-gb-8-gb-5g-dua.webp",
+   "alt": "سامسونج جالكسي S26 FE 256 جيجا"
+  }
+ ],
+ "c40.html": [
+  {
+   "model": "جاك NGH-3211B",
+   "src": "/assets/img/products/c40-jac-oil-heater-2000-watt-black-ngh-3211b.webp",
+   "alt": "جاك NGH-3211B"
+  }
+ ],
+ "c91.html": [
+  {
+   "model": "فريش فوري 9 كيلو وات",
+   "src": "/assets/img/products/c91-fresh-instant-heater-9-kw.webp",
+   "alt": "فريش فوري 9 كيلو وات"
+  }
+ ],
+ "c92.html": [
+  {
+   "model": "هواوي FreeBuds 7i",
+   "src": "/assets/img/products/c92-huawei-freebuds-7i-true-wireless-earphon.webp",
+   "alt": "هواوي FreeBuds 7i"
+  },
+  {
+   "model": "أنكر ساوندكور Liberty 4 Pro",
+   "src": "/assets/img/products/c92-anker-soundcore-liberty-4-pro-earbuds-bl.webp",
+   "alt": "أنكر ساوندكور Liberty 4 Pro"
+  }
+ ],
+ "c95.html": [
+  {
+   "model": "فريش باريس 20864",
+   "src": "/assets/img/products/c95-fresh-paris-builtin-pyramids-hood-90-cm.webp",
+   "alt": "فريش باريس 20864"
+  },
+  {
+   "model": "إل جي HC7Z3625S",
+   "src": "/assets/img/products/c95-lg-built-in-t-shape0hood-60cm-silver-hc7.webp",
+   "alt": "إل جي HC7Z3625S"
+  },
+  {
+   "model": "بوش سيريس 2 DWK095G60",
+   "src": "/assets/img/products/c95-bosch-built-in-hood-90cm-bk-dwk095g60.webp",
+   "alt": "بوش سيريس 2 DWK095G60"
+  }
+ ],
+ "c96.html": [
+  {
+   "model": "يونيون اير UFN205LBLBADS",
+   "src": "/assets/img/products/c96-unionaire-deep-freezer-no-frost-205l-5dr.webp",
+   "alt": "يونيون اير UFN205LBLBADS"
+  },
+  {
+   "model": "فريش Fnu-Lr250s",
+   "src": "/assets/img/products/c96-fresh-no-frost-deep-freezer-130-liters-s.webp",
+   "alt": "فريش Fnu-Lr250s"
+  },
+  {
+   "model": "وايت بوينت WPVF371B",
+   "src": "/assets/img/products/c96-white-point-deep-freezer-black-wpvf371b.webp",
+   "alt": "وايت بوينت WPVF371B"
+  }
+ ],
+ "c97.html": [
+  {
+   "model": "كاسيل MGP1800",
+   "src": "/assets/img/products/c97-castle-electric-meat-grinder-1800w-red-m.webp",
+   "alt": "كاسيل MGP1800"
+  },
+  {
+   "model": "كينوود MG700",
+   "src": "/assets/img/products/c97-kenwood-meat-grinder-2000-watt-mg700-54.webp",
+   "alt": "كينوود MG700"
   }
  ]
 }

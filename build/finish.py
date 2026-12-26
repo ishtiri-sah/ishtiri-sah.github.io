@@ -206,7 +206,6 @@ GATES = [
     ('conflict markers', ['build/check-conflict-markers.py']),
     ('dates in fields', ['build/check-date-in-fields.py']),
     ('section descriptions', ['build/check-section-descriptions.py']),
-    ('cards', ['build/check-cards.py']),
     ('page IDs', ['build/check-page-ids.py']),
     ('page dates', ['build/check-dates.py']),
     # the writer above runs early so later steps see fresh dates; this proves it covered them
@@ -362,6 +361,9 @@ GATES = [
     ('buy link model', ['build/check-buy-link-model.py']),
     ('hub line prices', ['build/check-hub-line-prices.py']),
     ('store labels', ['build/check-store-labels.py']),
+    # cards are written by the hub writers above; checking them before those ran reported
+    # 134 faults on a tree that was correct a step later (26 Dec)
+    ('cards', ['build/check-cards.py']),
     ('internal links', ['build/check-internal-links.py']),
 ]
 

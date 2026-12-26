@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Every price a comparison card prints, and the description of the page it sits on, come from
-the newest record for that product's store URL.
+"""Every price a page prints comes from the newest record for that product's store URL.
 
 main, 26 Dec: «سطر «السعر:» والكارت والوصف والسكيما لازم كلهم يتولّدوا من نفس سجل القراءة الواحد
 لنفس المنتج في نفس البناء».
 
-The card prints its price in five places - the pick line, the priceline, the «السعر» mark, the
-pros/cons prose, and the page description - and each price-update pass rewrote only the spots it
-knew about. c01 read 6,999 on 23 Dec; its pick and priceline moved, its pros bullet and the
-description kept 6,299.
+A comparison page prints one product's price in six places - the pick line, the priceline, the
+«السعر» mark, the bullets above the cards, the table row, and the description/schema - and each
+price-update pass rewrote only the spots it knew about. c01 read 6,999 on 23 Dec: its pick and
+priceline moved, its pros bullet, the table and the description kept 6,299.
 
-Rule for prose: a number is replaced only when it is a *past recorded price* of that same product.
-Specs (1700 وات, 8 لتر) are never in the history, so they cannot be touched.
+So this pass does not list the spots. It takes every past recorded price of every product on the
+page and replaces it with the newest price, everywhere on the page, except where a past price is
+deliberate: inside a struck «كان» span, or right after «كان» / «بدل».
 
     python3 build/sync-card-truth.py            report
     python3 build/sync-card-truth.py --apply    rewrite
@@ -35,15 +35,10 @@ WAS = re.compile(r'(<span class="was">)([\d,]+)( ج\.م</span>)')
 DISC = re.compile(r'(<span class="disc-ar">خصم )(\d+)(%)')
 MARK = re.compile(r'(<span>السعر</span><span[^>]*>)([\d,]+)( ج\.م)')
 STAMP = re.compile(r'(السعر مقروء )(\d{1,2})\s+(\S+)\s+(\d{4})،\s*([\d:]+)\s*(ص|م)')
-PROSE = [re.compile(r'(<p class="(?:pick|why)">)(.*?)(</p>)', re.S),
-         re.compile(r'(<div class="(?:pros|cons)">)(.*?)(</div>)', re.S)]
-SUMMARY = re.compile(r'(<p>السعر:\s*)([^<]*?)(</p>)')
-# the schema block carries the same description: main, 26 Dec - «والسكيما» is on the list too
-LDDESC = re.compile(r'("description":\s*")((?:[^"\\]|\\.)*)(")')
-DESCS = [re.compile(r'(<meta name="description" content=")([^"]*)(")'),
-         re.compile(r'(<meta property="og:description" content=")([^"]*)(")'),
-         re.compile(r'(<meta name="twitter:description" content=")([^"]*)(")')]
+LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
+LDPRICE = re.compile(r'("price":\s*"?)(\d[\d,]*)(.?)')
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+NUM = re.compile(r'(?<![\d,])([\d,]{3,})(?![\d,])')
 
 
 def fmt(n):
@@ -53,116 +48,114 @@ def fmt(n):
 def stamp_date(read):
     y, m, d = int(read[0:4]), int(read[5:7]), int(read[8:10])
     hh, mi = int(read[11:13]), int(read[14:16])
-    ap = 'م' if hh >= 12 else 'ص'
-    h12 = hh % 12 or 12
-    return '%d %s %d، %d:%02d %s' % (d, MONTHS[m - 1], y, h12, mi, ap)
+    return '%d %s %d، %d:%02d %s' % (d, MONTHS[m - 1], y, hh % 12 or 12, mi, 'م' if hh >= 12 else 'ص')
 
 
-def replace_old_prices(text, olds, new):
-    """Replace only numbers that are past recorded prices of this product."""
-    if not olds:
+def replace_pagewide(text, mapping, comma=True):
+    """Replace every old price in the page, except a deliberate one."""
+    if not mapping:
         return text, 0
-    n = 0
-
-    def sub(m):
-        nonlocal n
+    protected = [(m.start(), m.end()) for m in WAS.finditer(text)]
+    protected += [(m.start(), m.end()) for m in LD.finditer(text)]
+    out, last, n = [], 0, 0
+    for m in NUM.finditer(text):
+        if any(a <= m.start() < b for a, b in protected):
+            continue
         v = int(m.group(1).replace(',', ''))
-        if v in olds:
-            n += 1
-            return fmt(new) + m.group(2)
-        return m.group(0)
-
-    out = re.sub(r'([\d,]{3,})(\s*(?:ج\.م|جنيه))', sub, text)
-    return out, n
+        if v not in mapping:
+            continue
+        ctx = text[max(0, m.start() - 10):m.start()]
+        if 'كان' in ctx or 'بدل' in ctx:
+            continue
+        if any(mo in ctx for mo in MONTHS):
+            continue                      # a year in a read date, not a price
+        out.append(text[last:m.start()])
+        out.append(fmt(mapping[v]) if comma else str(mapping[v]))
+        last = m.end()
+        n += 1
+    if not out:
+        return text, 0
+    out.append(text[last:])
+    return ''.join(out), n
 
 
 def main():
     recs = pt.load()
-    changed_pages = 0
-    fixed_spots = 0
+    pages = cards_touched = spots = 0
     unresolved = []
     for path in sorted(glob.glob('c*.html')):
         text = open(path, encoding='utf-8').read()
         if 'class="model"' not in text:
             continue
         out = text
-        page_old_to_new = {}
+        mapping = {}
         conflicts = set()
+        # a number that is a current price of any card on this page is never "an old price":
+        # on c91 one heater's old price (8,319) was the next heater's current price.
+        current = set()
+        for card in CARD.findall(text):
+            pl = PL.search(card)
+            if pl:
+                current.add(int(pl.group(2).replace(',', '')))
         for card in CARD.findall(text):
             href = HREF.search(card)
             if not href:
                 continue
-            rec = pt.newest_by_url(recs, href.group(1))
+            url = href.group(1)
+            rec = pt.newest_by_url(recs, url)
             if not rec:
-                unresolved.append('%s: no record for %s' % (path, href.group(1)))
+                unresolved.append('%s: %s' % (path, url))
                 continue
             price = int(rec['price'])
-            hist = pt.history_for_url(recs, href.group(1))
-            olds = {p for p, _ in hist if p != price}
+            olds = {p for p, _ in pt.history_for_url(recs, url) if p != price and p not in current}
             for p in olds:
-                if page_old_to_new.get(p, price) != price:
+                if mapping.get(p, price) != price:
                     conflicts.add(p)
-                page_old_to_new[p] = price
-            new_card = card
-            new_card = PL.sub(lambda m: m.group(1) + fmt(price) + m.group(3), new_card, count=1)
+                mapping[p] = price
+            new = card
+            new = PL.sub(lambda m: m.group(1) + fmt(price) + m.group(3), new, count=1)
             try:
                 was = int(str(rec.get('was') or 0).replace(',', ''))
             except ValueError:
                 was = 0
             if was:
-                new_card = WAS.sub(lambda m: m.group(1) + fmt(was) + m.group(3), new_card, count=1)
+                new = WAS.sub(lambda m: m.group(1) + fmt(was) + m.group(3), new, count=1)
                 if was > price:
-                    new_card = DISC.sub(lambda m: m.group(1) + str(round((1 - price / was) * 100)) + m.group(3), new_card, count=1)
-            new_card = MARK.sub(lambda m: m.group(1) + fmt(price) + m.group(3), new_card, count=1)
+                    new = DISC.sub(lambda m: m.group(1) + str(round((1 - price / was) * 100)) + m.group(3), new, count=1)
+            new = MARK.sub(lambda m: m.group(1) + fmt(price) + m.group(3), new, count=1)
+
             def stamp_sub(m):
                 cur = '%d %s %d' % (int(m.group(2)), m.group(3), int(m.group(4)))
-                want = stamp_date(rec['_read']).split('،')[0]
-                if cur == want:
-                    return m.group(0)          # same day: leave the hand-written time alone
-                return m.group(1) + stamp_date(rec['_read'])
-            new_card = STAMP.sub(stamp_sub, new_card, count=1)
-
-            def prose_sub(m):
-                body, k = replace_old_prices(m.group(2), olds, price)
-                return m.group(1) + body + m.group(3)
-
-            for rx in PROSE:
-                new_card = rx.sub(prose_sub, new_card)
-            if new_card != card:
-                fixed_spots += 1
-                out = out.replace(card, new_card, 1)
-        for p in conflicts:
-            page_old_to_new.pop(p, None)
-        if page_old_to_new:
-            def desc_sub(m):
-                body = m.group(2)
-                out_bits = []
-                last = 0
-                for mm in re.finditer(r'([\d,]{3,})', body):
-                    val = int(mm.group(1).replace(',', ''))
-                    if val not in page_old_to_new:
-                        continue
-                    ctx = body[max(0, mm.start() - 12):mm.start()]
-                    if any(mo in ctx for mo in MONTHS):
-                        continue          # a year in the read date, not a price
-                    out_bits.append(body[last:mm.start()])
-                    out_bits.append(fmt(page_old_to_new[val]))
-                    last = mm.end()
-                if not out_bits:
+                if cur == stamp_date(rec['_read']).split('،')[0]:
                     return m.group(0)
-                out_bits.append(body[last:])
-                return m.group(1) + ''.join(out_bits) + m.group(3)
-            for rx in DESCS + [SUMMARY, LDDESC]:
-                out = rx.sub(desc_sub, out)
+                return m.group(1) + stamp_date(rec['_read'])
+            new = STAMP.sub(stamp_sub, new, count=1)
+            if new != card:
+                cards_touched += 1
+                out = out.replace(card, new, 1)
+        for p in conflicts:
+            mapping.pop(p, None)          # two products shared this old price: leave it to a human
+        out, k = replace_pagewide(out, mapping)
+        spots += k
+        # the schema's own price field carries the newest number too, without a thousands comma
+        def ld_sub(m):
+            block = m.group(0)
+            def one(mm):
+                v = int(mm.group(2).replace(',', ''))
+                if v in mapping:
+                    return mm.group(1) + str(mapping[v]) + mm.group(3)
+                return mm.group(0)
+            return LDPRICE.sub(one, block)
+        out = LD.sub(ld_sub, out)
         if out != text:
-            changed_pages += 1
+            pages += 1
             print('page rewritten: %s' % path)
             if APPLY:
                 open(path, 'w', encoding='utf-8').write(out)
     for u in unresolved:
         print('no record: %s' % u)
-    print('card truth: %d page(s) rewritten, %d card(s) touched, %d card(s) with no record%s'
-          % (changed_pages, fixed_spots, len(unresolved), '' if APPLY else ' (dry run)'))
+    print('card truth: %d page(s) rewritten, %d card(s) touched, %d price(s) moved, %d card(s) with no record%s'
+          % (pages, cards_touched, spots, len(unresolved), '' if APPLY else ' (dry run)'))
     return 0
 
 

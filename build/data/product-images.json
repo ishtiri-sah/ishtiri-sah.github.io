@@ -498,5 +498,80 @@
       "src": "/assets/img/products/c69-hp-laserjet.webp",
       "alt": "اتش بي M141w"
     }
+  ],
+  "c70.html": [
+    {
+      "model": "AX12",
+      "src": "/assets/img/products/c70-tp-link.webp",
+      "alt": "تي بي لينك Archer AX12"
+    },
+    {
+      "model": "AX10",
+      "src": "/assets/img/products/c70-tp-link.webp",
+      "alt": "تي بي لينك Archer AX10"
+    }
+  ],
+  "c71.html": [
+    {
+      "model": "M240 Silent",
+      "src": "/assets/img/products/c71-logitech-m240.webp",
+      "alt": "لوجيتك M240 Silent"
+    },
+    {
+      "model": "M220",
+      "src": "/assets/img/products/c71-lenovo-legion.webp",
+      "alt": "لينوفو ليجون M220"
+    },
+    {
+      "model": "Omen Vector",
+      "src": "/assets/img/products/c71-hp-omen.webp",
+      "alt": "اتش بي Omen Vector"
+    }
+  ],
+  "c75.html": [
+    {
+      "model": "MK120",
+      "src": "/assets/img/products/c75-logitechr-keyboard.webp",
+      "alt": "لوجيتك MK120"
+    },
+    {
+      "model": "K380S",
+      "src": "/assets/img/products/c75-logitech-k380s.webp",
+      "alt": "لوجيتك K380S"
+    },
+    {
+      "model": "G515",
+      "src": "/assets/img/products/c75-logitech-g515.webp",
+      "alt": "لوجيتك G515 TKL"
+    }
+  ],
+  "c76.html": [
+    {
+      "model": "OK0059-04",
+      "src": "/assets/img/products/c76-arzum-okka.webp",
+      "alt": "أرزوم OK0059-04"
+    },
+    {
+      "model": "EC890",
+      "src": "/assets/img/products/c76-de-longhi.webp",
+      "alt": "ديلونجي EC890.W"
+    }
+  ],
+  "c77.html": [
+    {
+      "model": "ColorPro",
+      "src": "/assets/img/products/c77-wahl-colorpro.webp",
+      "alt": "وول ColorPro"
+    },
+    {
+      "model": "SK16048",
+      "src": "/assets/img/products/c77-sokany-digital.webp",
+      "alt": "سوكاني SK16048"
+    },
+    {
+      "model": "SK9973",
+      "src": "/assets/img/products/c77-sokany-hair.webp",
+      "alt": "سوكاني SK9973"
+    }
   ]
 }

@@ -19,7 +19,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from offerrules import is_valid_offer  # noqa: E402
+from offerrules import is_valid_offer, valid_offers  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -50,6 +50,48 @@ def clean(node):
     return changed
 
 
+def demote(node):
+    """A ListItem may not point at a Product that cannot pass: drop the item, keep the name."""
+    changed = False
+    if isinstance(node, dict):
+        if node.get('@type') == 'ListItem' and isinstance(node.get('item'), dict):
+            it = node['item']
+            if it.get('@type') == 'Product' and not valid_offers(it):
+                node.pop('item')
+                changed = True
+        for v in list(node.values()):
+            changed = demote(v) or changed
+    elif isinstance(node, list):
+        for v in node:
+            changed = demote(v) or changed
+    return changed
+
+
+def purge(node):
+    """Remove Product nodes that cannot pass, wherever they sit. Returns (node, changed)."""
+    changed = False
+    if isinstance(node, dict):
+        if node.get('@type') == 'Product' and not valid_offers(node):
+            return None, True
+        for k, v in list(node.items()):
+            nv, ch = purge(v)
+            changed = changed or ch
+            if nv is None:
+                node.pop(k)
+            else:
+                node[k] = nv
+        return node, changed
+    if isinstance(node, list):
+        keep = []
+        for v in node:
+            nv, ch = purge(v)
+            changed = changed or ch
+            if nv is not None:
+                keep.append(nv)
+        return keep, changed
+    return node, changed
+
+
 def main():
     touched = 0
     for p in sorted(glob.glob('**/*.html', recursive=True)):
@@ -64,7 +106,14 @@ def main():
                 data = json.loads(m.group(2))
             except Exception:
                 continue
-            if not clean(data):
+            changed = clean(data)
+            changed = demote(data) or changed
+            data, purged = purge(data)
+            changed = changed or purged
+            if not changed:
+                continue
+            if data is None or data == []:
+                out = out.replace(m.group(0), '', 1)
                 continue
             new = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
             out = out.replace(m.group(0), m.group(1) + new + m.group(3), 1)

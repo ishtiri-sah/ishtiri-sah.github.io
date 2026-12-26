@@ -325,6 +325,8 @@ GATES = [
     # a description written the day the price was withdrawn, kept after it came back: the reader
     # sees the number and Google reads «not published» (25 Dec, 28 pages)
     # «النهاردة» beside a date that is not today is a false claim about the day (26 Dec)
+    # a page whose store stopped selling it is a dead end without a second store's offer
+    ('alt buy', ['build/add-alt-buy.py', '--apply']),
     ('today claims', ['build/fix-today-claims.py', '--apply']),
     ('meta price matches the page', ['build/sync-meta-price.py', '--apply']),
     # main, 23 Dec: a price in the schema the reader cannot see is a claim the site cannot keep

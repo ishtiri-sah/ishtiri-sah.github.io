@@ -5931,3 +5931,4 @@
 {"page": "prices/dishwashers/midea-mdwpf1333c-2b.html", "store": "2B", "price": 16999, "was": 23899, "available": "out_of_stock", "read_at": "2026-12-25T16:17", "source": null, "logged_at": "2026-12-25T16:31:39"}
 {"page": "prices/dishwashers/toshiba-dw-15f6af-2b.html", "store": "2B", "price": 36999, "was": 51949, "available": "in_stock", "read_at": "2026-12-25T16:17", "source": null, "logged_at": "2026-12-25T16:31:39"}
 {"page": "prices/dishwashers/zanussi-zdf26004xa-2b.html", "store": "2B", "price": 32799, "was": 43749, "available": "in_stock", "read_at": "2026-12-25T16:17", "source": null, "logged_at": "2026-12-25T16:31:39"}
+{"page": "prices/microwaves/lg-mh8265-42-2b.html", "store": "2b", "price": 12999, "available": "in_stock", "read_at": "2026-12-26T06:26", "source": "https://2b.com.eg/ar/lg-microwave-neo-chef-technology-42-liter-smart-inverter-easyclean-grill-mh8265cis.html"}

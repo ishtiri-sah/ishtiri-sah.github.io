@@ -227,8 +227,11 @@ def main():
         html += ('<div class="sec-h"><h2>أحدث ١٠ تغييرات سعر</h2></div>'
                  '<table class="cmp"><thead><tr><th>المنتج</th><th>كان</th><th>بقى</th><th>اتقرأ</th></tr>'
                  '</thead><tbody>' + rows + '</tbody></table>')
+    # the sentence may only claim what the pages actually do: a stale read still shows its dated
+    # price («السعر بيتحدّث» is written only when the store stopped publishing a price at all)
     html += ('<p class="sub">تغطية القراءة: <b>%s</b> صفحة سعر بسعر مقروء، منهم <b>%s</b> اتقروا النهاردة، '
-             'و<b>%s</b> آخر قراية لهم عدّت يومين فمكتوب عليهم إن السعر بيتحدّث بدل ما نعرض رقم قديم.</p>'
+             'و<b>%s</b> آخر قراية لهم عدّت يومين — وتاريخ قرايته مكتوب جنب السعر على كل واحدة منهم، '
+             'فاعرف تاريخ الرقم قبل ما تعتمد عليه.</p>'
              % (egp(have), egp(today_n), egp(stale)))
     out = replace_block(t, 'coverage-block', html)
     if out != t:

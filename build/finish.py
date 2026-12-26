@@ -355,6 +355,7 @@ GATES = [
     # the money gate: a link with no tag or another tag pays somebody else, silently
     ('amazon tag', ['build/check-amazon-tag.py']),
     ('section answer', ['build/check-section-answer.py']),
+    ('price claim', ['build/check-price-claim.py']),
     ('amazon asins', ['build/check-asins.py']),
     # the reverse of the pass that cost every product link on 25 Dec: a search link where a
     # product page exists is a fault now

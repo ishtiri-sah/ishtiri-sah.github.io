@@ -39,5 +39,39 @@
       "src": "/assets/img/products/c20-oppo-reno16f.webp",
       "alt": "أوبو رينو 16 F 5G ذاكرة 256 جيجا رام 12 جيجا بنفسجي"
     }
+  ],
+  "c07.html": [
+    {
+      "model": "A07",
+      "src": "/assets/img/products/c07-a07.webp",
+      "alt": "سامسونج جالاكسي A07 ذاكرة 64 جيجا رام 4 جيجا أسود"
+    },
+    {
+      "model": "A08",
+      "src": "/assets/img/products/c07-a08.webp",
+      "alt": "سامسونج جالاكسي A08 ذاكرة 128 جيجا رام 4 جيجا أخضر"
+    },
+    {
+      "model": "A16",
+      "src": "/assets/img/products/c07-a16.webp",
+      "alt": "سامسونج جالاكسي A16 ذاكرة 128 جيجا رام 4 جيجا رمادي"
+    }
+  ],
+  "c16.html": [
+    {
+      "model": "نوت 14 برو بلس",
+      "src": "/assets/img/products/c16-redmi-note14p-plus.webp",
+      "alt": "شاومي ريدمي نوت 14 برو بلس ذاكرة 512 جيجا رام 12 جيجا أسود"
+    },
+    {
+      "model": "16 برو",
+      "src": "/assets/img/products/c16-realme-16-pro.webp",
+      "alt": "ريلمي 16 برو ذاكرة 256 جيجا رام 12 جيجا رمادي"
+    },
+    {
+      "model": "600",
+      "src": "/assets/img/products/c20-honor-600.webp",
+      "alt": "هونر 600 ذاكرة 256 جيجا رام 8 جيجا أسود"
+    }
   ]
 }

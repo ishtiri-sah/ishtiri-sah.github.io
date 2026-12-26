@@ -43,25 +43,30 @@ def main():
             print('missing page: %s' % page)
             continue
         text = open(path, encoding='utf-8').read()
-        out = text
-        for card in CARD.findall(text):
+
+        def one(m):
+            nonlocal added
+            card = m.group(0)
             h3 = H3.search(card)
             if not h3:
-                continue
+                return card
             name = h3.group(1)
             for e in entries:
                 if e['model'] not in name:
                     continue
                 if not os.path.exists(os.path.join(ROOT, e['src'].lstrip('/'))):
                     print('missing image: %s' % e['src'])
-                    continue
-                fresh = FIG.sub('', card)                       # idempotent: replace, never add
-                fresh = re.sub(r'(</div>\s*)(<p class="pick">)', r'\1' + figure(e).replace('\\', r'\\') + r'\2', fresh, count=1)
+                    return card
+                fresh = FIG.sub('', card)                    # replace, never add
+                fresh = fresh.replace('<p class="pick">', figure(e) + '<p class="pick">', 1)
                 if fresh != card:
-                    out = out.replace(card, fresh, 1)
                     added += 1
+                return fresh
+            return card
+
+        out = CARD.sub(one, text)
         if out != text:
-            print('%s: %d photo(s)' % (page, added))
+            print('%s: photo(s) placed' % page)
             if APPLY:
                 open(path, 'w', encoding='utf-8').write(out)
     print('product photos: %d card(s) written%s' % (added, '' if APPLY else ' (dry run)'))

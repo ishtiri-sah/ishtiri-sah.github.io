@@ -114,5 +114,73 @@
       "src": "/assets/img/products/c09-sokany-sk09110.webp",
       "alt": "سوكاني غلاية كهربائية 2200 وات 1.7 لتر SK09110 أحمر"
     }
+  ],
+  "c03.html": [
+    {
+      "model": "Space One Pro",
+      "src": "/assets/img/products/c03-anker-space-one-pro.webp",
+      "alt": "أنكر ساوندكور Space One Pro هيدفون لاسلكي أسود"
+    },
+    {
+      "model": "Space One",
+      "src": "/assets/img/products/c03-anker-space-one.webp",
+      "alt": "أنكر ساوندكور Space One هيدفون لاسلكي أسود"
+    },
+    {
+      "model": "Tune 530BT",
+      "src": "/assets/img/products/c03-jbl-530bt.webp",
+      "alt": "جي بي إل Tune 530BT هيدفون لاسلكي أبيض"
+    },
+    {
+      "model": "HP63R",
+      "src": "/assets/img/products/c03-etrain-hp63r.webp",
+      "alt": "إي ترين HP63R هيدفون سلكي أحمر"
+    }
+  ],
+  "c04.html": [
+    {
+      "model": "UFS18E2",
+      "src": "/assets/img/products/c04-ultra-ufs18e2.webp",
+      "alt": "ألترا مروحة ستاند 18 بوصة 80 وات UFS18E2"
+    },
+    {
+      "model": "SF351338A",
+      "src": "/assets/img/products/c04-mienta-sf351338a.webp",
+      "alt": "ميانتا مروحة ستاند 18 بوصة 7 ريشات SF351338A"
+    },
+    {
+      "model": "FASE50EG",
+      "src": "/assets/img/products/c04-toshiba-fase50eg.webp",
+      "alt": "توشيبا مروحة ستاند 18 بوصة بمؤقت FASE50EG"
+    }
+  ],
+  "c10.html": [
+    {
+      "model": "M196",
+      "src": "/assets/img/products/c10-logitech-m196.webp",
+      "alt": "لوجيتك M196 ماوس بلوتوث رمادي"
+    },
+    {
+      "model": "M240",
+      "src": "/assets/img/products/c10-logitech-m240.webp",
+      "alt": "لوجيتك M240 ماوس بلوتوث صامت رمادي"
+    },
+    {
+      "model": "M350S",
+      "src": "/assets/img/products/c10-logitech-m350s.webp",
+      "alt": "لوجيتك M350S Pebble ماوس بلوتوث رمادي"
+    }
+  ],
+  "c12.html": [
+    {
+      "model": "HP8216",
+      "src": "/assets/img/products/c12-philips-hp8216.webp",
+      "alt": "فيليبس HP8216 سشوار شعر 1600 وات أسود"
+    },
+    {
+      "model": "V-427",
+      "src": "/assets/img/products/c12-vgr-v427.webp",
+      "alt": "في جي أر V-427 سشوار شعر احترافي 1900 وات أسود"
+    }
   ]
 }

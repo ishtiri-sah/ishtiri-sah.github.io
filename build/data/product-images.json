@@ -90,5 +90,29 @@
       "src": "/assets/img/products/c05-kieslect-ai-elite2.webp",
       "alt": "كيسليكت AI Elite2 ساعة ذكية سوداء"
     }
+  ],
+  "c02.html": [
+    {
+      "model": "يوجرين PB311",
+      "src": "/assets/img/products/c02-ugreen-pb311.webp",
+      "alt": "يوجرين باور بانك 10,000 مللي أمبير 20 وات PB311 أسود"
+    },
+    {
+      "model": "أنكر 533",
+      "src": "/assets/img/products/c02-anker533.webp",
+      "alt": "أنكر 533 باور بانك 10,000 مللي أمبير 25 وات A1249 أسود"
+    }
+  ],
+  "c09.html": [
+    {
+      "model": "تانك Kg-2318",
+      "src": "/assets/img/products/c09-tank-kg2318.webp",
+      "alt": "تانك غلاية زجاج 1.7 لتر 1850 وات Kg-2318"
+    },
+    {
+      "model": "سوكاني SK09110",
+      "src": "/assets/img/products/c09-sokany-sk09110.webp",
+      "alt": "سوكاني غلاية كهربائية 2200 وات 1.7 لتر SK09110 أحمر"
+    }
   ]
 }

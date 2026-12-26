@@ -50,7 +50,8 @@ def main():
             h3 = H3.search(card)
             if not h3:
                 return card
-            name = h3.group(1)
+            name = re.sub(r'<[^>]+>', ' ', h3.group(1))
+            name = re.sub(r'\s+', ' ', name)
             for e in entries:
                 if e['model'] not in name:
                     continue

@@ -59,7 +59,10 @@ def main():
                     print('missing image: %s' % e['src'])
                     return card
                 fresh = FIG.sub('', card)                    # replace, never add
-                fresh = fresh.replace('<p class="pick">', figure(e) + '<p class="pick">', 1)
+                # two card shapes: the buying pages open with a pick line, the model pages with a
+                # spec strip. The photo goes above whichever one the card actually has.
+                anchor = '<p class="pick">' if '<p class="pick">' in fresh else '<div class="specstrip">'
+                fresh = fresh.replace(anchor, figure(e) + anchor, 1)
                 if fresh != card:
                     added += 1
                 return fresh

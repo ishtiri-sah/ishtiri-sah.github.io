@@ -1,706 +1,781 @@
 {
-  "c01.html": [
-    {
-      "model": "SAF80W-B5",
-      "src": "/assets/img/products/c01-blackdecker-saf80w.webp",
-      "alt": "بلاك اند ديكر قلاية هوائية ديجيتال سعة 8 لتر بقوة 1700 وات SAF80W-B5"
-    },
-    {
-      "model": "AF800B_KS",
-      "src": "/assets/img/products/c01-kieslect-af800b.webp",
-      "alt": "كيسليكت قلاية هوائية ديجيتال بنافذة رؤية سعة 8 لتر بقوة 2000 وات AF800B_KS"
-    },
-    {
-      "model": "SK-10044",
-      "src": "/assets/img/products/c01-sokani.webp",
-      "alt": "سوكاني قلاية هوائية ديجيتال 9.5 لتر 2200 وات SK-10044"
-    }
-  ],
-  "c08.html": [
-    {
-      "model": "A17 5G",
-      "src": "/assets/img/products/c08-a17-5g.webp",
-      "alt": "سامسونج جالاكسي A17 5G ذاكرة 256 جيجا رام 8 جيجا"
-    },
-    {
-      "model": "A56",
-      "src": "/assets/img/products/c08-a56.webp",
-      "alt": "سامسونج جالاكسي A56 ذاكرة 256 جيجا رام 8 جيجا"
-    }
-  ],
-  "c20.html": [
-    {
-      "model": "A56",
-      "src": "/assets/img/products/c08-a56.webp",
-      "alt": "سامسونج جالاكسي A56 ذاكرة 256 جيجا رام 8 جيجا"
-    },
-    {
-      "model": "هونر 600",
-      "src": "/assets/img/products/c20-honor-600.webp",
-      "alt": "هونر 600 ذاكرة 256 جيجا رام 8 جيجا أسود"
-    },
-    {
-      "model": "Reno16",
-      "src": "/assets/img/products/c20-oppo-reno16f.webp",
-      "alt": "أوبو رينو 16 F 5G ذاكرة 256 جيجا رام 12 جيجا بنفسجي"
-    }
-  ],
-  "c07.html": [
-    {
-      "model": "A07",
-      "src": "/assets/img/products/c07-a07.webp",
-      "alt": "سامسونج جالاكسي A07 ذاكرة 64 جيجا رام 4 جيجا أسود"
-    },
-    {
-      "model": "A08",
-      "src": "/assets/img/products/c07-a08.webp",
-      "alt": "سامسونج جالاكسي A08 ذاكرة 128 جيجا رام 4 جيجا أخضر"
-    },
-    {
-      "model": "A16",
-      "src": "/assets/img/products/c07-a16.webp",
-      "alt": "سامسونج جالاكسي A16 ذاكرة 128 جيجا رام 4 جيجا رمادي"
-    }
-  ],
-  "c16.html": [
-    {
-      "model": "نوت 14 برو بلس",
-      "src": "/assets/img/products/c16-redmi-note14p-plus.webp",
-      "alt": "شاومي ريدمي نوت 14 برو بلس ذاكرة 512 جيجا رام 12 جيجا أسود"
-    },
-    {
-      "model": "16 برو",
-      "src": "/assets/img/products/c16-realme-16-pro.webp",
-      "alt": "ريلمي 16 برو ذاكرة 256 جيجا رام 12 جيجا رمادي"
-    },
-    {
-      "model": "600",
-      "src": "/assets/img/products/c20-honor-600.webp",
-      "alt": "هونر 600 ذاكرة 256 جيجا رام 8 جيجا أسود"
-    }
-  ],
-  "c05.html": [
-    {
-      "model": "11 Pro",
-      "src": "/assets/img/products/c05-band11pro.webp",
-      "alt": "هواوي باند 11 برو ساعة ذكية أسود"
-    },
-    {
-      "model": "باند 11",
-      "src": "/assets/img/products/c05-band11.webp",
-      "alt": "هواوي باند 11 ساعة ذكية أسود"
-    },
-    {
-      "model": "AI Elite2",
-      "src": "/assets/img/products/c05-kieslect-ai-elite2.webp",
-      "alt": "كيسليكت AI Elite2 ساعة ذكية سوداء"
-    }
-  ],
-  "c02.html": [
-    {
-      "model": "يوجرين PB311",
-      "src": "/assets/img/products/c02-ugreen-pb311.webp",
-      "alt": "يوجرين باور بانك 10,000 مللي أمبير 20 وات PB311 أسود"
-    },
-    {
-      "model": "أنكر 533",
-      "src": "/assets/img/products/c02-anker533.webp",
-      "alt": "أنكر 533 باور بانك 10,000 مللي أمبير 25 وات A1249 أسود"
-    },
-    {
-      "model": "MP695",
-      "src": "/assets/img/products/c02-lavvento.webp",
-      "alt": "لافينتو باور بانك 10,000 مللي أمبير PD 35W MP695"
-    }
-  ],
-  "c09.html": [
-    {
-      "model": "تانك Kg-2318",
-      "src": "/assets/img/products/c09-tank-kg2318.webp",
-      "alt": "تانك غلاية زجاج 1.7 لتر 1850 وات Kg-2318"
-    },
-    {
-      "model": "سوكاني SK09110",
-      "src": "/assets/img/products/c09-sokany-sk09110.webp",
-      "alt": "سوكاني غلاية كهربائية 2200 وات 1.7 لتر SK09110 أحمر"
-    },
-    {
-      "model": "11638",
-      "src": "/assets/img/products/c09-fresh-hf033.webp",
-      "alt": "فريش غلاية بلاستيك 1.7 لتر 11638"
-    }
-  ],
-  "c03.html": [
-    {
-      "model": "Space One Pro",
-      "src": "/assets/img/products/c03-anker-space-one-pro.webp",
-      "alt": "أنكر ساوندكور Space One Pro هيدفون لاسلكي أسود"
-    },
-    {
-      "model": "Space One",
-      "src": "/assets/img/products/c03-anker-space-one.webp",
-      "alt": "أنكر ساوندكور Space One هيدفون لاسلكي أسود"
-    },
-    {
-      "model": "Tune 530BT",
-      "src": "/assets/img/products/c03-jbl-530bt.webp",
-      "alt": "جي بي إل Tune 530BT هيدفون لاسلكي أبيض"
-    },
-    {
-      "model": "HP63R",
-      "src": "/assets/img/products/c03-etrain-hp63r.webp",
-      "alt": "إي ترين HP63R هيدفون سلكي أحمر"
-    }
-  ],
-  "c04.html": [
-    {
-      "model": "UFS18E2",
-      "src": "/assets/img/products/c04-ultra-ufs18e2.webp",
-      "alt": "ألترا مروحة ستاند 18 بوصة 80 وات UFS18E2"
-    },
-    {
-      "model": "SF351338A",
-      "src": "/assets/img/products/c04-mienta-sf351338a.webp",
-      "alt": "ميانتا مروحة ستاند 18 بوصة 7 ريشات SF351338A"
-    },
-    {
-      "model": "FASE50EG",
-      "src": "/assets/img/products/c04-toshiba-fase50eg.webp",
-      "alt": "توشيبا مروحة ستاند 18 بوصة بمؤقت FASE50EG"
-    }
-  ],
-  "c10.html": [
-    {
-      "model": "M196",
-      "src": "/assets/img/products/c10-logitech-m196.webp",
-      "alt": "لوجيتك M196 ماوس بلوتوث رمادي"
-    },
-    {
-      "model": "M240",
-      "src": "/assets/img/products/c10-logitech-m240.webp",
-      "alt": "لوجيتك M240 ماوس بلوتوث صامت رمادي"
-    },
-    {
-      "model": "M350S",
-      "src": "/assets/img/products/c10-logitech-m350s.webp",
-      "alt": "لوجيتك M350S Pebble ماوس بلوتوث رمادي"
-    }
-  ],
-  "c12.html": [
-    {
-      "model": "HP8216",
-      "src": "/assets/img/products/c12-philips-hp8216.webp",
-      "alt": "فيليبس HP8216 سشوار شعر 1600 وات أسود"
-    },
-    {
-      "model": "V-427",
-      "src": "/assets/img/products/c12-vgr-v427.webp",
-      "alt": "في جي أر V-427 سشوار شعر احترافي 1900 وات أسود"
-    },
-    {
-      "model": "HP8230",
-      "src": "/assets/img/products/c12-philips-hp8230.webp",
-      "alt": "فيليبس HP8230 سشوار شعر 2100 وات"
-    }
-  ],
-  "c14.html": [
-    {
-      "model": "MT206",
-      "src": "/assets/img/products/c14-media-tech-mt206.webp",
-      "alt": "ميديا تك مكواة بخار 1750 وات MT206"
-    },
-    {
-      "model": "GS42509A",
-      "src": "/assets/img/products/c14-mienta-gs42509a.webp",
-      "alt": "ميانتا مكواة بخار 1650 وات 2.1 لتر GS42509A"
-    },
-    {
-      "model": "STE1020",
-      "src": "/assets/img/products/c14-philips-ste1020.webp",
-      "alt": "فيليبس مكواة بخار 1800 وات 1.8 لتر STE1020/40"
-    }
-  ],
-  "c15.html": [
-    {
-      "model": "FP141535A",
-      "src": "/assets/img/products/c15-mienta-fp141535a.webp",
-      "alt": "ميانتا محضر طعام 1000 وات FP141535A"
-    },
-    {
-      "model": "SK-03063",
-      "src": "/assets/img/products/c15-sokany-sk03063.webp",
-      "alt": "سوكاني محضر طعام ديجيتال 1500 وات SK-03063"
-    }
-  ],
-  "c18.html": [
-    {
-      "model": "500021785",
-      "src": "/assets/img/products/c18-fresh-500021785.webp",
-      "alt": "فريش مكنسة كهربائية 5 لتر 1600 وات 500021785"
-    },
-    {
-      "model": "HYUCB1601",
-      "src": "/assets/img/products/c18-hyundai-hyucb1601.webp",
-      "alt": "هيونداي مكنسة كهربائية 1800 وات 3 لتر HYUCB1601"
-    },
-    {
-      "model": "BGS412000",
-      "src": "/assets/img/products/c18-bosch-bgs412000.webp",
-      "alt": "بوش مكنسة كهربائية 1800 وات BGS412000"
-    }
-  ],
-  "c21.html": [
-    {
-      "model": "MP556",
-      "src": "/assets/img/products/c21-devia-mp556.webp",
-      "alt": "ديفيا شاحن سريع PD 35W MP556"
-    },
-    {
-      "model": "MP367",
-      "src": "/assets/img/products/c21-lavvento-mp367.webp",
-      "alt": "لافينتو شاحن سريع 65 وات PD QC3 MP367"
-    },
-    {
-      "model": "409909304",
-      "src": "/assets/img/products/c21-mophie-409909304.webp",
-      "alt": "موفي شاحن جداري 67 وات 409909304"
-    }
-  ],
-  "c41.html": [
-    {
-      "model": "5411",
-      "src": "/assets/img/products/c41-olympic-electric.webp",
-      "alt": "أوليمبك Hero 5411"
-    },
-    {
-      "model": "5422",
-      "src": "/assets/img/products/c41-zanussi-electric.webp",
-      "alt": "زانوسي Termo Plus ++ 5422"
-    }
-  ],
-  "c42.html": [
-    {
-      "model": "5580",
-      "src": "/assets/img/products/c42-olympic-gas.webp",
-      "alt": "أوليمبك 5580"
-    }
-  ],
-  "c43.html": [
-    {
-      "model": "WFST87XA",
-      "src": "/assets/img/products/c43-beko-washing.webp",
-      "alt": "بيكو WFST87XA"
-    }
-  ],
-  "c46.html": [
-    {
-      "model": "SI181740A",
-      "src": "/assets/img/products/c46-mienta-steam.webp",
-      "alt": "ميانتا SI181740A"
-    },
-    {
-      "model": "NIJW650T",
-      "src": "/assets/img/products/c46-panasonic-steam.webp",
-      "alt": "باناسونيك NIJW650T"
-    },
-    {
-      "model": "SK-12012",
-      "src": "/assets/img/products/c46-sokany-garment.webp",
-      "alt": "سوكاني SK-12012"
-    }
-  ],
-  "c47.html": [
-    {
-      "model": "HB11938A",
-      "src": "/assets/img/products/c47-mienta-essentials.webp",
-      "alt": "ميانتا HB11938A"
-    },
-    {
-      "model": "BL1221A",
-      "src": "/assets/img/products/c47-mienta-countertop.webp",
-      "alt": "ميانتا BL1221A"
-    }
-  ],
-  "c49.html": [
-    {
-      "model": "UKS15EE1",
-      "src": "/assets/img/products/c49-ultra-kettle.webp",
-      "alt": "ألترا UKS15EE1"
-    },
-    {
-      "model": "TKS-2217E",
-      "src": "/assets/img/products/c49-tornado-kettle.webp",
-      "alt": "تورنيدو TKS-2217E"
-    },
-    {
-      "model": "Kg-2318",
-      "src": "/assets/img/products/c09-tank-kg2318.webp",
-      "alt": "تانك غلاية زجاج 1.7 لتر 1850 وات Kg-2318"
-    }
-  ],
-  "c51.html": [
-    {
-      "model": "TSF01PKAU",
-      "src": "/assets/img/products/c51-smeg-toaster.webp",
-      "alt": "سميج TSF01PKAU"
-    }
-  ],
-  "c52.html": [
-    {
-      "model": "15IRU8 256GB",
-      "src": "/assets/img/products/c52-lenovo.webp",
-      "alt": "لينوفو IdeaPad Slim 3 15IRU8 256GB"
-    },
-    {
-      "model": "15IRU8 512GB",
-      "src": "/assets/img/products/c52-lenovo.webp",
-      "alt": "لينوفو IdeaPad Slim 3 15IRU8 512GB"
-    },
-    {
-      "model": "15IRH10",
-      "src": "/assets/img/products/c52-lenovo.webp",
-      "alt": "لينوفو IdeaPad Slim 3 15IRH10"
-    }
-  ],
-  "c53.html": [
-    {
-      "model": "LV-DWED2RC-DI14",
-      "src": "/assets/img/products/c53-levon.webp",
-      "alt": "ليفون LV-DWED2RC-DI14"
-    },
-    {
-      "model": "LFC3C33WFX",
-      "src": "/assets/img/products/c53-ariston.webp",
-      "alt": "أريستون LFC3C33WFX"
-    },
-    {
-      "model": "DFC287HVS",
-      "src": "/assets/img/products/c53-lg.webp",
-      "alt": "إل جي DFC287HVS"
-    }
-  ],
-  "c55.html": [
-    {
-      "model": "RDNE400K02DXIEG",
-      "src": "/assets/img/products/c55-beko.webp",
-      "alt": "بيكو RDNE400K02DXIEG"
-    },
-    {
-      "model": "RF45FTVBK",
-      "src": "/assets/img/products/c55-tornado.webp",
-      "alt": "تورنيدو RF45FTVBK"
-    }
-  ],
-  "c58.html": [
-    {
-      "model": "MF205W105WB-TK",
-      "src": "/assets/img/products/c58-midea.webp",
-      "alt": "ميديا MF205W105WB-TK"
-    },
-    {
-      "model": "B3WFU501040MCI",
-      "src": "/assets/img/products/c58-beko.webp",
-      "alt": "بيكو B3WFU501040MCI"
-    }
-  ],
-  "c59.html": [
-    {
-      "model": "MF-CY85WK",
-      "src": "/assets/img/products/c59-midea.webp",
-      "alt": "ميديا MF-CY85WK"
-    },
-    {
-      "model": "NA230",
-      "src": "/assets/img/products/c59-philips.webp",
-      "alt": "فيليبس NA230"
-    },
-    {
-      "model": "HFP80.000BK",
-      "src": "/assets/img/products/c59-kenwood.webp",
-      "alt": "كينوود HFP80.000BK"
-    }
-  ],
-  "c60.html": [
-    {
-      "model": "VX2479A",
-      "src": "/assets/img/products/c60-viewsonic.webp",
-      "alt": "فيوسونيك VX2479A"
-    },
-    {
-      "model": "S24-4e",
-      "src": "/assets/img/products/c60-lenovo.webp",
-      "alt": "لينوفو ThinkVision S24-4e"
-    },
-    {
-      "model": "LS24A600UCMXEG",
-      "src": "/assets/img/products/c60-samsung-ls24a600.webp",
-      "alt": "سامسونج شاشة 24 بوصة QHD LS24A600UCMXEG"
-    }
-  ],
-  "c61.html": [
-    {
-      "model": "ML3-EM45PFI",
-      "src": "/assets/img/products/c61-toshiba.webp",
-      "alt": "توشيبا ML3-EM45PFI"
-    }
-  ],
-  "c62.html": [
-    {
-      "model": "CF236",
-      "src": "/assets/img/products/c62-ata-ceiling.webp",
-      "alt": "ايه تي ايه CF236"
-    },
-    {
-      "model": "UFC56WE1",
-      "src": "/assets/img/products/c62-ultra-ceiling.webp",
-      "alt": "ألترا UFC56WE1"
-    },
-    {
-      "model": "CFA601",
-      "src": "/assets/img/products/c62-prifix-alpha.webp",
-      "alt": "بريفكس CFA601"
-    }
-  ],
-  "c64.html": [
-    {
-      "model": "H390",
-      "src": "/assets/img/products/c64-logitech-h390.webp",
-      "alt": "لوجيتك H390"
-    },
-    {
-      "model": "G335",
-      "src": "/assets/img/products/c64-logitech-g335.webp",
-      "alt": "لوجيتك G335"
-    },
-    {
-      "model": "G435",
-      "src": "/assets/img/products/c64-logitech-g435.webp",
-      "alt": "لوجيتك G435"
-    }
-  ],
-  "c65.html": [
-    {
-      "model": "KM38232C",
-      "src": "/assets/img/products/c65-mienta-stand.webp",
-      "alt": "ميانتا KM38232C"
-    },
-    {
-      "model": "KM10BK",
-      "src": "/assets/img/products/c65-one-life.webp",
-      "alt": "وان لايف KM10BK"
-    },
-    {
-      "model": "KM190DS",
-      "src": "/assets/img/products/c65-one-life.webp",
-      "alt": "وان لايف KM190DS"
-    }
-  ],
-  "c66.html": [
-    {
-      "model": "3825",
-      "src": "/assets/img/products/c66-fresh-jumbo.webp",
-      "alt": "فريش جامبو تاتش 3825"
-    },
-    {
-      "model": "BGGR 11125 GX",
-      "src": "/assets/img/products/c66-beko-gas.webp",
-      "alt": "بيكو BGGR 11125 GX"
-    },
-    {
-      "model": "RLA2-90MG5GE",
-      "src": "/assets/img/products/c66-toshiba-gas.webp",
-      "alt": "توشيبا RLA2-90MG5GE"
-    }
-  ],
-  "c69.html": [
-    {
-      "model": "LBP6030B",
-      "src": "/assets/img/products/c69-canon-printer.webp",
-      "alt": "كانون LBP6030B"
-    },
-    {
-      "model": "M111w",
-      "src": "/assets/img/products/c69-hp-laser.webp",
-      "alt": "اتش بي M111w"
-    },
-    {
-      "model": "M141w",
-      "src": "/assets/img/products/c69-hp-laserjet.webp",
-      "alt": "اتش بي M141w"
-    }
-  ],
-  "c70.html": [
-    {
-      "model": "AX12",
-      "src": "/assets/img/products/c70-tp-link.webp",
-      "alt": "تي بي لينك Archer AX12"
-    },
-    {
-      "model": "AX10",
-      "src": "/assets/img/products/c70-tp-link.webp",
-      "alt": "تي بي لينك Archer AX10"
-    }
-  ],
-  "c71.html": [
-    {
-      "model": "M240 Silent",
-      "src": "/assets/img/products/c71-logitech-m240.webp",
-      "alt": "لوجيتك M240 Silent"
-    },
-    {
-      "model": "M220",
-      "src": "/assets/img/products/c71-lenovo-legion.webp",
-      "alt": "لينوفو ليجون M220"
-    },
-    {
-      "model": "Omen Vector",
-      "src": "/assets/img/products/c71-hp-omen.webp",
-      "alt": "اتش بي Omen Vector"
-    }
-  ],
-  "c75.html": [
-    {
-      "model": "MK120",
-      "src": "/assets/img/products/c75-logitechr-keyboard.webp",
-      "alt": "لوجيتك MK120"
-    },
-    {
-      "model": "K380S",
-      "src": "/assets/img/products/c75-logitech-k380s.webp",
-      "alt": "لوجيتك K380S"
-    },
-    {
-      "model": "G515",
-      "src": "/assets/img/products/c75-logitech-g515.webp",
-      "alt": "لوجيتك G515 TKL"
-    }
-  ],
-  "c76.html": [
-    {
-      "model": "OK0059-04",
-      "src": "/assets/img/products/c76-arzum-okka.webp",
-      "alt": "أرزوم OK0059-04"
-    },
-    {
-      "model": "EC890",
-      "src": "/assets/img/products/c76-de-longhi.webp",
-      "alt": "ديلونجي EC890.W"
-    }
-  ],
-  "c77.html": [
-    {
-      "model": "ColorPro",
-      "src": "/assets/img/products/c77-wahl-colorpro.webp",
-      "alt": "وول ColorPro"
-    },
-    {
-      "model": "SK16048",
-      "src": "/assets/img/products/c77-sokany-digital.webp",
-      "alt": "سوكاني SK16048"
-    },
-    {
-      "model": "SK9973",
-      "src": "/assets/img/products/c77-sokany-hair.webp",
-      "alt": "سوكاني SK9973"
-    }
-  ],
-  "c80.html": [
-    {
-      "model": "P44",
-      "src": "/assets/img/products/c80-anker-eufy.webp",
-      "alt": "انكر يوفي Solo P44 P44"
-    },
-    {
-      "model": "IPC-K7FP-3H0WE",
-      "src": "/assets/img/products/c80-imou-cruiser.webp",
-      "alt": "ايمو Cruiser SC IPC-K7FP-3H0WE"
-    },
-    {
-      "model": "IPC-U7LP-6V0NE",
-      "src": "/assets/img/products/c80-imou-titan.webp",
-      "alt": "ايمو تيتان برو IPC-U7LP-6V0NE"
-    }
-  ],
-  "c82.html": [
-    {
-      "model": "Deco X10",
-      "src": "/assets/img/products/c82-tp-link.webp",
-      "alt": "تي بي لينك Deco X10 (قطعتين)"
-    },
-    {
-      "model": "Deco M5",
-      "src": "/assets/img/products/c82-tp-link.webp",
-      "alt": "تي بي لينك Deco M5 (3 قطع)"
-    }
-  ],
-  "c86.html": [
-    {
-      "model": "FDF-270",
-      "src": "/assets/img/products/c86-fresh-fdf.webp",
-      "alt": "فريش FDF-270 Extra"
-    },
-    {
-      "model": "GR-RU312WE",
-      "src": "/assets/img/products/c86-toshiba-vertical.webp",
-      "alt": "توشيبا GR-RU312WE"
-    }
-  ],
-  "c88.html": [
-    {
-      "model": "BGWH 6LW",
-      "src": "/assets/img/products/c88-beko-gas.webp",
-      "alt": "بيكو BGWH 6LW"
-    },
-    {
-      "model": "HeroFlow 6",
-      "src": "/assets/img/products/c88-olympic-electric.webp",
-      "alt": "أوليمبك HeroFlow 6"
-    },
-    {
-      "model": "Delta 5567",
-      "src": "/assets/img/products/c88-zanussi-gas.webp",
-      "alt": "زانوسي Delta 5567"
-    }
-  ],
-  "c89.html": [
-    {
-      "model": "4316",
-      "src": "/assets/img/products/c89-bissell-stick.webp",
-      "alt": "بيسيل 4316"
-    },
-    {
-      "model": "4241K",
-      "src": "/assets/img/products/c89-bissell-stick.webp",
-      "alt": "بيسيل 4241K"
-    }
-  ],
-  "c93.html": [
-    {
-      "model": "AF900B_KS",
-      "src": "/assets/img/products/c93-kieslect-air.webp",
-      "alt": "كيسليكت AF900B_KS"
-    },
-    {
-      "model": "SK-10044",
-      "src": "/assets/img/products/c01-sokani.webp",
-      "alt": "سوكاني قلاية هوائية ديجيتال 9.5 لتر 2200 وات SK-10044"
-    }
-  ],
-  "c98.html": [
-    {
-      "model": "G55C",
-      "src": "/assets/img/products/c98-samsung-odyssey.webp",
-      "alt": "سامسونج أوديسي G55C مقاس 27 بوصة"
-    },
-    {
-      "model": "27-10",
-      "src": "/assets/img/products/c98-lenovo-legion.webp",
-      "alt": "لينوفو ليجون 27-10 مقاس 27 بوصة"
-    },
-    {
-      "model": "25-10",
-      "src": "/assets/img/products/c98-lenovo-legion.webp",
-      "alt": "لينوفو ليجون 25-10 مقاس 24.5 بوصة"
-    }
-  ]
+ "c01.html": [
+  {
+   "model": "SAF80W-B5",
+   "src": "/assets/img/products/c01-blackdecker-saf80w.webp",
+   "alt": "بلاك اند ديكر قلاية هوائية ديجيتال سعة 8 لتر بقوة 1700 وات SAF80W-B5"
+  },
+  {
+   "model": "AF800B_KS",
+   "src": "/assets/img/products/c01-kieslect-af800b.webp",
+   "alt": "كيسليكت قلاية هوائية ديجيتال بنافذة رؤية سعة 8 لتر بقوة 2000 وات AF800B_KS"
+  },
+  {
+   "model": "SK-10044",
+   "src": "/assets/img/products/c01-sokani.webp",
+   "alt": "سوكاني قلاية هوائية ديجيتال 9.5 لتر 2200 وات SK-10044"
+  }
+ ],
+ "c08.html": [
+  {
+   "model": "A17 5G",
+   "src": "/assets/img/products/c08-a17-5g.webp",
+   "alt": "سامسونج جالاكسي A17 5G ذاكرة 256 جيجا رام 8 جيجا"
+  },
+  {
+   "model": "A56",
+   "src": "/assets/img/products/c08-a56.webp",
+   "alt": "سامسونج جالاكسي A56 ذاكرة 256 جيجا رام 8 جيجا"
+  }
+ ],
+ "c20.html": [
+  {
+   "model": "A56",
+   "src": "/assets/img/products/c08-a56.webp",
+   "alt": "سامسونج جالاكسي A56 ذاكرة 256 جيجا رام 8 جيجا"
+  },
+  {
+   "model": "هونر 600",
+   "src": "/assets/img/products/c20-honor-600.webp",
+   "alt": "هونر 600 ذاكرة 256 جيجا رام 8 جيجا أسود"
+  },
+  {
+   "model": "Reno16",
+   "src": "/assets/img/products/c20-oppo-reno16f.webp",
+   "alt": "أوبو رينو 16 F 5G ذاكرة 256 جيجا رام 12 جيجا بنفسجي"
+  }
+ ],
+ "c07.html": [
+  {
+   "model": "A07",
+   "src": "/assets/img/products/c07-a07.webp",
+   "alt": "سامسونج جالاكسي A07 ذاكرة 64 جيجا رام 4 جيجا أسود"
+  },
+  {
+   "model": "A08",
+   "src": "/assets/img/products/c07-a08.webp",
+   "alt": "سامسونج جالاكسي A08 ذاكرة 128 جيجا رام 4 جيجا أخضر"
+  },
+  {
+   "model": "A16",
+   "src": "/assets/img/products/c07-a16.webp",
+   "alt": "سامسونج جالاكسي A16 ذاكرة 128 جيجا رام 4 جيجا رمادي"
+  }
+ ],
+ "c16.html": [
+  {
+   "model": "نوت 14 برو بلس",
+   "src": "/assets/img/products/c16-redmi-note14p-plus.webp",
+   "alt": "شاومي ريدمي نوت 14 برو بلس ذاكرة 512 جيجا رام 12 جيجا أسود"
+  },
+  {
+   "model": "16 برو",
+   "src": "/assets/img/products/c16-realme-16-pro.webp",
+   "alt": "ريلمي 16 برو ذاكرة 256 جيجا رام 12 جيجا رمادي"
+  },
+  {
+   "model": "600",
+   "src": "/assets/img/products/c20-honor-600.webp",
+   "alt": "هونر 600 ذاكرة 256 جيجا رام 8 جيجا أسود"
+  }
+ ],
+ "c05.html": [
+  {
+   "model": "11 Pro",
+   "src": "/assets/img/products/c05-band11pro.webp",
+   "alt": "هواوي باند 11 برو ساعة ذكية أسود"
+  },
+  {
+   "model": "باند 11",
+   "src": "/assets/img/products/c05-band11.webp",
+   "alt": "هواوي باند 11 ساعة ذكية أسود"
+  },
+  {
+   "model": "AI Elite2",
+   "src": "/assets/img/products/c05-kieslect-ai-elite2.webp",
+   "alt": "كيسليكت AI Elite2 ساعة ذكية سوداء"
+  }
+ ],
+ "c02.html": [
+  {
+   "model": "يوجرين PB311",
+   "src": "/assets/img/products/c02-ugreen-pb311.webp",
+   "alt": "يوجرين باور بانك 10,000 مللي أمبير 20 وات PB311 أسود"
+  },
+  {
+   "model": "أنكر 533",
+   "src": "/assets/img/products/c02-anker533.webp",
+   "alt": "أنكر 533 باور بانك 10,000 مللي أمبير 25 وات A1249 أسود"
+  },
+  {
+   "model": "MP695",
+   "src": "/assets/img/products/c02-lavvento.webp",
+   "alt": "لافينتو باور بانك 10,000 مللي أمبير PD 35W MP695"
+  }
+ ],
+ "c09.html": [
+  {
+   "model": "تانك Kg-2318",
+   "src": "/assets/img/products/c09-tank-kg2318.webp",
+   "alt": "تانك غلاية زجاج 1.7 لتر 1850 وات Kg-2318"
+  },
+  {
+   "model": "سوكاني SK09110",
+   "src": "/assets/img/products/c09-sokany-sk09110.webp",
+   "alt": "سوكاني غلاية كهربائية 2200 وات 1.7 لتر SK09110 أحمر"
+  },
+  {
+   "model": "11638",
+   "src": "/assets/img/products/c09-fresh-hf033.webp",
+   "alt": "فريش غلاية بلاستيك 1.7 لتر 11638"
+  }
+ ],
+ "c03.html": [
+  {
+   "model": "Space One Pro",
+   "src": "/assets/img/products/c03-anker-space-one-pro.webp",
+   "alt": "أنكر ساوندكور Space One Pro هيدفون لاسلكي أسود"
+  },
+  {
+   "model": "Space One",
+   "src": "/assets/img/products/c03-anker-space-one.webp",
+   "alt": "أنكر ساوندكور Space One هيدفون لاسلكي أسود"
+  },
+  {
+   "model": "Tune 530BT",
+   "src": "/assets/img/products/c03-jbl-530bt.webp",
+   "alt": "جي بي إل Tune 530BT هيدفون لاسلكي أبيض"
+  },
+  {
+   "model": "HP63R",
+   "src": "/assets/img/products/c03-etrain-hp63r.webp",
+   "alt": "إي ترين HP63R هيدفون سلكي أحمر"
+  }
+ ],
+ "c04.html": [
+  {
+   "model": "UFS18E2",
+   "src": "/assets/img/products/c04-ultra-ufs18e2.webp",
+   "alt": "ألترا مروحة ستاند 18 بوصة 80 وات UFS18E2"
+  },
+  {
+   "model": "SF351338A",
+   "src": "/assets/img/products/c04-mienta-sf351338a.webp",
+   "alt": "ميانتا مروحة ستاند 18 بوصة 7 ريشات SF351338A"
+  },
+  {
+   "model": "FASE50EG",
+   "src": "/assets/img/products/c04-toshiba-fase50eg.webp",
+   "alt": "توشيبا مروحة ستاند 18 بوصة بمؤقت FASE50EG"
+  }
+ ],
+ "c10.html": [
+  {
+   "model": "M196",
+   "src": "/assets/img/products/c10-logitech-m196.webp",
+   "alt": "لوجيتك M196 ماوس بلوتوث رمادي"
+  },
+  {
+   "model": "M240",
+   "src": "/assets/img/products/c10-logitech-m240.webp",
+   "alt": "لوجيتك M240 ماوس بلوتوث صامت رمادي"
+  },
+  {
+   "model": "M350S",
+   "src": "/assets/img/products/c10-logitech-m350s.webp",
+   "alt": "لوجيتك M350S Pebble ماوس بلوتوث رمادي"
+  }
+ ],
+ "c12.html": [
+  {
+   "model": "HP8216",
+   "src": "/assets/img/products/c12-philips-hp8216.webp",
+   "alt": "فيليبس HP8216 سشوار شعر 1600 وات أسود"
+  },
+  {
+   "model": "V-427",
+   "src": "/assets/img/products/c12-vgr-v427.webp",
+   "alt": "في جي أر V-427 سشوار شعر احترافي 1900 وات أسود"
+  },
+  {
+   "model": "HP8230",
+   "src": "/assets/img/products/c12-philips-hp8230.webp",
+   "alt": "فيليبس HP8230 سشوار شعر 2100 وات"
+  }
+ ],
+ "c14.html": [
+  {
+   "model": "MT206",
+   "src": "/assets/img/products/c14-media-tech-mt206.webp",
+   "alt": "ميديا تك مكواة بخار 1750 وات MT206"
+  },
+  {
+   "model": "GS42509A",
+   "src": "/assets/img/products/c14-mienta-gs42509a.webp",
+   "alt": "ميانتا مكواة بخار 1650 وات 2.1 لتر GS42509A"
+  },
+  {
+   "model": "STE1020",
+   "src": "/assets/img/products/c14-philips-ste1020.webp",
+   "alt": "فيليبس مكواة بخار 1800 وات 1.8 لتر STE1020/40"
+  }
+ ],
+ "c15.html": [
+  {
+   "model": "FP141535A",
+   "src": "/assets/img/products/c15-mienta-fp141535a.webp",
+   "alt": "ميانتا محضر طعام 1000 وات FP141535A"
+  },
+  {
+   "model": "SK-03063",
+   "src": "/assets/img/products/c15-sokany-sk03063.webp",
+   "alt": "سوكاني محضر طعام ديجيتال 1500 وات SK-03063"
+  }
+ ],
+ "c18.html": [
+  {
+   "model": "500021785",
+   "src": "/assets/img/products/c18-fresh-500021785.webp",
+   "alt": "فريش مكنسة كهربائية 5 لتر 1600 وات 500021785"
+  },
+  {
+   "model": "HYUCB1601",
+   "src": "/assets/img/products/c18-hyundai-hyucb1601.webp",
+   "alt": "هيونداي مكنسة كهربائية 1800 وات 3 لتر HYUCB1601"
+  },
+  {
+   "model": "BGS412000",
+   "src": "/assets/img/products/c18-bosch-bgs412000.webp",
+   "alt": "بوش مكنسة كهربائية 1800 وات BGS412000"
+  }
+ ],
+ "c21.html": [
+  {
+   "model": "MP556",
+   "src": "/assets/img/products/c21-devia-mp556.webp",
+   "alt": "ديفيا شاحن سريع PD 35W MP556"
+  },
+  {
+   "model": "MP367",
+   "src": "/assets/img/products/c21-lavvento-mp367.webp",
+   "alt": "لافينتو شاحن سريع 65 وات PD QC3 MP367"
+  },
+  {
+   "model": "409909304",
+   "src": "/assets/img/products/c21-mophie-409909304.webp",
+   "alt": "موفي شاحن جداري 67 وات 409909304"
+  }
+ ],
+ "c41.html": [
+  {
+   "model": "5411",
+   "src": "/assets/img/products/c41-olympic-electric.webp",
+   "alt": "أوليمبك Hero 5411"
+  },
+  {
+   "model": "5422",
+   "src": "/assets/img/products/c41-zanussi-electric.webp",
+   "alt": "زانوسي Termo Plus ++ 5422"
+  }
+ ],
+ "c42.html": [
+  {
+   "model": "5580",
+   "src": "/assets/img/products/c42-olympic-gas.webp",
+   "alt": "أوليمبك 5580"
+  }
+ ],
+ "c43.html": [
+  {
+   "model": "WFST87XA",
+   "src": "/assets/img/products/c43-beko-washing.webp",
+   "alt": "بيكو WFST87XA"
+  }
+ ],
+ "c46.html": [
+  {
+   "model": "SI181740A",
+   "src": "/assets/img/products/c46-mienta-steam.webp",
+   "alt": "ميانتا SI181740A"
+  },
+  {
+   "model": "NIJW650T",
+   "src": "/assets/img/products/c46-panasonic-steam.webp",
+   "alt": "باناسونيك NIJW650T"
+  },
+  {
+   "model": "SK-12012",
+   "src": "/assets/img/products/c46-sokany-garment.webp",
+   "alt": "سوكاني SK-12012"
+  }
+ ],
+ "c47.html": [
+  {
+   "model": "HB11938A",
+   "src": "/assets/img/products/c47-mienta-essentials.webp",
+   "alt": "ميانتا HB11938A"
+  },
+  {
+   "model": "BL1221A",
+   "src": "/assets/img/products/c47-mienta-countertop.webp",
+   "alt": "ميانتا BL1221A"
+  }
+ ],
+ "c49.html": [
+  {
+   "model": "UKS15EE1",
+   "src": "/assets/img/products/c49-ultra-kettle.webp",
+   "alt": "ألترا UKS15EE1"
+  },
+  {
+   "model": "TKS-2217E",
+   "src": "/assets/img/products/c49-tornado-kettle.webp",
+   "alt": "تورنيدو TKS-2217E"
+  },
+  {
+   "model": "Kg-2318",
+   "src": "/assets/img/products/c09-tank-kg2318.webp",
+   "alt": "تانك غلاية زجاج 1.7 لتر 1850 وات Kg-2318"
+  }
+ ],
+ "c51.html": [
+  {
+   "model": "TSF01PKAU",
+   "src": "/assets/img/products/c51-smeg-toaster.webp",
+   "alt": "سميج TSF01PKAU"
+  }
+ ],
+ "c52.html": [
+  {
+   "model": "15IRU8 256GB",
+   "src": "/assets/img/products/c52-lenovo.webp",
+   "alt": "لينوفو IdeaPad Slim 3 15IRU8 256GB"
+  },
+  {
+   "model": "15IRU8 512GB",
+   "src": "/assets/img/products/c52-lenovo.webp",
+   "alt": "لينوفو IdeaPad Slim 3 15IRU8 512GB"
+  },
+  {
+   "model": "15IRH10",
+   "src": "/assets/img/products/c52-lenovo.webp",
+   "alt": "لينوفو IdeaPad Slim 3 15IRH10"
+  }
+ ],
+ "c53.html": [
+  {
+   "model": "LV-DWED2RC-DI14",
+   "src": "/assets/img/products/c53-levon.webp",
+   "alt": "ليفون LV-DWED2RC-DI14"
+  },
+  {
+   "model": "LFC3C33WFX",
+   "src": "/assets/img/products/c53-ariston.webp",
+   "alt": "أريستون LFC3C33WFX"
+  },
+  {
+   "model": "DFC287HVS",
+   "src": "/assets/img/products/c53-lg.webp",
+   "alt": "إل جي DFC287HVS"
+  }
+ ],
+ "c55.html": [
+  {
+   "model": "RDNE400K02DXIEG",
+   "src": "/assets/img/products/c55-beko.webp",
+   "alt": "بيكو RDNE400K02DXIEG"
+  },
+  {
+   "model": "RF45FTVBK",
+   "src": "/assets/img/products/c55-tornado.webp",
+   "alt": "تورنيدو RF45FTVBK"
+  }
+ ],
+ "c58.html": [
+  {
+   "model": "MF205W105WB-TK",
+   "src": "/assets/img/products/c58-midea.webp",
+   "alt": "ميديا MF205W105WB-TK"
+  },
+  {
+   "model": "B3WFU501040MCI",
+   "src": "/assets/img/products/c58-beko.webp",
+   "alt": "بيكو B3WFU501040MCI"
+  }
+ ],
+ "c59.html": [
+  {
+   "model": "MF-CY85WK",
+   "src": "/assets/img/products/c59-midea.webp",
+   "alt": "ميديا MF-CY85WK"
+  },
+  {
+   "model": "NA230",
+   "src": "/assets/img/products/c59-philips.webp",
+   "alt": "فيليبس NA230"
+  },
+  {
+   "model": "HFP80.000BK",
+   "src": "/assets/img/products/c59-kenwood.webp",
+   "alt": "كينوود HFP80.000BK"
+  }
+ ],
+ "c60.html": [
+  {
+   "model": "VX2479A",
+   "src": "/assets/img/products/c60-viewsonic.webp",
+   "alt": "فيوسونيك VX2479A"
+  },
+  {
+   "model": "S24-4e",
+   "src": "/assets/img/products/c60-lenovo.webp",
+   "alt": "لينوفو ThinkVision S24-4e"
+  },
+  {
+   "model": "LS24A600UCMXEG",
+   "src": "/assets/img/products/c60-samsung-ls24a600.webp",
+   "alt": "سامسونج شاشة 24 بوصة QHD LS24A600UCMXEG"
+  }
+ ],
+ "c61.html": [
+  {
+   "model": "ML3-EM45PFI",
+   "src": "/assets/img/products/c61-toshiba.webp",
+   "alt": "توشيبا ML3-EM45PFI"
+  }
+ ],
+ "c62.html": [
+  {
+   "model": "CF236",
+   "src": "/assets/img/products/c62-ata-ceiling.webp",
+   "alt": "ايه تي ايه CF236"
+  },
+  {
+   "model": "UFC56WE1",
+   "src": "/assets/img/products/c62-ultra-ceiling.webp",
+   "alt": "ألترا UFC56WE1"
+  },
+  {
+   "model": "CFA601",
+   "src": "/assets/img/products/c62-prifix-alpha.webp",
+   "alt": "بريفكس CFA601"
+  }
+ ],
+ "c64.html": [
+  {
+   "model": "H390",
+   "src": "/assets/img/products/c64-logitech-h390.webp",
+   "alt": "لوجيتك H390"
+  },
+  {
+   "model": "G335",
+   "src": "/assets/img/products/c64-logitech-g335.webp",
+   "alt": "لوجيتك G335"
+  },
+  {
+   "model": "G435",
+   "src": "/assets/img/products/c64-logitech-g435.webp",
+   "alt": "لوجيتك G435"
+  }
+ ],
+ "c65.html": [
+  {
+   "model": "KM38232C",
+   "src": "/assets/img/products/c65-mienta-stand.webp",
+   "alt": "ميانتا KM38232C"
+  },
+  {
+   "model": "KM10BK",
+   "src": "/assets/img/products/c65-one-life.webp",
+   "alt": "وان لايف KM10BK"
+  },
+  {
+   "model": "KM190DS",
+   "src": "/assets/img/products/c65-one-life.webp",
+   "alt": "وان لايف KM190DS"
+  }
+ ],
+ "c66.html": [
+  {
+   "model": "3825",
+   "src": "/assets/img/products/c66-fresh-jumbo.webp",
+   "alt": "فريش جامبو تاتش 3825"
+  },
+  {
+   "model": "BGGR 11125 GX",
+   "src": "/assets/img/products/c66-beko-gas.webp",
+   "alt": "بيكو BGGR 11125 GX"
+  },
+  {
+   "model": "RLA2-90MG5GE",
+   "src": "/assets/img/products/c66-toshiba-gas.webp",
+   "alt": "توشيبا RLA2-90MG5GE"
+  }
+ ],
+ "c69.html": [
+  {
+   "model": "LBP6030B",
+   "src": "/assets/img/products/c69-canon-printer.webp",
+   "alt": "كانون LBP6030B"
+  },
+  {
+   "model": "M111w",
+   "src": "/assets/img/products/c69-hp-laser.webp",
+   "alt": "اتش بي M111w"
+  },
+  {
+   "model": "M141w",
+   "src": "/assets/img/products/c69-hp-laserjet.webp",
+   "alt": "اتش بي M141w"
+  }
+ ],
+ "c70.html": [
+  {
+   "model": "AX12",
+   "src": "/assets/img/products/c70-tp-link.webp",
+   "alt": "تي بي لينك Archer AX12"
+  },
+  {
+   "model": "AX10",
+   "src": "/assets/img/products/c70-tp-link.webp",
+   "alt": "تي بي لينك Archer AX10"
+  }
+ ],
+ "c71.html": [
+  {
+   "model": "M240 Silent",
+   "src": "/assets/img/products/c71-logitech-m240.webp",
+   "alt": "لوجيتك M240 Silent"
+  },
+  {
+   "model": "M220",
+   "src": "/assets/img/products/c71-lenovo-legion.webp",
+   "alt": "لينوفو ليجون M220"
+  },
+  {
+   "model": "Omen Vector",
+   "src": "/assets/img/products/c71-hp-omen.webp",
+   "alt": "اتش بي Omen Vector"
+  }
+ ],
+ "c75.html": [
+  {
+   "model": "MK120",
+   "src": "/assets/img/products/c75-logitechr-keyboard.webp",
+   "alt": "لوجيتك MK120"
+  },
+  {
+   "model": "K380S",
+   "src": "/assets/img/products/c75-logitech-k380s.webp",
+   "alt": "لوجيتك K380S"
+  },
+  {
+   "model": "G515",
+   "src": "/assets/img/products/c75-logitech-g515.webp",
+   "alt": "لوجيتك G515 TKL"
+  }
+ ],
+ "c76.html": [
+  {
+   "model": "OK0059-04",
+   "src": "/assets/img/products/c76-arzum-okka.webp",
+   "alt": "أرزوم OK0059-04"
+  },
+  {
+   "model": "EC890",
+   "src": "/assets/img/products/c76-de-longhi.webp",
+   "alt": "ديلونجي EC890.W"
+  }
+ ],
+ "c77.html": [
+  {
+   "model": "ColorPro",
+   "src": "/assets/img/products/c77-wahl-colorpro.webp",
+   "alt": "وول ColorPro"
+  },
+  {
+   "model": "SK16048",
+   "src": "/assets/img/products/c77-sokany-digital.webp",
+   "alt": "سوكاني SK16048"
+  },
+  {
+   "model": "SK9973",
+   "src": "/assets/img/products/c77-sokany-hair.webp",
+   "alt": "سوكاني SK9973"
+  }
+ ],
+ "c80.html": [
+  {
+   "model": "P44",
+   "src": "/assets/img/products/c80-anker-eufy.webp",
+   "alt": "انكر يوفي Solo P44 P44"
+  },
+  {
+   "model": "IPC-K7FP-3H0WE",
+   "src": "/assets/img/products/c80-imou-cruiser.webp",
+   "alt": "ايمو Cruiser SC IPC-K7FP-3H0WE"
+  },
+  {
+   "model": "IPC-U7LP-6V0NE",
+   "src": "/assets/img/products/c80-imou-titan.webp",
+   "alt": "ايمو تيتان برو IPC-U7LP-6V0NE"
+  }
+ ],
+ "c82.html": [
+  {
+   "model": "Deco X10",
+   "src": "/assets/img/products/c82-tp-link.webp",
+   "alt": "تي بي لينك Deco X10 (قطعتين)"
+  },
+  {
+   "model": "Deco M5",
+   "src": "/assets/img/products/c82-tp-link.webp",
+   "alt": "تي بي لينك Deco M5 (3 قطع)"
+  }
+ ],
+ "c86.html": [
+  {
+   "model": "FDF-270",
+   "src": "/assets/img/products/c86-fresh-fdf.webp",
+   "alt": "فريش FDF-270 Extra"
+  },
+  {
+   "model": "GR-RU312WE",
+   "src": "/assets/img/products/c86-toshiba-vertical.webp",
+   "alt": "توشيبا GR-RU312WE"
+  }
+ ],
+ "c88.html": [
+  {
+   "model": "BGWH 6LW",
+   "src": "/assets/img/products/c88-beko-gas.webp",
+   "alt": "بيكو BGWH 6LW"
+  },
+  {
+   "model": "HeroFlow 6",
+   "src": "/assets/img/products/c88-olympic-electric.webp",
+   "alt": "أوليمبك HeroFlow 6"
+  },
+  {
+   "model": "Delta 5567",
+   "src": "/assets/img/products/c88-zanussi-gas.webp",
+   "alt": "زانوسي Delta 5567"
+  }
+ ],
+ "c89.html": [
+  {
+   "model": "4316",
+   "src": "/assets/img/products/c89-bissell-stick.webp",
+   "alt": "بيسيل 4316"
+  },
+  {
+   "model": "4241K",
+   "src": "/assets/img/products/c89-bissell-stick.webp",
+   "alt": "بيسيل 4241K"
+  }
+ ],
+ "c93.html": [
+  {
+   "model": "AF900B_KS",
+   "src": "/assets/img/products/c93-kieslect-air.webp",
+   "alt": "كيسليكت AF900B_KS"
+  },
+  {
+   "model": "SK-10044",
+   "src": "/assets/img/products/c01-sokani.webp",
+   "alt": "سوكاني قلاية هوائية ديجيتال 9.5 لتر 2200 وات SK-10044"
+  }
+ ],
+ "c98.html": [
+  {
+   "model": "G55C",
+   "src": "/assets/img/products/c98-samsung-odyssey.webp",
+   "alt": "سامسونج أوديسي G55C مقاس 27 بوصة"
+  },
+  {
+   "model": "27-10",
+   "src": "/assets/img/products/c98-lenovo-legion.webp",
+   "alt": "لينوفو ليجون 27-10 مقاس 27 بوصة"
+  },
+  {
+   "model": "25-10",
+   "src": "/assets/img/products/c98-lenovo-legion.webp",
+   "alt": "لينوفو ليجون 25-10 مقاس 24.5 بوصة"
+  }
+ ],
+ "c22.html": [
+  {
+   "model": "A07s",
+   "src": "/assets/img/products/c22-a07s.webp",
+   "alt": "سامسونج جالاكسي A07s ذاكرة 64 جيجا رام 4 جيجا"
+  },
+  {
+   "model": "A07",
+   "src": "/assets/img/products/c22-a07.webp",
+   "alt": "سامسونج جالاكسي A07 ذاكرة 128 جيجا رام 6 جيجا"
+  }
+ ],
+ "c23.html": [
+  {
+   "model": "A26 5G",
+   "src": "/assets/img/products/c23-a26-5g.webp",
+   "alt": "سامسونج جالاكسي A26 5G ذاكرة 256 جيجا رام 8 جيجا"
+  },
+  {
+   "model": "A37 5G",
+   "src": "/assets/img/products/c23-a37-5g.webp",
+   "alt": "سامسونج جالاكسي A37 5G ذاكرة 256 جيجا رام 12 جيجا"
+  },
+  {
+   "model": "A17",
+   "src": "/assets/img/products/c23-a17.webp",
+   "alt": "سامسونج جالاكسي A17 ذاكرة 256 جيجا رام 8 جيجا"
+  }
+ ],
+ "c24.html": [
+  {
+   "model": "S26 FE",
+   "src": "/assets/img/products/c24-s26-fe.webp",
+   "alt": "سامسونج جالاكسي S26 FE ذاكرة 256 جيجا رام 8 جيجا"
+  },
+  {
+   "model": "A57 5G",
+   "src": "/assets/img/products/c24-a57-5g.webp",
+   "alt": "سامسونج جالاكسي A57 5G ذاكرة 512 جيجا رام 12 جيجا"
+  },
+  {
+   "model": "S25 FE",
+   "src": "/assets/img/products/c24-s25-fe.webp",
+   "alt": "سامسونج جالاكسي S25 FE ذاكرة 512 جيجا رام 8 جيجا"
+  }
+ ],
+ "c25.html": [
+  {
+   "model": "A17 5G",
+   "src": "/assets/img/products/c25-a17-5g.webp",
+   "alt": "سامسونج جالاكسي A17 5G ذاكرة 256 جيجا رام 8 جيجا"
+  },
+  {
+   "model": "A17",
+   "src": "/assets/img/products/c23-a17.webp",
+   "alt": "سامسونج جالاكسي A17 ذاكرة 256 جيجا رام 8 جيجا"
+  }
+ ],
+ "c26.html": [
+  {
+   "model": "A07",
+   "src": "/assets/img/products/c22-a07.webp",
+   "alt": "سامسونج جالاكسي A07 ذاكرة 128 جيجا رام 6 جيجا"
+  },
+  {
+   "model": "A18",
+   "src": "/assets/img/products/c26-a18.webp",
+   "alt": "سامسونج جالاكسي A18 ذاكرة 128 جيجا رام 4 جيجا"
+  },
+  {
+   "model": "A08",
+   "src": "/assets/img/products/c26-a08.webp",
+   "alt": "سامسونج جالاكسي A08 ذاكرة 128 جيجا رام 6 جيجا"
+  }
+ ]
 }

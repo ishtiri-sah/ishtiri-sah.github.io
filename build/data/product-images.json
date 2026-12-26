@@ -319,5 +319,99 @@
       "src": "/assets/img/products/c51-smeg-toaster.webp",
       "alt": "سميج TSF01PKAU"
     }
+  ],
+  "c52.html": [
+    {
+      "model": "15IRU8 256GB",
+      "src": "/assets/img/products/c52-lenovo.webp",
+      "alt": "لينوفو IdeaPad Slim 3 15IRU8 256GB"
+    },
+    {
+      "model": "15IRU8 512GB",
+      "src": "/assets/img/products/c52-lenovo.webp",
+      "alt": "لينوفو IdeaPad Slim 3 15IRU8 512GB"
+    },
+    {
+      "model": "15IRH10",
+      "src": "/assets/img/products/c52-lenovo.webp",
+      "alt": "لينوفو IdeaPad Slim 3 15IRH10"
+    }
+  ],
+  "c53.html": [
+    {
+      "model": "LV-DWED2RC-DI14",
+      "src": "/assets/img/products/c53-levon.webp",
+      "alt": "ليفون LV-DWED2RC-DI14"
+    },
+    {
+      "model": "LFC3C33WFX",
+      "src": "/assets/img/products/c53-ariston.webp",
+      "alt": "أريستون LFC3C33WFX"
+    },
+    {
+      "model": "DFC287HVS",
+      "src": "/assets/img/products/c53-lg.webp",
+      "alt": "إل جي DFC287HVS"
+    }
+  ],
+  "c55.html": [
+    {
+      "model": "RDNE400K02DXIEG",
+      "src": "/assets/img/products/c55-beko.webp",
+      "alt": "بيكو RDNE400K02DXIEG"
+    },
+    {
+      "model": "RF45FTVBK",
+      "src": "/assets/img/products/c55-tornado.webp",
+      "alt": "تورنيدو RF45FTVBK"
+    }
+  ],
+  "c58.html": [
+    {
+      "model": "MF205W105WB-TK",
+      "src": "/assets/img/products/c58-midea.webp",
+      "alt": "ميديا MF205W105WB-TK"
+    },
+    {
+      "model": "B3WFU501040MCI",
+      "src": "/assets/img/products/c58-beko.webp",
+      "alt": "بيكو B3WFU501040MCI"
+    }
+  ],
+  "c59.html": [
+    {
+      "model": "MF-CY85WK",
+      "src": "/assets/img/products/c59-midea.webp",
+      "alt": "ميديا MF-CY85WK"
+    },
+    {
+      "model": "NA230",
+      "src": "/assets/img/products/c59-philips.webp",
+      "alt": "فيليبس NA230"
+    },
+    {
+      "model": "HFP80.000BK",
+      "src": "/assets/img/products/c59-kenwood.webp",
+      "alt": "كينوود HFP80.000BK"
+    }
+  ],
+  "c60.html": [
+    {
+      "model": "VX2479A",
+      "src": "/assets/img/products/c60-viewsonic.webp",
+      "alt": "فيوسونيك VX2479A"
+    },
+    {
+      "model": "S24-4e",
+      "src": "/assets/img/products/c60-lenovo.webp",
+      "alt": "لينوفو ThinkVision S24-4e"
+    }
+  ],
+  "c61.html": [
+    {
+      "model": "ML3-EM45PFI",
+      "src": "/assets/img/products/c61-toshiba.webp",
+      "alt": "توشيبا ML3-EM45PFI"
+    }
   ]
 }

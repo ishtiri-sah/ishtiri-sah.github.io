@@ -55,6 +55,10 @@ STEPS = [
     ('video blocks', ['build/add-video-block.py', '--apply']),
     ('amazon on product pages', ['build/add-amazon-all.py', '--apply']),
     ('amazon on comparison cards', ['build/add-amazon-cards.py', '--apply']),
+    # the amazon pass re-places its block without tidying what it leaves: one blank line per
+    # build on the pages it rewrites. Collapse it here, and fail if it ever grows again.
+    ('blank runs collapse', ['build/fix-blank-runs.py', '--apply']),
+    ('no page grows blank lines', ['build/check-blank-runs.py']),
     # 2. dates flow one way: page, then the card that quotes it
     ('unavailable notices', ['build/mark-unavailable.py', '--apply']),
     # main, 23 Dec: c55 offered a fridge 2B had stopped selling. A guide card quotes the same

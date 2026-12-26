@@ -9,6 +9,11 @@
       "model": "AF800B_KS",
       "src": "/assets/img/products/c01-kieslect-af800b.webp",
       "alt": "كيسليكت قلاية هوائية ديجيتال بنافذة رؤية سعة 8 لتر بقوة 2000 وات AF800B_KS"
+    },
+    {
+      "model": "SK-10044",
+      "src": "/assets/img/products/c01-sokani.webp",
+      "alt": "سوكاني قلاية هوائية ديجيتال 9.5 لتر 2200 وات SK-10044"
     }
   ],
   "c08.html": [
@@ -101,6 +106,11 @@
       "model": "أنكر 533",
       "src": "/assets/img/products/c02-anker533.webp",
       "alt": "أنكر 533 باور بانك 10,000 مللي أمبير 25 وات A1249 أسود"
+    },
+    {
+      "model": "MP695",
+      "src": "/assets/img/products/c02-lavvento.webp",
+      "alt": "لافينتو باور بانك 10,000 مللي أمبير PD 35W MP695"
     }
   ],
   "c09.html": [
@@ -113,6 +123,11 @@
       "model": "سوكاني SK09110",
       "src": "/assets/img/products/c09-sokany-sk09110.webp",
       "alt": "سوكاني غلاية كهربائية 2200 وات 1.7 لتر SK09110 أحمر"
+    },
+    {
+      "model": "11638",
+      "src": "/assets/img/products/c09-fresh-hf033.webp",
+      "alt": "فريش غلاية بلاستيك 1.7 لتر 11638"
     }
   ],
   "c03.html": [
@@ -181,6 +196,11 @@
       "model": "V-427",
       "src": "/assets/img/products/c12-vgr-v427.webp",
       "alt": "في جي أر V-427 سشوار شعر احترافي 1900 وات أسود"
+    },
+    {
+      "model": "HP8230",
+      "src": "/assets/img/products/c12-philips-hp8230.webp",
+      "alt": "فيليبس HP8230 سشوار شعر 2100 وات"
     }
   ],
   "c14.html": [
@@ -311,6 +331,11 @@
       "model": "TKS-2217E",
       "src": "/assets/img/products/c49-tornado-kettle.webp",
       "alt": "تورنيدو TKS-2217E"
+    },
+    {
+      "model": "Kg-2318",
+      "src": "/assets/img/products/c09-tank-kg2318.webp",
+      "alt": "تانك غلاية زجاج 1.7 لتر 1850 وات Kg-2318"
     }
   ],
   "c51.html": [
@@ -405,6 +430,11 @@
       "model": "S24-4e",
       "src": "/assets/img/products/c60-lenovo.webp",
       "alt": "لينوفو ThinkVision S24-4e"
+    },
+    {
+      "model": "LS24A600UCMXEG",
+      "src": "/assets/img/products/c60-samsung-ls24a600.webp",
+      "alt": "سامسونج شاشة 24 بوصة QHD LS24A600UCMXEG"
     }
   ],
   "c61.html": [
@@ -649,6 +679,11 @@
       "model": "AF900B_KS",
       "src": "/assets/img/products/c93-kieslect-air.webp",
       "alt": "كيسليكت AF900B_KS"
+    },
+    {
+      "model": "SK-10044",
+      "src": "/assets/img/products/c01-sokani.webp",
+      "alt": "سوكاني قلاية هوائية ديجيتال 9.5 لتر 2200 وات SK-10044"
     }
   ],
   "c98.html": [

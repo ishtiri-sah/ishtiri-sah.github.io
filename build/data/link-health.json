@@ -1774,5 +1774,65 @@
   "ok": true,
   "why": "matched ufn205lblbads,يونيون",
   "at": 1798314745.1432693
+ },
+ "https://www.amazon.eg/s?k=%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC+%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A+S25+Ultra+256+%D8%AC%D9%8A%D8%AC%D8%A7&tag=ishtirisah-21": {
+  "skipped": "amazon",
+  "at": 1798316273.586849
+ },
+ "https://www.amazon.eg/s?k=%D8%A7%D8%B1%D9%8A%D8%AA%D9%8A+%D9%81%D9%8A%D9%86%D8%AA%D8%A7%D8%AC+837+14&tag=ishtirisah-21": {
+  "skipped": "amazon",
+  "at": 1798316273.586849
+ },
+ "https://www.amazon.eg/s?k=%D9%85%D9%8A%D8%A7%D9%86%D8%AA%D8%A7+OR37719B&tag=ishtirisah-21": {
+  "skipped": "amazon",
+  "at": 1798316273.586849
+ },
+ "https://www.amazon.eg/s?k=%D8%B4%D8%A7%D9%88%D9%85%D9%8A+H50+Pro&tag=ishtirisah-21": {
+  "skipped": "amazon",
+  "at": 1798316273.586849
+ },
+ "https://btech.com/ar/p/samsung-galaxy-s26-ultra-256-gb-12-gb-5g-dual-sim-black": {
+  "page": "c28.html",
+  "name": "سامسونج جالكسي S26 Ultra 256 جيجا",
+  "status": "200",
+  "title": "سامسونج جالكسي S26 الترا ، سعة 256 جيجا بايت ، رام 12 جيجا بايت ، شبكة 5G ، شريحتين - اسود",
+  "og": "سامسونج جالكسي S26 الترا ، سعة 256 جيجا بايت ، رام 12 جيجا بايت ، شبكة 5G ، شريحتين - اسود",
+  "ok": true,
+  "why": "matched s26,256",
+  "at": 1798316274.1912227
+ },
+ "https://btech.com/ar/p/xiaomi-robot-vacuum-s40-pro-robotic-vacuum-cleaner-white-ov71gl": {
+  "page": "c73.html",
+  "name": "شاومي S40 Pro",
+  "status": "200",
+  "title": "مكنسة روبوت شاومي روبوت فاكيوم S40 برو ، ابيض - OV71GL",
+  "og": "مكنسة روبوت شاومي روبوت فاكيوم S40 برو ، ابيض - OV71GL",
+  "ok": true,
+  "why": "matched s40,شاومي",
+  "at": 1798316274.19538
+ },
+ "https://btech.com/ar/p/xiaomi-robot-vacuum-cleaner-5200-mah-black-x20-max": {
+  "page": "c73.html",
+  "name": "شاومي X20 Max",
+  "status": "200",
+  "title": "مكنسة روبوت شاومي، 5200 مللي امبير، اسود - X20 Max بأفضل سعر من بي تك",
+  "og": "مكنسة روبوت شاومي، 5200 مللي امبير، اسود - X20 Max بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched x20,max",
+  "at": 1798316274.019109
+ },
+ "https://www.amazon.eg/s?k=%D8%B4%D8%A7%D9%88%D9%85%D9%8A+X20+Max&tag=ishtirisah-21": {
+  "skipped": "amazon",
+  "at": 1798316416.7868884
+ },
+ "https://btech.com/ar/p/xiaomi-robot-vacuum-h50-pro-robotic-vacuum-with-self-cleaning-station-white": {
+  "page": "c73.html",
+  "name": "شاومي H50 Pro",
+  "status": "200",
+  "title": "مكنسة روبوت بمحطة تنظيف ذاتي شاومي روبوت فاكيوم H50 برو ، ابيض",
+  "og": "مكنسة روبوت بمحطة تنظيف ذاتي شاومي روبوت فاكيوم H50 برو ، ابيض",
+  "ok": true,
+  "why": "matched h50,شاومي",
+  "at": 1798316417.192322
  }
 }

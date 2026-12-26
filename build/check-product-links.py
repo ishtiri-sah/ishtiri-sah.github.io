@@ -21,16 +21,7 @@ os.chdir(ROOT)
 HEALTH = 'build/data/link-health.json'
 CARD = re.compile(r'<section class="model">.*?</section>', re.S)
 H3 = re.compile(r'<h3>(.*?)</h3>', re.S)
-KNOWN_BAD = {
-    # found dead 26 Dec; being replaced with the right product page or removed
-    'https://btech.com/ar/p/samsung-galaxy-s26-ultra-256-gb-12-gb-5g-dual-sim',
-    'https://btech.com/ar/p/samsung-galaxy-s25-ultra-256gb-12gb-5g-dual-sim',
-    'https://btech.com/ar/p/ariete-vintage-oil-heater-1500-watt-green-837-14',
-    'https://btech.com/ar/p/mienta-oil-heater-11-fin-2300-watt-black-or37719b',
-    'https://btech.com/ar/p/xiaomi-robot-vacuum-s40-pro-white-ov71gl',
-    'https://btech.com/ar/p/xiaomi-robot-vacuum-h50-pro-with-self-clean-station',
-    'https://btech.com/ar/p/xiaomi-robot-vacuum-x20-max-black-5200mah',
-}
+KNOWN_BAD = set()   # 26 Dec: all seven dead links were replaced or removed the same night
 
 
 def main():

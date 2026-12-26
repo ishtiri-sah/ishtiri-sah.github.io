@@ -73,5 +73,22 @@
       "src": "/assets/img/products/c20-honor-600.webp",
       "alt": "هونر 600 ذاكرة 256 جيجا رام 8 جيجا أسود"
     }
+  ],
+  "c05.html": [
+    {
+      "model": "11 Pro",
+      "src": "/assets/img/products/c05-band11pro.webp",
+      "alt": "هواوي باند 11 برو ساعة ذكية أسود"
+    },
+    {
+      "model": "باند 11",
+      "src": "/assets/img/products/c05-band11.webp",
+      "alt": "هواوي باند 11 ساعة ذكية أسود"
+    },
+    {
+      "model": "AI Elite2",
+      "src": "/assets/img/products/c05-kieslect-ai-elite2.webp",
+      "alt": "كيسليكت AI Elite2 ساعة ذكية سوداء"
+    }
   ]
 }

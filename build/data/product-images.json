@@ -573,5 +573,99 @@
       "src": "/assets/img/products/c77-sokany-hair.webp",
       "alt": "سوكاني SK9973"
     }
+  ],
+  "c80.html": [
+    {
+      "model": "P44",
+      "src": "/assets/img/products/c80-anker-eufy.webp",
+      "alt": "انكر يوفي Solo P44 P44"
+    },
+    {
+      "model": "IPC-K7FP-3H0WE",
+      "src": "/assets/img/products/c80-imou-cruiser.webp",
+      "alt": "ايمو Cruiser SC IPC-K7FP-3H0WE"
+    },
+    {
+      "model": "IPC-U7LP-6V0NE",
+      "src": "/assets/img/products/c80-imou-titan.webp",
+      "alt": "ايمو تيتان برو IPC-U7LP-6V0NE"
+    }
+  ],
+  "c82.html": [
+    {
+      "model": "Deco X10",
+      "src": "/assets/img/products/c82-tp-link.webp",
+      "alt": "تي بي لينك Deco X10 (قطعتين)"
+    },
+    {
+      "model": "Deco M5",
+      "src": "/assets/img/products/c82-tp-link.webp",
+      "alt": "تي بي لينك Deco M5 (3 قطع)"
+    }
+  ],
+  "c86.html": [
+    {
+      "model": "FDF-270",
+      "src": "/assets/img/products/c86-fresh-fdf.webp",
+      "alt": "فريش FDF-270 Extra"
+    },
+    {
+      "model": "GR-RU312WE",
+      "src": "/assets/img/products/c86-toshiba-vertical.webp",
+      "alt": "توشيبا GR-RU312WE"
+    }
+  ],
+  "c88.html": [
+    {
+      "model": "BGWH 6LW",
+      "src": "/assets/img/products/c88-beko-gas.webp",
+      "alt": "بيكو BGWH 6LW"
+    },
+    {
+      "model": "HeroFlow 6",
+      "src": "/assets/img/products/c88-olympic-electric.webp",
+      "alt": "أوليمبك HeroFlow 6"
+    },
+    {
+      "model": "Delta 5567",
+      "src": "/assets/img/products/c88-zanussi-gas.webp",
+      "alt": "زانوسي Delta 5567"
+    }
+  ],
+  "c89.html": [
+    {
+      "model": "4316",
+      "src": "/assets/img/products/c89-bissell-stick.webp",
+      "alt": "بيسيل 4316"
+    },
+    {
+      "model": "4241K",
+      "src": "/assets/img/products/c89-bissell-stick.webp",
+      "alt": "بيسيل 4241K"
+    }
+  ],
+  "c93.html": [
+    {
+      "model": "AF900B_KS",
+      "src": "/assets/img/products/c93-kieslect-air.webp",
+      "alt": "كيسليكت AF900B_KS"
+    }
+  ],
+  "c98.html": [
+    {
+      "model": "G55C",
+      "src": "/assets/img/products/c98-samsung-odyssey.webp",
+      "alt": "سامسونج أوديسي G55C مقاس 27 بوصة"
+    },
+    {
+      "model": "27-10",
+      "src": "/assets/img/products/c98-lenovo-legion.webp",
+      "alt": "لينوفو ليجون 27-10 مقاس 27 بوصة"
+    },
+    {
+      "model": "25-10",
+      "src": "/assets/img/products/c98-lenovo-legion.webp",
+      "alt": "لينوفو ليجون 25-10 مقاس 24.5 بوصة"
+    }
   ]
 }

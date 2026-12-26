@@ -202,6 +202,11 @@ GATES = [
     # main, 23 Dec: a link to a product page that lands on a search page is a dead end
     ('product links', ['build/check-product-links.py']),
     ('search index coverage', ['build/check-search-index.py']),
+    # main, 26 Dec: a card's product link must land on the product. The refresher reads a bounded
+    # slice of the links each build and records the page's own title; the gate fails on any link
+    # whose page does not carry the card's name.
+    ('link health', ['build/refresh-link-health.py', '--max', '120']),
+    ('product link lands', ['build/check-product-links.py']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('disclosure agrees', ['build/check-disclosure.py']),
     ('one document per page', ['build/check-single-doc.py']),

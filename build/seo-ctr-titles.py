@@ -68,7 +68,9 @@ PAGES = {
     'prices/5g.html': (
         # computed at build time: a price typed into a title is what Google shows, and it goes
         # stale the day the shop changes it
-        'موبايلات سامسونج 5G (5 جي) في مصر: مين محتاجها وفرق السعر',
+        # the query people actually type is «5g رخيص في بحري»: the word the page answers with
+        # has to be in the title, not only in the body (26 Dec)
+        'أرخص موبايلات 5G (5 جي) في مصر: مين محتاجها وفرق السعر',
         'خمس موبايلات سامسونج بشبكة 5G في مصر: A26 5G بـ20,140، A17 5G بـ23,850، A27 5G بـ26,800، '
         'A37 5G بـ35,815، A57 5G بـ48,360 جنيه، مقروءة 14 ديسمبر 2026.',
     ),

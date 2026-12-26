@@ -58,11 +58,25 @@ def main():
             if v not in depth:
                 depth[v] = depth[u] + 1
                 q.append(v)
+    # a family kept out of the navigation on purpose is still offered to Google through the
+    # sitemap; those pages are counted apart, never hidden inside the reachable number
+    listed = set()
+    for sm in glob.glob(os.path.join(ROOT, 'sitemap*.xml')):
+        for u in re.findall(r'<loc>([^<]+)</loc>', open(sm, encoding='utf-8').read()):
+            u = u.replace('https://ishtiri-sah.github.io/', '')
+            if u.endswith('/') or u == '':
+                u += 'index.html'
+            listed.add(u)
     unreachable = [p for p in pages if p not in depth]
+    sitemap_only = [p for p in unreachable if p in listed]
+    unreachable = [p for p in unreachable if p not in listed]
     deep = [p for p in pages if depth.get(p, 99) > 2]
     orphans = [p for p in pages if p != 'index.html' and inbound.get(p, 0) == 0]
     print('internal links: %d pages · %d reachable in <=2 clicks · %d deeper · %d unreachable · %d orphans'
           % (len(pages), sum(1 for p in pages if depth.get(p, 99) <= 2), len(deep), len(unreachable), len(orphans)))
+    if sitemap_only:
+        print('  sitemap-only (deliberately outside the navigation): %d -> %s'
+              % (len(sitemap_only), ', '.join(sorted(sitemap_only)[:6])))
     if verbose:
         for p in sorted(unreachable)[:20]:
             print('  unreachable: ' + p)

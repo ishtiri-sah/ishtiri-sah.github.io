@@ -97,6 +97,13 @@ def collect():
             front.append(rel)
         else:
             rest.append(rel)
+    # main, 26 Dec: the Jumia family has no place in the site's navigation - a Jumia link must not
+    # sit next to an Amazon one - so the sitemap is how Google finds it, and it is listed here.
+    for p in sorted(glob.glob(os.path.join(ROOT, 'jumia', '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if is_redirect(p) or is_noindex(p) or points_elsewhere(p):
+            continue
+        rest.append(rel)
     for p in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         if is_redirect(p) or is_noindex(p) or points_elsewhere(p):

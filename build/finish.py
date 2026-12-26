@@ -325,6 +325,8 @@ GATES = [
     # a description written the day the price was withdrawn, kept after it came back: the reader
     # sees the number and Google reads «not published» (25 Dec, 28 pages)
     # «النهاردة» beside a date that is not today is a false claim about the day (26 Dec)
+    # a section page Google refused to index gets the answer it never had
+    ('section answer', ['build/add-section-answer.py', '--apply']),
     # a page whose store stopped selling it is a dead end without a second store's offer
     ('alt buy', ['build/add-alt-buy.py', '--apply']),
     ('today claims', ['build/fix-today-claims.py', '--apply']),
@@ -346,6 +348,7 @@ GATES = [
     # a dp/ASIN is a promise about one exact model: it needs a read on amazon.eg behind it
     # the money gate: a link with no tag or another tag pays somebody else, silently
     ('amazon tag', ['build/check-amazon-tag.py']),
+    ('section answer', ['build/check-section-answer.py']),
     ('amazon asins', ['build/check-asins.py']),
     # the reverse of the pass that cost every product link on 25 Dec: a search link where a
     # product page exists is a fault now

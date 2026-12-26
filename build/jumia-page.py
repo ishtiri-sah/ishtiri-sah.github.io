@@ -35,7 +35,7 @@ def shell():
         lambda m: '%s="/%s"' % (m.group(1), m.group(2)), tail)
 
 
-def build(page):
+def build(page, siblings=()):
     head, tail = shell()
     title = page['title']
     head = re.sub(r'<title>.*?</title>', '<title>%s | اشتري صح</title>' % html.escape(title), head, count=1, flags=re.S)
@@ -72,15 +72,18 @@ def build(page):
             '<p class="note">الأسعار بتتغير. الأرقام فوق مقروءة من جوميا يوم %s، واللينك بيوديك على صفحة '
             'المنتج عند جوميا عشان تشوف السعر النهاردة. إحنا بناخد عمولة لو اشتريت من اللينك، والسعر '
             'وتوفره على جوميا نفسه.</p>'
+            '@@NAV@@'
             '<p><a href="/prices/">شوف كمان: أسعار المنتجات في مصر</a></p>'
             '</article>') % (html.escape(title), page['read_ar'], page['intro'], ''.join(cards), page['read_ar'])
-    return head + body + tail
+    sib = ''.join('<li><a href="/%s">%s</a></li>' % (q['path'], html.escape(q['title'])) for q in siblings if q['path'] != page['path'])
+    nav = ('<h2>باقي أقسام جوميا</h2><ul class="jumia-sib">%s<li><a href="/jumia/">كل صفحات جوميا</a></li></ul>' % sib) if sib else ''
+    return head + body.replace('@@NAV@@', nav) + tail
 
 
 def main():
     pages = json.load(open(DATA, encoding='utf-8'))
     for page in pages:
-        out = build(page)
+        out = build(page, pages)
         path = os.path.join(ROOT, page['path'])
         os.makedirs(os.path.dirname(path), exist_ok=True)
         print('%s: %d bytes' % (page['path'], len(out)))

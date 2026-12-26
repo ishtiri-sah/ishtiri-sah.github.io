@@ -325,6 +325,8 @@ GATES = [
     # a description written the day the price was withdrawn, kept after it came back: the reader
     # sees the number and Google reads «not published» (25 Dec, 28 pages)
     # «النهاردة» beside a date that is not today is a false claim about the day (26 Dec)
+    # site-ownership meta tags (Admitad / Mitgo) live in one data file, not in 1,530 pages
+    ('verify meta', ['build/add-verify-meta.py', '--apply']),
     # a section page Google refused to index gets the answer it never had
     ('section answer', ['build/add-section-answer.py', '--apply']),
     # a page whose store stopped selling it is a dead end without a second store's offer

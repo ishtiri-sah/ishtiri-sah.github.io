@@ -182,5 +182,68 @@
       "src": "/assets/img/products/c12-vgr-v427.webp",
       "alt": "في جي أر V-427 سشوار شعر احترافي 1900 وات أسود"
     }
+  ],
+  "c14.html": [
+    {
+      "model": "MT206",
+      "src": "/assets/img/products/c14-media-tech-mt206.webp",
+      "alt": "ميديا تك مكواة بخار 1750 وات MT206"
+    },
+    {
+      "model": "GS42509A",
+      "src": "/assets/img/products/c14-mienta-gs42509a.webp",
+      "alt": "ميانتا مكواة بخار 1650 وات 2.1 لتر GS42509A"
+    },
+    {
+      "model": "STE1020",
+      "src": "/assets/img/products/c14-philips-ste1020.webp",
+      "alt": "فيليبس مكواة بخار 1800 وات 1.8 لتر STE1020/40"
+    }
+  ],
+  "c15.html": [
+    {
+      "model": "FP141535A",
+      "src": "/assets/img/products/c15-mienta-fp141535a.webp",
+      "alt": "ميانتا محضر طعام 1000 وات FP141535A"
+    },
+    {
+      "model": "SK-03063",
+      "src": "/assets/img/products/c15-sokany-sk03063.webp",
+      "alt": "سوكاني محضر طعام ديجيتال 1500 وات SK-03063"
+    }
+  ],
+  "c18.html": [
+    {
+      "model": "500021785",
+      "src": "/assets/img/products/c18-fresh-500021785.webp",
+      "alt": "فريش مكنسة كهربائية 5 لتر 1600 وات 500021785"
+    },
+    {
+      "model": "HYUCB1601",
+      "src": "/assets/img/products/c18-hyundai-hyucb1601.webp",
+      "alt": "هيونداي مكنسة كهربائية 1800 وات 3 لتر HYUCB1601"
+    },
+    {
+      "model": "BGS412000",
+      "src": "/assets/img/products/c18-bosch-bgs412000.webp",
+      "alt": "بوش مكنسة كهربائية 1800 وات BGS412000"
+    }
+  ],
+  "c21.html": [
+    {
+      "model": "MP556",
+      "src": "/assets/img/products/c21-devia-mp556.webp",
+      "alt": "ديفيا شاحن سريع PD 35W MP556"
+    },
+    {
+      "model": "MP367",
+      "src": "/assets/img/products/c21-lavvento-mp367.webp",
+      "alt": "لافينتو شاحن سريع 65 وات PD QC3 MP367"
+    },
+    {
+      "model": "409909304",
+      "src": "/assets/img/products/c21-mophie-409909304.webp",
+      "alt": "موفي شاحن جداري 67 وات 409909304"
+    }
   ]
 }

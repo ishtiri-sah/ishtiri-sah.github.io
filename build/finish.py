@@ -357,6 +357,7 @@ GATES = [
     ('section answer', ['build/check-section-answer.py']),
     # an offer without a price is not an offer: strip it before the schema gates look
     ('offers complete', ['build/fix-incomplete-offers.py', '--apply']),
+    ('offer state', ['build/check-offer-state.py']),
     ('price claim', ['build/check-price-claim.py']),
     ('amazon asins', ['build/check-asins.py']),
     # the reverse of the pass that cost every product link on 25 Dec: a search link where a

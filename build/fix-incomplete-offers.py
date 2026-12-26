@@ -18,11 +18,14 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from offerrules import is_valid_offer  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 APPLY = '--apply' in sys.argv
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
-REQUIRED = ('price', 'priceCurrency', 'availability', 'url')
+# the definition lives in build/offerrules.py so the writing pass and the gate cannot disagree
 
 
 def clean(node):
@@ -32,8 +35,7 @@ def clean(node):
         if node.get('@type') == 'Product' and 'offers' in node:
             off = node['offers']
             offers = off if isinstance(off, list) else [off]
-            keep = [o for o in offers if isinstance(o, dict)
-                    and all(k in o and str(o[k]).strip() for k in REQUIRED)]
+            keep = [o for o in offers if is_valid_offer(o)]
             if not keep:
                 node.pop('offers')
                 changed = True

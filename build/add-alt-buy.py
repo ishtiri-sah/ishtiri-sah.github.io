@@ -48,7 +48,11 @@ def main():
                  'وموجود على <b>%s</b> بـ<b>%s جنيه</b>%s — مقروء %s. '
                  '<a href="%s" target="_blank" rel="noopener">شوفه على %s</a></p>'
                  % (d['store'], '{:,}'.format(int(d['price'])), note, d['read_at'], d['url'], d['store']))
-        i = s.find(NOTICE)
+        # the notice above says "the price below is the last one read", so the second store's
+        # offer goes after the store's own price box, never between the two.
+        i = s.find('class="pbx"')
+        if i < 0:
+            i = s.find(NOTICE)
         j = s.find('</div>', i)
         if j < 0:
             continue

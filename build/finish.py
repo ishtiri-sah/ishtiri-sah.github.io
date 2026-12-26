@@ -166,6 +166,9 @@ GATES = [
     # proves it from the page's own links.
     ('disclosure blocks', ['build/disclosure.py', '--apply']),
     # a hub rewritten late in the run loses its row tags: retag it before the gates read it
+    # a hub card quotes the date its guide's price was read; the guide is re-read every round,
+    # so the hub's date is synced to the page it points at (26 Dec: 38 cards were stale)
+    ('hub read dates', ['build/sync-hub-read-dates.py', '--apply']),
     ('hub filters last', ['build/apply-hub-filters.py', '--apply']),
     # the lines above a hub table are computed from its rows: they run last, after every step
     # that rewrites a row or a page, or they get overwritten by one of them

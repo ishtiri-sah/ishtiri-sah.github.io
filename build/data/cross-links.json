@@ -1,6 +1,53 @@
 {
  "c08.html": {
   "note": "بتقارن بين سامسونج A17 و A36 مش A56؟ المقارنة بين الاتنين دول في صفحة تانية:",
-  "links": [["c100.html", "الفرق بين سامسونج A17 و A36 بالسعر والمواصفات"], ["prices/mobiles/samsung-galaxy-a17.html", "سعر A17 في مصر"], ["prices/mobiles/samsung-galaxy-a17-5g.html", "سعر A17 5G في مصر"]]
+  "links": [
+   [
+    "c100.html",
+    "الفرق بين سامسونج A17 و A36 بالسعر والمواصفات"
+   ],
+   [
+    "prices/mobiles/samsung-galaxy-a17.html",
+    "سعر A17 في مصر"
+   ],
+   [
+    "prices/mobiles/samsung-galaxy-a17-5g.html",
+    "سعر A17 5G في مصر"
+   ]
+  ]
+ },
+ "prices/mobiles/samsung-galaxy-a17.html": {
+  "note": "بتقارن بين A17 و A36؟ الفرق بينهم بالسعر والمواصفات في صفحة لوحدها:",
+  "links": [
+   [
+    "c100.html",
+    "الفرق بين سامسونج A17 و A36"
+   ],
+   [
+    "prices/models/samsung-galaxy-a36-256.html",
+    "سعر A36 256 جيجا"
+   ],
+   [
+    "prices/under-15k.html",
+    "موبايلات تحت 15 ألف"
+   ]
+  ]
+ },
+ "prices/mobiles/index.html": {
+  "note": "أكتر مقارنة بيتسأل عليها: الفرق بين A17 و A36 — بالسعر والمواصفات وتاريخ كل قراية:",
+  "links": [
+   [
+    "c100.html",
+    "الفرق بين سامسونج A17 و A36"
+   ],
+   [
+    "prices/5g.html",
+    "موبايلات 5G"
+   ],
+   [
+    "prices/under-15k.html",
+    "تحت 15 ألف"
+   ]
+  ]
  }
 }

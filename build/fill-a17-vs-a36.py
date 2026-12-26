@@ -71,6 +71,10 @@ def main():
                      'آخر قراية %s' % read.group(1), out, count=1)
         out = re.sub(r'(السعر بيتحدّث على صفحة A17 على متجر سامسونج مصر، )مقروء \d{1,2} \S+ \d{4}',
                      lambda m: m.group(1) + 'مقروء ' + read.group(1), out)
+        # while A17 publishes a price, the description may not say the price is still being updated:
+        # one sentence stating "18,350 جنيه" and "السعر بيتحدّث" is the page contradicting itself
+        out = out.replace('السعر بيتحدّث على صفحة A17 على متجر سامسونج مصر، ',
+                          'السعر من صفحة A17 على متجر سامسونج مصر، ')
     if out != t:
         if APPLY:
             open(DST, 'w', encoding='utf-8').write(out)

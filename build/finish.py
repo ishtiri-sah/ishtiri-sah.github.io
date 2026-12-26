@@ -336,6 +336,10 @@ GATES = [
     # a page whose store stopped selling it is a dead end without a second store's offer
     ('alt buy', ['build/add-alt-buy.py', '--apply']),
     ('today claims', ['build/fix-today-claims.py', '--apply']),
+    # main, 26 Dec: the pick line, the priceline, the «السعر» mark, the prose, the «السعر:» line
+    # and the description all come from the newest record for the card's own store URL
+    ('card price truth', ['build/sync-card-truth.py', '--apply']),
+    ('one price per product on the page', ['build/check-card-price.py']),
     ('meta price matches the page', ['build/sync-meta-price.py', '--apply']),
     # main, 23 Dec: a price in the schema the reader cannot see is a claim the site cannot keep
     ('schema price visible', ['build/check-price-visibility.py']),

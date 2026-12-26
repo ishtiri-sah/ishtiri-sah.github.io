@@ -1,10 +1,26 @@
 {
   "c01.html": [
-    {"model": "SAF80W-B5",
-     "src": "/assets/img/products/c01-blackdecker-saf80w.webp",
-     "alt": "بلاك اند ديكر قلاية هوائية ديجيتال سعة 8 لتر بقوة 1700 وات SAF80W-B5"},
-    {"model": "AF800B_KS",
-     "src": "/assets/img/products/c01-kieslect-af800b.webp",
-     "alt": "كيسليكت قلاية هوائية ديجيتال بنافذة رؤية سعة 8 لتر بقوة 2000 وات AF800B_KS"}
+    {
+      "model": "SAF80W-B5",
+      "src": "/assets/img/products/c01-blackdecker-saf80w.webp",
+      "alt": "بلاك اند ديكر قلاية هوائية ديجيتال سعة 8 لتر بقوة 1700 وات SAF80W-B5"
+    },
+    {
+      "model": "AF800B_KS",
+      "src": "/assets/img/products/c01-kieslect-af800b.webp",
+      "alt": "كيسليكت قلاية هوائية ديجيتال بنافذة رؤية سعة 8 لتر بقوة 2000 وات AF800B_KS"
+    }
+  ],
+  "c08.html": [
+    {
+      "model": "A17 5G",
+      "src": "/assets/img/products/c08-a17-5g.webp",
+      "alt": "سامسونج جالاكسي A17 5G ذاكرة 256 جيجا رام 8 جيجا"
+    },
+    {
+      "model": "A56",
+      "src": "/assets/img/products/c08-a56.webp",
+      "alt": "سامسونج جالاكسي A56 ذاكرة 256 جيجا رام 8 جيجا"
+    }
   ]
 }

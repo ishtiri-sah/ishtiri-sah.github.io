@@ -45,7 +45,7 @@ def main():
         links = ''
         if d.get('links'):
             links = ('<p style="margin:8px 0 0">%s</p>' %
-                     ' · '.join('<a href="%s">%s</a>' % (u, t) for u, t in d['links']))
+                     ' · '.join('<a href="/%s">%s</a>' % (u.lstrip('/'), t) for u, t in d['links']))
         block = (mark + '<div class="local" style="background:#f0fdfa;border:1px solid #99f6e4;'
                  'border-radius:12px;padding:12px 14px;margin:12px 0 16px">'
                  '<h2 style="margin:0 0 6px;font-size:19px">%s</h2><p style="margin:0">%s</p>%s</div>'

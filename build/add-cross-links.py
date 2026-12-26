@@ -43,7 +43,7 @@ def main():
         m = s.find('</h1>')
         if m < 0:
             continue
-        links = ' · '.join('<a href="%s">%s</a>' % (u, t) for u, t in d['links'])
+        links = ' · '.join('<a href="/%s">%s</a>' % (u.lstrip('/'), t) for u, t in d['links'])
         block = (MARK + '<p class="xlink" style="background:#f8fafc;border:1px solid #e2e8f0;'
                  'border-radius:10px;padding:10px 12px;margin:10px 0 14px">%s %s</p>'
                  % (d['note'], links))

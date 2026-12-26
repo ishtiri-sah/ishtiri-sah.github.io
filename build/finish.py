@@ -334,6 +334,9 @@ GATES = [
     # the meta-versus-box gate cannot see a template's number in both places; the record can:
     # a page's price has to be a price that was read (25 Dec, main)
     ('price matches record', ['build/check-price-matches-record.py']),
+    # a row says how it was read; web_fetch on a JavaScript store is not a read (26 Dec: 2B
+    # answered 11,599 to a fetch and 12,999 to the browser for the same URL)
+    ('read method', ['build/check-read-method.py']),
     # a Product naming another product is worse than no Product at all
     ('schema product name', ['build/check-jsonld-name.py']),
     ('models', ['build/check-models.py']),

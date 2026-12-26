@@ -120,7 +120,10 @@ def main():
             done += 1
             rows.append({'page': rec['page'], 'store': (rec.get('shop') or '2B').lower(),
                          'price': int(rec['price']), 'available': rec.get('available') or 'unknown',
-                         'read_at': (rec.get('read_at') or '')[:16], 'source': rec.get('url')})
+                         'read_at': (rec.get('read_at') or '')[:16], 'source': rec.get('url'),
+                         # how the price was read, recorded with the row: on 26 Dec 2B answered
+                         # web_fetch with a different price than the browser showed for the same URL
+                         'method': rec.get('method') or 'browser'})
     if apply and rows:
         # one key for one read: a second run of the same batch is a no-op, not a second row
         import importlib.util

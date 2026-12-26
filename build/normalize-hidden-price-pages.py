@@ -17,6 +17,11 @@ PNUM = re.compile(r'<p class="pnum"[^>]*>(.*?)</p>', re.S)
 META = re.compile(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")([^"]*)(")')
 
 
+ABOVE = re.compile(r'<p>السعر اللي فوق هو اللي كان على صفحة (?:المتجر|المنتج) وقت القراءة،[^<]*</p>')
+HONEST = ('<p>السعر مش منشور على صفحة المتجر دلوقتي، فمفيش رقم بنقارن بيه هنا. '
+          'اللي بيفرق في الاختيار مرتب تحت، ولما السعر ينزل على الصفحة هنكتبه بتاريخ قرايته.</p>')
+
+
 def main():
     touched, meta_fixed = [], 0
     for p in glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True):
@@ -47,6 +52,9 @@ def main():
                 globals()['_mf'] = True
             return mm.group(1) + c + mm.group(3)
         s = META.sub(fix, s)
+        # a hidden price has nothing "above" to refer to, so the sentence that says "the price
+        # above is what the store showed" becomes a lie the moment the price is withdrawn
+        s = ABOVE.sub(HONEST, s, count=1)
         if s != orig:
             touched.append(os.path.relpath(p, ROOT))
             if APPLY:

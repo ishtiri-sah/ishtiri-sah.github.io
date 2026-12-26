@@ -207,6 +207,9 @@ GATES = [
     # whose page does not carry the card's name.
     ('link health', ['build/refresh-link-health.py', '--max', '120']),
     ('product link lands', ['build/check-product-links.py']),
+    # main, 26 Dec: a dead SOURCE link is reported, never blocking - the target is zero within
+    # a week, worst pages first, and one stale citation must not freeze the site
+    ('dead source links', ['build/report-dead-links.py', '--write']),
     ('page shell + disclosure', ['build/check-shell.py']),
     ('disclosure agrees', ['build/check-disclosure.py']),
     ('one document per page', ['build/check-single-doc.py']),

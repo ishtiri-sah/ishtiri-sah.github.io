@@ -55,6 +55,9 @@ STEPS = [
     ('video blocks', ['build/add-video-block.py', '--apply']),
     ('amazon on product pages', ['build/add-amazon-all.py', '--apply']),
     ('amazon on comparison cards', ['build/add-amazon-cards.py', '--apply']),
+    # main, 27 Dec: a clean Amazon surface — Amazon products with their links and no price
+    # anywhere, which keeps the affiliate account alive without a comparison
+    ('amazon picks pages', ['build/amazon-picks.py', '--apply']),
     # the amazon pass re-places its block without tidying what it leaves: one blank line per
     # build on the pages it rewrites. Collapse it here, and fail if it ever grows again.
     # 2. dates flow one way: page, then the card that quotes it
@@ -391,6 +394,7 @@ GATES = [
     # the money gate: a link with no tag or another tag pays somebody else, silently
     ('amazon tag', ['build/check-amazon-tag.py']),
     ('amazon beside a price', ['build/check-amazon-price-pages.py']),
+    ('amazon picks have no price', ['build/check-amazon-picks.py']),
     ('section answer', ['build/check-section-answer.py']),
     # an offer without a price is not an offer: strip it before the schema gates look
     ('offers complete', ['build/fix-incomplete-offers.py', '--apply']),

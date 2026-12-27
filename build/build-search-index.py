@@ -136,7 +136,8 @@ def aliases_for(text):
 def main():
     pages = sorted(glob.glob(os.path.join(ROOT, '*.html')) +
                    glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True) +
-                   glob.glob(os.path.join(ROOT, 'jumia', '**', '*.html'), recursive=True))
+                   glob.glob(os.path.join(ROOT, 'jumia', '**', '*.html'), recursive=True) +
+                   glob.glob(os.path.join(ROOT, 'amazon', '*.html')))
     entries, seen = [], set()
     for p in pages:
         if os.path.basename(p) == '404.html':

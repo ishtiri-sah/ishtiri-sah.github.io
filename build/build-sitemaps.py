@@ -104,6 +104,13 @@ def collect():
         if is_redirect(p) or is_noindex(p) or points_elsewhere(p):
             continue
         rest.append(rel)
+    # main, 27 Dec: the Amazon-picks pages are a clean Amazon surface with no price anywhere;
+    # nothing on a priced page links them, so the sitemap is how Google finds them
+    for p in sorted(glob.glob(os.path.join(ROOT, 'amazon', '*.html'))):
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if is_redirect(p) or is_noindex(p) or points_elsewhere(p):
+            continue
+        rest.append(rel)
     for p in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         if is_redirect(p) or is_noindex(p) or points_elsewhere(p):

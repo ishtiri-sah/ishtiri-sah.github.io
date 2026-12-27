@@ -136,7 +136,8 @@ STEPS = [
     ('dashes', ['build/normalize-dashes.py', '--apply']),
     # 4. the sitemap last, so its lastmod is the file's real mtime, then announce
     ('sitemaps', ['build/build-sitemaps.py']),
-    ('indexnow ping', ['build/submit-indexnow.py']),
+    # the IndexNow ping is not a build step: the build runs before the push, so a page created
+    # here is not live yet and would be dropped (main, 27 Dec). build/publish.sh pings after it.
     # «معدل تحديث s26» is asked in search and was only inside the spec table: say it in a line
     ('refresh rate', ['build/add-refresh-rate.py', '--apply']),
     # the A17/A36 comparison carries no typed price: it is filled from the A17 page each build

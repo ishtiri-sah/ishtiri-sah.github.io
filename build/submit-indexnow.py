@@ -6,8 +6,11 @@ Google ignores IndexNow; Bing does not, and a push it hears about is crawled in 
 of weeks. The key lives at the repo root as <key>.txt, which the site serves as text/plain —
 IndexNow checks it before accepting anything.
 
-Only URLs that are both (a) changed in the last day and (b) already live with a 200 are sent:
-announcing a page that a push has not published yet teaches the engine a 404.
+The ping runs after the push, not inside the build (main, 27 Dec): a page that is not live yet
+must not be announced, and the build runs before the push, so a page created in the build was
+never announced at all. --after-push waits for GitHub Pages to serve the changed URLs and sends
+every one that answers 200; anything still refusing after the timeout is logged as failed and
+kept out of the hash store so the next build tries it again.
 
     python3 build/submit-indexnow.py            # changed in the last 24h and live
     python3 build/submit-indexnow.py --all      # every URL in the sitemaps
@@ -19,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.request
@@ -106,8 +110,50 @@ def live(url):
         return False
 
 
+def status_of(url):
+    try:
+        req = urllib.request.Request(url, method='GET', headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return 0
+
+
+def wait_for_deploy(urls, timeout=240, every=10):
+    """Poll until every changed URL answers 200, then return each one's status.
+
+    A page that already existed answers 200 straight away; the wait is for the ones the push
+    just created. Whatever still refuses after the timeout is reported, not announced.
+    """
+    deadline = time.time() + timeout
+    res = {}
+    while True:
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            res = dict(zip(urls, pool.map(status_of, urls)))
+        if all(v == 200 for v in res.values()) or time.time() >= deadline:
+            return res
+        time.sleep(every)
+
+
 def main():
     k = key()
+    failed = []
+    if '--after-push' in sys.argv:
+        known = set(sitemap_urls())
+        cand = [u for u in content_changed_urls() if u in known]
+        if not cand:
+            print('indexnow: nothing changed to announce')
+            return 0
+        print('indexnow: waiting for %d changed url(s) to be served' % len(cand))
+        res = wait_for_deploy(cand)
+        urls = [u for u in cand if res.get(u) == 200]
+        failed = [u for u in cand if res.get(u) != 200]
+        if failed:
+            print('indexnow: %d url(s) still not 200 after the wait and were not sent' % len(failed))
+            for u in failed[:10]:
+                print('   failed %s %s' % (res.get(u), u))
     if '--file' in sys.argv:
         # a named list: the pages Search Console already shows impressions for, plus the hubs a
         # visitor lands on. Announcing 1,497 URLs of a young domain is noise, not a signal.
@@ -149,9 +195,24 @@ def main():
         # the announced pages are now the known state: the next ping must not repeat them
         subprocess.run([sys.executable, os.path.join(ROOT, 'build', 'content-hash.py'), '--write'],
                        cwd=ROOT, capture_output=True)
+        if failed:
+            # a page that never went live must stay "changed" so the next ping announces it
+            store = os.path.join(ROOT, 'build', 'data', 'content-hashes.json')
+            try:
+                data = json.load(open(store, encoding='utf-8'))
+                for u in failed:
+                    rel = u.replace(BASE, '') or 'index.html'
+                    if rel.endswith('/'):
+                        rel += 'index.html'
+                    data.pop(rel, None)
+                json.dump(data, open(store, 'w', encoding='utf-8'), ensure_ascii=False,
+                          indent=0, sort_keys=True)
+            except Exception as e:
+                print('indexnow: could not keep failed pages out of the hash store: %s' % str(e)[:80])
     log = os.path.join(ROOT, 'build', 'data', 'indexnow-%s.json' % datetime.date.today())
     json.dump({'at': datetime.datetime.now().isoformat(timespec='seconds'), 'count': len(urls),
-               'urls': urls}, open(log, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+               'urls': urls, 'failed': failed}, open(log, 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=0)
     return 1 if bad else 0
 
 

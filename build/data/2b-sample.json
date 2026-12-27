@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-27",
+ "method": "browser",
+ "config": "config-h",
+ "checked": 20,
+ "ok": 20,
+ "note": "20 links spread across the 144 that curl reports as 403; every one opened as a real product page with an h1, a price and an add-to-cart button. 2b refuses a plain curl request, so a 403 from the refresher is a refusal, not a dead link.",
+ "sample": [
+  {"url": "olympic-electric-water-heater-mechanical-with-knob-50-liter-enamel-hero-5411", "price": 5799},
+  {"url": "condor-air-conditioner-1-5-hp-cooling-heating-smart-inverter-white-cs12-al84st3", "price": 33699},
+  {"url": "ultra-kettle-1500-watt-capacity-2-liters-stainless-steel-uks15ee1", "price": 899},
+  {"url": "levon-digital-dishwasher-14-place-8-programs-automatic-opening-lv-dwed2rc-di14-4132201", "price": 29499},
+  {"url": "midea-digital-air-fryer-9-liter-2200-watt-with-heatxpress-technology-black-mfcy85wk", "price": 8449},
+  {"url": "lg-microwave-neo-chef-technology-42-liter-smart-inverter-easyclean-grill-mh8265cis", "price": 18499},
+  {"url": "mienta-stand-mixer-5-5-liter-1300-watt-black-km38232c", "price": 8249},
+  {"url": "hp-laser-jet-m111w-wireless-printer-white-7md68a-official-warranty", "price": 9189},
+  {"url": "logitech-k380s-multi-device-bluetooth-keyboard-ara-920-011867-tonal-graphite", "price": 3559},
+  {"url": "anker-eufy-solo-security-cam-indoor-p44", "price": 1829},
+  {"url": "beko-gas-water-heater-with-digital-adaptor-6-liter-natural-gas-ng-white-bgwh-6lw", "price": 6399},
+  {"url": "kieslect-air-fryer-smart-dual-zone-9-liter-2600-watt-with-12-preset-programs-black-af900b-ks", "price": 11249},
+  {"url": "sokani-digital-air-fryer-9-5-liter-2200-watt-10-programs-black-silver-sk10044", "price": 7349},
+  {"url": "jbl-tune-530bt-wireless-on-ear-headphone-white", "price": 3999},
+  {"url": "huawei-band-11-pro-black", "price": 4449},
+  {"url": "logitech-m350s-pebble-mouse-2-bluetooth-graphite", "price": 2099},
+  {"url": "mienta-food-processor-28-function-1000-w-2-5-l-chopper-2-l-blender-black-fp141535a", "price": 4399},
+  {"url": "oppo-reno16f-5g-12gb-ram-256gb-twilight-violet", "price": 53599},
+  {"url": "toshiba-inverter-refrigerator-gross-388-liter-net-338-liter-2-doors-no-frost-starry-silver-gr-rt468we-pmn-49-pro", "price": 28149},
+  {"url": "xiaomi-tv-43-inch-led-fhd-smart-google-tv-with-built-in-receiver-l43mb-afme-2026", "price": 17899}
+ ]
+}

@@ -86,7 +86,7 @@ def main():
             if rule.has_amazon(text):
                 left.append(p)
             continue
-        if not rule.store_href(text) and not src.get(p):
+        if rule.has_pnum(text) and not rule.store_href(text) and not src.get(p):
             # the user's one exception: a price with nothing to point at keeps the Amazon link
             unpriced.append(p)
             continue

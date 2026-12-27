@@ -24,6 +24,9 @@ AMZ_LINK = re.compile(r'<a\b[^>]*href="https?://(?:www\.)?amazon\.[a-z.]+/[^"]*t
                       re.S | re.I)
 AMZ_ANY = re.compile(r'https?://(?:www\.)?amazon\.[a-z.]+/[^"\'\s<>]*tag=' + TAG + r'[^"\'\s<>]*')
 PRICE = re.compile(r'<p class="pnum"[^>]*>(.*?)</p>', re.S)
+# a listing page shows its prices in the table, not in a pnum block: 5g.html and under-15k.html
+# were the last two pages carrying an Amazon link beside a table of prices (27 Dec)
+NUMCELL = re.compile(r'<td class="num"[^>]*>\s*[\d,]{2,}\s*جنيه')
 PBUTTON = re.compile(r'<a class="pbtn"[^>]*href="(https?://[^"]+)"')
 # a shop page the reader can buy from. An image link to the shop's CDN is not one: those pages
 # printed a price with no way to reach the product at all (218 of them on 27 Dec).
@@ -34,8 +37,15 @@ STORE_ANCHOR = re.compile(r'<a\b[^>]*href="(https?://[^"]*(?:2b\.com\.eg|raneen\
 IMAGE = re.compile(r'(\.jpe?g|\.png|\.webp|\.gif|/media/)', re.I)
 
 
+def has_pnum(text):
+    """True when the page has a price block of its own (a product page, priced or withdrawn)."""
+    return bool(PRICE.search(text))
+
+
 def has_price(text):
-    """True when the page prints a price: a pnum block that holds a digit."""
+    """True when the page prints a price: a pnum block that holds a digit, or a price table."""
+    if NUMCELL.search(text):
+        return True
     m = PRICE.search(text)
     if not m:
         return False

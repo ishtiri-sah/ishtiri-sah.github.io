@@ -503,7 +503,15 @@ WRITER_ORDER = [
     'schema dates',
     'merchant fields out',
 ]
-WRITERS = [(l, c) for l, c in GATES if '--apply' in c]
+# A writer whose job another writer now does is retired here, with the reason. Retiring is
+# not deleting: the script stays, the label leaves the phase, and the list says why.
+RETIRED = {
+    'hub read dates': 'fix-card-dates owns a card date now. The two disagreed on the rule '
+                      '(this one took the newest price date on the target page, the other the '
+                      'oldest) and flipped the same 224 cards on every pass, so the build '
+                      'never converged and check-cards saw 96 "stale cards" on every first run.',
+}
+WRITERS = [(l, c) for l, c in GATES if '--apply' in c and l not in RETIRED]
 _unknown = [l for l, _ in WRITERS if l not in WRITER_ORDER]
 if _unknown:
     raise SystemExit('writer not in WRITER_ORDER: %s — add it where it belongs' % ', '.join(_unknown))

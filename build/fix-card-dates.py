@@ -81,7 +81,12 @@ def main():
                 except dates.BadDate:
                     return mm.group(0)
                 return new_date if got else mm.group(0)
-            out = dates.DATE.sub(sub_date, MDATE.sub('', out))
+            # The strip used to happen here (MDATE.sub('', out)) and then the span was put
+            # back with MDATE.sub(...), which cannot match what was just removed: every card
+            # that had a span lost it and every card without one gained it, so each build
+            # flipped 224 cards and the next run flipped them back. The span is rewritten in
+            # place now, which is what makes the pass idempotent.
+            out = dates.DATE.sub(sub_date, out)
             md = MDATE.search(card)
             if md:
                 out = MDATE.sub(lambda mm: mm.group(1) + new_date + mm.group(3), out, count=1)

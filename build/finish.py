@@ -337,6 +337,12 @@ GATES = [
     ('card dates reconciled last', ['build/fix-card-dates.py', '--apply']),
     # a product with its own Amazon page links that page; a search link is for what has none
     ('amazon product links', ['build/amazon-links-product.py', '--apply']),
+    # main, 27 Dec (the user's decision): a page that prints a price carries no Amazon link.
+    # The price stays with the shop it was read from, and a page with no shop link gets one.
+    ('amazon off priced pages', ['build/strip-amazon-priced.py', '--apply']),
+    # the disclosure names the program a page earns from, so it has to follow the links
+    ('disclosure after the strip', ['build/disclosure.py', '--apply']),
+    ('blank runs after the strip', ['build/fix-blank-runs.py', '--apply']),
     # a price that moved puts its row in another band; the passes that rewrite hub rows
     # run after the first band repair, so the bands are repaired again at the end (25 Dec)
     ('hub bands repaired last', ['build/fix-hub-bands.py', '--apply']),
@@ -384,6 +390,7 @@ GATES = [
     # a dp/ASIN is a promise about one exact model: it needs a read on amazon.eg behind it
     # the money gate: a link with no tag or another tag pays somebody else, silently
     ('amazon tag', ['build/check-amazon-tag.py']),
+    ('amazon beside a price', ['build/check-amazon-price-pages.py']),
     ('section answer', ['build/check-section-answer.py']),
     # an offer without a price is not an offer: strip it before the schema gates look
     ('offers complete', ['build/fix-incomplete-offers.py', '--apply']),

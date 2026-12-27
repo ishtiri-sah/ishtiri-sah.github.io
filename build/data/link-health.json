@@ -1,13 +1,14 @@
 {
  "https://2b.com.eg/": {
-  "at": 1798316797.8597507,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "credits.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "2B — الصفحة الرئيسية",
+  "via": "browser",
+  "why": "store homepage (credit link on credits.html)"
  },
  "https://2b.com.eg/ar/anker-533-power-bank-10-000mah-25w-a1249h11-black.html": {
   "at": 1798355618.9481738,
@@ -46,14 +47,15 @@
   "why": "product page, price 11099"
  },
  "https://2b.com.eg/ar/apple-ipad-a16-wi-fi-6gb-ram-128gb-blue.html": {
-  "at": 1798316796.532361,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c79.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "ابل ايباد A16 واي فاي 6GB 128GB أزرق | تو بي مصر",
+  "via": "browser",
+  "why": "product page, price 43099"
  },
  "https://2b.com.eg/ar/ariston-dishwasher-14-persons-9-programs-60-cm-inverter-inox-lfc3c33wfx.html": {
   "at": 1798354589.6152785,
@@ -65,34 +67,37 @@
   "why": "product page, price 44099"
  },
  "https://2b.com.eg/ar/ariston-front-loading-washing-machine-8-kg-1400-rpm-inverter-15-program-grey-wfst8gwhr.html": {
-  "at": 1798316796.4417646,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c50.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "أريستون غسالة ملابس تحميل أمامي سعة 8 كيلو - 1400 لفة في الدقيقة - أنفرتر - 15 برنامج - رمادي - WFST8GWHR | تو",
+  "via": "browser",
+  "why": "product page, price 29399"
  },
  "https://2b.com.eg/ar/ariston-washing-machine-8-kg-1400-rpm-front-load-inverter-motor-grey-wfst8gwhr.html": {
-  "at": 1798354620.3076541,
+  "at": 1798366613.8051715,
   "name": "أريستون WFST8GWHR",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c43.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "أريستون غسالة ملابس سعة 8 كيلو - 1400 لفة في الدقيقة تحميل امامي -انفرتر - رمادي - WFST8GWHR| تو بي",
+  "via": "browser",
+  "why": "product page, price 30649"
  },
  "https://2b.com.eg/ar/ariston-washing-machine-8-kg-front-load-inverter-motor-grey-wfst8gwhr.html": {
-  "at": 1798314650.564963,
+  "at": 1798366613.8051715,
   "name": "أريستون WFST8GWHR",
   "og": "",
-  "ok": null,
+  "ok": false,
   "page": "c43.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "نتائج البحث عن: 'ariston washing machine 8 kg front load inverter motor grey wfst8gwhr'",
+  "via": "browser",
+  "why": "no buy button"
  },
  "https://2b.com.eg/ar/arzum-okka-semi-automatic-espresso-machine-1400-watt-barista-solo-capsule-black-copper-ok0059-04-1067.html": {
   "at": 1798354908.922137,
@@ -279,14 +284,15 @@
   "why": "product page, price 1249"
  },
  "https://2b.com.eg/ar/fresh-microwave-20-liter-700-watt-silver-fmw-20mc-s-23231.html": {
-  "at": 1798316796.3650231,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c48.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "فريش ميكرويف سعة 20 لتر بقوة 700 وات - فضي - FMW-20MC-S - 23231 | توبي",
+  "via": "browser",
+  "why": "product page, price 5049"
  },
  "https://2b.com.eg/ar/fresh-promo-vacuum-cleaner-5-liters-1600-watt-grey-500021785.html": {
   "at": 1798355781.067328,
@@ -300,14 +306,15 @@
   "why": "product page, price 4649"
  },
  "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-1200-rpm-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html": {
-  "at": 1798354620.3092408,
+  "at": 1798366613.8051715,
   "name": "فريش PC-BLS2874",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c43.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "فريش غسالة ملابس سعة 8 كيلو - 1200 لفة في الدقيقة - أنفرتر تحميل أمامي - فول أوتوماتيك - دفع مباشر - فضي - PC-",
+  "via": "browser",
+  "why": "product page, price 27249"
  },
  "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html": {
   "at": 1798354782.4467733,
@@ -420,14 +427,15 @@
   "why": "product page, price 3999"
  },
  "https://2b.com.eg/ar/kajito-tv-65-inch-4k-smart-frameless-mini-led-with-built-in-receiver-k65ma500d.html": {
-  "at": 1798316797.3674617,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": false,
   "page": "c87.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "نتائج البحث عن: 'kajito tv 65 inch 4k smart frameless mini led with built in receiver k65ma500d'",
+  "via": "browser",
+  "why": "lands on a search-results page"
  },
  "https://2b.com.eg/ar/kenwood-air-fryer-1800-watt-7-liters-black-hfp80-000bk-one-year-warranty.html": {
   "at": 1798354782.4467869,
@@ -684,14 +692,15 @@
   "why": "product page, price 8449"
  },
  "https://2b.com.eg/ar/midea-digital-solo-microwave-25-liter-900-watt-inverter-black-am9p022vb.html": {
-  "at": 1798316796.3870895,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c48.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "ميديا ميكرويف ديجيتال سولو سعة 25 لتر - بقوة 900 وات انفرتر - أسود - AM9P022VB | تو بي مصر",
+  "via": "browser",
+  "why": "product page, price 8099"
  },
  "https://2b.com.eg/ar/midea-digital-washing-machine-10-5kg-1400-rpm-front-loading-fully-automatic-with-inverter-titanium-grey-mf205w105wb-tk.html": {
   "at": 1798354782.4467795,
@@ -986,14 +995,15 @@
   "why": "product page, price 42399"
  },
  "https://2b.com.eg/ar/samsung-galaxy-tab-a11-plus-5g-6gb-ram-128gb-gray.html": {
-  "at": 1798316796.487847,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c79.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "سامسونج جلاكسى تاب A11 بلس 5G - رامات 6 جيجا - 128 جيجا بايت - رمادي | توبى",
+  "via": "browser",
+  "why": "product page, price 24799"
  },
  "https://2b.com.eg/ar/samsung-odyssey-g5-g55c-27-2k-gaming-curved-monitor-qhd-165hz-ls27cg552emxeg.html": {
   "at": 1798355044.410637,
@@ -1016,14 +1026,15 @@
   "why": "product page, price 22299"
  },
  "https://2b.com.eg/ar/samsung-u8000h-tv-65-inch-4k-uhd-smart-led-built-in-receiver-ua65u8000h.html": {
-  "at": 1798316797.3569322,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c87.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "سامسونج تليفزيون 65 بوصة 4K UHD U8000H سمارت LED برسيفر داخلي - موديل UA65U8000H | توبي مصر",
+  "via": "browser",
+  "why": "product page, price 40799"
  },
  "https://2b.com.eg/ar/smeg-toaster-50-s-retro-style-aesthetic-2-slice-950-watt-pastel-pink-tsf01pkau.html": {
   "at": 1798354589.615271,
@@ -1147,14 +1158,15 @@
   "why": "product page, price 28149"
  },
  "https://2b.com.eg/ar/toshiba-microwave-25-liter-1000-watt-inverter-with-grill-black-mw3eg25pei-bk.html": {
-  "at": 1798316796.4209769,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c48.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "توشيبا ميكرويف سعة 25 لتر - بقوة 1000 وات أنفرتر مع شواية - أسود - MW3EG25PEI(BK) | تو بي مصر",
+  "via": "browser",
+  "why": "product page, price 10299"
  },
  "https://2b.com.eg/ar/toshiba-microwave-45-liter-1200-watt-inverter-digital-mirror-silver-ml3-em45pfi-mb.html": {
   "at": 1798354782.4467914,
@@ -1305,14 +1317,15 @@
   "why": "product page, price 38099"
  },
  "https://2b.com.eg/ar/xiaomi-tv-43-inch-led-fhd-smart-google-tv-with-built-in-receiver-l43mb-afme-2026.html": {
-  "at": 1798316796.3343503,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c44.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "شاومي تليفزيون 43 بوصة LED FHD سمارت - Google TV مع ريسيفر بلت ان داخلى - L43MB-AFME (2026) | تو بي مصر",
+  "via": "browser",
+  "why": "product page, price 17899"
  },
  "https://2b.com.eg/ar/zanussi-electric-water-heater-50-liter-digital-display-termo-plus-white-5422.html": {
   "at": 1798354589.6152508,
@@ -1362,14 +1375,15 @@
   "why": "product page, price 5899"
  },
  "https://2b.com.eg/en/samsung-galaxy-a27-5g-8gb-ram-128gb-black.html": {
-  "at": 1798316796.4766648,
+  "at": 1798366613.8051715,
   "name": "",
   "og": "",
-  "ok": null,
+  "ok": true,
   "page": "c57.html",
-  "status": "403",
-  "title": "Just a moment...",
-  "why": "blocked 403"
+  "status": "200",
+  "title": "Samsung Galaxy A27 5G - 8GB RAM - 128GB - Black | 2B Egypt",
+  "via": "browser",
+  "why": "product page, price 29599"
  },
  "https://beurer.eg/products/hk-123-xxl-cosy-grey-green-planet": {
   "at": 1798316797.304029,

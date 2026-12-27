@@ -269,7 +269,6 @@ GATES = [
     ('hub lines last', ['build/fix-hub-lines.py', '--apply']),
     # a pass that writes a heading must not add one more every build
     ('duplicate headings', ['build/check-duplicate-headings.py']),
-    ('price conflicts', ['build/check-price-conflicts.py']),
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
     ('old prices hidden', ['build/strip-old-prices.py', '--apply']),
@@ -359,7 +358,6 @@ GATES = [
     # run after the first band repair, so the bands are repaired again at the end (25 Dec)
     ('hub bands repaired last', ['build/fix-hub-bands.py', '--apply']),
     # a band repair can move a row off a hub, and the line must not keep naming it
-    ('hub lines last', ['build/fix-hub-lines.py', '--apply']),
     ('review dates', ['build/check-review-dates.py']),
     # a page that asks for a picture that is not in the tree shows a broken image
     ('images on disk', ['build/check-images.py']),

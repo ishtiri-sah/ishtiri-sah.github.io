@@ -155,6 +155,8 @@ STEPS = [
     ('title price age', ['build/check-title-price-age.py']),
     # a card's price, link and date must be one story (27 Dec, c42)
     ('card read', ['build/check-card-read.py']),
+    # every price number in a comparison page comes from its card's record (27 Dec)
+    ('card numbers', ['build/check-card-numbers.py']),
     # the washers hub listed five prices and never answered «which size»: price per kilo
     ('washers guide', ['build/add-washers-guide.py', '--apply']),
     # the update-support page listed end dates and never priced them: cost per year of support

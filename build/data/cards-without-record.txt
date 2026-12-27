@@ -1,0 +1,18 @@
+c07.html / سامسونج جالاكسي A07، 4/64: 9,999 جنيه with no price block and no record
+c07.html / سامسونج جالاكسي A08، 4/128: 11,599 جنيه with no price block and no record
+c07.html / سامسونج جالاكسي A16، 4/128: 12,799 جنيه with no price block and no record
+c08.html / سامسونج جالاكسي A17 5G، 8/256: 20,499 جنيه with no price block and no record
+c08.html / سامسونج جالاكسي A56، 8/256: 29,999 جنيه with no price block and no record
+c16.html / ريدمي نوت 14 برو بلس، 12/512: 26,999 جنيه with no price block and no record
+c16.html / ريلمي 16 برو، 12/256: 29,999 جنيه with no price block and no record
+c16.html / هونر 600، 8/256: 29,999 جنيه with no price block and no record
+c44.html / سامسونج UA43F6000 43 بوصة: 15,799 جنيه with no price block and no record
+c44.html / ألترا UT43SEL4 43 بوصة: 10,499 جنيه with no price block and no record
+c44.html / شاومي L43MB-AFME 43 بوصة: 12,699 جنيه with no price block and no record
+c50.html / فريش غسالة ملابس 8 كيلو إنفرتر: 20,449 جنيه with no price block and no record
+c50.html / أريستون غسالة ملابس 8 كيلو 1400 لف: 22,049 جنيه with no price block and no record
+c57.html / سامسونج جالاكسي A16، 4/128: 12,799 جنيه with no price block and no record
+c57.html / سامسونج جالاكسي A27 5G، 8/128: 20,499 جنيه with no price block and no record
+c57.html / سامسونج جالاكسي A17 5G، 8/256: 20,499 جنيه with no price block and no record
+c79.html / سامسونج جالاكسي تاب A11+ 5G، 6/128: 17,549 جنيه with no price block and no record
+c79.html / آبل آيباد A16، 6/128، واي فاي: 30,499 جنيه with no price block and no record

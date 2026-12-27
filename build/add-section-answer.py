@@ -37,6 +37,21 @@ def main():
             continue
         s = open(page, encoding='utf-8').read()
         if MARK in s:
+            # the sentence is placed once; its numbers change as the price list changes, so a
+            # page that already carries the block gets the current text, not the old one
+            i = s.find(MARK)
+            j = s.find('</div>', i)
+            if j < 0:
+                continue
+            block = s[i:j + 6]
+            links = ' · '.join('<a href="%s">%s</a>' % (u, t) for u, t in d['links'])
+            want = (MARK + '<div class="sans" style="border-right:3px solid #0f766e;padding:2px 12px;'
+                    'margin:10px 0 16px"><p>%s</p><p style="font-size:15px">اقرأ كمان: %s</p></div>'
+                    % (d['answer'], links))
+            if want != block:
+                placed += 1
+                if APPLY:
+                    open(page, 'w', encoding='utf-8').write(s[:i] + want + s[j + 6:])
             continue
         m = s.find('</h1>')
         if m < 0:

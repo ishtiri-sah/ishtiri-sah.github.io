@@ -323,6 +323,9 @@ GATES = [
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),
     ('hub section counts', ['build/check-hub-counts.py']),
+    # a section row may only link a page the sitemap offers (main, 27 Dec: five rows linked
+    # a redirect stub or a copy whose canonical names another page)
+    ('hub row pages', ['build/check-hub-row-pages.py']),
     # main, 23 Dec: the footer names two different facts — the day the content changed and
     # the day the page was built — so neither date can pass for the other
     ('footer build date', ['build/add-build-date.py', '--apply']),
@@ -354,6 +357,7 @@ GATES = [
     # site-ownership meta tags (Admitad / Mitgo) live in one data file, not in 1,530 pages
     ('verify meta', ['build/add-verify-meta.py', '--apply']),
     # a section page Google refused to index gets the answer it never had
+    ('section answers', ['build/sync-section-answers.py', '--apply']),
     ('section answer', ['build/add-section-answer.py', '--apply']),
     # a page whose store stopped selling it is a dead end without a second store's offer
     ('alt buy', ['build/add-alt-buy.py', '--apply']),

@@ -11,7 +11,7 @@ Rows that already exist are left to sync-hub-rows.py; this only fills what is mi
 
     python3 build/hub-rows-fill.py [--apply]
 """
-import glob, html, os, re, sys
+import glob, html, importlib.util, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
@@ -23,6 +23,77 @@ READ = re.compile(r'مقروء\s+(\d{1,2})\s+(\S+)\s+(\d{4})')
 STORE = re.compile(r'من صفحة المنتج على\s*([^.<،]+)')
 TABLE = re.compile(r'(<table class="cmp".*?</table>)', re.S)
 LINK = re.compile(r'<a href="([^"#]+\.html)"')
+
+
+ROWRE = re.compile(r'<tr[^>]*>.*?</tr>', re.S)
+
+
+def _sitemaps():
+    """The module that decides whether a page is part of the site's own page list."""
+    path = os.path.join(ROOT, 'build', 'build-sitemaps.py')
+    spec = importlib.util.spec_from_file_location('build_sitemaps', path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def offered(rel_path):
+    """True when the sitemap offers this page: not a redirect, not noindex, and it is its own
+    canonical. A page that fails one of those is a copy of another page, and a hub row that
+    links it sends a reader to a page Google is told to ignore (main, 27 Dec: five section rows
+    linked exactly that — one baby redirect stub and four charger copies of accessories pages)."""
+    sm = _sitemaps()
+    try:
+        return not (sm.is_redirect(rel_path) or sm.is_noindex(rel_path)
+                    or sm.points_elsewhere(rel_path))
+    except OSError:
+        return False
+
+
+def copy_in_folder(tgt, folder):
+    """True when this folder holds a page that is a copy of tgt (its canonical names tgt).
+
+    The chargers table carried the accessories EC309 cable as a row of its own next to the
+    chargers copy of the same page. Once that copy left (it is the accessories page's duplicate),
+    the row was the only thing keeping chargers at 178 rows against 177 pages: the row and the
+    copy are one product twice. A row pointing at another section with no copy here is a real
+    cross-reference and stays.
+    """
+    want = 'https://ishtiri-sah.github.io/' + os.path.relpath(tgt, ROOT).replace(os.sep, '/')
+    for p in glob.glob(os.path.join(folder, '*.html')):
+        if os.path.basename(p) == 'index.html':
+            continue
+        try:
+            m = re.search(r'<link rel="canonical" href="([^"]+)"',
+                          open(p, encoding='utf-8', errors='replace').read())
+        except OSError:
+            continue
+        if m and m.group(1).rstrip('/') == want.rstrip('/'):
+            return True
+    return False
+
+
+def prune(text, folder, removed):
+    """Drop rows that link a page this section does not own: a copy the sitemap does not offer,
+    or a page that already has a row in its own section."""
+    def one(m):
+        r = m.group(0)
+        l = LINK.search(r)
+        if not l or not l.group(1).endswith('.html'):
+            return r
+        tgt = os.path.normpath(os.path.join(folder, l.group(1)))
+        if not os.path.exists(tgt):
+            return r
+        if os.path.dirname(tgt) != os.path.normpath(folder):
+            if copy_in_folder(tgt, folder):
+                removed.append(os.path.basename(tgt) + ' (this section holds a copy of it)')
+                return ''
+            return r
+        if offered(tgt):
+            return r
+        removed.append(os.path.basename(tgt))
+        return ''
+    return ROWRE.sub(one, text)
 
 
 def plain(s):
@@ -121,6 +192,7 @@ def table_for_price(bands, price, fallback):
 
 def main():
     added = hubs = 0
+    pruned = []
     for hub in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
         folder = os.path.dirname(hub)
         text = open(hub, encoding='utf-8').read()
@@ -130,14 +202,18 @@ def main():
         table = tm.group(1)
         # every table on the page, not just the first: a hub split into price bands keeps most
         # of its rows in the later tables, and reading only the first made all of them "missing"
+        before = len(pruned)
+        text = prune(text, folder, pruned)
+        if len(pruned) > before and APPLY:
+            open(hub, 'w', encoding='utf-8').write(text)
         have = {os.path.normpath(os.path.join(folder, h))
                 for t in TABLE.findall(text) for h in LINK.findall(t)}
         new_rows = []
         for p in sorted(glob.glob(os.path.join(folder, '*.html'))):
             if os.path.basename(p) == 'index.html' or os.path.normpath(p) in have:
                 continue
-            if 'noindex' in open(p, encoding='utf-8', errors='replace').read()[:600]:
-                continue      # a redirect stub is not a product
+            if not offered(p):
+                continue      # a redirect stub or a copy of another page is not a product
             f = facts(p)
             if f:
                 new_rows.append(row(f, os.path.basename(p)))
@@ -164,7 +240,10 @@ def main():
                     if '</tbody>' in table else table.replace('</table>', '\n'.join(new_rows) + '\n</table>', 1)
                 text = text.replace(table, new_table, 1)
             open(hub, 'w', encoding='utf-8').write(text)
-    print('%d rows added across %d hubs%s' % (added, hubs, '' if APPLY else ' (dry run)'))
+    print('%d rows added across %d hubs · %d duplicate row(s) removed%s'
+          % (added, hubs, len(pruned), '' if APPLY else ' (dry run)'))
+    for g in pruned[:10]:
+        print('  removed row: ' + g)
 
 
 if __name__ == '__main__':

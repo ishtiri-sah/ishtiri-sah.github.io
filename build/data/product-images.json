@@ -793,6 +793,11 @@
    "model": "سامسونج جالكسي S26 FE 256 جيجا",
    "src": "/assets/img/products/c27-samsung-galaxy-s26-fe-256-gb-8-gb-5g-dua.webp",
    "alt": "سامسونج جالكسي S26 FE 256 جيجا"
+  },
+  {
+   "model": "S26 Ultra",
+   "src": "/assets/img/products/c27-samsung-s26-ultra.webp",
+   "alt": "سامسونج جالكسي S26 الترا 256 جيجا"
   }
  ],
  "c40.html": [
@@ -865,6 +870,30 @@
    "model": "كينوود MG700",
    "src": "/assets/img/products/c97-kenwood-meat-grinder-2000-watt-mg700-54.webp",
    "alt": "كينوود MG700"
+  }
+ ],
+ "c73.html": [
+  {
+   "model": "S40 Pro",
+   "src": "/assets/img/products/c73-xiaomi-s40-pro.webp",
+   "alt": "شاومي مكنسة روبوت S40 Pro بيضاء"
+  },
+  {
+   "model": "H50 Pro",
+   "src": "/assets/img/products/c73-xiaomi-h50-pro.webp",
+   "alt": "شاومي مكنسة روبوت H50 Pro بمحطة تنظيف ذاتي بيضاء"
+  },
+  {
+   "model": "X20 Max",
+   "src": "/assets/img/products/c73-xiaomi-x20-max.webp",
+   "alt": "شاومي مكنسة روبوت X20 Max سوداء"
+  }
+ ],
+ "c28.html": [
+  {
+   "model": "S26 Ultra",
+   "src": "/assets/img/products/c27-samsung-s26-ultra.webp",
+   "alt": "سامسونج جالكسي S26 الترا 256 جيجا"
   }
  ]
 }

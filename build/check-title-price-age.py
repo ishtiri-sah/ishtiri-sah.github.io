@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""رقم في العنوان أو الوصف لازم يكون عنده تاريخ، أو قراية حديثة تسمح بيه.
+"""رقم في العنوان أو الوصف لازم يكون عنده تاريخ، أو قراية حديثة تسمح بيه — على أي صفحة.
 
 قاعدة الموقع: السعر يفضل على الصفحة لحد ٧ أيام، والعنوان بياخد الرقم لو القراية ٣ أيام أو أقل.
 العنوان اللي فيه رقم من قراية قديمة بيكدب في نتيجة البحث، والوصف اللي فيه رقم من غير تاريخ
@@ -45,22 +45,30 @@ def main():
     faults = checked = 0
     for path in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-        o = reads.get(rel)
-        if not o:
+        if rel.startswith('build/'):
             continue
         checked += 1
         t = open(path, encoding='utf-8').read()
         title = re.search(r'<title>([^<]*)</title>', t)
         desc = re.search(r'<meta name="description" content="([^"]*)"', t)
-        try:
-            d = datetime.date.fromisoformat(o['read_at'][:10])
-        except ValueError:
-            continue
-        age = (today - d).days
+        o = reads.get(rel)
+        age = None
+        if o:
+            try:
+                age = (today - datetime.date.fromisoformat(o['read_at'][:10])).days
+            except ValueError:
+                age = None
+        # a comparison page, a section index and the home page carry numbers too, and they never
+        # appear in the price history: a number there needs its date in the same field, whatever
+        # the page is (27 Dec: 45 pages quoted a price with no date, and this gate could not see
+        # 9 of them because they were not price pages at all)
         if title and PRICE.search(title.group(1)):
-            if age > TITLE_DAYS and not DAY.search(title.group(1)):
+            fresh = age is not None and age <= TITLE_DAYS
+            if not fresh and not DAY.search(title.group(1)):
                 faults += 1
-                print('  %s: title carries a price from a %d-day-old read' % (rel, age))
+                print('  %s: title carries a price %s' % (
+                    rel, 'from a %d-day-old read' % age if age is not None
+                    else 'with no read date'))
         if desc and PRICE.search(desc.group(1)) and not DAY.search(desc.group(1)):
             faults += 1
             print('  %s: description carries a price with no date' % rel)

@@ -55,8 +55,12 @@ def main():
                 # a price with nothing behind it: listed, not failed, until the card gets a read
                 sp = re.search(r'<div><b>السعر</b>([^<]*)</div>', block)
                 if sp and nums(sp.group(1)):
+                    # main, 27 Dec: a number with no source behind it stops the publish, it is
+                    # not kept in a list to look at later
+                    faults += 1
                     bare.append('%s / %s: %s with no price block and no record'
                                 % (rel, name[:34], sp.group(1).strip()))
+                    print('  %s / %s: a price with no record and no price block' % (rel, name[:34]))
                 continue
             rec = pt.newest_by_url(recs, link.group(1))
             if not rec:

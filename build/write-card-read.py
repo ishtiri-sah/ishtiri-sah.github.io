@@ -30,7 +30,14 @@ def tokens(model):
     return out
 
 
-def find_section(html, model):
+def find_section(html, model, url=''):
+    # The store link is the identity: «فريش 11638» carries no Latin token, so a name-only
+    # match skipped three of five real reads on 27 Dec. The URL the card already points at
+    # cannot be ambiguous the way a name can.
+    if url:
+        for m in re.finditer(r'<section class="model">.*?</section>', html, re.S):
+            if url in m.group(0):
+                return m.start(), m.end(), m.group(0)
     toks = tokens(model)
     for m in re.finditer(r'<section class="model">.*?</section>', html, re.S):
         h = re.search(r'<h3>(.*?)</h3>', m.group(0), re.S)
@@ -73,7 +80,7 @@ def main():
         if not price or not url:
             faults.append('%s / %s: no price or no link' % (page, model)); continue
         html = open(path, encoding='utf-8').read()
-        hit = find_section(html, model)
+        hit = find_section(html, model, url)
         if not hit:
             faults.append('%s: no card matches «%s»' % (page, model)); continue
         s, e, block = hit

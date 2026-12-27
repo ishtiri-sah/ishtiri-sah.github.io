@@ -346,6 +346,8 @@ GATES = [
     # stale after every read round because nothing wrote it
     ('hub card dates', ['build/sync-card-dates.py', '--apply']),
     ('card dates reconciled last', ['build/fix-card-dates.py', '--apply']),
+    # main, 27 Dec: a stale card loses its number instead of failing the page
+    ('hold stale card prices', ['build/hold-stale-card-prices.py', '--apply']),
     # a product with its own Amazon page links that page; a search link is for what has none
     ('amazon product links', ['build/amazon-links-product.py', '--apply']),
     # main, 27 Dec (the user's decision): a page that prints a price carries no Amazon link.
@@ -483,6 +485,7 @@ WRITER_ORDER = [
     'footer build date',
     'hub card dates',
     'card dates reconciled last',
+    'hold stale card prices',
     'amazon product links',
     'amazon off priced pages',
     'disclosure after the strip',

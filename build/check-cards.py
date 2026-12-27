@@ -213,11 +213,18 @@ def check(path):
                 # be re-read inside a week. A guide with no price on it changes when its
                 # content changes, not when the calendar does: 30 days, and the review is
                 # about the guide still pointing at a product that exists.
-                limit = 7 if card_has_price(body) else 30
+                # main, 27 Dec: the fault is a card **showing** a price it has not re-read,
+                # not a card that links to a priced page. A stale card loses its number
+                # (build/hold-stale-card-prices.py) and the page publishes without it; the
+                # card that still prints an old number is the one that misleads.
+                own = [m for m in PRICE.finditer(body)
+                       if not re.search(r'(?:فرق|الفرق)\s*$', body[max(0, m.start() - 12):m.start()])]
+                limit = 7 if own else 30
 
                 if (datetime.date.today() - d).days > limit:
-                    faults.append('%s: stale card date %s (older than %d days) — %s'
-                                  % (rel, d.isoformat(), limit, title[:50]))
+                    kind = 'still shows a price' if own else 'card date'
+                    faults.append('%s: stale %s %s (older than %d days) — %s'
+                                  % (rel, kind, d.isoformat(), limit, title[:50]))
         if pale_image(os.path.join(ROOT, src)):
             warnings.append('%s: pale photo (mean>225, contrast<60) — reads washed out on cream — %s'
                             % (rel, title[:50]))

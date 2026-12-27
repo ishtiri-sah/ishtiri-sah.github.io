@@ -16,6 +16,7 @@ CARD = re.compile(r'<article class="(?:card|mcard)"[^>]*>.*?</article>', re.S)
 MONTHS = {'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'مايو':5,'يونيو':6,
           'يوليو':7,'أغسطس':8,'سبتمبر':9,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12}
 MDATE = re.compile(r'<span class="mdate"[^>]*>آخر تحديث (\d{1,2})\s+(\S+)\s+(\d{4})</span>')
+PRICE = re.compile(r'\s*(?:بـ[\d٠-٩][\d,٠-٩.]{2,}(?:\s*(?:جنيه|ج\.م))?|[\d٠-٩][\d,٠-٩]*,[٠-٩\d]{3}(?:\s*(?:جنيه|ج\.م))?|[\d٠-٩][\d٠-٩.]{2,}\s*(?:جنيه|ج\.م))')
 PRICE_TAIL = re.compile(r'\s*،?\s*و?أسعار\s+[^<:]{0,20}:\s*[\d٠-٩][^<]*?جنيه\.')
 TIER = re.compile(r'<div class="tier">الأسعار:[^<]*</div>')
 HOLD = '<div class="tier">الأسعار: هنقرأها من المتجر من جديد قبل ما نكتبها.</div>'
@@ -32,6 +33,12 @@ def stale(body, today):
 def fix(body):
     body = PRICE_TAIL.sub('.', body)
     body = TIER.sub(HOLD, body)
+    # comps.html states the price inside a sentence («مقارنة تلات ديب فريزر بأسعار B.TECH
+    # يوم 16 ديسمبر: يونيون اير 205 لتر بـ17,769 جنيه، …»). The number goes, the sentence
+    # stays: the card still says what it compares and when it was read.
+    body = PRICE.sub('', body)
+    body = re.sub(r'\s*،\s*(?=،|\.|</p>)', '', body)
+    body = re.sub(r'\s{2,}', ' ', body)
     return body
 
 

@@ -58,6 +58,10 @@ def main():
             for lab in re.finditer(r'pick-lab">([^<]*)<', c['body']):
                 claims.append(lab.group(1))
             for li in re.finditer(r'<li>([^<]*)</li>', c['body']):
+                # «زي الغلايات الأغلى» and «نفس سعة الأرخص» point at the other products, they do
+                # not claim anything about this card: they are references, not claims.
+                if re.match(r'\s*(?:زي|نفس)\b', li.group(1)):
+                    continue
                 claims.append(li.group(1))
             txt_claims = ' \n '.join(claims)
             for m in CHEAP.finditer(txt_claims):
@@ -92,14 +96,18 @@ def main():
                 computed += ok
                 typed_wrong += not ok
                 rows.append((os.path.basename(path), c['name'][:32], 'أغلى', c['price'], hi, ok))
-    print('superlative claims on cards: %d computed · %d typed and wrong · %d uncheckable (no price)'
+    # main, 27 Dec: a difference («أغلى 150 جنيه») is a number derived from two prices and goes
+    # stale the same way; a qualified claim («أرخص بلوتوث في المقارنة») needs an attribute record
+    # that does not exist. Both are faults, not exceptions.
+    print('preference claims on cards: %d computed · %d typed and wrong · %d uncheckable (no price)'
           % (computed, typed_wrong, uncheckable))
-    print('pairwise («أرخص من X» / «أغلى 150 جنيه»): %d · qualified («أرخص بلوتوث في المقارنة»): %d — neither is a page-wide claim'
-          % (pairwise, qualified))
+    print('differences and pairwise («أغلى 150 جنيه» / «أرخص من X»): %d — must be computed from two prices' % pairwise)
+    print('qualified attribute claims («أرخص بلوتوث في المقارنة»): %d — no attribute record, so they come out' % qualified)
+    print('faults for a gate: %d' % (typed_wrong + pairwise + qualified))
     if detail:
         for r in rows[:40]:
             print('  %-10s %-34s %-5s price=%s target=%s %s' % (r[0], r[1], r[2], r[3], r[4], 'ok' if r[5] else 'WRONG'))
-    return 1 if typed_wrong else 0
+    return 1 if (typed_wrong or pairwise or qualified) else 0
 
 
 if __name__ == '__main__':

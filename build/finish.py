@@ -157,6 +157,11 @@ STEPS = [
     ('hub audit', ['build/audit-hubs.py', '--json']),
     # the title rule in code: a price in a title needs a read from the last three days
     ('title price age', ['build/check-title-price-age.py']),
+    # a preference claim («أرخص»), a difference derived from two prices («أغلى 150 جنيه») and a
+    # qualified attribute claim are all conclusions: they are computed from the record
+    # or they come out. main, 27 Dec. Reverse test: type «الأرخص» on a card that is not
+    # the cheapest and this fails (c09's tank card was exactly that).
+    ('preference claims', ['build/preference-claims.py']),
     # a card's price, link and date must be one story (27 Dec, c42)
     ('card read', ['build/check-card-read.py']),
     # every price number in a comparison page comes from its card's record (27 Dec)

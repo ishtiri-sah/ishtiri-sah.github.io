@@ -9,6 +9,7 @@ fetch, and the two sides can never disagree.
 import re
 
 BLOCKED = ('401', '403', '429')
+SEARCH_PAGE = re.compile(r'نتائج البحث عن|search results|Search results')
 
 
 def tokens(name):
@@ -26,6 +27,10 @@ def verdict(name, status, title, ogt):
         return False, 'status %s' % status
     if not title and not ogt:
         return None, 'empty title'
+    # main, 27 Dec: a 200 that lands on the store's search results is as bad as a 404 - the reader
+    # asked for a product and got a list. A category page has the same shape.
+    if SEARCH_PAGE.search(title) or SEARCH_PAGE.search(ogt):
+        return False, 'lands on a search or category page'
     blob = (title + ' ' + ogt).lower()
     toks = tokens(name)
     if not toks:

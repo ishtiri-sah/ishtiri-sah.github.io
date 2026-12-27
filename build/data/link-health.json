@@ -386,24 +386,22 @@
   "at": 1798314650.7412856
  },
  "https://2b.com.eg/ar/olympic-electric-water-heater-mechanical-with-knob-50-liter-enamel-hero-5411.html": {
-  "page": "c41.html",
-  "name": "أوليمبك Hero 5411",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "أوليمبك سخان مياه ميكانيكال knob - أينامل - سعة 50 لتر - هيرو - موديل5411| توبي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.4626486
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 5799",
+  "at": 1798354589.615248
  },
  "https://2b.com.eg/ar/zanussi-electric-water-heater-50-liter-digital-display-termo-plus-white-5422.html": {
-  "page": "c41.html",
-  "name": "زانوسي Termo Plus ++ 5422",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "زانوسي سخان بالكهرباء سعة 50 لتر Termo Plus ++ بشاشة ديجيتال - ابيض - 5422| تو بي",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.4591153
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 6299",
+  "at": 1798354589.6152508
  },
  "https://www.raneen.com/en/el1136647wit-2": {
   "page": "c42.html",
@@ -416,24 +414,22 @@
   "at": 1798314651.5790358
  },
  "https://2b.com.eg/ar/olympic-gas-water-heater-digital-10-liter-lpg-gas-cylinder-white-5580.html": {
-  "page": "c42.html",
-  "name": "أوليمبك 5580",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "أوليمبيك سخان مياه غاز ديجيتال 10 لتر - يعمل بغاز الأنبوبة - أبيض - 5580 |توبى مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.4563162
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 8999",
+  "at": 1798354589.6152527
  },
  "https://2b.com.eg/ar/beko-washing-machine-8kg-front-loading-full-automatic-digital-1400-rpm-inverter-gray-wfst87xa.html": {
-  "page": "c43.html",
-  "name": "بيكو WFST87XA",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "بيكو غسالة ملابس فول أوتوماتيك سعة 8 كيلو 1400 لفة ديجيتال انفرتر- رمادي - موديل WFST87XA |توبى",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.4580643
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 25649",
+  "at": 1798354589.6152549
  },
  "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html": {
   "page": "c43.html",
@@ -456,134 +452,121 @@
   "at": 1798314650.564963
  },
  "https://2b.com.eg/ar/beko-air-conditioner-1-5-hp-inverter-split-heating-cooling-white-bie-121.html": {
-  "page": "c45.html",
-  "name": "بيكو BIE 121",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "بيكو تكييف هواء 1.5 حصان انفرتر - سبليت بارد & ساخن - أبيض - BIE 121 | تو بي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.5567546
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 32399",
+  "at": 1798354589.6152563
  },
  "https://2b.com.eg/ar/condor-air-conditioner-1-5-hp-cooling-heating-smart-inverter-white-cs12-al84st3.html": {
-  "page": "c45.html",
-  "name": "كوندور CS12-AL84ST3",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "تكييف كوندور 1.5 حصان بارد وساخن إنفرتر CS12-AL84ST3 | توبي",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.5505743
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 33699",
+  "at": 1798354589.6152585
  },
  "https://2b.com.eg/ar/midea-xtream-pro-air-conditioner-1-5-hp-cooling-heating-white-mseft-12hrn8f.html": {
-  "page": "c45.html",
-  "name": "ميديا MSEFT-12HRN8F",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "نتائج البحث عن: 'midea xtream pro air conditioner 1 5 hp cooling heating white mseft 12hrn8f'",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.6495967
+  "ok": false,
+  "via": "browser",
+  "why": "search results page or no price/cart",
+  "at": 1798354589.6152596
  },
  "https://2b.com.eg/ar/mienta-steam-iron-2400-watt-350-ml-blue-si181740a.html": {
-  "page": "c46.html",
-  "name": "ميانتا SI181740A",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "ميانتا مكواه بخار بقوة 2400 وات سعة 350 مللى - ازرق - SI181740A | تو بي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.6457562
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 2049",
+  "at": 1798354589.6152618
  },
  "https://2b.com.eg/ar/panasonic-steam-iron-tank-200-ml-1850-watt-blue-nijw650t.html": {
-  "page": "c46.html",
-  "name": "باناسونيك NIJW650T",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "باناسونيك مكواة بخار بقوة 1850 وات - سعة 200 مللى - ازرق - NIJW650T| توبى مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.6521933
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 4749",
+  "at": 1798354589.615263
  },
  "https://2b.com.eg/ar/sokany-garment-steam-iron-3600-watt-2-8-liter-black-purple-sk-12012.html": {
-  "page": "c46.html",
-  "name": "سوكاني SK-12012",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "سوكاني مكواة بخار للملابس بقدرة 3600 وات - سعة 2.8 لتر - أسود* بنفسجي - SK-12012",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.6661224
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 7549",
+  "at": 1798354589.6152647
  },
  "https://2b.com.eg/ar/mienta-essentials-hand-blender-1000-watt-600-mil-silver-hb11938a.html": {
-  "page": "c47.html",
-  "name": "ميانتا HB11938A",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "ميانتا خلاط يدوي Essentials - بقوة 1000 وات - سعة 600 مل - فضي - HB11938A|توبي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.763292
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 1949",
+  "at": 1798354589.615266
  },
  "https://2b.com.eg/ar/mienta-countertop-blender-with-2-mills-1-5-liter-600-watt-white-bl1221a.html": {
-  "page": "c47.html",
-  "name": "ميانتا BL1221A",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "ميانتا خلاط مع مطحنة ومبشرة - سعة 1.5 لتر- بقوة 600 وات - ابيض - BL1221A|توبي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.7587574
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 3449",
+  "at": 1798354589.615267
  },
  "https://2b.com.eg/ar/ultra-kettle-1500-watt-capacity-2-liters-stainless-steel-uks15ee1.html": {
-  "page": "c49.html",
-  "name": "ألترا UKS15EE1",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "الترا غلاية مياه بقوة 1500 وات سعة 2 لتر - ستانلس - UKS15EE1 | تو بي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.7719076
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 899",
+  "at": 1798354589.6152687
  },
  "https://2b.com.eg/ar/tornado-kettle-1-7l-1850-2200-watt-stainless-tks-2217e.html": {
-  "page": "c49.html",
-  "name": "تورنيدو TKS-2217E",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "تورنيدو غلاية مياه سعة 1.7 لتر - بقوة 1850-2200 وات - استانلس - موديلTKS-2217E| توبى مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.7561443
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 1849",
+  "at": 1798354589.61527
  },
  "https://2b.com.eg/ar/smeg-toaster-50-s-retro-style-aesthetic-2-slice-950-watt-pastel-pink-tsf01pkau.html": {
-  "page": "c51.html",
-  "name": "سميج TSF01PKAU",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "سميج توستر ستايل جمالي مستوحى من الخمسينات سعة 2 قطع توست - بقوة 950 وات - وردي باستيل - TSF01PKAU| تو بي",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.85329
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 14699",
+  "at": 1798354589.615271
  },
  "https://2b.com.eg/ar/smeg-toaster-50-s-style-4-slice-1500-watt-pink-tsf02pkuk.html": {
-  "page": "c51.html",
-  "name": "سميج TSF02PKUK",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "سميج توستر ستايل خمسينات سعة 4 قطع توست - بقوة 1500 وات - وردي - TSF02PKUK | تو بي",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.8750372
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 16849",
+  "at": 1798354589.6152725
  },
  "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15iru8-laptop-intelr-coretm-i3-1315u-8gb-256gb-ssd-intelr-uhd-graphics-15-6-fhd-arctic-grey.html": {
-  "page": "c52.html",
-  "name": "لينوفو IdeaPad Slim 3 15IRU8 256GB",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "لينوفو ايديا باد Slim 3 15IRU8 لاب توب - انتل® كور™ i3-1315U - رامات 8 جيجا بايت - هارد ديسك 256 جيجا بايت SSD - جرافيك ",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.8708153
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 35199",
+  "at": 1798354589.6152737
  },
  "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15iru8-laptop-intelr-coretm-i3-1315u-8gb-512gb-ssd-intelr-uhd-graphics-15-6-fhd-arctic-grey.html": {
   "page": "c52.html",
@@ -596,64 +579,58 @@
   "at": 1798314650.8821042
  },
  "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15irh10-laptop-intelr-coretm-i5-13420h-16gb-512gb-ssd-intelr-uhd-graphics-15-3-wuxga-60hz-cosmic-blue.html": {
-  "page": "c52.html",
-  "name": "لينوفو IdeaPad Slim 3 15IRH10",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "لينوفو ايديا باد Slim 3 15IRH10 لاب توب - انتل® كور™ i5-13420H - رامات 16جيجا بايت - هارد ديسك 512 جيجا بايت SSD - جرافي",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.887282
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 62399",
+  "at": 1798354589.6152754
  },
  "https://2b.com.eg/ar/levon-digital-dishwasher-14-place-8-programs-automatic-opening-lv-dwed2rc-di14-4132201.html": {
-  "page": "c53.html",
-  "name": "ليفون LV-DWED2RC-DI14",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "ليفون غسالة أطباق ديجيتال - سعة 14 فرد - 8 برامج - خاصية الفتح التلقائي - LV-DWED2RC-DI14 4132201 | توبي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.9560976
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 29499",
+  "at": 1798354589.6152768
  },
  "https://2b.com.eg/ar/ariston-dishwasher-14-persons-9-programs-60-cm-inverter-inox-lfc3c33wfx.html": {
-  "page": "c53.html",
-  "name": "أريستون LFC3C33WFX",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "اربستون غسالة اطباق 14 فرد - 9 برامج - 60 سم - أنفرتر - أينوكس - LFC3C33WFX | تو بي",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.9956863
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 44099",
+  "at": 1798354589.6152785
  },
  "https://2b.com.eg/ar/lg-free-standing-dishwasher-14-place-10-programs-inverter-motor-silver-dfc287hvs.html": {
-  "page": "c53.html",
-  "name": "إل جي DFC287HVS",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "ال جي غسالة اطباق 14 فرد- 10 برامج غسيل إنفرتر - فضى - DFC287HVS | تو بي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314650.9976382
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 76099",
+  "at": 1798354589.61528
  },
  "https://2b.com.eg/ar/beko-refrigerator-400-liter-net-capacity-350-liter-2-doors-no-frost-silver-rdne400k02dxieg.html": {
-  "page": "c55.html",
-  "name": "بيكو RDNE400K02DXIEG",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "بيكو ثلاجة سعة400 لتر - صافى 350 لتر - 2 باب - نوفروست - فضي - RDNE400K02DXIEG|توبي",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314651.0150921
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 26749",
+  "at": 1798354589.615281
  },
  "https://2b.com.eg/ar/tornado-refrigerator-351-liter-inverter-no-frost-black-rf45ftvbk.html": {
-  "page": "c55.html",
-  "name": "تورنيدو RF45FTVBK",
-  "status": "403",
-  "title": "Just a moment...",
+  "status": "200",
+  "title": "تورنيدو ثلاجة سعة 351 لتر - انفرتر نو فروست - أسود - RF45FTVBK | تو بي مصر",
   "og": "",
-  "ok": null,
-  "why": "blocked 403",
-  "at": 1798314651.0002635
+  "ok": true,
+  "via": "browser",
+  "why": "product page, price 36149",
+  "at": 1798354589.6152825
  },
  "https://2b.com.eg/ar/midea-digital-washing-machine-10-5kg-1400-rpm-front-loading-fully-automatic-with-inverter-titanium-grey-mf205w105wb-tk.html": {
   "page": "c58.html",
@@ -3334,5 +3311,29 @@
   "ok": true,
   "why": "matched hc7z2425s",
   "at": 1798354162.5168655
+ },
+ "https://www.amazon.eg/s?k=%D8%AA%D9%83%D9%8A%D9%8A%D9%81%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7%201.5%20%D8%AD%D8%B5%D8%A7%D9%86&tag=ishtirisah-21": {
+  "skipped": "amazon",
+  "at": 1798354620.2143414
+ },
+ "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-1200-rpm-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html": {
+  "page": "c43.html",
+  "name": "فريش PC-BLS2874",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798354620.3092408
+ },
+ "https://2b.com.eg/ar/ariston-washing-machine-8-kg-1400-rpm-front-load-inverter-motor-grey-wfst8gwhr.html": {
+  "page": "c43.html",
+  "name": "أريستون WFST8GWHR",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798354620.3076541
  }
 }

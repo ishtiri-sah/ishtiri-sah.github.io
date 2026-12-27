@@ -104,7 +104,7 @@ def main():
     print('blocked (unverifiable): %d' % len(blocked))
     print('checked %d · bad links now: %d' % (len(jobs), len(bad)))
     for u in bad[:10]:
-        print('  BAD %s | %s | %s' % (health[u]['page'], u[:70], health[u]['why'][:70]))
+        print('  BAD %s | %s | %s' % (health[u].get('page', '-'), u[:70], health[u].get('why', '')[:70]))
     return 0
 
 

@@ -36,6 +36,18 @@ def main():
             continue
         text = open(path, encoding='utf-8').read()
         if not (PH.search(text) or REVIEW.search(text)):
+            # The site-wide indexes reach every priced product, so they must carry the line;
+            # a page that never had it was invisible to this writer while the gate demanded
+            # one (sitemap.html). Only those three: a product page's date lives in its cards.
+            if rel in priceread.SITEWIDE:
+                date = priceread.hub_date(rel, text, products, sitewide=True)
+                if date is not None and '</h1>' in text:
+                    line = ('<p class="sub">الأسعار المعروضة هنا مقروءة من صفحات المنتجات · '
+                            'أقدم قراية: <b>%s</b>.</p>' % priceread.label(date))
+                    new = text.replace('</h1>', '</h1>\n' + line, 1)
+                    changed += 1
+                    if APPLY:
+                        open(path, 'w', encoding='utf-8').write(new)
             continue
         pages += 1
         date = priceread.hub_date(rel, text, products, sitewide=(rel in priceread.SITEWIDE))

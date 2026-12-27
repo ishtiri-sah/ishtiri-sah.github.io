@@ -181,6 +181,10 @@ GATES = [
     # a hub card quotes the date its guide's price was read; the guide is re-read every round,
     # so the hub's date is synced to the page it points at (26 Dec: 38 cards were stale)
     ('hub read dates', ['build/sync-hub-read-dates.py', '--apply']),
+    # the page-level «أقدم قراية» line: priceread.hub_date, the same function the gate calls.
+    # It existed and was never registered, so prices/all.html and sitemap.html
+    # reached priced products with no date line at all.
+    ('hub oldest read', ['build/hub-oldest-read.py', '--apply']),
     # main, 27 Dec: the microwave card said 5 pages for a section of 7, chargers 181 against
     # 177, baby 183 against 182. The count comes from the section's own page list.
     ('hub section counts', ['build/sync-hub-counts.py', '--apply']),
@@ -450,6 +454,7 @@ GATES = [
 WRITER_ORDER = [
     'disclosure blocks',
     'hub read dates',
+    'hub oldest read',
     'hub section counts',
     'hub filters last',
     'schema seller',

@@ -60,7 +60,7 @@ def main():
             for li in re.finditer(r'<li>([^<]*)</li>', c['body']):
                 # «زي الغلايات الأغلى» and «نفس سعة الأرخص» point at the other products, they do
                 # not claim anything about this card: they are references, not claims.
-                if re.match(r'\s*(?:زي|نفس)\b', li.group(1)):
+                if re.search(r'(?:^|\s)(?:زي|نفس)\s', li.group(1)):
                     continue
                 claims.append(li.group(1))
             txt_claims = ' \n '.join(claims)

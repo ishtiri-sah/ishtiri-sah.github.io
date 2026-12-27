@@ -93,8 +93,8 @@ def main():
         page, name, url = j
         code, title, ogt = fetch(url)
         ok, why = verdict(name, code, title, ogt)
-        return url, {'page': page, 'name': name, 'status': code, 'title': title[:120],
-                     'og': ogt[:120], 'ok': ok, 'why': why, 'at': time.time()}
+        return url, {'page': page, 'name': name, 'status': code, 'title': title[:300],
+                     'og': ogt[:200], 'ok': ok, 'why': why, 'at': time.time()}
     with ThreadPoolExecutor(max_workers=6) as ex:
         for url, rec in ex.map(work, jobs):
             health[url] = rec

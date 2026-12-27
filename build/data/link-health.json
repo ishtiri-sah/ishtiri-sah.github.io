@@ -1755,16 +1755,6 @@
   "why": "blocked 403",
   "at": 1798314658.3158355
  },
- "https://btech.com/ar/p/lg-built-in-t-shape0hood-60cm-silver-hc7z2425scbkzeec": {
-  "page": "c95.html",
-  "name": "إل جي HC7Z3625S",
-  "status": "200",
-  "title": "شفاط بلت ان ال جي شكل حرف T، مقاس 60 سم، فضي - HC7Z2425S.CBKZEEC بأفضل سعر من بي تك",
-  "og": "شفاط بلت ان ال جي شكل حرف T، مقاس 60 سم، فضي - HC7Z2425S.CBKZEEC بأفضل سعر من بي تك",
-  "ok": false,
-  "why": "title \"شفاط بلت ان ال جي شكل حرف T، مقاس 60 سم، فضي - HC7Z2425S.CBK\" holds none of hc7z3625s",
-  "at": 1798314745.094949
- },
  "https://btech.com/ar/p/unionaire-deep-freezer-no-frost-205l-5drawers-ufn205lblbads": {
   "page": "c96.html",
   "name": "يونيون اير UFN205LBLBADS",
@@ -3334,5 +3324,15 @@
   "ok": true,
   "why": "no token to compare",
   "at": 1798316811.1763597
+ },
+ "https://btech.com/ar/p/lg-built-in-t-shape0hood-60cm-silver-hc7z2425scbkzeec": {
+  "page": "c95.html",
+  "name": "إل جي HC7Z2425S",
+  "status": "200",
+  "title": "شفاط بلت ان ال جي شكل حرف T، مقاس 60 سم، فضي - HC7Z2425S.CBKZEEC بأفضل سعر من بي تك",
+  "og": "شفاط بلت ان ال جي شكل حرف T، مقاس 60 سم، فضي - HC7Z2425S.CBKZEEC بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched hc7z2425s",
+  "at": 1798354162.5168655
  }
 }

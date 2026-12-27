@@ -153,6 +153,8 @@ STEPS = [
     ('hub audit', ['build/audit-hubs.py', '--json']),
     # the title rule in code: a price in a title needs a read from the last three days
     ('title price age', ['build/check-title-price-age.py']),
+    # a card's price, link and date must be one story (27 Dec, c42)
+    ('card read', ['build/check-card-read.py']),
     # the washers hub listed five prices and never answered «which size»: price per kilo
     ('washers guide', ['build/add-washers-guide.py', '--apply']),
     # the update-support page listed end dates and never priced them: cost per year of support

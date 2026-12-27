@@ -78,7 +78,9 @@ def main():
     rule = _rule()
     src = sources()
     stripped, buttoned, unpriced, left = [], [], [], []
-    for p in sorted(glob.glob('prices/**/*.html', recursive=True)):
+    pages = (sorted(glob.glob('prices/**/*.html', recursive=True)) + sorted(glob.glob('c*.html'))
+             + sorted(glob.glob('*.html')))
+    for p in pages:
         if p.endswith('index.html'):
             continue
         text = open(p, encoding='utf-8').read()

@@ -22,7 +22,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 CARD = re.compile(r'<section class="model">.*?</section>', re.S)
 H3 = re.compile(r'<h3>(.*?)</h3>', re.S)
-HREF = re.compile(r'<div class="priceline">.*?href="(https?://[^"]+)"', re.S)
+# the href has to be inside the priceline, not anywhere after it: a lazy .*? with re.S ran past
+# the div and picked up the Amazon block's link, so a card with no shop link was "resolved"
+# through Amazon — and removing that block on 27 Dec made three cards invisible to this gate
+PRICELINE = re.compile(r'<div class="priceline">(.*?)</div>', re.S)
+HREF = re.compile(r'href="(https?://[^"]+)"')
 PL = re.compile(r'<div class="priceline">\s*<b>([\d,]{3,}) ج\.م</b>')
 MARK = re.compile(r'<span>السعر</span><span[^>]*>([\d,]{3,})')
 TAG = re.compile(r'<[^>]+>')
@@ -59,15 +63,20 @@ def main():
         page_ok = {}          # model short name -> card price, for the description check
         n_cards = len(CARD.findall(text))
         for card in CARD.findall(text):
-            href = HREF.search(card)
             pl = PL.search(card)
-            if not href or not pl:
+            if not pl:
                 continue
             checked += 1
             price = num(pl.group(1))
             name = TAG.sub('', H3.search(card).group(1)).strip() if H3.search(card) else ''
             short = TAG.sub('', H3.search(card).group(1)).split()[0] if H3.search(card) else ''
             page_ok[name or short] = price        # a card with no record still prints a price
+            line = PRICELINE.search(card)
+            href = HREF.search(line.group(1)) if line else None
+            if not href:
+                no_rec += 1
+                print('NOTE %s · %s: card prints a price but links no shop' % (path, name[:40]))
+                continue
             rec = pt.newest_by_url(recs, href.group(1))
             if not rec:
                 no_rec += 1

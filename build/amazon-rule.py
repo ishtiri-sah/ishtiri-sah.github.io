@@ -27,6 +27,10 @@ PRICE = re.compile(r'<p class="pnum"[^>]*>(.*?)</p>', re.S)
 # a listing page shows its prices in the table, not in a pnum block: 5g.html and under-15k.html
 # were the last two pages carrying an Amazon link beside a table of prices (27 Dec)
 NUMCELL = re.compile(r'<td class="num"[^>]*>\s*[\d,]{2,}\s*جنيه')
+# any price the reader can see: a comparison page prints it in the card ("<b>3,500 ج.م</b>"),
+# a listing page in a line under the model, a product page in the pnum block. main, 27 Dec: the
+# comparison pages show store prices beside Amazon cards, so they are the same case.
+PRICE_TEXT = re.compile(r'[\d,]{2,}\s*(?:جنيه|ج\.م)')
 PBUTTON = re.compile(r'<a class="pbtn"[^>]*href="(https?://[^"]+)"')
 # a shop page the reader can buy from. An image link to the shop's CDN is not one: those pages
 # printed a price with no way to reach the product at all (218 of them on 27 Dec).
@@ -44,7 +48,7 @@ def has_pnum(text):
 
 def has_price(text):
     """True when the page prints a price: a pnum block that holds a digit, or a price table."""
-    if NUMCELL.search(text):
+    if NUMCELL.search(text) or PRICE_TEXT.search(text):
         return True
     m = PRICE.search(text)
     if not m:

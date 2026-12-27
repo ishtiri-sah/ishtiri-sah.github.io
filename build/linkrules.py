@@ -9,6 +9,11 @@ fetch, and the two sides can never disagree.
 import re
 
 BLOCKED = ('401', '403', '429')
+# a card may name a model in Latin while the store writes it in Arabic: same product, two scripts.
+# Only the pairs we have actually seen, each with the page that proved it.
+ALIASES = {
+    'heroflow': 'هيروفلو',      # c88: 2b writes أوليمبيك HeroFlow 6 as هيروفلو
+}
 SEARCH_PAGE = re.compile(r'نتائج البحث عن|search results|Search results')
 
 
@@ -16,7 +21,11 @@ def tokens(name):
     """The words that identify a product: model codes first, then long Arabic words."""
     latin = [t for t in re.findall(r'[A-Za-z0-9][A-Za-z0-9\-+/\.]{1,}', name)]
     arabic = re.findall(r'[\u0600-\u06FF]{4,}', name)
-    return [t.lower() for t in latin[:6]] + arabic[:4]
+    out = [t.lower() for t in latin[:6]] + arabic[:4]
+    for t in list(out):
+        if t in ALIASES:
+            out.append(ALIASES[t])
+    return out
 
 
 def verdict(name, status, title, ogt):

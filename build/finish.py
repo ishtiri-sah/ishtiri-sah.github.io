@@ -169,6 +169,9 @@ GATES = [
     # a hub card quotes the date its guide's price was read; the guide is re-read every round,
     # so the hub's date is synced to the page it points at (26 Dec: 38 cards were stale)
     ('hub read dates', ['build/sync-hub-read-dates.py', '--apply']),
+    # main, 27 Dec: the microwave card said 5 pages for a section of 7, chargers 181 against
+    # 177, baby 183 against 182. The count comes from the section's own page list.
+    ('hub section counts', ['build/sync-hub-counts.py', '--apply']),
     ('hub filters last', ['build/apply-hub-filters.py', '--apply']),
     # the lines above a hub table are computed from its rows: they run last, after every step
     # that rewrites a row or a page, or they get overwritten by one of them
@@ -319,6 +322,7 @@ GATES = [
     ('stock notice', ['build/check-stock-notice.py']),
     ('price dates', ['build/check-prices.py']),
     ('hub read dates', ['build/check-hub-dates.py']),
+    ('hub section counts', ['build/check-hub-counts.py']),
     # main, 23 Dec: the footer names two different facts — the day the content changed and
     # the day the page was built — so neither date can pass for the other
     ('footer build date', ['build/add-build-date.py', '--apply']),

@@ -74,3 +74,11 @@ the tree alone, clone fresh from origin, and continue there. Everything that mat
 `build/build-temp.sh` runs the five build stages and every gate against a separate `git worktree`
 and copies the result onto the real tree in one `rsync` pass, only when the gates are green. A
 round killed in the middle then costs the throwaway copy, not the site.
+
+## A card and its link naming two different models is worse than an empty card
+
+c28 carried a link that opens the S26 Ultra page while the card said S25 Ultra, and the price on
+that page would have gone onto the wrong model (27 Dec). An empty card costs a reader a price; a
+card quoting another model's price costs the site its credibility. So the card gate checks the
+model name in the card against the model name on the page the link opens, not only that a price
+and a link exist.

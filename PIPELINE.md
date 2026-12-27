@@ -82,3 +82,16 @@ that page would have gone onto the wrong model (27 Dec). An empty card costs a r
 card quoting another model's price costs the site its credibility. So the card gate checks the
 model name in the card against the model name on the page the link opens, not only that a price
 and a link exist.
+
+## Any script that touches a published page
+
+main, 27 Dec, after a description writer emptied two ItemList names on c04:
+
+1. **One page first.** Run it against a copy of a single page and read the byte diff line by
+   line. A line that changed and is not one of the fields the script means to write is a defect.
+2. **A negation check.** Every field that is not meant to change must still be byte-identical
+   afterwards: names, ItemLists, prices of other cards, the rest of the file.
+3. **Read the live page after publishing.** The tree passing a gate is not the site serving it.
+
+And: edit JSON as JSON. Parsing, changing the named fields and re-serialising cannot reach a
+name; a text substitution can, and did.

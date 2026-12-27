@@ -161,6 +161,10 @@ STEPS = [
     ('camera value', ['build/add-camera-value.py', '--apply']),
 ]
 GATES = [
+    # a price in a title or a description needs its read date: this lived only in the steps,
+    # so build/gates.py — the runner publish.sh and build-temp.sh use — never ran it, and a
+    # price in a title went through 155 "green" gates on 27 Dec (reverse test)
+    ('title price age', ['build/check-title-price-age.py']),
     # c46/c60/c82 kept going back to 15 December: a tile quoted a product with no read in the
     # log after that day, so every build rewrote it. The log decides, and this fails if not.
     ('tile dates', ['build/sync-tile-dates.py', '--check']),

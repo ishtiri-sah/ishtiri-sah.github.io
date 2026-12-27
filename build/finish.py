@@ -435,6 +435,80 @@ GATES = [
     ('internal links', ['build/check-internal-links.py']),
     ('no page grows blank lines', ['build/check-blank-runs.py']),
 ]
+# ---- two phases -------------------------------------------------------------
+# Phase 1 writes, phase 2 only reads. A gate that rewrote a page made the run
+# non-deterministic: the first run judged a half-updated tree (96 "stale cards"), the
+# second said green, so a real failure could hide behind a second run. main, 27 Dec:
+# "بوابة بتفشل غلط بتعلّمك تتجاهلها".
+#
+# The order is written down here, not sorted: a writer's place depends on what it reads.
+# This list is the order the writers ran in when the tree last converged, kept as it was
+# so the split changes nothing else. PIPELINE.md carries the dependencies found so far,
+# and the determinism gate fails if the two phases disagree with themselves.
+WRITER_ORDER = [
+    'disclosure blocks',
+    'hub read dates',
+    'hub section counts',
+    'hub filters last',
+    'schema seller',
+    'item lists from cards',
+    'faq wording',
+    'foreign faq',
+    'markup faults',
+    'close open tags',
+    'editorial',
+    'visible faq',
+    'compare',
+    'seo boost',
+    'price history',
+    'price history block',
+    'hub filters',
+    'query answers',
+    'sections nav last',
+    'hub lines last',
+    'price attrs',
+    'old prices hidden',
+    'hidden price claims',
+    'out-of-stock buy links',
+    'dead 2b sources',
+    'one read per page',
+    'one price per page fix',
+    'page reads logged',
+    'alternatives after 30 days',
+    'suspect prices held',
+    'offer availability',
+    'all-sections nav',
+    'hub model lists',
+    'offer price sync',
+    'footer build date',
+    'hub card dates',
+    'card dates reconciled last',
+    'amazon product links',
+    'amazon off priced pages',
+    'disclosure after the strip',
+    'blank runs after the strip',
+    'hub bands repaired last',
+    'hidden price pages normalised',
+    'local block',
+    'cross links',
+    'verify meta',
+    'section answers',
+    'section answer',
+    'alt buy',
+    'today claims',
+    'card price truth',
+    'meta price matches the page',
+    'offers complete',
+    'blank runs collapse',
+    'schema dates',
+    'merchant fields out',
+]
+WRITERS = [(l, c) for l, c in GATES if '--apply' in c]
+_unknown = [l for l, _ in WRITERS if l not in WRITER_ORDER]
+if _unknown:
+    raise SystemExit('writer not in WRITER_ORDER: %s — add it where it belongs' % ', '.join(_unknown))
+WRITERS.sort(key=lambda item: WRITER_ORDER.index(item[0]))
+GATES = [(l, c) for l, c in GATES if '--apply' not in c]
 
 
 def run(label, cmd):
@@ -508,7 +582,7 @@ def stage_of(command):
 def stage_steps(stage):
     steps = [(l, c) for l, c in STEPS if stage_of(c) == stage]
     if stage == 'gates':
-        return steps + GATES
+        return steps + WRITERS + GATES
     return steps
 
 
@@ -563,7 +637,7 @@ def main():
     atexit.register(lambda: os.path.exists(LOCK) and os.remove(LOCK))
     print('page universe             %d html pages' % universe())
     if stage == 'all':
-        failed = [l for l, c in present(STEPS) if run(l, c) != 0]
+        failed = [l for l, c in present(STEPS) + present(WRITERS) if run(l, c) != 0]
         print('-' * 60)
         gates = present(GATES)
         bad = [l for l, c in gates if run('gate: ' + l, c) != 0]

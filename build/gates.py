@@ -34,6 +34,13 @@ if os.path.exists(RES):
                 continue
             done[r['label']] = r
 
+# phase 1 first: the writers, in the order finish.py records. A gate list that skips them
+# reads a tree the build has not finished writing.
+for label, command in fin.present(fin.WRITERS):
+    p = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode != 0:
+        print('%-34s FAILED (writer)' % label, flush=True)
+        sys.exit(1)
 gates = fin.present(fin.GATES)
 start = time.time()
 for label, command in gates:

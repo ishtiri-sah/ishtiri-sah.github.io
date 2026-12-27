@@ -15,7 +15,7 @@ defects: c57's JSON-LD kept two old numbers, and ItemList names came out empty o
 fix). Before it touches a page again it needs a fixture test: a copy of one comparison page, the
 four places asserted byte for byte, and a reverse test that a wrong number in each place fails.
 """
-import glob, importlib.util, os, re, sys
+import glob, importlib.util, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location('pt', os.path.join(ROOT, 'build', 'pricetruth.py'))
@@ -55,12 +55,16 @@ def rewrite(text, cards):
     changed = False
     for hit in reversed(list(MONEY.finditer(text))):
         before = text[:hit.start()]
-        owner = None
+        # the card that owns this number is the one named CLOSEST to it: «A17 5G سعره X، وA56
+        # سعره Y» names both inside 60 characters, and the first cut gave both the first price
+        owner, best = None, -1
         for name, price, rec in cards:
-            toks = [x for x in re.findall(r'[A-Za-z][A-Za-z0-9\-]*\d[A-Za-z0-9\-]*', name)]
-            if toks and any(tk.lower() in before[-60:].lower() for tk in toks):
-                owner = (name, price, rec)
-                break
+            for tk in re.findall(r'[A-Za-z][A-Za-z0-9\-]*\d[A-Za-z0-9\-]*', name):
+                i = before.lower().rfind(tk.lower())
+                if i > best:
+                    owner, best = (name, price, rec), i
+        if best < 0:
+            owner = None
         if not owner:
             continue
         want = '{:,}'.format(owner[1])
@@ -88,9 +92,12 @@ def rewrite(text, cards):
 
 def main():
     apply = '--apply' in sys.argv
+    only = sys.argv[sys.argv.index('--page') + 1] if '--page' in sys.argv else None
     recs = pt.load()
     touched = 0
-    for path in sorted(glob.glob(os.path.join(ROOT, 'c*.html'))):
+    files = ([os.path.join(ROOT, only)] if only else
+             sorted(glob.glob(os.path.join(ROOT, 'c*.html'))))
+    for path in files:
         rel = os.path.basename(path)
         t = open(path, encoding='utf-8').read()
         cards = cards_of(t, recs)
@@ -106,11 +113,30 @@ def main():
                         new = new.replace('content="%s"' % old, 'content="%s"' % val, 1)
                     else:
                         new = new.replace(old, val, 1)
-        for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', new, re.S):
-            blob = m.group(1)
-            val, ch = rewrite(blob, cards)
-            if ch:
-                new = new.replace(blob, val, 1)
+        # the structured data is parsed as data: only its own description strings change, so a
+        # name or an item list can never be reached by a text substitution
+        for m in list(re.finditer(r'(<script type="application/ld\+json">)(.*?)(</script>)', new, re.S)):
+            try:
+                data = json.loads(m.group(2))
+            except ValueError:
+                continue
+            def walk(node):
+                hit = False
+                if isinstance(node, dict):
+                    for k, v in list(node.items()):
+                        if k == 'description' and isinstance(v, str):
+                            val, ch = rewrite(v, cards)
+                            if ch:
+                                node[k] = val
+                                hit = True
+                        else:
+                            hit = walk(v) or hit
+                elif isinstance(node, list):
+                    for v in node:
+                        hit = walk(v) or hit
+                return hit
+            if walk(data):
+                new = new[:m.start(2)] + json.dumps(data, ensure_ascii=False) + new[m.end(2):]
         if new != t:
             touched += 1
             print('  %s: the four page-level places follow the cards' % rel)

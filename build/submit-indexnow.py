@@ -88,8 +88,9 @@ def content_changed_urls():
     spec.loader.exec_module(ch)
     old = json.load(open(ch.STORE, encoding='utf-8')) if os.path.exists(ch.STORE) else {}
     out = []
-    for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))) + \
-            sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+    for path in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
+        if os.sep + 'build' + os.sep in path or os.sep + '.git' + os.sep in path:
+            continue
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         if old.get(rel) == ch.digest(path):
             continue

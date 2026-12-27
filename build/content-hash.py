@@ -40,8 +40,8 @@ def digest(path):
 
 def main():
     old = json.load(open(STORE, encoding='utf-8')) if os.path.exists(STORE) else {}
-    pages = sorted(glob.glob(os.path.join(ROOT, '*.html'))) + \
-        sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True))
+    pages = [p for p in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True))
+             if os.sep + 'build' + os.sep not in p and os.sep + '.git' + os.sep not in p]
     new, changed = {}, []
     for p in pages:
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')

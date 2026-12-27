@@ -1,27 +1,15 @@
 #!/bin/sh
 # The only way this repository gets published (main, 25 Dec).
 #
-# Each round of gates stays under the command limit, its writes are committed, and the stamp at
-# the end is a fingerprint of the exact content that passed — so the push cannot be refused for a
-# reason that has nothing to do with the gates, and cannot pass on content the gates never saw.
+# The build and every gate run in a throwaway worktree (build/build-temp.sh, 27 Dec): a round
+# that dies in the middle costs the copy, not the site. Only a green run is copied onto this
+# tree, and the push then carries exactly the content the gates measured.
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
-LOG=/tmp/publish-gates.log
-: > "$LOG"
-python3 build/gates.py --reset --budget ${BUDGET:-60} >>"$LOG" 2>&1 || true
-while grep -q 'لسه' "$LOG"; do
-  git add -A >/dev/null 2>&1 || true
-  git -c user.email=agent@local -c user.name=agent commit -q -m "gate run: writes from the previous round" >/dev/null 2>&1 || true
-  python3 build/gates.py --resume --budget ${BUDGET:-60} >>"$LOG" 2>&1 || true
-done
+sh build/build-temp.sh
 git add -A >/dev/null 2>&1 || true
-git -c user.email=agent@local -c user.name=agent commit -q -m "gate run: final writes" >/dev/null 2>&1 || true
-tail -3 "$LOG"
-if grep -q 'FAILED' "$LOG" || ! grep -q 'اتشغلت' "$LOG" || grep -q 'لسه' "$LOG"; then
-  echo "publish refused: the gate run is not green and complete (see $LOG)" >&2
-  exit 1
-fi
+git -c user.email=agent@local -c user.name=agent commit -q -m "gate run: writes from the verified build" >/dev/null 2>&1 || true
 python3 build/content-stamp.py --write
 T=$(tr -d '\n' </workspace/.ghtok)
 git pull --ff-only -q "https://$T@github.com/ishtiri-sah/ishtiri-sah.github.io" main

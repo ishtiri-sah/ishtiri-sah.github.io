@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Classify every preference claim: computed from the record, or typed by hand.
+
+main, 27 Dec: «أرخص» is not a price, it is a conclusion drawn from prices. A conclusion typed
+into the HTML goes wrong the moment a price moves (c21 called its 35 W charger «لأرخص سعر» after
+a read made the 65 W one cheaper). This pass only reads and classifies; it writes nothing.
+
+    python3 build/preference-claims.py            # counts
+    python3 build/preference-claims.py --pages    # per-page detail
+"""
+import glob, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CARD = re.compile(r'<section class="model">(.*?)</section>', re.S)
+NAME = re.compile(r'<h3>(.*?)</h3>', re.S)
+PRICE = re.compile(r'<div class="priceline"><b>([\d,٠-٩]+)\s*(?:ج\.م|جنيه)')
+CHEAP = re.compile(r'الأرخص|أرخص')
+EXPENS = re.compile(r'الأغلى|أغلى')
+# «أرخص من X» is a pairwise comparison, not a superlative: it is checked against one other card.
+PAIR = re.compile(r'^(?:\s|،)*(?:بـ|من|\d|[\u0660-\u0669])')
+QUALIFIED = re.compile(r'^\s+(?:(?:\S+\s+){0,2})?(?:في المقارنة|هنا|في الصفحة|بينا|في الفئة)')
+
+
+def num(s):
+    return int(s.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')).replace(',', ''))
+
+
+def cards(t):
+    out = []
+    for m in CARD.finditer(t):
+        b = m.group(1)
+        n = NAME.search(b)
+        p = PRICE.search(b)
+        out.append({'body': b, 'name': re.sub(r'<[^>]+>', '', n.group(1)).strip() if n else '',
+                    'price': num(p.group(1)) if p else None})
+    return out
+
+
+def main():
+    detail = '--pages' in sys.argv
+    computed = typed_wrong = uncheckable = pairwise = qualified = 0
+    rows = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'c*.html'))):
+        t = open(path, encoding='utf-8').read()
+        cs = cards(t)
+        priced = [c for c in cs if c['price']]
+        if len(priced) < 2:
+            continue
+        lo = min(c['price'] for c in priced)
+        hi = max(c['price'] for c in priced)
+        for c in cs:
+            txt = re.sub(r'<[^>]+>', ' ', c['body'])
+            # Only a claim about THIS card counts: the pick label, a pros/cons bullet, or a
+            # sentence that predicates the superlative on the card («هو الأرخص»). «أرخص من X»
+            # and «زي الأغلى منها» compare and are counted separately, not as claims.
+            claims = []
+            for lab in re.finditer(r'pick-lab">([^<]*)<', c['body']):
+                claims.append(lab.group(1))
+            for li in re.finditer(r'<li>([^<]*)</li>', c['body']):
+                claims.append(li.group(1))
+            txt_claims = ' \n '.join(claims)
+            for m in CHEAP.finditer(txt_claims):
+                # «أرخص من X» / «أرخص بـ…» compares with one other card, it is not a
+                # superlative claim about the whole page: look at what follows the word.
+                after = txt_claims[m.start() + len(m.group(0)):]
+                if PAIR.search(after):
+                    pairwise += 1
+                    continue
+                if QUALIFIED.search(after):
+                    qualified += 1
+                    continue
+                if not c['price']:
+                    uncheckable += 1
+                    continue
+                ok = c['price'] == lo
+                computed += ok
+                typed_wrong += not ok
+                rows.append((os.path.basename(path), c['name'][:32], 'أرخص', c['price'], lo, ok))
+            for m in EXPENS.finditer(txt_claims):
+                after = txt_claims[m.start() + len(m.group(0)):]
+                if PAIR.search(after):
+                    pairwise += 1
+                    continue
+                if QUALIFIED.search(after):
+                    qualified += 1
+                    continue
+                if not c['price']:
+                    uncheckable += 1
+                    continue
+                ok = c['price'] == hi
+                computed += ok
+                typed_wrong += not ok
+                rows.append((os.path.basename(path), c['name'][:32], 'أغلى', c['price'], hi, ok))
+    print('superlative claims on cards: %d computed · %d typed and wrong · %d uncheckable (no price)'
+          % (computed, typed_wrong, uncheckable))
+    print('pairwise («أرخص من X» / «أغلى 150 جنيه»): %d · qualified («أرخص بلوتوث في المقارنة»): %d — neither is a page-wide claim'
+          % (pairwise, qualified))
+    if detail:
+        for r in rows[:40]:
+            print('  %-10s %-34s %-5s price=%s target=%s %s' % (r[0], r[1], r[2], r[3], r[4], 'ok' if r[5] else 'WRONG'))
+    return 1 if typed_wrong else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

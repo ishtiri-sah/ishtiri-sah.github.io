@@ -61,3 +61,16 @@ link (`/s?k=`) is for a product with no page, and it carries the same tag. Two r
 
 There is no pass that converts a product link into a search link. If one is ever needed, it needs
 a gate in the same commit that says when.
+
+## A disk error is not a retry: clone fresh
+
+An `Input/output error` (EIO) from git or from a writer means the filesystem is damaged, not that
+the command was unlucky. Retrying writes into the same tree is how a half-written page reaches a
+publish (27 Dec: two clones lost, one swap deleted a new script). On the first EIO: stop, leave
+the tree alone, clone fresh from origin, and continue there. Everything that matters is pushed.
+
+## The build runs in a throwaway worktree
+
+`build/build-temp.sh` runs the five build stages and every gate against a separate `git worktree`
+and copies the result onto the real tree in one `rsync` pass, only when the gates are green. A
+round killed in the middle then costs the throwaway copy, not the site.

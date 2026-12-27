@@ -78,6 +78,10 @@ STEPS = [
     # main, 23 Dec: the description is generated from a source that does not follow the reads.
     # The body sentence and the search snippet take their date from the same module now.
     ('article reads', ['build/apply-article-reads.py', '--apply']),
+    # the page's own date lines follow its newest read. This existed, worked, and was never
+    # registered: after a card read the page kept an older «آخر تحديث» and check-dates
+    # went red (third case of the same class today).
+    ('page dates writer', ['build/page-dates.py', '--apply']),
     # page-dates could not parse 25 dates because they were written year-first («2026 ديسمبر 23»)
     ('year-first dates', ['build/fix-year-first-dates.py', '--apply']),
     # main, 22 Dec: a dead buy link on a price page is worse than no link

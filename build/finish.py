@@ -458,7 +458,6 @@ WRITER_ORDER = [
     'hub section counts',
     'hub filters last',
     'schema seller',
-    'item lists from cards',
     'faq wording',
     'foreign faq',
     'markup faults',
@@ -510,6 +509,9 @@ WRITER_ORDER = [
     'blank runs collapse',
     'schema dates',
     'merchant fields out',
+    # LAST: it reads the cards as written. 'offers complete' rebuilds the ItemList
+    # without the card names, so this has to run after it or c04 loses its list again.
+    'item lists from cards',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is
 # not deleting: the script stays, the label leaves the phase, and the list says why.

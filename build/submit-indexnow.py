@@ -210,10 +210,19 @@ def main():
                           indent=0, sort_keys=True)
             except Exception as e:
                 print('indexnow: could not keep failed pages out of the hash store: %s' % str(e)[:80])
+    # one line per run, not one file per day overwritten by the next run: a second ping in the
+    # same day used to erase the first one's record (27 Dec)
     log = os.path.join(ROOT, 'build', 'data', 'indexnow-%s.json' % datetime.date.today())
-    json.dump({'at': datetime.datetime.now().isoformat(timespec='seconds'), 'count': len(urls),
-               'urls': urls, 'failed': failed}, open(log, 'w', encoding='utf-8'),
-              ensure_ascii=False, indent=0)
+    runs = []
+    if os.path.exists(log):
+        try:
+            prev = json.load(open(log, encoding='utf-8'))
+            runs = prev.get('runs') if isinstance(prev, dict) and 'runs' in prev else [prev]
+        except Exception:
+            runs = []
+    runs.append({'at': datetime.datetime.now().isoformat(timespec='seconds'), 'count': len(urls),
+                 'urls': urls, 'failed': failed})
+    json.dump({'runs': runs}, open(log, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     return 1 if bad else 0
 
 

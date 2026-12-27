@@ -10,6 +10,8 @@ a read made the 65 W one cheaper). This pass only reads and classifies; it write
     python3 build/preference-claims.py --pages    # per-page detail
 """
 import glob, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import diffclaims  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARD = re.compile(r'<section class="model">(.*?)</section>', re.S)
@@ -50,6 +52,18 @@ def main():
         lo = min(c['price'] for c in priced)
         hi = max(c['price'] for c in priced)
         for c in cs:
+            # every «أغلى/أرخص N جنيه من X» on the card must equal the two prices on the page
+            for dm in diffclaims.CLAIM.finditer(c['body']):
+                other = diffclaims.resolve(cs, c, dm.group(3))
+                if not (other and c['price']):
+                    pairwise += 1
+                    rows.append((os.path.basename(path), c['name'][:32], 'فرق', dm.group(2), '?', False))
+                    continue
+                real = abs(c['price'] - other['price'])
+                want = 'أغلى' if c['price'] > other['price'] else 'أرخص'
+                ok = real == diffclaims.num(dm.group(2)) and want == dm.group(1) and real != 0
+                pairwise += not ok
+                rows.append((os.path.basename(path), c['name'][:32], 'فرق', dm.group(2), real, ok))
             txt = re.sub(r'<[^>]+>', ' ', c['body'])
             # Only a claim about THIS card counts: the pick label, a pros/cons bullet, or a
             # sentence that predicates the superlative on the card («هو الأرخص»). «أرخص من X»
@@ -69,10 +83,6 @@ def main():
                 # superlative claim about the whole page: look at what follows the word.
                 after = txt_claims[m.start() + len(m.group(0)):]
                 if PAIR.search(after):
-                    pairwise += 1
-                    continue
-                if QUALIFIED.search(after):
-                    qualified += 1
                     continue
                 if not c['price']:
                     uncheckable += 1
@@ -84,8 +94,7 @@ def main():
             for m in EXPENS.finditer(txt_claims):
                 after = txt_claims[m.start() + len(m.group(0)):]
                 if PAIR.search(after):
-                    pairwise += 1
-                    continue
+                    continue  # counted by the difference pass above
                 if QUALIFIED.search(after):
                     qualified += 1
                     continue
@@ -101,11 +110,11 @@ def main():
     # that does not exist. Both are faults, not exceptions.
     print('preference claims on cards: %d computed · %d typed and wrong · %d uncheckable (no price)'
           % (computed, typed_wrong, uncheckable))
-    print('differences and pairwise («أغلى 150 جنيه» / «أرخص من X»): %d — must be computed from two prices' % pairwise)
+    print('differences that do not match the two prices («أغلى 150 جنيه» / «أرخص من X»): %d' % pairwise)
     print('qualified attribute claims («أرخص بلوتوث في المقارنة»): %d — no attribute record, so they come out' % qualified)
     print('faults for a gate: %d' % (typed_wrong + pairwise + qualified))
     if detail:
-        for r in rows[:40]:
+        for r in rows:
             print('  %-10s %-34s %-5s price=%s target=%s %s' % (r[0], r[1], r[2], r[3], r[4], 'ok' if r[5] else 'WRONG'))
     return 1 if (typed_wrong or pairwise or qualified) else 0
 

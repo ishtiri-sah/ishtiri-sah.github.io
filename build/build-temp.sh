@@ -20,6 +20,11 @@ cd "$ROOT"
 git worktree remove --force "$WT" >/dev/null 2>&1 || true
 rm -rf "$WT"
 git worktree add --detach "$WT" HEAD >/dev/null 2>&1
+# the build must measure the tree as it is, uncommitted work included: the old publish.sh ran
+# the gates on the working tree, and a worktree checked out from HEAD alone silently threw that
+# work away on the swap (27 Dec: 12 card reads and two new scripts were deleted by their own
+# build). So the copy comes first, and the swap then carries exactly what was measured.
+rsync -a --exclude '.git' --exclude '.build.lock' "$ROOT/" "$WT/"
 trap 'git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || true' EXIT
 
 : > "$BLOG"

@@ -377,5 +377,47 @@
     "WAN 10/100 ميجابت"
    ]
   ]
+ },
+ {
+  "slug": "d-link-dir-812m-2b",
+  "name": "دي لينك DIR-812M راوتر AC1200 ثنائي النطاق",
+  "price": 1199,
+  "old": 1499,
+  "url": "https://2b.com.eg/ar/d-link-ac1200-dual-band-wi-fi-router-dir-812m-white.html",
+  "img": "img/routers/d-link-dir-812m.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/n/t/nt312-1.jpg",
+  "date": "28 ديسمبر 2026",
+  "clock": "05:21:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:21:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "avail": true,
+  "specs": [
+   [
+    "الماركة",
+    "دي لينك"
+   ],
+   [
+    "MPN",
+    "DIR-812M"
+   ],
+   [
+    "التردد",
+    "ثنائي النطاق 2.4/5 جيجاهرتز"
+   ],
+   [
+    "السرعة",
+    "AC1200"
+   ],
+   [
+    "الهوائيات",
+    "4 خارجية"
+   ],
+   [
+    "اللون",
+    "أبيض"
+   ]
+  ]
  }
 ]

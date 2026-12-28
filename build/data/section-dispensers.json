@@ -254,5 +254,147 @@
     "سخان مياه بقدرة ٥٠٠ واتمبرد مياه بقدرة ٩٠ واتيوفر ماءً ساخنًا بدرجة حرارة من ٨٥ إلى ٩٥ درجة مئوية بمعدل ٥ لترات في الساعة:يوفر ماءً باردًا بدرجة حرارة تصل إلى ١٠ درجات مئوية بمعدل ٢ لتر في الساعة:قفل أمان للأطفال، حماية من ارتفاع التيار الكهربائي:منظم حرارة أوتوماتيكي يحافظ على درجة حرارة الماءالأبعاد: ١٠١ × ٣٧ × ٣٥ سم"
    ]
   ]
+ },
+ {
+  "slug": "penguin-hr001-2b",
+  "name": "بينجوين HR001 مبرد مياه 550 وات 3 حنفيات مع ثلاجة",
+  "price": 6799,
+  "url": "https://2b.com.eg/ar/penguin-water-dispenser-550-watt-3-tabs-with-uv-light-and-fridge-black-hr001.html",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/s/hs743-2.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "بينجوين"
+   ],
+   [
+    "بلد المنشا",
+    "مصر"
+   ],
+   [
+    "MPN",
+    "HR001"
+   ],
+   [
+    "رقم الموديل",
+    "HR001"
+   ],
+   [
+    "نوع التبريد",
+    "بارد، ساخن وفاتر"
+   ],
+   [
+    "الضمان",
+    "سنتان"
+   ],
+   [
+    "اللون",
+    "أسود"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:18:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:18:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "img": "img/dispensers/penguin-hr001.jpg",
+  "old": 8499,
+  "avail": true
+ },
+ {
+  "slug": "penguin-pd001-2b",
+  "name": "بينجوين PD001 مبرد مياه كروم 500 وات 3 حنفيات مع ثلاجة",
+  "price": 5999,
+  "url": "https://2b.com.eg/ar/penguin-chrome-water-dispenser-500-watts-3-tabs-with-fridge-silver-pd001.html",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/s/hs741-1.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "بينجوين"
+   ],
+   [
+    "بلد المنشا",
+    "مصر"
+   ],
+   [
+    "MPN",
+    "PD001"
+   ],
+   [
+    "رقم الموديل",
+    "PD001"
+   ],
+   [
+    "نوع التبريد",
+    "بارد، ساخن وفاتر"
+   ],
+   [
+    "الضمان",
+    "سنتان"
+   ],
+   [
+    "اللون",
+    "فضي"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:18:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:18:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "img": "img/dispensers/penguin-pd001.jpg",
+  "old": 9349,
+  "avail": true
+ },
+ {
+  "slug": "toshiba-rwf-w2467teg-2b",
+  "name": "توشيبا RWF-W2467TEG مبرد مياه 3 حنفيات مع وحدة تخزين",
+  "price": 9999,
+  "url": "https://2b.com.eg/ar/toshiba-water-dispenser-3-taps-with-storage-cabinet-silver-rwf-w2467teg-k.html",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/a/haa28.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "توشيبا"
+   ],
+   [
+    "بلد المنشا",
+    "الصين"
+   ],
+   [
+    "MPN",
+    "RWF-W2467TEG(K)"
+   ],
+   [
+    "رقم الموديل",
+    "RWF-W2467TEG(K)"
+   ],
+   [
+    "نوع التبريد",
+    "ساخن وبارد ودافئ"
+   ],
+   [
+    "الضمان",
+    "سنتان"
+   ],
+   [
+    "اللون",
+    "فضي"
+   ],
+   [
+    "سعة الخزان",
+    "20 لتر"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:18:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:18:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "img": "img/dispensers/toshiba-rwf-w2467teg.jpg",
+  "old": 13699,
+  "avail": true
  }
 ]

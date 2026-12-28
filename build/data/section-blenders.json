@@ -282,5 +282,135 @@
     "تصميم متعدد الاستخدامات 3 في 1: يجمع بين وظائف الخلط والطحن والفرم لتحضير مختلف أنواع الأطعمة بسهولة.أداء قوي بقدرة 6600 وات: يوفر قوة عالية لخلط المكونات وطحنها وتكسير الثلج بكفاءة.سعة خلاط 3 لتر: دورق واسع لتحضير العصائر والسموذي والوصفات المختلفة.15 إعدادًا للسرعة: يوفر تحكمًا قابلًا للتعديل في السرعة ليناسب المكونات المختلفة واحتياجات تحضير الطعام."
    ]
   ]
+ },
+ {
+  "slug": "braun-jb3010-2b",
+  "name": "براون JB3010 خلاط 800 وات سعة 2 لتر",
+  "price": 3799,
+  "old": 5049,
+  "url": "https://2b.com.eg/ar/braun-blender-800w-white-jb3010wh.html",
+  "img": "img/blenders/braun-jb3010.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/t/ht780-min.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "براون"
+   ],
+   [
+    "MPN",
+    "JB3010WH"
+   ],
+   [
+    "السعة",
+    "2 لتر"
+   ],
+   [
+    "الطاقة",
+    "800 وات"
+   ],
+   [
+    "اللون",
+    "أبيض"
+   ],
+   [
+    "الضمان",
+    "سنتان"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:19:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:19:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "kenwood-blp15-360-2b",
+  "name": "كينوود BLP15.360 خلاط 500 وات 1.5 لتر بمطحنتين",
+  "price": 2349,
+  "old": 3149,
+  "url": "https://2b.com.eg/ar/kenwood-blender-with-2-mills-500-watt-1-5-liter-black-blp15-360wh.html",
+  "img": "img/blenders/kenwood-blp15-360.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/s/hs804.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "كينوود"
+   ],
+   [
+    "MPN",
+    "BLP15.360WH"
+   ],
+   [
+    "السعة",
+    "1.5 لتر"
+   ],
+   [
+    "الطاقة",
+    "500 وات"
+   ],
+   [
+    "اللون",
+    "أسود"
+   ],
+   [
+    "الضمان",
+    "سنة"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:19:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:19:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "mienta-bl1221a-2b",
+  "name": "ميانتا BL1221A خلاط 600 وات 1.5 لتر بمطحنة ومبشرة",
+  "price": 2599,
+  "old": 3449,
+  "url": "https://2b.com.eg/ar/mienta-countertop-blender-with-2-mills-1-5-liter-600-watt-white-bl1221a.html",
+  "img": "img/blenders/mienta-bl1221a.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/n/hn040--444.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "ميانتا"
+   ],
+   [
+    "MPN",
+    "BL1221A"
+   ],
+   [
+    "السعة",
+    "1.5 لتر"
+   ],
+   [
+    "الطاقة",
+    "600 وات"
+   ],
+   [
+    "اللون",
+    "أبيض"
+   ],
+   [
+    "الضمان",
+    "سنتان"
+   ],
+   [
+    "بلد المنشأ",
+    "مصر"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:19:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:19:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "avail": true
  }
 ]

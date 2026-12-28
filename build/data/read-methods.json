@@ -2,5 +2,77 @@
  "prices/microwaves/galanz-d90n30ap-h3-2b.html": {
   "method": "browser",
   "at": "2026-12-28T17:13"
+ },
+ "prices/dispensers/penguin-hr001-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:18"
+ },
+ "prices/dispensers/penguin-pd001-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:18"
+ },
+ "prices/dispensers/toshiba-rwf-w2467teg-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:18"
+ },
+ "prices/blenders/braun-jb3010-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:19"
+ },
+ "prices/blenders/kenwood-blp15-360-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:19"
+ },
+ "prices/blenders/mienta-bl1221a-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:19"
+ },
+ "prices/fans/midea-fs4525mtbk-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:20"
+ },
+ "prices/fans/ultra-ufs18e2-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:20"
+ },
+ "prices/fans/tornado-tsf-18wr-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:20"
+ },
+ "prices/vacuums/panasonic-mc-cl603-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:20"
+ },
+ "prices/vacuums/bissell-4316-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:20"
+ },
+ "prices/irons/mienta-si181740a-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:20"
+ },
+ "prices/irons/ultra-ui24rke1-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:20"
+ },
+ "prices/printers/hp-smart-tank-585-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:21"
+ },
+ "prices/printers/canon-pixma-g640-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:21"
+ },
+ "prices/monitors/samsung-odyssey-g50f-27-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:21"
+ },
+ "prices/monitors/lenovo-l24-4r-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:21"
+ },
+ "prices/routers/d-link-dir-812m-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:21"
  }
 }

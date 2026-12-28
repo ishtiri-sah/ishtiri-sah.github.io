@@ -436,5 +436,85 @@
     "لاسلكي"
    ]
   ]
+ },
+ {
+  "slug": "hp-smart-tank-585-2b",
+  "name": "اتش بي سمارت تانك 585 طابعة لاسلكية الكل في واحد",
+  "price": 7499,
+  "old": 9599,
+  "url": "https://2b.com.eg/ar/hp-printer-smart-tank-585-wireless-all-in-one-1f3y4a.html",
+  "img": "img/printers/hp-smart-tank-585.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/p/r/pr088-1.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "اتش بي"
+   ],
+   [
+    "MPN",
+    "1F3Y4A"
+   ],
+   [
+    "رقم الموديل",
+    "PR088"
+   ],
+   [
+    "الوظائف",
+    "طباعة ومسح وتصوير"
+   ],
+   [
+    "لاسلكية",
+    "نعم"
+   ],
+   [
+    "اللون",
+    "أبيض"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:21:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:21:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "canon-pixma-g640-2b",
+  "name": "كانون بيكسيما G640 طابعة الكل في واحد",
+  "price": 14999,
+  "old": 18699,
+  "url": "https://2b.com.eg/ar/canon-pixma-g640-multi-function-printer-black.html",
+  "img": "img/printers/canon-pixma-g640.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/p/r/pr047-1-2b-min.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "كانون"
+   ],
+   [
+    "MPN",
+    "4620C009AA"
+   ],
+   [
+    "رقم الموديل",
+    "G640"
+   ],
+   [
+    "التوصيل",
+    "سلكي ولاسلكي"
+   ],
+   [
+    "اللون",
+    "أسود"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:21:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:21:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "avail": true
  }
 ]

@@ -462,5 +462,97 @@
     "3 سنين"
    ]
   ]
+ },
+ {
+  "slug": "samsung-odyssey-g50f-27-2b",
+  "name": "سامسونج أوديسي G5 G50F شاشة 27 بوصة QHD 180 هرتز",
+  "price": 9599,
+  "old": 11999,
+  "url": "https://2b.com.eg/ar/samsung-odyssey-g5-g50f-27-2k-gaming-monitor-qhd-180hz-ls27fg502emxeg.html",
+  "img": "img/monitors/samsung-odyssey-g50f-27.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/n/e/new_project_12__1.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "سامسونج"
+   ],
+   [
+    "MPN",
+    "LS27FG502EM"
+   ],
+   [
+    "حجم الشاشة",
+    "27 بوصة"
+   ],
+   [
+    "الدقة",
+    "2K QHD"
+   ],
+   [
+    "معدل التحديث",
+    "180 هرتز"
+   ],
+   [
+    "النوع",
+    "ألعاب"
+   ],
+   [
+    "التصميم",
+    "مسطح"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:21:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:21:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "lenovo-l24-4r-2b",
+  "name": "لينوفو L24-4R شاشة ألعاب 23.8 بوصة FHD 165 هرتز",
+  "price": 6399,
+  "old": 8799,
+  "url": "https://2b.com.eg/ar/lenovo-l24-4r-23-8-gaming-monitor-fhd-165hz-cloud-grey-68fdkac6eu.html",
+  "img": "img/monitors/lenovo-l24-4r.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/l/d/ld152--3.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "لينوفو"
+   ],
+   [
+    "MPN",
+    "68FDKAC6EU"
+   ],
+   [
+    "حجم الشاشة",
+    "23.8 بوصة"
+   ],
+   [
+    "الدقة",
+    "FHD"
+   ],
+   [
+    "معدل التحديث",
+    "165 هرتز"
+   ],
+   [
+    "النوع",
+    "ألعاب"
+   ],
+   [
+    "التصميم",
+    "مسطح"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "05:21:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:21:00+02:00",
+  "store": "2B",
+  "brand": "",
+  "avail": true
  }
 ]

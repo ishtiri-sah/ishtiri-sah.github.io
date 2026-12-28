@@ -21,7 +21,9 @@ CHEAP = re.compile(r'الأرخص|أرخص')
 EXPENS = re.compile(r'الأغلى|أغلى')
 # «أرخص من X» is a pairwise comparison, not a superlative: it is checked against one other card.
 PAIR = re.compile(r'^(?:\s|،)*(?:بـ|من|\d|[\u0660-\u0669])')
-QUALIFIED = re.compile(r'^\s+(?:(?:\S+\s+){0,2})?(?:في المقارنة|هنا|في الصفحة|بينا|في الفئة)')
+# «في المقارنة» is the whole page, not a subset: it is a normal claim. Only a qualifier
+# that names a narrower set («أرخص بلوتوث» · «أرخص بارد وساخن») makes it unverifiable.
+QUALIFIED = re.compile(r'^\s+\S+(?:\s+\S+)?\s+(?:هنا|في الصفحة|بينا|في الفئة)')
 
 
 def num(s):
@@ -69,12 +71,17 @@ def main():
             # sentence that predicates the superlative on the card («هو الأرخص»). «أرخص من X»
             # and «زي الأغلى منها» compare and are counted separately, not as claims.
             claims = []
+            # A claim about the card starts with the superlative: «الأغلى: …», «أرخص سعر»,
+            # «لأرخص سعر». «سعر قريب من الأرخص» and «بين الأرخص والأغلى» point at the other
+            # products, they claim nothing about this one.
+            LEAD = re.compile(r'^\s*(?:ل)?(?:الأرخص|أرخص|الأغلى|أغلى)')
             for lab in re.finditer(r'pick-lab">([^<]*)<', c['body']):
-                claims.append(lab.group(1))
+                if LEAD.match(lab.group(1)):
+                    claims.append(lab.group(1))
             for li in re.finditer(r'<li>([^<]*)</li>', c['body']):
                 # «زي الغلايات الأغلى» and «نفس سعة الأرخص» point at the other products, they do
                 # not claim anything about this card: they are references, not claims.
-                if re.search(r'(?:^|\s)(?:زي|نفس)\s', li.group(1)):
+                if not LEAD.match(li.group(1)):
                     continue
                 claims.append(li.group(1))
             txt_claims = ' \n '.join(claims)

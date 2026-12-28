@@ -35,6 +35,8 @@ def _record_date(path):
 
 def facts(path):
     try:
+        if not os.path.exists(path):
+            continue
         flat = open(path, encoding='utf-8', errors='replace').read().translate(AR)
     except OSError:
         return None
@@ -102,6 +104,8 @@ def main():
     changed = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if not os.path.exists(path):
+            continue
         t = open(path, encoding='utf-8').read()
         new = t
         n = 0

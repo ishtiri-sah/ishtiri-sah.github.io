@@ -163,6 +163,8 @@ def main():
     cache = {}
     for page in PAGES:
         path = os.path.join(ROOT, page)
+        if not os.path.exists(path):
+            continue
         s = open(path, encoding='utf-8').read()
         s = re.sub(re.escape(MARK) + r'.*?</div>', '', s, flags=re.S)
         s = s.replace(STYLE, '')

@@ -67,6 +67,34 @@ def store_of(html):
     return None, None
 
 
+
+_METHODS = None
+
+
+def method_for(page, model, read_at):
+    """How this price was read, from the record that already holds it.
+
+    A row this pass writes is a copy of what the page states, so it inherits the method of the
+    read it mirrors. When no record matches, it says `page`: the sentence on the page is the
+    source, and that is auditable — it is not a claim that a browser opened the store.
+    """
+    global _METHODS
+    if _METHODS is None:
+        _METHODS = {}
+        try:
+            for line in open(os.path.join(ROOT, 'build', 'data', 'price-history.jsonl'),
+                             encoding='utf-8'):
+                line = line.strip()
+                if not line:
+                    continue
+                r = json.loads(line)
+                key = (r.get('page'), str(r.get('model') or '').strip(), str(r.get('read_at') or ''))
+                if r.get('method'):
+                    _METHODS[key] = r['method']
+        except OSError:
+            pass
+    return _METHODS.get((page, str(model or '').strip(), str(read_at or '')), 'page')
+
 def rows_of(path, html):
     read_at = page_date(html)
     store, source = store_of(html)
@@ -102,6 +130,7 @@ def rows_of(path, html):
                 'available': None,
                 'read_at': read_at,
                 'source': source,
+                'method': method_for(path, cells[0], read_at),
                 'logged_at': datetime.datetime.now().strftime('%Y-%m-%dT%H:%M:%S'),
             })
     return out
@@ -168,6 +197,7 @@ def sections_of(path, html):
             'available': None,
             'read_at': stamp_date(st.group(1)) if st else page_date(html),
             'source': source,
+            'method': method_for(path, name, stamp_date(st.group(1)) if st else page_date(html)),
             'logged_at': datetime.datetime.now().strftime('%Y-%m-%dT%H:%M:%S'),
         })
     return out

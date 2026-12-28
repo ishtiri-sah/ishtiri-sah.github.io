@@ -165,13 +165,15 @@ STEPS = [
     # a card's price, link and date must be one story (27 Dec, c42)
     ('card read', ['build/check-card-read.py']),
     # every price number in a comparison page comes from its card's record (27 Dec)
-    ('card numbers', ['build/check-card-numbers.py']),
     # the washers hub listed five prices and never answered «which size»: price per kilo
     ('washers guide', ['build/add-washers-guide.py', '--apply']),
     # the update-support page listed end dates and never priced them: cost per year of support
     ('support value', ['build/add-support-value.py', '--apply']),
     # the camera page listed megapixels and never priced what the money buys: say it
     ('camera value', ['build/add-camera-value.py', '--apply']),
+    # the gate reads what those three writers just wrote: it used to sit above them, so the
+    # run that created the cards judged them before their numbers were synced (main, 28 Dec)
+    ('card numbers', ['build/check-card-numbers.py']),
 ]
 GATES = [
     # a price in a title or a description needs its read date: this lived only in the steps,

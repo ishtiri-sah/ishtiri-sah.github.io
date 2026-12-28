@@ -448,5 +448,213 @@
   "brand": "",
   "avail": true,
   "note": "اللي بيفرق في المروحة: المقاس بالبوصة، وعدد الريش، وعدد السرعات، وهل فيها ريموت."
+ },
+ {
+  "slug": "penguin-pf006-2b",
+  "name": "بينجوين PF006 مروحة ستاند 18 بوصة 6 ريش ديجيتال",
+  "price": 1899,
+  "old": 3099,
+  "url": "https://2b.com.eg/ar/penguin-breeze-pro-digital-stand-fan-6-blades-super-silent-italian-component-copper-motor-with-remote-18-inch-3-speeds-stainless-pf006.html",
+  "img": "img/fans/penguin-pf006.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/f/hf953--33.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "بينجوين"
+   ],
+   [
+    "رقم الموديل",
+    "PF006"
+   ],
+   [
+    "الحجم",
+    "18 بوصة"
+   ],
+   [
+    "ريش",
+    "6"
+   ],
+   [
+    "نوع الجهاز",
+    "مروحة ستاند"
+   ],
+   [
+    "بلد المنشأ",
+    "مصر"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:04:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:04:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "tornado-tdf16d-2b",
+  "name": "تورنيدو TDF16D مروحة مكتب 16 بوصة 4 ريش",
+  "price": 2049,
+  "old": 2749,
+  "url": "https://2b.com.eg/ar/16-4-tdf16d.html",
+  "img": "img/fans/tornado-tdf16d.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/t/ht616.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "تورنيدو"
+   ],
+   [
+    "MPN",
+    "TDF16D"
+   ],
+   [
+    "الحجم",
+    "16 بوصة"
+   ],
+   [
+    "ريش",
+    "4"
+   ],
+   [
+    "نوع الجهاز",
+    "مروحة مكتب"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:04:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:04:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "fresh-sunny-piano-16-2b",
+  "name": "فريش مروحة ستاند صانى بيانو 16 بوصة 3 ريش",
+  "price": 1449,
+  "old": 1949,
+  "url": "https://2b.com.eg/ar/fresh-stand-fan-sunny-piano-16-inch-3-blades-3-speeds-red-500019464.html",
+  "img": "img/fans/fresh-sunny-16.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/t/e/teeest-2.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "فريش"
+   ],
+   [
+    "MPN",
+    "19464"
+   ],
+   [
+    "الحجم",
+    "16 بوصة"
+   ],
+   [
+    "ريش",
+    "3"
+   ],
+   [
+    "السرعات",
+    "3"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:04:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:04:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "mediatech-mtsf48m-2b",
+  "name": "ميديا تيك MTSF48M مروحة ستاند 18 بوصة 6 ريش",
+  "price": 2399,
+  "old": 3199,
+  "url": "https://2b.com.eg/ar/media-tech-stand-fan-18-inch-6-blades-black-mtsf48m.html",
+  "img": "img/fans/mediatech-mtsf48m.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/f/hf196.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "ميديا تك"
+   ],
+   [
+    "MPN",
+    "SF48M"
+   ],
+   [
+    "الحجم",
+    "18 بوصة"
+   ],
+   [
+    "ريش",
+    "6"
+   ],
+   [
+    "اللون",
+    "أسود"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:04:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:04:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "mediatech-mtsf50m-2b",
+  "name": "ميديا تيك MTSF50M مروحة ستاند 18 بوصة 6 ريش 75 وات",
+  "price": 2399,
+  "old": 3199,
+  "url": "https://2b.com.eg/ar/mediatech-stand-fan-18-inch-6-blades-75-watt-white-mtsf50m.html",
+  "img": "img/fans/mediatech-mtsf50m.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/f/hf192.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "ميديا تك"
+   ],
+   [
+    "MPN",
+    "SF50M"
+   ],
+   [
+    "الحجم",
+    "18 بوصة"
+   ],
+   [
+    "ريش",
+    "6"
+   ],
+   [
+    "القدرة",
+    "75 وات"
+   ],
+   [
+    "اللون",
+    "أبيض"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:04:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:04:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
  }
 ]

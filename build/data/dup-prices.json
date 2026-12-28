@@ -1,5 +1,29 @@
 [
  {
+  "store": "2B",
+  "price": 2399,
+  "list": 3199,
+  "date": "28 ديسمبر 2026",
+  "pages": [
+   {
+    "file": "prices/fans/mediatech-mtsf48m-2b.html",
+    "store": "2B",
+    "price": 2399,
+    "list": 3199,
+    "date": "28 ديسمبر 2026",
+    "name": "ميديا تيك MTSF48M مروحة ستاند 18 بوصة 6 ريش"
+   },
+   {
+    "file": "prices/fans/mediatech-mtsf50m-2b.html",
+    "store": "2B",
+    "price": 2399,
+    "list": 3199,
+    "date": "28 ديسمبر 2026",
+    "name": "ميديا تيك MTSF50M مروحة ستاند 18 بوصة 6 ريش 75 وات"
+   }
+  ]
+ },
+ {
   "store": "رنين",
   "price": 759,
   "list": 1080,

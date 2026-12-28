@@ -438,5 +438,41 @@
  "prices/monitors/samsung-odyssey-27-ls27hg302-2b.html": {
   "method": "browser",
   "at": "2026-12-28T18:02"
+ },
+ "prices/fans/penguin-pf006-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:04"
+ },
+ "prices/fans/tornado-tdf16d-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:04"
+ },
+ "prices/fans/fresh-sunny-piano-16-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:04"
+ },
+ "prices/fans/mediatech-mtsf48m-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:04"
+ },
+ "prices/fans/mediatech-mtsf50m-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:04"
+ },
+ "prices/vacuums/penguin-pv2000-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:05"
+ },
+ "prices/vacuums/sokany-sk13110-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:05"
+ },
+ "prices/vacuums/toshiba-vcdr200-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:05"
+ },
+ "prices/vacuums/bissell-4241k-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:05"
  }
 }

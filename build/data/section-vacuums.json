@@ -426,5 +426,165 @@
   "brand": "",
   "avail": true,
   "note": "اللي بيفرق في المكنسة: القدرة بالوات، وسعة كيس أو خزان الغبار، وهل فيها فلتر HEPA."
+ },
+ {
+  "slug": "penguin-pv2000-2b",
+  "name": "بينجوين PV-2000 مكنسة بدون غبار 3.5 لتر — لبني",
+  "price": 3749,
+  "old": 4999,
+  "url": "https://2b.com.eg/ar/penguin-vacuum-cleaner-zero-dust-3-5-liter-baby-blue-pv-2000-5300.html",
+  "img": "img/vacuums/penguin-pv2000.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/s/hs745.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "بينجوين"
+   ],
+   [
+    "MPN",
+    "PV-2000"
+   ],
+   [
+    "سعة الغبار",
+    "3.5 لتر"
+   ],
+   [
+    "بدون كيس",
+    "نعم"
+   ],
+   [
+    "بلد المنشأ",
+    "مصر"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:05:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:05:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "sokany-sk13110-2b",
+  "name": "سوكاني SK-13110 مكنسة بدون كيس 4000 وات 3.5 لتر",
+  "price": 4999,
+  "old": 6699,
+  "url": "https://2b.com.eg/ar/sokany-bagless-vacuum-cleaner-4000-watt-3-5-liter-red-sk-13110.html",
+  "img": "img/vacuums/sokany-sk13110.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/n/e/new_project_9_.png",
+  "specs": [
+   [
+    "الماركة",
+    "سوكاني"
+   ],
+   [
+    "رقم الموديل",
+    "SK-13110"
+   ],
+   [
+    "القدرة",
+    "4000 وات"
+   ],
+   [
+    "سعة الغبار",
+    "3.5 لتر"
+   ],
+   [
+    "الضمان",
+    "سنة"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:05:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:05:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "toshiba-vcdr200-2b",
+  "name": "توشيبا VCDR200 مكنسة برميلية 2000 وات 21 لتر",
+  "price": 6999,
+  "old": 9849,
+  "url": "https://2b.com.eg/ar/toshiba-barrel-vacuum-cleaner-2000-watt-21-liter-black-vcdr200acme-b.html",
+  "img": "img/vacuums/toshiba-vcdr200.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/m/hm041.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "توشيبا"
+   ],
+   [
+    "MPN",
+    "VC-DR200ACME(B)"
+   ],
+   [
+    "القدرة",
+    "2000 وات"
+   ],
+   [
+    "السعة",
+    "21 لتر"
+   ],
+   [
+    "النوع",
+    "برميلية"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:05:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:05:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "bissell-4241k-2b",
+  "name": "بيسيل 4241K مكنسة عصا 280 وات",
+  "price": 27049,
+  "old": 36099,
+  "url": "https://2b.com.eg/ar/bissell-stick-vacuum-cleaner-280-watt-power-clean-furguard-black-4241k.html",
+  "img": "img/vacuums/bissell-4241k.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/f/hf907-1.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "بيسيل"
+   ],
+   [
+    "MPN",
+    "4241K"
+   ],
+   [
+    "القدرة",
+    "280 وات"
+   ],
+   [
+    "النوع",
+    "عصا"
+   ],
+   [
+    "بلد المنشأ",
+    "الصين"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:05:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:05:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
  }
 ]

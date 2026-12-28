@@ -161,7 +161,6 @@ STEPS = [
     # qualified attribute claim are all conclusions: they are computed from the record
     # or they come out. main, 27 Dec. Reverse test: type «الأرخص» on a card that is not
     # the cheapest and this fails (c09's tank card was exactly that).
-    ('preference claims', ['build/preference-claims.py']),
     # a card's price, link and date must be one story (27 Dec, c42)
     ('card read', ['build/check-card-read.py']),
     # every price number in a comparison page comes from its card's record (27 Dec)
@@ -261,6 +260,8 @@ GATES = [
     ('editorial', ['build/apply-editorial.py', '--apply']),
     # main, 23 Dec: the FAQ a page claims to answer is a section the reader can read, open,
     # with the same questions as the schema (check-card-names fails a question that is not shown)
+    ('price differences', ['build/sync-price-differences.py', '--apply']),
+    ('schema prices from cards', ['build/sync-schema-prices.py', '--apply']),
     ('visible faq', ['build/render-faq.py', '--apply']),
     ('compare', ['build/apply-compare.py', '--apply']),
     ('seo boost', ['build/apply-seo-boost.py', '--apply']),
@@ -452,6 +453,14 @@ GATES = [
     # numbers run in phase 1, so a clean clone's FIRST run must judge their output
     # (main, 28 Dec: it failed at card numbers and passed on the second run).
     ('card numbers', ['build/check-card-numbers.py']),
+    # the schema is the copy Google reads, and a read that moved a card's price left the old
+    # number there (c41, 28 Dec): 4,199 in the FAQ answer and a 300 difference against a
+    # 3,979 card. The writer runs in phase 1; this judges its output on a clean clone.
+    ('schema prices match the cards', ['build/check-schema-prices.py']),
+    # this ran in the steps, before the writers that fix a claim from the card it sits on, so it
+    # judged a half-updated tree and failed on a page the build itself corrected a step later
+    # (28 Dec: 1 fault in the build, 0 on the same tree afterwards). A reader belongs in phase 2.
+    ('preference claims', ['build/preference-claims.py']),
 ]
 # ---- two phases -------------------------------------------------------------
 # Phase 1 writes, phase 2 only reads. A gate that rewrote a page made the run
@@ -475,6 +484,10 @@ WRITER_ORDER = [
     'markup faults',
     'close open tags',
     'editorial',
+    # before 'visible faq': the visible section is rendered from the schema, so the numbers
+    # have to be right in the schema first or the page shows the old ones
+    'price differences',
+    'schema prices from cards',
     'visible faq',
     'compare',
     'seo boost',

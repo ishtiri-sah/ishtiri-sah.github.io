@@ -229,6 +229,10 @@ def main():
     for p in pages:
         html = open(os.path.join(ROOT, p), encoding='utf-8').read()
         rows = rows_of(p, html) + sections_of(p, html)
+        if re.match(r'c\d+\.html$', p):
+            # on a comparison page a price belongs to a model. A row with no model cannot be
+            # bound to a card, and card numbers then pairs it with the wrong one (c91, 28 Dec).
+            rows = [r for r in rows if (r.get('model') or '').strip()]
         if not rows:
             continue
         if not rows[0]['read_at']:

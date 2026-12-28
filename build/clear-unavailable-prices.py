@@ -62,6 +62,15 @@ def main():
                     new = new.replace('<td>%s</td>' % cells[col], '<td>غير متاح</td>', 1)
                     fixed += 1
             t = t[:m.start()] + new + t[m.end():]
+        # a price still spelled out in a pick line or a sentence for a product that is gone:
+        # «بـ3,500 جنيه (آخر قراية، مش معروض)» and «آخر قراية ليها 5,689 جنيه» (c40, 28 Dec)
+        for pat, rep in ((r'بـ\s*[\d٠-٩][\d,٠-٩]*\s*جنيه\s*(?=\(آخر قراية)', ''),
+                         (r'(آخر قراية\s*(?:ليها|له|كانت)?\s*)[\d٠-٩][\d,٠-٩]*\s*جنيه', r'\1'),
+                         (r'\s{2,}', ' ')):
+            new_t, k = re.subn(pat, rep, t)
+            if k:
+                fixed += k
+                t = new_t
         # the summary sentence: drop the numbers of the products that have none
         def sm(m):
             nonlocal fixed

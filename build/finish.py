@@ -469,6 +469,9 @@ GATES = [
     # number there (c41, 28 Dec): 4,199 in the FAQ answer and a 300 difference against a
     # 3,979 card. The writer runs in phase 1; this judges its output on a clean clone.
     ('schema prices match the cards', ['build/check-schema-prices.py']),
+    # a page may not talk about another section's product: the expansion agent's new pages
+    # carried the phones paragraph («أندرويد 16… قارنه بسبارك جو 3») into a blender (28 Dec)
+    ('section vocabulary', ['build/check-section-vocabulary.py']),
     # the same rule as a reader: an unavailable product's page shows no number for it anywhere
     ('price summary', ['build/check-price-summary.py']),
     # this ran in the steps, before the writers that fix a claim from the card it sits on, so it

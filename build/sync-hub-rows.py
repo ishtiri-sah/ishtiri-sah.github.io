@@ -36,7 +36,7 @@ def _record_date(path):
 def facts(path):
     try:
         if not os.path.exists(path):
-            continue
+            return None
         flat = open(path, encoding='utf-8', errors='replace').read().translate(AR)
     except OSError:
         return None

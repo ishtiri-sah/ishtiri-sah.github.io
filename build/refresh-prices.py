@@ -33,13 +33,21 @@ def store_price(url):
     except Exception:
         return None, None
     t = t.translate(AR)
-    m = (re.search(r'سعر خاص[^\d]{0,6}([\d,]+)', t)
-         or re.search(r'السعر العادي[^\d]{0,6}([\d,]+)', t))
-    price = int(m.group(1).replace(',', '')) if m else None
+    # 28 Dec: raneen's /en/ pages print «EGP 1,334 EGP 1,140 15% off», so the current price is the
+    # second number. Reading only «جنيه» left all 180 charger pages unreadable.
+    m = (re.search(r'Special Price\s*EGP\s*([\d,]+)', t)
+         or re.search(r'سعر خاص[^\d]{0,6}([\d,]+)', t)
+         or re.search(r'Regular Price\s*EGP\s*([\d,]+)', t)
+         or re.search(r'السعر العادي[^\d]{0,6}([\d,]+)', t)
+         or re.search(r'EGP\s*([\d,]+)', t))
+    price = None
+    if m:
+        price = int(m.group(1).replace(',', ''))
     if price is None:
         m2 = re.search(r'"price"\s*:\s*"?([\d.]+)', t)
         price = int(float(m2.group(1))) if m2 else None
-    stock = ('in' if ('أضف لسلة التسوق' in t or 'متوفر في المخزن' in t or re.search(r'"isAvailable"\s*:\s*true', t))
+    stock = ('in' if ('أضف لسلة التسوق' in t or 'متوفر في المخزن' in t or 'Add to Cart' in t or 'In stock' in t
+                      or re.search(r'"isAvailable"\s*:\s*true', t))
              else ('out' if re.search(r'"isAvailable"\s*:\s*false', t) else '?'))
     return price, stock
 

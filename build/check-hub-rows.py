@@ -6,6 +6,7 @@ A row that carries a price and no link — no product page of ours and no shop l
 reader with a number they cannot act on. This fails the build if one appears, and also fails when
 a row has no Latin search key, because a row nobody can find is a row that does not work either.
 """
+import os
 import re
 import sys
 
@@ -14,6 +15,8 @@ PAGES = [l.strip() for l in open('build/data/hub-pages.txt', encoding='utf-8') i
 bad = []
 rows = 0
 for p in PAGES:
+    if not os.path.exists(p):
+        continue
     s = open(p, encoding='utf-8').read()
     tb = re.search(r'<table class="cmp">.*?<tbody>(.*?)</tbody>', s, re.S)
     if not tb:

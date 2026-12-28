@@ -28,7 +28,6 @@ prices/laptops/hp/index.html
 prices/laptops/index.html
 prices/laptops/lenovo/index.html
 prices/microwaves/index.html
-prices/microwaves/toshiba/index.html
 prices/mobiles/apple/index.html
 prices/mobiles/honor/index.html
 prices/mobiles/index.html

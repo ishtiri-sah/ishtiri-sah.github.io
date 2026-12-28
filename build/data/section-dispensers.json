@@ -404,5 +404,165 @@
   "old": 13699,
   "avail": true,
   "note": "اللي بيفرق في مبرد المياه: عدد الحنفيات، وسعة التبريد في الساعة، وهل فيه ثلاجة أو وحدة تخزين."
+ },
+ {
+  "slug": "koldair-a31-2b",
+  "name": "كولدير كلاسيك A3.1 مبرد مياه ساخن وبارد 3.2 لتر",
+  "price": 6999,
+  "old": 9899,
+  "url": "https://2b.com.eg/ar/koldair-classic-a3-1-hot-cold-water-dispenser-3-2-lite-top-loading-2-taps-black.html",
+  "img": "img/dispensers/koldair-a31.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/t/ht251-1-min.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "كولدير"
+   ],
+   [
+    "MPN",
+    "A 3.1"
+   ],
+   [
+    "السعة",
+    "3.2 لتر"
+   ],
+   [
+    "الحنفيات",
+    "2"
+   ],
+   [
+    "بلد المنشأ",
+    "مصر"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "7:13:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T19:13:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "penguin-pd002-2b",
+  "name": "بينجوين PD002 مبرد مياه 500 وات 3 حنفيات مع وحدة تخزين",
+  "price": 5999,
+  "old": 9199,
+  "url": "https://2b.com.eg/ar/penguin-water-dispenser-500-watts-3-tabs-109-cm-with-storage-area-bottle-from-the-top-black-pd002.html",
+  "img": "img/dispensers/penguin-pd002.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/s/hs742-1.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "بينجوين"
+   ],
+   [
+    "MPN",
+    "PD002"
+   ],
+   [
+    "القدرة",
+    "500 وات"
+   ],
+   [
+    "الحنفيات",
+    "3"
+   ],
+   [
+    "بلد المنشأ",
+    "مصر"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "7:13:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T19:13:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "hyundai-hyu-558-2b",
+  "name": "هيونداي HYU-558 مبرد مياه 2 حنفية ساخن وبارد",
+  "price": 5749,
+  "old": 7699,
+  "url": "https://2b.com.eg/ar/hyundai-water-dispenser-top-flask-2-taps-black-hyu-558.html",
+  "img": "img/dispensers/hyundai-hyu558.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/n/hn086--66.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "هيونداي"
+   ],
+   [
+    "MPN",
+    "HYU-558"
+   ],
+   [
+    "الحنفيات",
+    "2"
+   ],
+   [
+    "اللون",
+    "أسود"
+   ],
+   [
+    "بلد المنشأ",
+    "الصين"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "7:13:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T19:13:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "hyundai-hyu-582s-2b",
+  "name": "هيونداي HYU-582S مبرد مياه 3 حنفيات مع كابينة",
+  "price": 7849,
+  "old": 10449,
+  "url": "https://2b.com.eg/ar/hyundai-water-dispenser-3-taps-with-cabinet-top-loading-silver-hyu-582s.html",
+  "img": "img/dispensers/hyundai-hyu582s.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/n/hn083--55.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "هيونداي"
+   ],
+   [
+    "MPN",
+    "HYU-582S"
+   ],
+   [
+    "الحنفيات",
+    "3"
+   ],
+   [
+    "كابينة",
+    "نعم"
+   ],
+   [
+    "بلد المنشأ",
+    "الصين"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "7:13:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T19:13:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
  }
 ]

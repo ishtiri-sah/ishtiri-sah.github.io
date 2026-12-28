@@ -38,9 +38,10 @@ def slot(name):
 
 
 def pages():
-    out = [p for p in glob.glob('*.html') if p not in ('404.html',)]
+    out = [p for p in glob.glob('*.html')
+           if p not in ('404.html',) and not p.startswith('guide-')]
     out += glob.glob('prices/**/*.html', recursive=True)
-    return [p for p in out if not p.endswith('index.html')]
+    return [p for p in out if not p.endswith('index.html') and not p.startswith('guide-')]
 
 
 def main():

@@ -83,7 +83,10 @@ def main():
                     continue
                 got = nums(frag.group(1) if label != 'spec' else frag.group(1))
                 got = [g for g in got if g >= 100]
-                if got and want not in got:
+                # the card prints a rounded store price and the record may hold the rounded or
+                # the exact one (8,319.5 -> 8,320 against 8,319): one pound apart is rounding,
+                # not a price the reader is charged differently
+                if got and not any(abs(g - want) <= 1 for g in got):
                     faults += 1
                     print('  %s / %s: %s says %s, the record says %s'
                           % (rel, name[:34], label, '{:,}'.format(got[0]), '{:,}'.format(want)))

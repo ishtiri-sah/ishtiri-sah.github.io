@@ -1,6 +1,30 @@
 [
  {
   "store": "رنين",
+  "price": 759,
+  "list": 1080,
+  "date": "28 ديسمبر 2026",
+  "pages": [
+   {
+    "file": "prices/office-supplies/maktaba-mdf-abyad.html",
+    "store": "رنين",
+    "price": 759,
+    "list": 1080,
+    "date": "28 ديسمبر 2026",
+    "name": "مكتبة خشب إم دي إف، 60×28×84 سم · أبيض"
+   },
+   {
+    "file": "prices/office-supplies/maktaba-mdf-boni.html",
+    "store": "رنين",
+    "price": 759,
+    "list": 1080,
+    "date": "28 ديسمبر 2026",
+    "name": "مكتبة خشب إم دي إف، 60×28×84 سم · بني"
+   }
+  ]
+ },
+ {
+  "store": "رنين",
   "price": 1159,
   "list": 1356,
   "date": "25 ديسمبر 2026",

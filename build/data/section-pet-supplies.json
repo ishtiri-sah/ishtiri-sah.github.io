@@ -1,0 +1,286 @@
+[
+ {
+  "slug": "raml-qitat-doodzy",
+  "name": "رمل فضلات قطط متكتل فائق الامتصاص — دودزي",
+  "price": 218,
+  "old": null,
+  "url": "https://www.raneen.com/ar/doodzycat-litter-white-clumping-cat-litter-multiple-scent-options-ultra-absorbent-low-dust-odor-control-easy-to-clean",
+  "img": "img/pet-supplies/raml-doodzy.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/p/r/product_image_1766070304266_1.jpg",
+  "specs": [
+   [
+    "النوع",
+    "رمل فضلات"
+   ],
+   [
+    "متكتل",
+    "نعم"
+   ],
+   [
+    "منخفض الغبار",
+    "نعم"
+   ],
+   [
+    "البائع على رنين",
+    "Varmacy"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "5:56:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:56:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "غير محدد",
+  "avail": true
+ },
+ {
+  "slug": "forsha-bukhar-3in1",
+  "name": "فرشاة بخار 3 في 1 لإزالة الشعر والتدليك — أبيض",
+  "price": 554,
+  "old": null,
+  "url": "https://www.raneen.com/ar/daga-cat-steam-brush-3-in-1-pet-hair-remover-massager-off-white",
+  "img": "img/pet-supplies/forsha-3in1.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/p/r/product_image_1784042511374_1.jpg",
+  "specs": [
+   [
+    "النوع",
+    "فرشاة بخار"
+   ],
+   [
+    "الوظائف",
+    "3 في 1"
+   ],
+   [
+    "اللون",
+    "أبيض"
+   ],
+   [
+    "البائع على رنين",
+    "lifecare"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "5:56:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:56:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "غير محدد",
+  "avail": true
+ },
+ {
+  "slug": "taam-qitat-doodzy-1kg",
+  "name": "طعام قطط دودزي بالدجاج، 1 كجم",
+  "price": 120,
+  "old": null,
+  "url": "https://www.raneen.com/ar/doodzy-cat-treats-1kg-protein-rich-chicken-flavor",
+  "img": "img/pet-supplies/taam-doodzy.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/p/r/product_image_1788959659360_1.jpg",
+  "specs": [
+   [
+    "النوع",
+    "طعام قطط"
+   ],
+   [
+    "النكهة",
+    "دجاج"
+   ],
+   [
+    "الوزن",
+    "1 كجم"
+   ],
+   [
+    "البائع على رنين",
+    "Varmacy"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "5:56:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:56:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "غير محدد",
+  "avail": true
+ },
+ {
+  "slug": "taam-qitat-alpha-10kg",
+  "name": "طعام جاف قطط البالغين ألفا، 10 كجم",
+  "price": 1639,
+  "old": 1872,
+  "url": "https://www.raneen.com/ar/alpha-adult-cat-dry-food-poultry-flavour-10-kg-rich-in-omega-3-6",
+  "img": "img/pet-supplies/taam-alpha-cat.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/p/r/product_image_1765843046749_1.jpg",
+  "specs": [
+   [
+    "النوع",
+    "طعام جاف قطط"
+   ],
+   [
+    "الوزن",
+    "10 كجم"
+   ],
+   [
+    "أوميجا 3 و6",
+    "نعم"
+   ],
+   [
+    "البائع على رنين",
+    "Varmacy"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "5:56:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:56:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "غير محدد",
+  "avail": true
+ },
+ {
+  "slug": "magrafa-qitat",
+  "name": "مجرفة فضلات القطط مع كيس — قطعة واحدة",
+  "price": 502,
+  "old": null,
+  "url": "https://www.raneen.com/ar/cat-litter-scoop-with-bag-1-piece",
+  "img": "img/pet-supplies/magrafa.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/r/3/r3_vcm5stek2mouboux.jpg",
+  "specs": [
+   [
+    "النوع",
+    "مجرفة فضلات"
+   ],
+   [
+    "معاها",
+    "كيس"
+   ],
+   [
+    "البائع على رنين",
+    "Varmacy"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "5:56:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:56:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "غير محدد",
+  "avail": true
+ },
+ {
+  "slug": "serir-qitat-kahf",
+  "name": "سرير قطط بتصميم كهف بأذنين ووسادة، 26 و35 سم — تركواز ووردي",
+  "price": 909,
+  "old": 1066,
+  "url": "https://www.raneen.com/ar/mz-cat-bed-house-turquoise-and-pink-striped-cotton-rope-cozy-pet-cave-with-ears-design-indoor-cat-hideout-with-cushion-26-cm-and-35-cm",
+  "img": "img/pet-supplies/serir-kahf.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/p/r/product_image_1769419222489_1.jpg",
+  "specs": [
+   [
+    "النوع",
+    "سرير قطط"
+   ],
+   [
+    "المقاس",
+    "26 و35 سم"
+   ],
+   [
+    "معاها",
+    "وسادة"
+   ],
+   [
+    "البائع على رنين",
+    "moderngadgets"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "5:56:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:56:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "غير محدد",
+  "avail": true
+ },
+ {
+  "slug": "taam-kelab-alpha-20kg",
+  "name": "طعام جاف كلاب البالغين ألفا بالدجاج، 20 كجم",
+  "price": 1859,
+  "old": 2212,
+  "url": "https://www.raneen.com/ar/alpha-chicken-dry-dog-food-20kg-adult-life-stage",
+  "img": "img/pet-supplies/taam-alpha-dog.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/p/r/product_image_1765843263504_1.jpg",
+  "specs": [
+   [
+    "النوع",
+    "طعام جاف كلاب"
+   ],
+   [
+    "النكهة",
+    "دجاج"
+   ],
+   [
+    "الوزن",
+    "20 كجم"
+   ],
+   [
+    "البائع على رنين",
+    "Varmacy"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "5:56:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:56:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "غير محدد",
+  "avail": true
+ },
+ {
+  "slug": "gehaz-mana-nubah",
+  "name": "جهاز منع نباح الكلاب بالموجات فوق الصوتية — أسود",
+  "price": 509,
+  "old": null,
+  "url": "https://www.raneen.com/ar/dog-barking-prevention-device-ultrasonic-led-lights-black",
+  "img": "img/pet-supplies/gehaz-nubah.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/1/_/1_vz3qtx5hbexunoik.jpg",
+  "specs": [
+   [
+    "النوع",
+    "جهاز منع نباح"
+   ],
+   [
+    "الموجات",
+    "فوق صوتية"
+   ],
+   [
+    "إضاءة",
+    "LED"
+   ],
+   [
+    "البائع على رنين",
+    "rdsshop"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "5:56:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T17:56:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "غير محدد",
+  "avail": true
+ }
+]

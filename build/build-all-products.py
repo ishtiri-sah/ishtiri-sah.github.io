@@ -33,6 +33,11 @@ LABELS = [
     ('prices/storage-units/', 'تخزين وتنظيم'),
     ('prices/lighting-decor/', 'ديكور وإضاءة'),
     ('prices/home-supplies/', 'مستلزمات منزل'),
+    ('prices/pet-supplies/', 'مستلزمات الحيوانات الأليفة'),
+    ('prices/tools-equipment/', 'أدوات ومعدات'),
+    ('prices/school-supplies/', 'مستلزمات مدرسية'),
+    ('prices/office-supplies/', 'أدوات مكتبية'),
+    ('prices/car-supplies/', 'مستلزمات سيارات'),
     ('prices/models/', 'موديلات الموبايل'),
     # sections that were only reachable through a prices/home/ redirect stub (17 Dec)
     ('prices/vacuums/', 'مكانس كهربائية'),

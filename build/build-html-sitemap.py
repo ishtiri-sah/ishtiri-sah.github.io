@@ -39,6 +39,11 @@ SECTIONS = [
     ("prices/storage-units/", "تخزين وتنظيم"),
     ("prices/lighting-decor/", "ديكور وإضاءة"),
     ("prices/home-supplies/", "مستلزمات منزل"),
+    ("prices/pet-supplies/", "مستلزمات الحيوانات الأليفة"),
+    ("prices/tools-equipment/", "أدوات ومعدات"),
+    ("prices/school-supplies/", "مستلزمات مدرسية"),
+    ("prices/office-supplies/", "أدوات مكتبية"),
+    ("prices/car-supplies/", "مستلزمات سيارات"),
 ]
 
 

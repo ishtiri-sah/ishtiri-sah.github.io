@@ -490,5 +490,13 @@
  "prices/blenders/ultra-ub60m1ge-2b.html": {
   "method": "browser",
   "at": "2026-12-28T18:08"
+ },
+ "prices/printers/epson-ecotank-l3250-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:32"
+ },
+ "prices/printers/canon-pixma-g3480-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:32"
  }
 }

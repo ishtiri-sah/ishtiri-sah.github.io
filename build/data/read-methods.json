@@ -74,5 +74,21 @@
  "prices/routers/d-link-dir-812m-2b.html": {
   "method": "browser",
   "at": "2026-12-28T17:21"
+ },
+ "prices/furniture/korsi-zan-akhdar-70x60x80.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:43"
+ },
+ "prices/furniture/korsi-zan-ktan-azraq-75x80x80.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:43"
+ },
+ "prices/furniture/boof-zan-qatifa-40x40x48.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:43"
+ },
+ "prices/air-conditioners/haier-hsu-18khqif-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T17:43"
  }
 }

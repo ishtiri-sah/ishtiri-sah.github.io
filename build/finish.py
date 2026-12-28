@@ -170,6 +170,11 @@ STEPS = [
     ('support value', ['build/add-support-value.py', '--apply']),
     # the camera page listed megapixels and never priced what the money buys: say it
     ('camera value', ['build/add-camera-value.py', '--apply']),
+    # 28 Dec: a section whose pages all carry the same template sentences reads as one page
+    # repeated, so each price page says where its own price sits in its section and one spec of
+    # its own. Placed last of the writers: every earlier step that rewrites a page body drops
+    # markup it does not know, and this block was lost 168 times before it moved here.
+    ('unique notes', ['build/add-unique-notes.py', '--apply']),
 ]
 GATES = [
     # a price in a title or a description needs its read date: this lived only in the steps,
@@ -546,6 +551,7 @@ WRITER_ORDER = [
     # the answer under it: c41's FAQ showed the old text and the card-names gate caught it on
     # 28 Dec. Rendering from the schema has to happen after every writer that can touch it.
     'visible faq',
+    'unique notes',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is
 # not deleting: the script stays, the label leaves the phase, and the list says why.

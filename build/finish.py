@@ -21,6 +21,7 @@ STEPS = [
     # a hub needs a row for every page in its folder before anything quotes those rows
     # the home page is the page Google crawls most: it has to link every section hub
     # an exclusion has to remove the page too: a generator only writes
+    ('remove dead model rows', ['build/remove-model.py', '--sweep', '--apply']),
     ('prune section pages', ['build/prune-section-pages.py', '--apply']),
     ('home sections', ['build/home-sections.py', '--apply']),
     # data no one else has, on the pages Google crawls first: price movements and read coverage

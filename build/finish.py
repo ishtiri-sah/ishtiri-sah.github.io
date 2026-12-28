@@ -200,6 +200,9 @@ GATES = [
     # main, 27 Dec: the microwave card said 5 pages for a section of 7, chargers 181 against
     # 177, baby 183 against 182. The count comes from the section's own page list.
     ('hub section counts', ['build/sync-hub-counts.py', '--apply']),
+    # a new section arrives with its pages and its index; /prices/ has to link it or the
+    # crawler never reaches the products (main, 28 Dec)
+    ('section folder links', ['build/link-section-folders.py', '--apply']),
     ('hub filters last', ['build/apply-hub-filters.py', '--apply']),
     # the lines above a hub table are computed from its rows: they run last, after every step
     # that rewrites a row or a page, or they get overwritten by one of them
@@ -494,6 +497,7 @@ WRITER_ORDER = [
     'hub read dates',
     'hub oldest read',
     'hub section counts',
+    'section folder links',
     'hub filters last',
     'schema seller',
     'faq wording',

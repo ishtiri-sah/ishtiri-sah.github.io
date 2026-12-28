@@ -171,9 +171,6 @@ STEPS = [
     ('support value', ['build/add-support-value.py', '--apply']),
     # the camera page listed megapixels and never priced what the money buys: say it
     ('camera value', ['build/add-camera-value.py', '--apply']),
-    # the gate reads what those three writers just wrote: it used to sit above them, so the
-    # run that created the cards judged them before their numbers were synced (main, 28 Dec)
-    ('card numbers', ['build/check-card-numbers.py']),
 ]
 GATES = [
     # a price in a title or a description needs its read date: this lived only in the steps,
@@ -451,6 +448,10 @@ GATES = [
     ('cards', ['build/check-cards.py']),
     ('internal links', ['build/check-internal-links.py']),
     ('no page grows blank lines', ['build/check-blank-runs.py']),
+    # a reader, not a step: the writers that create cards and the ones that sync their
+    # numbers run in phase 1, so a clean clone's FIRST run must judge their output
+    # (main, 28 Dec: it failed at card numbers and passed on the second run).
+    ('card numbers', ['build/check-card-numbers.py']),
 ]
 # ---- two phases -------------------------------------------------------------
 # Phase 1 writes, phase 2 only reads. A gate that rewrote a page made the run

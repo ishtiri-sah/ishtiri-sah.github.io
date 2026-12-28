@@ -55,17 +55,21 @@ def main():
         hi = max(c['price'] for c in priced)
         for c in cs:
             # every «أغلى/أرخص N جنيه من X» on the card must equal the two prices on the page
-            for dm in diffclaims.CLAIM.finditer(c['body']):
-                other = diffclaims.resolve(cs, c, dm.group(3))
+            for d in diffclaims.claims(c['body']):
+                other = diffclaims.resolve(cs, c, d['ref'])
+                if other is None and d['group']:
+                    rivals = [x for x in cs if x is not c and x['price']]
+                    if rivals:
+                        other = min(rivals, key=lambda x: abs(x['price'] - c['price']))
                 if not (other and c['price']):
                     pairwise += 1
-                    rows.append((os.path.basename(path), c['name'][:32], 'فرق', dm.group(2), '?', False))
+                    rows.append((os.path.basename(path), c['name'][:32], 'فرق', d['amt'], '?', False))
                     continue
                 real = abs(c['price'] - other['price'])
                 want = 'أغلى' if c['price'] > other['price'] else 'أرخص'
-                ok = real == diffclaims.num(dm.group(2)) and want == dm.group(1) and real != 0
+                ok = real == diffclaims.num(d['amt']) and want == d['dir'] and real != 0
                 pairwise += not ok
-                rows.append((os.path.basename(path), c['name'][:32], 'فرق', dm.group(2), real, ok))
+                rows.append((os.path.basename(path), c['name'][:32], 'فرق', d['amt'], real, ok))
             txt = re.sub(r'<[^>]+>', ' ', c['body'])
             # Only a claim about THIS card counts: the pick label, a pros/cons bullet, or a
             # sentence that predicates the superlative on the card («هو الأرخص»). «أرخص من X»

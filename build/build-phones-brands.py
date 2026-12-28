@@ -161,7 +161,8 @@ def build_page(rec, tpl, cfg=None):
                f'<table class="cmp spec"><tbody>{spec_html}</tbody></table>', h, count=1)
     if rec.get('note'):
         h = re.sub(r'<!-- note:start -->.*?<!-- note:end -->',
-                   '<!-- note:start -->' + rec['note'] + '<!-- note:end -->', h, count=1, flags=re.S)
+                   '<!-- note:start --><p class="sub">%s</p><!-- note:end -->'
+                   % (rec.get('note') or (cfg or {}).get('note') or ''), h, count=1, flags=re.S)
     if rec.get('store_line'):
         h = re.sub(r'(<p class="updline">.*?</p>)',
                    lambda m: m.group(1) + '\n<p class="note">' + rec['store_line'] + '</p>', h, count=1, flags=re.S)

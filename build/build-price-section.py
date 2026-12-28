@@ -224,6 +224,9 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     tpl = open(os.path.join(ROOT, 'prices', 'mobiles', 'vivo-y05e-2b.html'), encoding='utf-8').read()
     shell = open(os.path.join(ROOT, 'prices', 'audio', 'index.html'), encoding='utf-8').read()
+    only = None
+    if '--slug' in sys.argv:
+        only = sys.argv[sys.argv.index('--slug') + 1]
     for rec in recs:
         if only and rec.get('slug') != only:
             continue

@@ -215,13 +215,19 @@ def build_index(section, cfg, recs, shell):
 def main():
     section = section_arg()
     cfg = SECTIONS[section]
+    only = None
+    for i, a in enumerate(sys.argv):
+        if a == '--slug':
+            only = sys.argv[i + 1]
     recs = load_records(section)
     out_dir = os.path.join(ROOT, 'prices', section)
     os.makedirs(out_dir, exist_ok=True)
     tpl = open(os.path.join(ROOT, 'prices', 'mobiles', 'vivo-y05e-2b.html'), encoding='utf-8').read()
     shell = open(os.path.join(ROOT, 'prices', 'audio', 'index.html'), encoding='utf-8').read()
     for rec in recs:
-        page = bpb.build_page(rec, tpl)
+        if only and rec.get('slug') != only:
+            continue
+        page = bpb.build_page(rec, tpl, cfg)
         # A page that already exists was not written by this builder: it is published and
         # hand-maintained. Overwriting it with a template clone is how a Vivo Y05e record got
         # into every microwave page on 22 Dec. Refuse unless --force.
@@ -236,7 +242,8 @@ def main():
         if os.path.exists(p) and not FORCE:
             print('refuse (already published) ' + os.path.relpath(p, ROOT))
             continue
-        bleed = [b for b in ('vivo-y05e-2b', 'فيفو Y05e', 'vivo y05e') if b in page]
+        bleed = [b for b in ('vivo-y05e-2b', 'فيفو Y05e', 'vivo y05e', 'سبارك جو',
+                             'بطارية 5150', 'موبايلات تحت 15') if b in page]
         if bleed:
             sys.exit('template bleed: the page built for %s still carries the template product %r - refusing'
                      % (rec['slug'], bleed[0]))

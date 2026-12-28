@@ -33,7 +33,9 @@ def main():
         if path.endswith('index.html'):
             continue
         parts = path.split('/')
-        section = parts[1] if len(parts) > 2 else ''
+        if len(parts) < 3:
+            continue  # prices/all.html is the catalogue: every section's names belong there
+        section = parts[1]
         text = open(path, encoding='utf-8').read()
         for owner, words in WORDS.items():
             if section == owner:

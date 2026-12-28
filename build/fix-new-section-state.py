@@ -68,7 +68,10 @@ def main():
                    % (label, price, pold, label, price, state, rec['date'], clock, rec['half'], host))
         s = re.sub(r'<div class="pbx"[^>]*>.*?</div>', box, s, count=1, flags=re.S)
         # 2. the stock notice
-        s = re.sub(r'<!--unavailable-notice-->.*?</div>', '', s, count=1, flags=re.S)
+        # 28 Dec: a page that was out of stock and is back in stock kept its notice, because the
+        # removal only matched the marker comment and the notice itself has no marker.
+        s = re.sub(r'<!--unavailable-notice-->', '', s)
+        s = re.sub(r'<div class="unavail"[^>]*>.*?</div>', '', s, count=1, flags=re.S)
         if not rec['avail']:
             s = s.replace('<div class="pbx"', NOTE % (price, rec['date'], clock, rec['half']) + '<div class="pbx"', 1)
         # 3. the availability row and the specs table
@@ -78,8 +81,12 @@ def main():
         s = re.sub(r'<table class="cmp(?: spec)?"><tbody>.*?</tbody></table>',
                    '<table class="cmp spec"><tbody>' + ''.join(rows) + '</tbody></table>', s, count=1, flags=re.S)
         # 4. schema
-        s = s.replace('"availability": "https://schema.org/OutOfStock"',
-                      '"availability": "https://schema.org/%s"' % ('InStock' if rec['avail'] else 'OutOfStock'))
+        # 28 Dec: this only ever moved OutOfStock -> InStock, and never touched the schema price,
+        # so a page rebuilt from the phone template kept the template's number in its json-ld.
+        s = re.sub(r'"availability":\s*"https://schema\.org/[A-Za-z]+"',
+                   '"availability": "https://schema.org/%s"' % ('InStock' if rec['avail'] else 'OutOfStock'),
+                   s, count=1)
+        s = re.sub(r'("price":\s*"?)[0-9.]+("?)', lambda m: m.group(1) + str(rec['price']) + m.group(2), s, count=1)
         # 5. price history: one read is the whole history on a page that was just built
         s = re.sub(r'<!--history:start-->.*?<!--history:end-->',
                    '<!--history:start--><div class="sec-h"><h2>تاريخ السعر</h2></div><p>آخر قراية: '

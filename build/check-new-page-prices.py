@@ -26,6 +26,19 @@ META = re.compile(r'<meta (?:name|property)="(?:description|og:description|twitt
 AMAZON = re.compile(r'amazon\.(?:eg|com)', re.I)
 
 
+# phrase -> the only pages it may appear on. Each one is a sentence that exists in one page and
+# nowhere else on the site: the vivo Y05e page's own copy, which the builder used to carry over.
+TEMPLATE_PHRASES = [
+    ('فيفو Y05e', 'prices/mobiles/'),
+    ('سبارك جو', 'prices/mobiles/'),
+    ('بطارية 5150', 'prices/mobiles/'),
+    ('OriginOS', 'prices/mobiles/'),
+    ('موبايلات تحت 15 ألف', 'prices/'),
+    ('موبايلات 5G في مصر', 'prices/'),
+    ('موبايلات بكاميرا أحسن', 'prices/'),
+]
+
+
 def newest_reads():
     out = {}
     if not os.path.exists(LOG):
@@ -81,6 +94,13 @@ def main():
                 break
         if AMAZON.search(html):
             faults.append('%s: an Amazon link or price sits on a price page' % rel)
+        # a price page cut from another section's template keeps that section's sentences.
+        # Only phrases that belong to one template are listed here: a word that is fair on the
+        # product itself (أندرويد on a headphone page, بطارية on a laptop) is not a bleed.
+        for phrase, home in TEMPLATE_PHRASES:
+            if phrase in html and not rel.startswith(home):
+                faults.append('%s: carries %r, a phrase of the %s template'
+                              % (rel, phrase, home.split('/')[1]))
     if faults:
         print('new page prices: %d fault(s) across %d priced page(s)' % (len(faults), checked))
         for f in faults[:15]:

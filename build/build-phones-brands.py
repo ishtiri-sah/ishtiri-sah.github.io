@@ -93,7 +93,7 @@ def spec_rows(specs):
     return rows
 
 
-def build_page(rec, tpl):
+def build_page(rec, tpl, cfg=None):
     name, brand = rec['name'], rec['brand']
     price, old = rec['price'], rec.get('old')
     url = rec['url']
@@ -116,6 +116,16 @@ def build_page(rec, tpl):
                         for l, v in spec_rows(rec['specs']))
 
     h = tpl
+    # 28 Dec: the note block and the category links under it belong to the phone this page was cut
+    # from. On another section they survived and the page explained a phone instead of its own
+    # product. Write the section's own line there instead.
+    if cfg and cfg.get('note'):
+        h = re.sub(r'<!-- note:start -->.*?<!-- note:end -->',
+                   '<!-- note:start --><p class="sub">%s</p><!-- note:end -->'
+                   % cfg['note'], h, count=1, flags=re.S)
+        h = re.sub(r'<p>والسعر لوحده مش بيقولك يناسبك ولا لأ\..*?</p>',
+                   '<p>المواصفات فوق منقولة من صفحة المنتج نفسها، وأي خانة مش منشورة مكتوب '
+                   'جنبها إنها مش منشورة.</p>', h, count=1, flags=re.S)
     h = h.replace('<title>سعر فيفو Y05e، 4 جيجا رام، 64 جيجا في مصر | اشتري صح</title>',
                   f'<title>سعر {name} في مصر | اشتري صح</title>')
     h = h.replace('content="سعر فيفو Y05e، 4 جيجا رام، 64 جيجا على 2B 8,599 جنيه، مقروء 11 ديسمبر 2026 مع المواصفات المنشورة وتاريخ قراءة السعر."',
@@ -128,8 +138,10 @@ def build_page(rec, tpl):
     h = h.replace('<h1>سعر فيفو Y05e، 4 جيجا رام، 64 جيجا في مصر</h1>', f'<h1>سعر {name} في مصر</h1>')
     h = h.replace('بقلم محمود صلاح | آخر تحديث 11 ديسمبر 2026', f'بقلم محمود صلاح | آخر تحديث {date}')
     h = re.sub(r'(<p class="plab">السعر على )[^<]*(</p>)', lambda m: m.group(1) + label + m.group(2), h, count=1)
-    h = h.replace('<p class="pnum">8,599 جنيه <span class="pold">قبل الخصم 11,899 جنيه</span></p>',
-                  f'<p class="pnum">{egp(price)} جنيه{old_html}</p>')
+    # 28 Dec: this matched one hardcoded price string; when the template page's own price moved
+    # (vivo 8,599 -> 12,099) the match stopped and every new page printed the template's number.
+    h = re.sub(r'<p class="pnum">.*?</p>',
+               lambda m: '<p class="pnum">%s جنيه%s</p>' % (egp(price), old_html), h, count=1)
     h = re.sub(r'<p class="psrc">.*?</p>',
                f'<p class="psrc">مقروء {date} الساعة {clock} {half} بتوقيت القاهرة، من صفحة المنتج على '
                f'<span class="mdl" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">{host}</span>. '

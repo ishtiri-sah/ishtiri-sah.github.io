@@ -171,11 +171,16 @@ def main():
     open(os.path.join(ROOT, 'sitemap-all.xml'), 'w', encoding='utf-8').write(urlset(flat))
     # the index's lastmod is the newest lastmod inside what it lists, not the day we ran the
     # build: a lastmod that is always today is a lastmod Google learns to ignore
+    # main, 28 Dec: four submissions, every one of them "Couldn't fetch", 36 of 1,524 pages
+    # indexed. The index is offered as several small children now (300 URLs each, under the
+    # 500 asked for) instead of one 202 KB file: a different request, and a failure in one
+    # child no longer hides the rest. sitemap-all.xml stays on disk for the live checks.
     idx = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-           '<sitemap><loc>%s%s</loc><lastmod>%s</lastmod></sitemap>'
-           % (BASE, 'sitemap-all.xml', max((lm for _, lm in flat), default=datetime.date.today().isoformat())),
-           '</sitemapindex>']
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for name, rows in sorted(files.items()):
+        idx.append('<sitemap><loc>%s%s</loc><lastmod>%s</lastmod></sitemap>'
+                   % (BASE, name, max((lm for _, lm in rows), default=datetime.date.today().isoformat())))
+    idx.append('</sitemapindex>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
     print('main %d · %d children · total %d URLs'
           % (len(files['sitemap-main.xml']), len(files),

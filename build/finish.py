@@ -289,6 +289,9 @@ GATES = [
     # which is the rule main reversed). The buy button is what goes.
     # a hidden price must not leave a price or a read date in the snippet
     ('hidden price claims', ['build/clear-hidden-price-claims.py', '--apply']),
+    # a card that says «مش متاح» may not leave its price in the pick list, the marks row, the
+    # specs table or the summary (c21, 28 Dec: 2,039 in four places behind an unavailable card)
+    ('unavailable prices out', ['build/clear-unavailable-prices.py', '--apply']),
     # main, 22 Dec: an unavailable product keeps its dated price and loses the buy button
     ('out-of-stock buy links', ['build/clear-oos-buy-links.py', '--apply']),
     # a page whose 2b source is dead keeps its dated price and loses the way to buy
@@ -457,6 +460,8 @@ GATES = [
     # number there (c41, 28 Dec): 4,199 in the FAQ answer and a 300 difference against a
     # 3,979 card. The writer runs in phase 1; this judges its output on a clean clone.
     ('schema prices match the cards', ['build/check-schema-prices.py']),
+    # the same rule as a reader: an unavailable product's page shows no number for it anywhere
+    ('price summary', ['build/check-price-summary.py']),
     # this ran in the steps, before the writers that fix a claim from the card it sits on, so it
     # judged a half-updated tree and failed on a page the build itself corrected a step later
     # (28 Dec: 1 fault in the build, 0 on the same tree afterwards). A reader belongs in phase 2.
@@ -500,6 +505,7 @@ WRITER_ORDER = [
     'price attrs',
     'old prices hidden',
     'hidden price claims',
+    'unavailable prices out',
     'out-of-stock buy links',
     'dead 2b sources',
     'one read per page',

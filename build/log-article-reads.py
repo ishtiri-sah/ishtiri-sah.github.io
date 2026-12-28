@@ -16,6 +16,9 @@
 import datetime
 import json
 import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import readlog  # noqa: E402  (one key definition: the gate's)
 import re
 import sys
 
@@ -220,7 +223,7 @@ def main():
                 r = json.loads(line)
             except ValueError:
                 continue
-            seen.add((r.get('page'), r.get('model'), r.get('read_at')))
+            seen.add(readlog.key(r))
 
     new, skipped, nodate = [], 0, []
     for p in pages:
@@ -229,13 +232,22 @@ def main():
         if not rows:
             continue
         if not rows[0]['read_at']:
+            # A page that states no read date has no read to log: writing a row anyway gives the
+            # history a date the page never claimed, and four gates then disagree with each other
+            # (history blocks · duplicate reads · change claims · price history block, 28 Dec).
             nodate.append(p)
+            continue
         for r in rows:
-            key = (r['page'], r['model'], r['read_at'])
+            key = readlog.key(r)
             if key in seen:
                 skipped += 1
                 continue
             seen.add(key)
+            if not r.get('read_at'):
+                # a row with no date is not a read: it cannot be attributed to any day, and the
+                # history gates count it as a duplicate of the dated row that follows (28 Dec)
+                nodate.append(p)
+                continue
             if VERIFIED:
                 r['verified_at'] = VERIFIED
             new.append(r)
@@ -243,14 +255,30 @@ def main():
     for r in new:
         print('%-8s %-42s %-9s %s  %s' % (r['page'], r['model'][:42], r['store'] or '-',
                                           r['price'], r['read_at'] or 'بدون تاريخ'))
-    print('%d pages · %d new rows · %d already logged' % (len(pages), len(new), skipped))
+    print('%d pages · %d new rows · %d already logged · %d skipped:no-date'
+          % (len(pages), len(new), skipped, len(nodate)))
     if nodate:
         print('بلا تاريخ مقروء في الصفحة: %s' % ', '.join(nodate))
-    if APPLY and new:
-        with open(LOG, 'a', encoding='utf-8') as f:
-            for r in new:
+    if APPLY:
+        kept, pruned = [], 0
+        if os.path.exists(LOG):
+            for line in open(LOG, encoding='utf-8'):
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if not r.get('read_at'):
+                    pruned += 1
+                    continue
+                kept.append(r)
+        kept.extend(new)
+        with open(LOG, 'w', encoding='utf-8') as f:
+            for r in kept:
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
-        print('written to %s' % os.path.relpath(LOG, ROOT))
+        print('written to %s (%d row(s) · %d undated row(s) pruned)'
+              % (os.path.relpath(LOG, ROOT), len(kept), pruned))
     return 0
 
 

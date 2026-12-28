@@ -6,6 +6,7 @@ prices/baby
 prices/beauty
 prices/blenders
 prices/cases
+prices/chargers
 prices/dishwashers
 prices/dispensers
 prices/fans

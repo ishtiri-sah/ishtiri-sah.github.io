@@ -493,7 +493,6 @@ WRITER_ORDER = [
     # have to be right in the schema first or the page shows the old ones
     'price differences',
     'schema prices from cards',
-    'visible faq',
     'compare',
     'seo boost',
     'price history',
@@ -543,6 +542,10 @@ WRITER_ORDER = [
     # LAST: it reads the cards as written. 'offers complete' rebuilds the ItemList
     # without the card names, so this has to run after it or c04 loses its list again.
     'item lists from cards',
+    # LAST, and it only renders what the schema says. It ran mid-list and a later writer changed
+    # the answer under it: c41's FAQ showed the old text and the card-names gate caught it on
+    # 28 Dec. Rendering from the schema has to happen after every writer that can touch it.
+    'visible faq',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is
 # not deleting: the script stays, the label leaves the phase, and the list says why.

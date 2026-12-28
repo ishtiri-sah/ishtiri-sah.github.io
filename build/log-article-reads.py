@@ -158,6 +158,26 @@ def stamp_date(h):
     return '%04d-%02d-%02dT%02d:%02d:00' % (int(m.group(3)), mon, int(m.group(1)), hh, mm)
 
 
+
+def card_links(html):
+    """model name -> the store link inside that model's own card.
+
+    The table path reads the page's first store link and used it for every model, so c91's
+    11 kW and 13.5 kW rows were written against the 9 kW product URL and card numbers then
+    compared the wrong strip with the wrong record (28 Dec).
+    """
+    out = {}
+    for sec in MODEL_SEC.findall(html):
+        h3 = re.search(r'<h3[^>]*>(.*?)</h3>', sec, re.S)
+        if not h3:
+            continue
+        for host, sname in HOST_STORE:
+            m = re.search(r'href="(https://[^"]*' + re.escape(host) + r'[^"]*)"', sec)
+            if m:
+                out[text(h3.group(1))] = (sname, m.group(1))
+                break
+    return out
+
 def sections_of(path, html):
     """بلوكات المنتجات في المقال: <section class="model"> فيها اسم + priceline + طابع القراية."""
     out = []
@@ -229,6 +249,11 @@ def main():
     for p in pages:
         html = open(os.path.join(ROOT, p), encoding='utf-8').read()
         rows = rows_of(p, html) + sections_of(p, html)
+        links = card_links(html)
+        for r in rows:
+            hit = links.get((r.get('model') or '').strip())
+            if hit:
+                r['store'], r['source'] = hit
         if re.match(r'c\d+\.html$', p):
             # on a comparison page a price belongs to a model. A row with no model cannot be
             # bound to a card, and card numbers then pairs it with the wrong one (c91, 28 Dec).

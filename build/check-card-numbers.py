@@ -71,7 +71,9 @@ def main():
                     print('  %s / %s: a price with no record behind its store link' % (rel, name[:34]))
                 continue
             cards += 1
-            want = int(rec['price'])
+            # the card rounds a decimal store price (8,318.69 -> 8,319); int() truncated it to
+            # 8,318 and the gate then called a correct card a fault (c91, 28 Dec)
+            want = int(round(float(rec['price'])))
             expect[name[:40]] = want
             # the card's own places must all carry the record's number
             for label, frag in (('priceline', re.search(r'<div class="priceline">(.*?)</div>', block, re.S)),

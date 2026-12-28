@@ -474,5 +474,21 @@
  "prices/vacuums/bissell-4241k-2b.html": {
   "method": "browser",
   "at": "2026-12-28T18:05"
+ },
+ "prices/blenders/smeg-blf03-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:08"
+ },
+ "prices/blenders/moulinex-lm2b3126-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:08"
+ },
+ "prices/blenders/braun-jb0123-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:08"
+ },
+ "prices/blenders/ultra-ub60m1ge-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:08"
  }
 }

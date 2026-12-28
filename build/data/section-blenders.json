@@ -420,5 +420,165 @@
   "brand": "",
   "avail": true,
   "note": "اللي بيفرق في الخلاط: القدرة بالوات وسعة الوعاء، وعدد السرعات، وهل معاه مطحنة وكبة."
+ },
+ {
+  "slug": "smeg-blf03-2b",
+  "name": "سميج BLF03 خلاط ريترو 600 وات 1.5 لتر",
+  "price": 17449,
+  "old": 23249,
+  "url": "https://2b.com.eg/ar/smeg-retro-style-blender-1-5-liter-600-w-countertop-blender-4-speed-pastel-blue-blf03pbuk.html",
+  "img": "img/blenders/smeg-blf03.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/s/hs651-1.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "سميج"
+   ],
+   [
+    "MPN",
+    "BLF03PBUK"
+   ],
+   [
+    "السعة",
+    "1.5 لتر"
+   ],
+   [
+    "القدرة",
+    "600 وات"
+   ],
+   [
+    "السرعات",
+    "4"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:08:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:08:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "moulinex-lm2b3126-2b",
+  "name": "مولينكس LM2B3126 خلاط بلنديو 450 وات 1.5 لتر بمطحنة ومفرمة",
+  "price": 1749,
+  "old": 2349,
+  "url": "https://2b.com.eg/ar/moulinex-blendeo-blender-450-watt-1-5-liter-with-grinder-chopper-white-lm2b3126.html",
+  "img": "img/blenders/moulinex-lm2b3126.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/s/hs137.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "مولينكس"
+   ],
+   [
+    "MPN",
+    "LM2B3126"
+   ],
+   [
+    "السعة",
+    "1.5 لتر"
+   ],
+   [
+    "القدرة",
+    "450 وات"
+   ],
+   [
+    "معاه",
+    "مطحنة ومفرمة"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:08:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:08:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "braun-jb0123-2b",
+  "name": "براون JB0123 خلاط 3 في 1، 500 وات، 1.75 لتر",
+  "price": 2549,
+  "old": 3399,
+  "url": "https://2b.com.eg/ar/braun-blender-with-chopper-and-grinder-3-in-1-500-watt-1-75-liter-white-jb0123wh.html",
+  "img": "img/blenders/braun-jb0123.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/s/hs954.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "براون"
+   ],
+   [
+    "MPN",
+    "JB0123WH"
+   ],
+   [
+    "السعة",
+    "1.75 لتر"
+   ],
+   [
+    "القدرة",
+    "500 وات"
+   ],
+   [
+    "معاه",
+    "مطحنة ومفرمة"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:08:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:08:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "ultra-ub60m1ge-2b",
+  "name": "ألترا UB60M1GE خلاط 600 وات 1.6 لتر بمطحنة",
+  "price": 999,
+  "old": 1349,
+  "url": "https://2b.com.eg/ar/ultra-countertop-blender-600-watt-1-6-liter-with-chopper-1-mill-3-speeds-white-ub60m1ge.html",
+  "img": "img/blenders/ultra-ub60m1ge.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/h/f/hf920.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "ألترا"
+   ],
+   [
+    "MPN",
+    "UB60M1GE"
+   ],
+   [
+    "السعة",
+    "1.6 لتر"
+   ],
+   [
+    "القدرة",
+    "600 وات"
+   ],
+   [
+    "السرعات",
+    "3"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:08:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:08:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
  }
 ]

@@ -1,6 +1,30 @@
 [
  {
   "store": "2B",
+  "price": 1749,
+  "list": 2349,
+  "date": "28 ديسمبر 2026",
+  "pages": [
+   {
+    "file": "prices/blenders/moulinex-lm2b3126-2b.html",
+    "store": "2B",
+    "price": 1749,
+    "list": 2349,
+    "date": "28 ديسمبر 2026",
+    "name": "مولينكس LM2B3126 خلاط بلنديو 450 وات 1.5 لتر بمطحنة ومفرمة"
+   },
+   {
+    "file": "prices/fans/ultra-ufs18e2-2b.html",
+    "store": "2B",
+    "price": 1749,
+    "list": 2349,
+    "date": "28 ديسمبر 2026",
+    "name": "ألترا UFS18E2 مروحة ستاند 18 بوصة 5 ريش 80 وات"
+   }
+  ]
+ },
+ {
+  "store": "2B",
   "price": 2399,
   "list": 3199,
   "date": "28 ديسمبر 2026",

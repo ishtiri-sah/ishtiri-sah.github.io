@@ -125,6 +125,16 @@ def main():
                          # web_fetch with a different price than the browser showed for the same URL
                          'method': rec.get('method') or 'browser'})
     if apply and rows:
+        # the page's own log row says how it was read; record that per page so the pass that
+        # logs reads from the page (log-page-reads) can answer the read-method gate too
+        mp = os.path.join(ROOT, 'build', 'data', 'read-methods.json')
+        try:
+            cur = json.load(open(mp, encoding='utf-8'))
+        except (OSError, ValueError):
+            cur = {}
+        for r in rows:
+            cur[r['page']] = {'method': r['method'], 'at': r['read_at']}
+        json.dump(cur, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         # one key for one read: a second run of the same batch is a no-op, not a second row
         import importlib.util
         _spec = importlib.util.spec_from_file_location('readlog', os.path.join(ROOT, 'build', 'readlog.py'))

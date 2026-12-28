@@ -35,9 +35,12 @@ NOTE = ('<div class="unavail" style="border:2px solid #b45309;background:#fff7ed
 
 def main():
     section = arg('--section')
+    only = arg('--slug')
     data = json.load(open(os.path.join(ROOT, 'build', 'data', 'section-%s.json' % section), encoding='utf-8'))
     changed = 0
     for rec in data:
+        if only and rec.get('slug') != only:
+            continue
         p = os.path.join(ROOT, 'prices', section, rec['slug'] + '.html')
         s = open(p, encoding='utf-8').read()
         orig = s

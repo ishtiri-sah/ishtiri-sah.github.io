@@ -26,8 +26,24 @@ READ = re.compile(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})\s*الساعة\s*(\
 SELLER = re.compile(r'البايع\s+([^\s·<]+)')
 
 
+def load_methods():
+    """{page: {method}} — how each price was read, written by the reader that read it.
+
+    28 Dec: the read-method gate asks every row after its cutoff how the price was read, and
+    this pass was writing rows without an answer, so a freshly built page could never pass.
+    """
+    p = os.path.join(ROOT, 'build', 'data', 'read-methods.json')
+    if not os.path.exists(p):
+        return {}
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except ValueError:
+        return {}
+
+
 def main():
     apply = '--apply' in sys.argv
+    methods = load_methods()
     seen = set()
     for line in open(LOG, encoding='utf-8'):
         try:
@@ -49,7 +65,7 @@ def main():
         d, mon, y, hh, mm = int(r.group(1)), r.group(2), int(r.group(3)), int(r.group(4)), int(r.group(5))
         if mon not in M:
             continue
-        if 'مساء' in s.group(1)[r.end():r.end() + 4] and hh < 12:
+        if 'مساء' in s.group(1)[r.end():r.end() + 8] and hh < 12:
             hh += 12
         read_at = '%04d-%02d-%02dT%02d:%02d' % (y, M[mon], d, hh, mm)
         src = re.search(r'https://(?:www\.)?(?:2b|raneen)\.com[^"\'\s<]*', t)
@@ -61,6 +77,7 @@ def main():
                          available=('out' if 'مش متوفر' in s.group(1) else 'in_stock'),
                          read_at=read_at, source=(src.group(0) if src else ''),
                          seller=(sel.group(1) if sel else None),
+                         method=(methods.get(rel) or {}).get('method'),
                          logged_at=datetime.datetime.now().isoformat(timespec='seconds')))
         seen.add((rel, read_at[:10], (src.group(0) if src else '')))
         added += 1

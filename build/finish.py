@@ -410,6 +410,10 @@ GATES = [
     ('schema price visible', ['build/check-price-visibility.py']),
     # the same claim one layer down: the Offer, the Product name and the trail must agree
     # with what the page shows (25 Dec, from the expansion team's pass)
+    # main, 28 Dec: a page builder clones a template, and a template carries the template
+    # product's numbers. This is the gate that stands between a generated page and a push:
+    # every printed price must be the price of its own newest read, with its store and date.
+    ('new page prices', ['build/check-new-page-prices.py']),
     ('schema price parity', ['build/check-schema-price-parity.py']),
     # the meta-versus-box gate cannot see a template's number in both places; the record can:
     # a page's price has to be a price that was read (25 Dec, main)

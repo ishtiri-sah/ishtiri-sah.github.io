@@ -15,6 +15,8 @@ def main():
              else [ROOT / line for line in MANIFEST.read_text().splitlines() if line and not line.startswith('#')])
     changed = 0
     for path in paths:
+        if not path.exists():
+            continue
         source = path.read_text(encoding='utf-8')
         updated = isolate_html(source)
         if source == updated:

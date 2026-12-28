@@ -67,15 +67,27 @@ def dead_targets():
 
 
 def drop_rows(text, needles):
-    """remove the row/list-item that carries any needle, then any bare anchor left behind"""
+    """remove a row or list item only when it carries a LINK to a page that is gone.
+
+    A page that merely mentions the model keeps its mention: the mention is content, the link is
+    what breaks. Matching the anchor first is what keeps this from eating a price box.
+    """
     if not needles:
         return text
+    changed = False
     for n in needles:
-        pat_row = re.compile(r'<(li|tr)[^>]*>(?:(?!</\1>).)*?%s(?:(?!</\1>).)*?</\1>' % re.escape(n), re.S)
-        text = pat_row.sub('', text)
-        pat_a = re.compile(r'<a [^>]*%s[^>]*>(?:(?!</a>).)*?</a>' % re.escape(n), re.S)
-        text = pat_a.sub('', text)
-    return re.sub(r'\n{3,}', '\n\n', text)
+        anchor = re.compile(r'<a [^>]*%s[^>]*>(?:(?!</a>).)*?</a>' % re.escape(n), re.S)
+        if not anchor.search(text):
+            continue
+        for tag in ('li', 'tr'):
+            pat = re.compile(r'<%s[^>]*>(?:(?!<%s|</%s>).)*?%s(?:(?!<%s|</%s>).)*?</%s>'
+                             % (tag, tag, tag, re.escape(n), tag, tag, tag), re.S)
+            if pat.search(text):
+                text = pat.sub('', text)
+                changed = True
+        text = anchor.sub('', text)
+        changed = True
+    return re.sub(r'\n{3,}', '\n\n', text) if changed else text
 
 
 def drop_empty_brand_pages(apply):

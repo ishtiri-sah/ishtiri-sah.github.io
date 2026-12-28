@@ -562,5 +562,269 @@
   "brand": "",
   "avail": true,
   "note": "اللي بيفرق في الشاشة: المقاس والدقة، ومعدل التحديث، ونوع اللوحة، والمنافذ."
+ },
+ {
+  "slug": "lenovo-loq-27-2b",
+  "name": "لينوفو LOQ شاشة ألعاب 27 بوصة FHD 200 هرتز",
+  "price": 7999,
+  "old": 10999,
+  "url": "https://2b.com.eg/ar/lenovo-loq-27-gaming-monitor-fhd-200hz-lunar-grey-68f2gacbeu.html",
+  "img": "img/monitors/lenovo-loq-27.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/l/d/ld153-3.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "لينوفو"
+   ],
+   [
+    "MPN",
+    "68F2GACBEU"
+   ],
+   [
+    "حجم الشاشة",
+    "27 بوصة"
+   ],
+   [
+    "الدقة",
+    "FHD"
+   ],
+   [
+    "معدل التحديث",
+    "200 هرتز"
+   ],
+   [
+    "التصميم",
+    "مسطح"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:02:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:02:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "viewsonic-va24e1-h-2b",
+  "name": "فيوسونيك شاشة ألعاب 24 بوصة FHD 120 هرتز VA24E1-H",
+  "price": 4399,
+  "old": 5899,
+  "url": "https://2b.com.eg/ar/viewsonic-gaming-monitor-24-120hz-basic-flat-full-hd-va24e1-h.html",
+  "img": "img/monitors/viewsonic-va24e1.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/v/i/viewsonic_monitor_va24e1-h.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "فيو سونيك"
+   ],
+   [
+    "MPN",
+    "VA24E1-H"
+   ],
+   [
+    "حجم الشاشة",
+    "24 بوصة"
+   ],
+   [
+    "الدقة",
+    "Full HD"
+   ],
+   [
+    "معدل التحديث",
+    "120 هرتز"
+   ],
+   [
+    "اللوحة",
+    "LED"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:02:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:02:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "lenovo-loq-31-5-2b",
+  "name": "لينوفو LOQ شاشة ألعاب 31.5 بوصة QHD 180 هرتز",
+  "price": 12999,
+  "old": 17799,
+  "url": "https://2b.com.eg/ar/lenovo-loq-31-5-qhd-gaming-monitor-180hz-lunar-grey-68f7gac1eu.html",
+  "img": "img/monitors/lenovo-loq-31-5.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/l/d/ld157-3.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "لينوفو"
+   ],
+   [
+    "MPN",
+    "68F7GAC1EU"
+   ],
+   [
+    "حجم الشاشة",
+    "31.5 بوصة"
+   ],
+   [
+    "الدقة",
+    "QHD"
+   ],
+   [
+    "معدل التحديث",
+    "180 هرتز"
+   ],
+   [
+    "التصميم",
+    "مسطح"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:02:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:02:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "samsung-ls27f320-2b",
+  "name": "سامسونج شاشة 27 بوصة IPS FHD",
+  "price": 5449,
+  "old": 7299,
+  "url": "https://2b.com.eg/ar/samsung-monitor-27-inch-flat-ips-fhd-1-920-x-1-080-ls27f320gauxen.html",
+  "img": "img/monitors/samsung-ls27f320.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/l/s/ls27f320gauxen.png",
+  "specs": [
+   [
+    "الماركة",
+    "سامسونج"
+   ],
+   [
+    "MPN",
+    "LS27F320GAUXEN"
+   ],
+   [
+    "حجم الشاشة",
+    "27 بوصة"
+   ],
+   [
+    "الدقة",
+    "FHD"
+   ],
+   [
+    "اللوحة",
+    "IPS"
+   ],
+   [
+    "التصميم",
+    "مسطح"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:02:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:02:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "samsung-odyssey-24-ls24hg302-2b",
+  "name": "سامسونج أوديسي شاشة ألعاب 24 بوصة FHD 200 هرتز",
+  "price": 6499,
+  "old": 8129,
+  "url": "https://2b.com.eg/ar/samsung-odyssey-24-gaming-monitor-flat-fhd-200hz-ls24hg302emxue.html",
+  "img": "img/monitors/samsung-ls24hg302.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/l/s/ls24hg302emxue.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "سامسونج"
+   ],
+   [
+    "MPN",
+    "LS24HG302EMXUE"
+   ],
+   [
+    "حجم الشاشة",
+    "24 بوصة"
+   ],
+   [
+    "الدقة",
+    "FHD"
+   ],
+   [
+    "معدل التحديث",
+    "200 هرتز"
+   ],
+   [
+    "بلد المنشأ",
+    "فيتنام"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:02:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:02:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "samsung-odyssey-27-ls27hg302-2b",
+  "name": "سامسونج أوديسي شاشة ألعاب 27 بوصة IPS FHD 200 هرتز",
+  "price": 7699,
+  "old": 9629,
+  "url": "https://2b.com.eg/ar/samsung-odyssey-27-gaming-monitor-flat-fhd-ips-200hz-ls27hg302emxue.html",
+  "img": "img/monitors/samsung-ls27hg302.jpg",
+  "img_source": "https://2b.com.eg/media/catalog/product/cache/661473ab953cdcdf4c3b607144109b90/s/a/samsung_odyssey_27__gaming_monitor_flat_fhd__-_ips_-_200hz_-_ls27hg302emxue.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "سامسونج"
+   ],
+   [
+    "MPN",
+    "LS27HG302EMXUE"
+   ],
+   [
+    "حجم الشاشة",
+    "27 بوصة"
+   ],
+   [
+    "الدقة",
+    "FHD"
+   ],
+   [
+    "اللوحة",
+    "IPS"
+   ],
+   [
+    "معدل التحديث",
+    "200 هرتز"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:02:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:02:00+02:00",
+  "store": "2B",
+  "store_label": "2B",
+  "store_host": "2b.com.eg",
+  "brand": "",
+  "avail": true
  }
 ]

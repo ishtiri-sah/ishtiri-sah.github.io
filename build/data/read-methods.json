@@ -414,5 +414,29 @@
  "prices/microwaves/lg-mh8295cis-raneen.html": {
   "method": "browser",
   "at": "2026-12-28T18:01"
+ },
+ "prices/monitors/lenovo-loq-27-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:02"
+ },
+ "prices/monitors/viewsonic-va24e1-h-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:02"
+ },
+ "prices/monitors/lenovo-loq-31-5-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:02"
+ },
+ "prices/monitors/samsung-ls27f320-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:02"
+ },
+ "prices/monitors/samsung-odyssey-24-ls24hg302-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:02"
+ },
+ "prices/monitors/samsung-odyssey-27-ls27hg302-2b.html": {
+  "method": "browser",
+  "at": "2026-12-28T18:02"
  }
 }

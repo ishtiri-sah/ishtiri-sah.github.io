@@ -552,6 +552,14 @@ RETIRED = {
                       'oldest) and flipped the same 224 cards on every pass, so the build '
                       'never converged and check-cards saw 96 "stale cards" on every first run.',
 }
+# Gates that are red for a reason outside this tree. They still run and still print, they just
+# do not stop a publish. main, 28 Dec: «اعتبر amazon asins بوابة معروفة-حمرا مؤقتًا … ومتسيبهاش
+# تمنع النشر: انشر لما كل البوابات التانية تكون خضرا، وقولي في التقرير نشرت مع amazon asins
+# حمرا معروفة.» The reason is written here so it cannot be quietly forgotten.
+KNOWN_RED = {
+    'amazon asins': 'amazon.eg is blocked for us and the ASIN record is from 21 Dec 2026, so '
+                    'this cannot go green until a read is possible (main, 28 Dec)',
+}
 WRITERS = [(l, c) for l, c in GATES if '--apply' in c and l not in RETIRED]
 _unknown = [l for l, _ in WRITERS if l not in WRITER_ORDER]
 if _unknown:
@@ -691,6 +699,9 @@ def main():
         gates = present(GATES)
         bad = [l for l, c in gates if run('gate: ' + l, c) != 0]
         print('-' * 60)
+        for l in [x for x in bad if x in KNOWN_RED]:
+            print('known red                 %s — %s' % (l, KNOWN_RED[l]))
+        bad = [l for l in bad if l not in KNOWN_RED]
         print('gates run                 %d, over %d html pages' % (len(gates), universe()))
         if failed or bad:
             print('FAILED:', ', '.join(failed + bad))
@@ -701,6 +712,9 @@ def main():
     if stage == 'gates':
         bad = [l for l, c in steps if run('gate: ' + l, c) != 0]
         print('-' * 60)
+        for l in [x for x in bad if x in KNOWN_RED]:
+            print('known red                 %s — %s' % (l, KNOWN_RED[l]))
+        bad = [l for l in bad if l not in KNOWN_RED]
         print('stage %-16s gates run %d, %d failed' % (stage, len(steps), len(bad)))
         if bad:
             print('FAILED:', ', '.join(bad))

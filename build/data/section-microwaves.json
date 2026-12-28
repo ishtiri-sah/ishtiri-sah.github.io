@@ -434,5 +434,129 @@
    ]
   ],
   "note": "اللي بيفرق في الميكروويف: السعة باللتر، والقدرة بالوات، وهل فيه شواية أو حمل حراري، ونوع التحكم."
+ },
+ {
+  "slug": "jack-ngm-2002-raneen",
+  "name": "جاك ميكروويف 20 لتر 1200 وات NGM-2002",
+  "price": 3333,
+  "old": 3695,
+  "url": "https://www.raneen.com/ar/el1019401blk-2",
+  "img": "img/microwaves/jack-ngm2002.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/1/6/1614594498_1019401_lkqmtdsqq5jxzyjk_2.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "جاك"
+   ],
+   [
+    "السعة",
+    "20 لتر"
+   ],
+   [
+    "القدرة",
+    "1200 وات"
+   ],
+   [
+    "الضمان",
+    "سنتان"
+   ],
+   [
+    "البائع على رنين",
+    "raneen"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:01:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:01:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "jack-mw25-raneen",
+  "name": "جاك ميكروويف 25 لتر 900 وات MW25-JA21D-S",
+  "price": 4190,
+  "old": 4325,
+  "url": "https://www.raneen.com/ar/el1019420slv",
+  "img": "img/microwaves/jack-mw25.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/7/2/72b4b133-bd82-464b-a257-a9754829da29.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "جاك"
+   ],
+   [
+    "السعة",
+    "25 لتر"
+   ],
+   [
+    "القدرة",
+    "900 وات"
+   ],
+   [
+    "الضمان",
+    "سنتان"
+   ],
+   [
+    "البائع على رنين",
+    "raneen"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:01:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:01:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "",
+  "avail": true
+ },
+ {
+  "slug": "lg-mh8295cis-raneen",
+  "name": "إل جي ميكروويف بشواية 42 لتر 1200 وات MH8295CIS",
+  "price": 12938,
+  "old": 14488,
+  "url": "https://www.raneen.com/ar/lg-42-liters-smart-inverter-microwave-with-grill-silver-1200w",
+  "img": "img/microwaves/lg-mh8295cis.jpg",
+  "img_source": "https://www.raneen.com/media/catalog/product/p/r/product_image_1782718967374_1.jpg",
+  "specs": [
+   [
+    "الماركة",
+    "إل جي"
+   ],
+   [
+    "السعة",
+    "42 لتر"
+   ],
+   [
+    "القدرة",
+    "1200 وات"
+   ],
+   [
+    "شواية",
+    "نعم"
+   ],
+   [
+    "الموديل",
+    "MH8295CIS"
+   ],
+   [
+    "البائع على رنين",
+    "Appliances zone"
+   ]
+  ],
+  "date": "28 ديسمبر 2026",
+  "clock": "6:01:00",
+  "half": "مساءً",
+  "read_at_cairo": "2026-12-28T18:01:00+02:00",
+  "store": "RANEEN",
+  "store_label": "رنين",
+  "store_host": "raneen.com",
+  "brand": "",
+  "avail": true
  }
 ]

@@ -20,7 +20,12 @@ LOG = 'build/data/price-history.jsonl'
 LABEL = re.compile(r'class="plab"[^>]*>\s*السعر على\s*([^<]+)')
 ALIAS = {'2b': '2b', 'b.tech': 'btech', 'btech': 'btech', 'رنين': 'raneen', 'raneen': 'raneen',
          'سامسونج': 'samsung', 'samsung': 'samsung', 'فريش': 'fresh', 'fresh': 'fresh',
-         'أمازون': 'amazon', 'amazon': 'amazon', 'جوميا': 'jumia', 'jumia': 'jumia'}
+         'أمازون': 'amazon', 'amazon': 'amazon', 'جوميا': 'jumia', 'jumia': 'jumia',
+         'بي تك': 'btech', 'بي.تك': 'btech', 'العربي': 'araby', 'araby': 'araby',
+         'alaraby': 'araby', 'راية': 'raya', 'raya': 'raya', 'كارفور': 'carrefour',
+         'carrefour': 'carrefour', 'سامسونج مصر': 'samsung', 'اليكتروستار': 'electrostar',
+         'electrostar': 'electrostar', 'جاك': 'jac', 'jac': 'jac', 'توشيبا': 'toshiba',
+         'toshiba': 'toshiba', 'ال جي': 'lg', 'lg': 'lg'}
 
 
 def norm(s):
@@ -58,9 +63,14 @@ def main():
         on_page = norm(m.group(1))
         rec = reads.get(path)
         if not rec:
+            faults.append('%s: page prints «%s» but no price read is recorded for it'
+                          % (path, m.group(1).strip()))
             continue
         store = norm(rec.get('store'))
-        if on_page and store and on_page != store:
+        if not store:
+            faults.append('%s: page prints «%s» but the read records no store'
+                          % (path, m.group(1).strip()))
+        elif on_page and store and on_page != store:
             faults.append('%s: page says «%s», the read is from «%s»'
                           % (path, m.group(1).strip(), rec.get('store')))
     for f in faults[:15]:

@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 Disallow: /build/
+
+# Google's ad crawler reads a page the same way the search crawler does: nothing here blocks it.
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
 Sitemap: https://ishtiri-sah.github.io/sitemap.xml

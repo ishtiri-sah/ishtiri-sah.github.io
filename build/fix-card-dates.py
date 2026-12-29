@@ -45,7 +45,12 @@ def price_date(text):
 
 def main():
     changed = cards = 0
-    for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+    # main, 30 Dec: a hub inside prices/ carries the same cards as the home page. The writer
+    # walked only the root, so prices/index.html kept a date its own target page had left.
+    pages = sorted(glob.glob(os.path.join(ROOT, '*.html')))
+    pages += sorted(glob.glob(os.path.join(ROOT, 'prices', '*.html')))
+    pages += sorted(glob.glob(os.path.join(ROOT, 'prices', '*', 'index.html')))
+    for path in pages:
         h = open(path, encoding='utf-8').read()
         rel = os.path.basename(path)
 
@@ -55,7 +60,11 @@ def main():
             lm = LINK.search(card)
             if not lm:
                 return card
-            target = os.path.join(ROOT, lm.group(1).split('#')[0])
+            # a link is relative to the page that carries it: prices/index.html links to
+            # «under-15k.html», which lives in prices/, not at the root
+            target = os.path.join(os.path.dirname(path), lm.group(1).split('#')[0])
+            if not os.path.exists(target):
+                target = os.path.join(ROOT, lm.group(1).split('#')[0])
             if os.path.isdir(target):
                 target = os.path.join(target, 'index.html')
             if not os.path.exists(target):
@@ -69,7 +78,10 @@ def main():
             if not found:
                 return card
             page_d = price_date(open(target, encoding='utf-8').read())
-            d = min([x for x in (min(found), page_d) if x] or [])
+            # main, 30 Dec: «الكارت ياخد التاريخ من الصفحة نفسها». The card used to keep the
+            # older of its own date and the page's, so it could sit on a date the page had
+            # already moved past. The page's price-read date wins; the card's is a fallback.
+            d = page_d or min(found)
             if not d:
                 return card
             new_date = dates.fmt_ar(d)

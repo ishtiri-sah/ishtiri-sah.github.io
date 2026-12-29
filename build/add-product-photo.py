@@ -83,8 +83,8 @@ def main():
         try:
             from PIL import Image
             w, h = Image.open(img).size
-            if max(w, h) < 800 or min(w, h) < 480:
-                print('too small for %s: %dx%d (needs a side >= 800 and a side >= 480)' % (page, w, h))
+            if max(w, h) < 600 or min(w, h) < 300:  # main, 29 Dec: largest side >= 600, smallest >= 300
+                print('too small for %s: %dx%d (needs a side >= 600 tall and >= 300 wide)' % (page, w, h))
                 refused += 1; continue
         except ImportError:
             pass

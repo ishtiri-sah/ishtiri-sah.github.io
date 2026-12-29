@@ -1426,74 +1426,74 @@
   "why": "title \"بي.تك\" holds none of 837/14,اريتي,فينتاج"
  },
  "https://btech.com/ar/p/bosch-built-in-hood-90cm-bk-dwk095g60": {
-  "at": 1798314652.9828527,
-  "name": "بوش سيريس 2 DWK095G60",
-  "og": "شفاط بلت ان بوش سيري 2، 90 سم، اسود - DWK095G60 بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c95.html",
+  "name": "بوش سيريس 2 DWK095G60",
   "status": "200",
   "title": "شفاط بلت ان بوش سيري 2، 90 سم، اسود - DWK095G60 بأفضل سعر من بي تك",
-  "why": "matched dwk095g60"
+  "og": "شفاط بلت ان بوش سيري 2، 90 سم، اسود - DWK095G60 بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched dwk095g60",
+  "at": 1798579803.004505
  },
  "https://btech.com/ar/p/castle-electric-meat-grinder-1800w-red-mgp1800": {
-  "at": 1798314653.520822,
-  "name": "كاسيل MGP1800",
-  "og": "مفرمة لحم كهربائية كاسيل، 1800 وات، احمر - MGP1800 بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c97.html",
+  "name": "كاسيل MGP1800",
   "status": "200",
   "title": "مفرمة لحم كهربائية كاسيل، 1800 وات، احمر - MGP1800 بأفضل سعر من بي تك",
-  "why": "matched mgp1800,كاسيل"
+  "og": "مفرمة لحم كهربائية كاسيل، 1800 وات، احمر - MGP1800 بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched mgp1800,كاسيل",
+  "at": 1798579803.1032326
  },
  "https://btech.com/ar/p/fresh-no-frost-deep-freezer-130-liters-silver-fnu-lr250s": {
-  "at": 1798314653.4545877,
-  "name": "فريش Fnu-Lr250s",
-  "og": "ديب فريزر رأسي نوفروست فريش، 130 لتر، 5 ادراج، فضي - Fnu-Lr250s بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c96.html",
+  "name": "فريش Fnu-Lr250s",
   "status": "200",
   "title": "ديب فريزر رأسي نوفروست فريش، 130 لتر، 5 ادراج، فضي - Fnu-Lr250s بأفضل سعر من بي تك",
-  "why": "matched fnu-lr250s,فريش"
+  "og": "ديب فريزر رأسي نوفروست فريش، 130 لتر، 5 ادراج، فضي - Fnu-Lr250s بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched fnu-lr250s,فريش",
+  "at": 1798579803.0790665
  },
  "https://btech.com/ar/p/fresh-paris-builtin-pyramids-hood-90-cm-black-20864": {
-  "at": 1798314652.9201095,
-  "name": "فريش باريس 20864",
-  "og": "شفاط بلت ان فريش باريس هرمي، 90 سم، اسود - 20864 بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c95.html",
+  "name": "فريش باريس 20864",
   "status": "200",
   "title": "شفاط بلت ان فريش باريس هرمي، 90 سم، اسود - 20864 بأفضل سعر من بي تك",
-  "why": "matched 20864,فريش"
+  "og": "شفاط بلت ان فريش باريس هرمي، 90 سم، اسود - 20864 بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched 20864,فريش",
+  "at": 1798579803.0166557
  },
  "https://btech.com/ar/p/general-meat-mincer-240-watt-silver-b250b-4": {
-  "at": 1798314653.7678242,
-  "name": "جنرال B250b-4",
-  "og": "مفرمة لحم جنرال ، 240 وات ، فضي - B250b-4",
-  "ok": true,
   "page": "c97.html",
+  "name": "جنرال B250b-4",
   "status": "200",
   "title": "مفرمة لحم جنرال ، 240 وات ، فضي - B250b-4",
-  "why": "matched b250b-4,جنرال"
+  "og": "مفرمة لحم جنرال ، 240 وات ، فضي - B250b-4",
+  "ok": true,
+  "why": "matched b250b-4,جنرال",
+  "at": 1798579803.8617582
  },
  "https://btech.com/ar/p/jac-oil-heater-2000-watt-black-ngh-3211b": {
-  "at": 1798314650.7412856,
-  "name": "جاك NGH-3211B",
-  "og": "دفاية زيت جاك ، 2000 وات ، اسود - NGH-3211B",
-  "ok": true,
   "page": "c40.html",
+  "name": "جاك NGH-3211B",
   "status": "200",
   "title": "دفاية زيت جاك ، 2000 وات ، اسود - NGH-3211B",
-  "why": "matched ngh-3211b"
+  "og": "دفاية زيت جاك ، 2000 وات ، اسود - NGH-3211B",
+  "ok": true,
+  "why": "matched ngh-3211b",
+  "at": 1798579801.5379865
  },
  "https://btech.com/ar/p/kenwood-meat-grinder-2000-watt-mg700-54": {
-  "at": 1798314653.420558,
-  "name": "كينوود MG700",
-  "og": "مفرمة لحمة من كينوود، 2000 وات- MG700 بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c97.html",
+  "name": "كينوود MG700",
   "status": "200",
   "title": "مفرمة لحمة من كينوود، 2000 وات- MG700 بأفضل سعر من بي تك",
-  "why": "matched mg700,كينوود"
+  "og": "مفرمة لحمة من كينوود، 2000 وات- MG700 بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched mg700,كينوود",
+  "at": 1798579803.4581807
  },
  "https://btech.com/ar/p/lg-built-in-t-shape0hood-60cm-silver-hc7z2425scbkzeec": {
   "at": 1798354162.5168655,
@@ -1536,14 +1536,14 @@
   "why": "no token to compare"
  },
  "https://btech.com/ar/p/samsung-galaxy-s26-fe-256-gb-8-gb-5g-dual-sim-blueberry": {
-  "at": 1798314643.318924,
-  "name": "سامسونج جالكسي S26 FE 256 جيجا",
-  "og": "سامسونج جالكسي S26 FE ، سعة 256 جيجا بايت - بلو بيري | بي تك",
-  "ok": true,
   "page": "c27.html",
+  "name": "سامسونج جالكسي S26 FE 256 جيجا",
   "status": "200",
   "title": "سامسونج جالكسي S26 FE ، سعة 256 جيجا بايت - بلو بيري | بي تك",
-  "why": "matched s26,fe"
+  "og": "سامسونج جالكسي S26 FE ، سعة 256 جيجا بايت - بلو بيري | بي تك",
+  "ok": true,
+  "why": "matched s26,fe",
+  "at": 1798579801.0844772
  },
  "https://btech.com/ar/p/samsung-galaxy-s26-ultra-256-gb-12-gb-5g-dual-sim": {
   "at": 1798314643.156343,
@@ -1556,54 +1556,54 @@
   "why": "title \"بي.تك\" holds none of s26,ultra,256"
  },
  "https://btech.com/ar/p/samsung-galaxy-s26-ultra-256-gb-12-gb-5g-dual-sim-black": {
-  "at": 1798316274.1912227,
-  "name": "سامسونج جالكسي S26 Ultra 256 جيجا",
-  "og": "سامسونج جالكسي S26 الترا ، سعة 256 جيجا بايت ، رام 12 جيجا بايت ، شبكة 5G ، شريحتين - اسود",
-  "ok": true,
   "page": "c28.html",
+  "name": "سامسونج جالكسي S26 Ultra 256 جيجا",
   "status": "200",
   "title": "سامسونج جالكسي S26 الترا ، سعة 256 جيجا بايت ، رام 12 جيجا بايت ، شبكة 5G ، شريحتين - اسود",
-  "why": "matched s26,256"
+  "og": "سامسونج جالكسي S26 الترا ، سعة 256 جيجا بايت ، رام 12 جيجا بايت ، شبكة 5G ، شريحتين - اسود",
+  "ok": true,
+  "why": "matched s26,256",
+  "at": 1798579801.0423923
  },
  "https://btech.com/ar/p/unionaire-deep-freezer-no-frost-205l-5drawers-ufn205lblbads": {
-  "at": 1798314745.1432693,
-  "name": "يونيون اير UFN205LBLBADS",
-  "og": "فريزر رأسي ديجيتال يونيون اير، نوفروست، 205 لتر، 5 ادراج، اسود - UFN205LBLBADS بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c96.html",
+  "name": "يونيون اير UFN205LBLBADS",
   "status": "200",
-  "title": "فريزر رأسي ديجيتال يونيون اير، نوفروست، 205 لتر، 5 ادراج، اسود - UFN205LBLBADS بأفضل سعر من بي تك",
-  "why": "matched ufn205lblbads,يونيون"
+  "title": "",
+  "og": "",
+  "ok": null,
+  "why": "empty title",
+  "at": 1798579803.0104473
  },
  "https://btech.com/ar/p/white-point-deep-freezer-black-wpvf371b": {
-  "at": 1798314653.3837528,
-  "name": "وايت بوينت WPVF371B",
-  "og": "ديب فريزر رأسي وايت بوينت 7 ادراج، اسود - WPVF371B بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c96.html",
+  "name": "وايت بوينت WPVF371B",
   "status": "200",
   "title": "ديب فريزر رأسي وايت بوينت 7 ادراج، اسود - WPVF371B بأفضل سعر من بي تك",
-  "why": "matched wpvf371b,وايت"
+  "og": "ديب فريزر رأسي وايت بوينت 7 ادراج، اسود - WPVF371B بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched wpvf371b,وايت",
+  "at": 1798579803.2326581
  },
  "https://btech.com/ar/p/xiaomi-robot-vacuum-cleaner-5200-mah-black-x20-max": {
-  "at": 1798316274.019109,
-  "name": "شاومي X20 Max",
-  "og": "مكنسة روبوت شاومي، 5200 مللي امبير، اسود - X20 Max بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c73.html",
+  "name": "شاومي X20 Max",
   "status": "200",
-  "title": "مكنسة روبوت شاومي، 5200 مللي امبير، اسود - X20 Max بأفضل سعر من بي تك",
-  "why": "matched x20,max"
+  "title": "",
+  "og": "",
+  "ok": null,
+  "why": "empty title",
+  "at": 1798579802.0148327
  },
  "https://btech.com/ar/p/xiaomi-robot-vacuum-h50-pro-robotic-vacuum-with-self-cleaning-station-white": {
-  "at": 1798316417.192322,
-  "name": "شاومي H50 Pro",
-  "og": "مكنسة روبوت بمحطة تنظيف ذاتي شاومي روبوت فاكيوم H50 برو ، ابيض",
-  "ok": true,
   "page": "c73.html",
+  "name": "شاومي H50 Pro",
   "status": "200",
   "title": "مكنسة روبوت بمحطة تنظيف ذاتي شاومي روبوت فاكيوم H50 برو ، ابيض",
-  "why": "matched h50,شاومي"
+  "og": "مكنسة روبوت بمحطة تنظيف ذاتي شاومي روبوت فاكيوم H50 برو ، ابيض",
+  "ok": true,
+  "why": "matched h50,شاومي",
+  "at": 1798579801.5416722
  },
  "https://btech.com/ar/p/xiaomi-robot-vacuum-h50-pro-with-self-clean-station": {
   "at": 1798314652.0981162,
@@ -1616,14 +1616,14 @@
   "why": "title \"بي.تك\" holds none of h50,pro,شاومي"
  },
  "https://btech.com/ar/p/xiaomi-robot-vacuum-s40-pro-robotic-vacuum-cleaner-white-ov71gl": {
-  "at": 1798316274.19538,
-  "name": "شاومي S40 Pro",
-  "og": "مكنسة روبوت شاومي روبوت فاكيوم S40 برو ، ابيض - OV71GL",
-  "ok": true,
   "page": "c73.html",
+  "name": "شاومي S40 Pro",
   "status": "200",
   "title": "مكنسة روبوت شاومي روبوت فاكيوم S40 برو ، ابيض - OV71GL",
-  "why": "matched s40,شاومي"
+  "og": "مكنسة روبوت شاومي روبوت فاكيوم S40 برو ، ابيض - OV71GL",
+  "ok": true,
+  "why": "matched s40,شاومي",
+  "at": 1798579801.3987079
  },
  "https://btech.com/ar/p/xiaomi-robot-vacuum-s40-pro-white-ov71gl": {
   "at": 1798314652.082807,
@@ -1756,34 +1756,34 @@
   "why": "no token to compare"
  },
  "https://fresh.com.eg/ar/products/fresh-instant-heater-11-kw-1": {
-  "at": 1798314653.0195277,
-  "name": "فريش فوري 11 كيلو وات",
-  "og": "سخان مياة فورى فريش - 11 كيلو وات / تسوق الأن",
-  "ok": true,
   "page": "c91.html",
+  "name": "فريش فوري 11 كيلو وات",
   "status": "200",
   "title": "Fresh.com : سخان مياة فورى فريش - 11 كيلو وات / تسوق الأن",
-  "why": "matched 11,فريش"
+  "og": "سخان مياة فورى فريش - 11 كيلو وات / تسوق الأن",
+  "ok": true,
+  "why": "matched 11,فريش",
+  "at": 1798579802.3142557
  },
  "https://fresh.com.eg/ar/products/fresh-instant-heater-13-5-kw": {
-  "at": 1798314652.9965382,
-  "name": "فريش فوري 13.5 كيلو وات",
-  "og": "سخان مياة فورى فريش - 13.5 كيلو وات / تسوق الأن",
-  "ok": true,
   "page": "c91.html",
+  "name": "فريش فوري 13.5 كيلو وات",
   "status": "200",
   "title": "Fresh.com : سخان مياة فورى فريش - 13.5 كيلو وات / تسوق الأن",
-  "why": "matched 13.5,فريش"
+  "og": "سخان مياة فورى فريش - 13.5 كيلو وات / تسوق الأن",
+  "ok": true,
+  "why": "matched 13.5,فريش",
+  "at": 1798579802.2055585
  },
  "https://fresh.com.eg/ar/products/fresh-instant-heater-9-kw": {
-  "at": 1798314652.9592917,
-  "name": "فريش فوري 9 كيلو وات",
-  "og": "سخان مياة فورى فريش - 9 كيلو وات / تسوق الأن",
-  "ok": true,
   "page": "c91.html",
+  "name": "فريش فوري 9 كيلو وات",
   "status": "200",
   "title": "Fresh.com : سخان مياة فورى فريش - 9 كيلو وات / تسوق الأن",
-  "why": "matched فريش,كيلو"
+  "og": "سخان مياة فورى فريش - 9 كيلو وات / تسوق الأن",
+  "ok": true,
+  "why": "matched فريش,كيلو",
+  "at": 1798579802.342306
  },
  "https://fresh.com.eg/ar/products/fresh-washing-machine-08-kgs-inverter-direct-drive-pc-bls": {
   "at": 1798316799.0991037,
@@ -2976,14 +2976,14 @@
   "why": "status 404"
  },
  "https://www.raneen.com/en/el1136647wit-2": {
-  "at": 1798314651.5790358,
-  "name": "أريستون SPEED EVO 10 NG",
-  "og": "",
-  "ok": true,
   "page": "c42.html",
+  "name": "أريستون SPEED EVO 10 NG",
   "status": "200",
   "title": "Ariston Gas Heater, 10 Liters - White | Raneen.com",
-  "why": "matched 10"
+  "og": "",
+  "ok": true,
+  "why": "matched 10",
+  "at": 1798579802.6878405
  },
  "https://www.realme.com/eg/more-products/realme-c75/specs": {
   "at": 1798316804.7165892,
@@ -3046,34 +3046,34 @@
   "why": "no token to compare"
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07-light-violet-128gb-sm-a075flvhegy/": {
-  "at": 1798314642.953967,
-  "name": "سامسونج جالاكسي A07، 6/128",
-  "og": "سعر ومواصفات جالكسي A07، بنفسجي فاتح 6GB | سامسونج مصر",
-  "ok": true,
   "page": "c26.html",
+  "name": "سامسونج جالاكسي A07، 6/128",
   "status": "200",
   "title": "Galaxy A07 بنفسجي فاتح 128 جيجابايت | سامسونج مصر",
-  "why": "matched a07,سامسونج"
+  "og": "سعر ومواصفات جالكسي A07، بنفسجي فاتح 6GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched a07,سامسونج",
+  "at": 1798579800.7164712
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07s-light-violet-64gb-sm-a077flvdegy/": {
-  "at": 1798314642.1744165,
-  "name": "سامسونج جالاكسي A07s، 4/64",
-  "og": "سعر ومواصفات جالكسي A07s، بنفسجي فاتح 64GB | سامسونج مصر",
-  "ok": true,
   "page": "c22.html",
+  "name": "سامسونج جالاكسي A07s، 4/64",
   "status": "200",
   "title": "سامسونج جالكسي A07s، بنفسجي فاتح 64GB | سامسونج مصر",
-  "why": "matched a07s,سامسونج"
+  "og": "سعر ومواصفات جالكسي A07s، بنفسجي فاتح 64GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched a07s,سامسونج",
+  "at": 1798579799.9456496
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a08-dark-blue-128gb-sm-a085fdbhegy/": {
-  "at": 1798314642.859373,
-  "name": "سامسونج جالاكسي A08، 6/128",
-  "og": "سعر ومواصفات سامسونج جالكسي A08، أزرق داكن 6GB | سامسونج مصر",
-  "ok": true,
   "page": "c26.html",
+  "name": "سامسونج جالاكسي A08، 6/128",
   "status": "200",
   "title": "سامسونج جالكسي A08، أزرق داكن 6GB | سامسونج مصر",
-  "why": "matched a08,سامسونج"
+  "og": "سعر ومواصفات سامسونج جالكسي A08، أزرق داكن 6GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched a08,سامسونج",
+  "at": 1798579801.0434656
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a16-black-128gb-sm-a165fzkdmea/": {
   "at": 1798316803.9758651,
@@ -3086,54 +3086,54 @@
   "why": "no token to compare"
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/": {
-  "at": 1798314642.7359397,
-  "name": "سامسونج جالاكسي A17 5G، 8/256",
-  "og": "Galaxy A17 5G رمادي هاتف ذكي 256GB سعة كبيرة | سامسونج مصر",
-  "ok": true,
   "page": "c25.html",
+  "name": "سامسونج جالاكسي A17 5G، 8/256",
   "status": "200",
   "title": "Galaxy A17 5G رمادي هاتف ذكي 256GB سعة كبيرة | سامسونج مصر",
-  "why": "matched a17,5g"
+  "og": "Galaxy A17 5G رمادي هاتف ذكي 256GB سعة كبيرة | سامسونج مصر",
+  "ok": true,
+  "why": "matched a17,5g",
+  "at": 1798579800.725101
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-light-blue-256gb-sm-a175flbomea/": {
-  "at": 1798314642.3766232,
-  "name": "سامسونج جالاكسي A17، 8/256",
-  "og": "سعر ومواصفات سامسونج A17 أزرق فاتح 256GB | سامسونج مصر",
-  "ok": true,
   "page": "c25.html",
+  "name": "سامسونج جالاكسي A17، 8/256",
   "status": "200",
   "title": "سامسونج جالكسي A17 أزرق فاتح 256GB | سامسونج مصر",
-  "why": "matched a17,سامسونج"
+  "og": "سعر ومواصفات سامسونج A17 أزرق فاتح 256GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched a17,سامسونج",
+  "at": 1798579800.7258828
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/": {
-  "at": 1798314643.0563855,
-  "name": "سامسونج جالاكسي A18، 4/128",
-  "og": "سعر ومواصفات سامسونج جالكسي A18، أزرق فاتح 4GB | سامسونج مصر",
-  "ok": true,
   "page": "c26.html",
+  "name": "سامسونج جالاكسي A18، 4/128",
   "status": "200",
   "title": "سامسونج جالكسي A18، أزرق فاتح 4GB | سامسونج مصر",
-  "why": "matched a18,سامسونج"
+  "og": "سعر ومواصفات سامسونج جالكسي A18، أزرق فاتح 4GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched a18,سامسونج",
+  "at": 1798579800.6584015
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a26-5g-white-256gb-sm-a266bzwjmea/": {
-  "at": 1798314642.2794855,
-  "name": "سامسونج جالاكسي A26 5G، 8/256",
-  "og": "سعر ومواصفات سامسونج A26 5G أبيض 256GB | سامسونج مصر",
-  "ok": true,
   "page": "c23.html",
+  "name": "سامسونج جالاكسي A26 5G، 8/256",
   "status": "200",
   "title": "سامسونج جالكسي A26 5G أبيض 256GB | سامسونج مصر",
-  "why": "matched a26,5g"
+  "og": "سعر ومواصفات سامسونج A26 5G أبيض 256GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched a26,5g",
+  "at": 1798579800.1344879
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g-awesome-white-256gb-sm-a376bzwwmea/": {
-  "at": 1798314642.519908,
-  "name": "سامسونج جالاكسي A37 5G، 12/256",
-  "og": "سعر ومواصفات سامسونج A37 5G أبيض، 256GB/8GB | سامسونج مصر",
-  "ok": true,
   "page": "c23.html",
+  "name": "سامسونج جالاكسي A37 5G، 12/256",
   "status": "200",
   "title": "سامسونج جالكسي A37 5G أبيض، 256GB/8GB | سامسونج مصر",
-  "why": "matched a37,5g"
+  "og": "سعر ومواصفات سامسونج A37 5G أبيض، 256GB/8GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched a37,5g",
+  "at": 1798579800.0500453
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a56-5g-awesome-olive-256gb-sm-a566bzgymea/": {
   "at": 1798316798.547498,
@@ -3146,54 +3146,54 @@
   "why": "no token to compare"
  },
  "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-512gb-sm-a576blbwmea/": {
-  "at": 1798314642.4941146,
-  "name": "سامسونج جالاكسي A57 5G، 12/512",
-  "og": "سعر ومواصفات سامسونج A57 5G ثلجي 512GB/12GB | سامسونج مصر",
-  "ok": true,
   "page": "c24.html",
+  "name": "سامسونج جالاكسي A57 5G، 12/512",
   "status": "200",
   "title": "سامسونج جالكسي A57 5G أزرق ثلجي 512GB/12GB | سامسونج مصر",
-  "why": "matched a57,5g"
+  "og": "سعر ومواصفات سامسونج A57 5G ثلجي 512GB/12GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched a57,5g",
+  "at": 1798579800.5249646
  },
  "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/": {
-  "at": 1798314642.7397578,
-  "name": "سامسونج جالاكسي S25 FE، 8/512",
-  "og": "سعر ومواصفات سامسونج S25 FE أبيض 512GB | سامسونج مصر",
-  "ok": true,
   "page": "c24.html",
+  "name": "سامسونج جالاكسي S25 FE، 8/512",
   "status": "200",
   "title": "سامسونج جالكسي S25 FE أبيض 512GB | سامسونج مصر",
-  "why": "matched s25,fe"
+  "og": "سعر ومواصفات سامسونج S25 FE أبيض 512GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched s25,fe",
+  "at": 1798579800.6912231
  },
  "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blggegy/": {
-  "at": 1798314642.7423422,
-  "name": "سامسونج جالاكسي S26 FE، 8/256",
-  "og": "سامسونج جالكسي S26 FE بيستاشيو 256GB | سامسونج مصر",
-  "ok": true,
   "page": "c24.html",
+  "name": "سامسونج جالاكسي S26 FE، 8/256",
   "status": "200",
   "title": "سامسونج جالكسي S26 FE بيستاشيو 256GB | سامسونج مصر",
-  "why": "matched s26,fe"
+  "og": "سامسونج جالكسي S26 FE بيستاشيو 256GB | سامسونج مصر",
+  "ok": true,
+  "why": "matched s26,fe",
+  "at": 1798579800.0754416
  },
  "https://www.samsung.com/eg/smartphones/galaxy-z-fold8-ultra/buy/?modelCode=SM-F976BZKBEGY": {
-  "at": 1798314643.3261175,
-  "name": "سامسونج جالاكسي Z Fold8 Ultra، 12/256",
-  "og": "سعر ومواصفات سامسونج جالكسي Z Fold8 Ultra | سامسونج مصر",
-  "ok": true,
   "page": "c29.html",
+  "name": "سامسونج جالاكسي Z Fold8 Ultra، 12/256",
   "status": "200",
   "title": "سعر ومواصفات سامسونج جالكسي Z Fold8 Ultra | سامسونج مصر",
-  "why": "matched fold8,ultra"
+  "og": "سعر ومواصفات سامسونج جالكسي Z Fold8 Ultra | سامسونج مصر",
+  "ok": true,
+  "why": "matched fold8,ultra",
+  "at": 1798579801.7972355
  },
  "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/?modelCode=SM-F971BLVBEGY": {
-  "at": 1798314643.2454972,
-  "name": "سامسونج جالاكسي Z Fold8، 12/256",
-  "og": "سعر ومواصفات جالكسي Z Fold8 مع مزايا جالكسي AI | سامسونج مصر",
-  "ok": true,
   "page": "c29.html",
+  "name": "سامسونج جالاكسي Z Fold8، 12/256",
   "status": "200",
   "title": "سعر ومواصفات جالكسي Z Fold8 مع مزايا جالكسي AI | سامسونج مصر",
-  "why": "matched fold8,سامسونج"
+  "og": "سعر ومواصفات جالكسي Z Fold8 مع مزايا جالكسي AI | سامسونج مصر",
+  "ok": true,
+  "why": "matched fold8,سامسونج",
+  "at": 1798579801.35294
  },
  "https://www.samsung.com/eg/tvs/uhd-4k-tv/u8000f-43-inch-crystal-uhd-4k-smart-tv-ua43u8000fuxeg/": {
   "at": 1798316799.3316555,

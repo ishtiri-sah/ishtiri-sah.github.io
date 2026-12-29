@@ -30,6 +30,9 @@ DIFF = re.compile(r'(الفرق بين أرخص واحد وأغلى واحد\s*)
 CHEAPEST = re.compile(r'(أرخصهم\s*)([\d,]+)(\s*جنيه)')
 DEAREST = re.compile(r'(أغلاهم\s*)([\d,]+)(\s*جنيه)')
 THPRICE = re.compile(r'(</th>|<th[^>]*>[^<]*?—\s*)([\d,]+)(\s*جنيه</th>)')
+# the dual form carries no digit: «موديلين» can survive a table that dropped to one model
+DUAL = re.compile(r'(موديلين|منتجين)')
+RANGE = re.compile(r'(من\s*)([\d,]+)(\s*لـ)([\d,]+)(\s*جنيه)')
 
 
 ROW = re.compile(r'<tr\b[^>]*>(.*?)</tr>', re.S)
@@ -74,6 +77,13 @@ def counted(n, word):
 def fix_text(t, n, lo, hi=None):
     """Rewrite the count and the cheapest price wherever this page states them."""
     t = COUNT.sub(lambda m: counted(n, m.group(3)), t, count=1)
+    t = DUAL.sub(lambda m: counted(n, 'موديل' if m.group(1) == 'موديلين' else 'منتج'), t, count=1)
+    if n == 1:
+        # one model has no range: «من 899 لـ1,999» on a page that shows 899 is a false promise
+        t = RANGE.sub(lambda m: 'بسعر %s%s' % (format(lo, ','), m.group(5)), t, count=1)
+    elif hi is not None:
+        t = RANGE.sub(lambda m: '%s%s%s%s%s' % (m.group(1), format(lo, ','), m.group(3),
+                                                format(hi, ','), m.group(5)), t, count=1)
     t = MINPRICE.sub(lambda m: '%s%s%s' % (m.group(1), format(lo, ','), m.group(3)), t, count=1)
     t = CHEAPEST.sub(lambda m: '%s%s%s' % (m.group(1), format(lo, ','), m.group(3)), t, count=1)
     if hi is not None:

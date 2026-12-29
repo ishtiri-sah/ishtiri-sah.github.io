@@ -185,52 +185,6 @@
   "store_line": "السعر هنا من متجر واحد — رنين — مش مقارنة بين متجرين. لو عايز تشوف السعر الحالي على المتجر اضغط الزرار تحت."
  },
  {
-  "slug": "infinix-xp20gt-20000-raneen",
-  "cat": "power-banks",
-  "name": "إنفنيكس <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">XP20</span> GT باور بانك، 20000 مللي أمبير، 3 منافذ",
-  "brand": "إنفنيكس",
-  "price": 1999,
-  "read_at_cairo": "2026-12-18T18:36:36+02:00",
-  "date": "28 ديسمبر 2026",
-  "clock": "8:25:00",
-  "half": "مساءً",
-  "url": "https://www.raneen.com/en/el1149467blk",
-  "store": "رنين",
-  "en_name": "Infinix XP20GT Power Bank, 20000 mAh, 3 Ports, XP20GT - Black",
-  "specs": [
-   [
-    "النوع",
-    "باور بانك سلكي"
-   ],
-   [
-    "السعة",
-    "20000 مللي أمبير"
-   ],
-   [
-    "القدرة",
-    "غير منشورة"
-   ],
-   [
-    "عدد المنافذ",
-    "3"
-   ],
-   [
-    "اللون",
-    "أسود"
-   ],
-   [
-    "الضمان",
-    "سنة"
-   ]
-  ],
-  "img": "img/chargers/infinix-xp20gt-20000-raneen.jpg",
-  "img_source": "https://www.raneen.com/media/catalog/product/b/a/bawr-bank-gt-power-anfnyks-xp20gt-st-20000-mlly-ambyr-bqwt-55-wat-3-mnafdh-aswd_qktlqscyg3dv37zy.jpg",
-  "note": "<p class=\"sub\"><b>لمين الجهاز ده:</b> اللي عايز أكبر سعة في القسم — 20000 مللي أمبير — بـ1,999 جنيه.</p><p class=\"sub\"><b>ومين مايشتريهوش:</b> اللي مش محتاج الضعف ده: 10000 مللي أمبير عندنا بـ449 جنيه.</p><p class=\"sub\"><b>قارنه بإيه:</b> إنفنيكس XP10 PRO نفس الماركة، موديل مختلف، 10000 مللي أمبير بـ899 جنيه — يعني 1,100 جنيه زيادة مقابل ضعف السعة، والاتنين 3 منافذ.</p>",
-  "store_label": "رنين",
-  "store_host": "raneen.com",
-  "store_line": "السعر هنا من متجر واحد — رنين — مش مقارنة بين متجرين. لو عايز تشوف السعر الحالي على المتجر اضغط الزرار تحت."
- },
- {
   "slug": "matrix-mk10-10000-raneen",
   "cat": "power-banks",
   "name": "ماتريكس <span class=\"mdl\" dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">MK10</span> باور بانك، 10000 مللي أمبير، 12 وات",
@@ -533,41 +487,6 @@
    ]
   ],
   "img": "img/phone-accessories/60-1-ac10060w.jpg",
-  "img_source": "",
-  "note": "",
-  "store_label": "رنين",
-  "store_host": "raneen.com",
-  "store_line": "السعر هنا من متجر واحد — رنين — مش مقارنة بين متجرين."
- },
- {
-  "slug": "raneen-6957303883721",
-  "cat": "raneen",
-  "name": "كابل شحن يوجرين، 2 متر، شحن سريع، من USBC إلى USBC PD - اسود",
-  "brand": "",
-  "price": 520,
-  "old": null,
-  "read_at_cairo": "2026-12-20T07:48+02:00",
-  "date": "28 ديسمبر 2026",
-  "clock": "8:25:00",
-  "half": "مساءً",
-  "url": "https://www.raneen.com/ar/6957303883721",
-  "store": "رنين",
-  "en_name": "",
-  "specs": [
-   [
-    "الطول",
-    "2 متر"
-   ],
-   [
-    "التوفر",
-    "ناقص"
-   ],
-   [
-    "المتجر",
-    "رنين"
-   ]
-  ],
-  "img": "img/phone-accessories/6957303883721.jpg",
   "img_source": "",
   "note": "",
   "store_label": "رنين",
@@ -879,41 +798,6 @@
    ]
   ],
   "img": "img/phone-accessories/el1125765blk.jpg",
-  "img_source": "",
-  "note": "",
-  "store_label": "رنين",
-  "store_host": "raneen.com",
-  "store_line": "السعر هنا من متجر واحد — رنين — مش مقارنة بين متجرين."
- },
- {
-  "slug": "raneen-el1125740blk",
-  "cat": "raneen",
-  "name": "باور بانك اوي ، شحن سريع ، 22.5 وات ، 10000 مللي أمبير ، P76K - اسود",
-  "brand": "",
-  "price": 722,
-  "old": null,
-  "read_at_cairo": "2026-12-20T07:48+02:00",
-  "date": "28 ديسمبر 2026",
-  "clock": "8:25:00",
-  "half": "مساءً",
-  "url": "https://www.raneen.com/ar/el1125740blk",
-  "store": "رنين",
-  "en_name": "",
-  "specs": [
-   [
-    "القدرة",
-    "5 وات"
-   ],
-   [
-    "التوفر",
-    "ناقص"
-   ],
-   [
-    "المتجر",
-    "رنين"
-   ]
-  ],
-  "img": "img/phone-accessories/el1125740blk.jpg",
   "img_source": "",
   "note": "",
   "store_label": "رنين",
@@ -1404,32 +1288,6 @@
   "half": "صباحًا",
   "url": "https://www.raneen.com/ar/el1110481wit",
   "img": "img/chargers/el1110481wit.jpg",
-  "img_source": "",
-  "store": "رنين",
-  "specs": [
-   [
-    "التوفر",
-    "متوفر"
-   ],
-   [
-    "المتجر",
-    "رنين"
-   ]
-  ]
- },
- {
-  "slug": "el1110480blk",
-  "cat": "chargers",
-  "name": "شاحن سيارة لانكس",
-  "brand": "",
-  "price": 389,
-  "old": null,
-  "read_at_cairo": "2026-12-21T06:58:00+02:00",
-  "date": "25 ديسمبر 2026",
-  "clock": "7:26:00",
-  "half": "صباحًا",
-  "url": "https://www.raneen.com/ar/el1110480blk",
-  "img": "img/chargers/el1110480blk.jpg",
   "img_source": "",
   "store": "رنين",
   "specs": [
@@ -3836,32 +3694,6 @@
   ]
  },
  {
-  "slug": "generic-45w-super-fast-usb-type-c-charger-with-cable-for-laptops-black",
-  "cat": "chargers",
-  "name": "شاحن فائق السرعة 45 واط مع كابل",
-  "brand": "",
-  "price": 268,
-  "old": null,
-  "read_at_cairo": "2026-12-21T07:05:00+02:00",
-  "date": "28 ديسمبر 2026",
-  "clock": "8:25:00",
-  "half": "مساءً",
-  "url": "https://www.raneen.com/ar/generic-45w-super-fast-usb-type-c-charger-with-cable-for-laptops-black",
-  "img": "img/chargers/generic-45w-super-fast-usb-type-c-charger-with-cable-for-laptops-black.jpg",
-  "img_source": "",
-  "store": "رنين",
-  "specs": [
-   [
-    "التوفر",
-    "متوفر"
-   ],
-   [
-    "المتجر",
-    "رنين"
-   ]
-  ]
- },
- {
   "slug": "20-2-c20eu",
   "cat": "chargers",
   "name": "شاحن حائطي إنفنكس",
@@ -4290,58 +4122,6 @@
   "half": "مساءً",
   "url": "https://www.raneen.com/ar/194644056339-conf",
   "img": "img/chargers/194644056339-conf.jpg",
-  "img_source": "",
-  "store": "رنين",
-  "specs": [
-   [
-    "التوفر",
-    "متوفر"
-   ],
-   [
-    "المتجر",
-    "رنين"
-   ]
-  ]
- },
- {
-  "slug": "6957303848584-conf",
-  "cat": "chargers",
-  "name": "شاحن سيارة يوجرين",
-  "brand": "",
-  "price": 859,
-  "old": null,
-  "read_at_cairo": "2026-12-21T07:07:00+02:00",
-  "date": "28 ديسمبر 2026",
-  "clock": "8:25:00",
-  "half": "مساءً",
-  "url": "https://www.raneen.com/ar/6957303848584-conf",
-  "img": "img/chargers/6957303848584-conf.jpg",
-  "img_source": "",
-  "store": "رنين",
-  "specs": [
-   [
-    "التوفر",
-    "متوفر"
-   ],
-   [
-    "المتجر",
-    "رنين"
-   ]
-  ]
- },
- {
-  "slug": "philips-wall-charger-20w-pd-output-usb-c-charging-port-eu-plug-white",
-  "cat": "chargers",
-  "name": "شاحن حائط فيليبس USB",
-  "brand": "",
-  "price": 491,
-  "old": null,
-  "read_at_cairo": "2026-12-21T07:07:00+02:00",
-  "date": "28 ديسمبر 2026",
-  "clock": "8:25:00",
-  "half": "مساءً",
-  "url": "https://www.raneen.com/ar/philips-wall-charger-20w-pd-output-usb-c-charging-port-eu-plug-white",
-  "img": "img/chargers/philips-wall-charger-20w-pd-output-usb-c-charging-port-eu-plug-white.jpg",
   "img_source": "",
   "store": "رنين",
   "specs": [
@@ -4914,32 +4694,6 @@
   "half": "صباحًا",
   "url": "https://www.raneen.com/ar/el1118247bk1",
   "img": "img/chargers/el1118247bk1.jpg",
-  "img_source": "",
-  "store": "رنين",
-  "specs": [
-   [
-    "التوفر",
-    "متوفر"
-   ],
-   [
-    "المتجر",
-    "رنين"
-   ]
-  ]
- },
- {
-  "slug": "2b-cv067-micro-usb-to-usb-a-connector-10-cm-black-cv-06-7x23x",
-  "cat": "adapters-stations",
-  "name": "محول Micro USB الي USB",
-  "brand": "",
-  "price": 79,
-  "old": null,
-  "read_at_cairo": "2026-12-21T07:09:00+02:00",
-  "date": "25 ديسمبر 2026",
-  "clock": "7:26:00",
-  "half": "صباحًا",
-  "url": "https://www.raneen.com/ar/2b-cv067-micro-usb-to-usb-a-connector-10-cm-black-cv-06-7x23x",
-  "img": "img/chargers/2b-cv067-micro-usb-to-usb-a-connector-10-cm-black-cv-06-7x23x.jpg",
   "img_source": "",
   "store": "رنين",
   "specs": [

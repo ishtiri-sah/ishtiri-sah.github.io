@@ -36,6 +36,15 @@ def main():
         # the «تاريخ السعر» block exists to show the other prices this product had: counting
         # them as a second price today makes every page with a price change fail its own gate
         t = re.sub(r'<!--history:start-->.*?<!--history:end-->', '', t, flags=re.S)
+        # main, 30 Dec: a sentence that announces a change («طلع من 1,549 لـ1,599») names the old
+        # price on purpose. It is the page telling the reader what moved, not a second price on
+        # offer, so it comes out before the scan - the history block above is stripped for the
+        # same reason.
+        t = re.sub(r'[^<>]{0,120}آخر تغيير[^<>]{0,160}', ' ', t)
+        t = re.sub(r'[^<>]{0,60}من\s*\d[\d,\.]*\s*لـ\s*\d[\d,\.]*[^<>]{0,80}', ' ', t)
+        # «قارنه بإيه: … موديل مختلف بـ1,549 جنيه» names another product's price, which can equal
+        # one of this product's old prices by coincidence. It is not a price of this page.
+        t = re.sub(r'<p[^>]*>(?:(?!</p>).)*?(?:قارنه بإيه|موديل مختلف بـ)(?:(?!</p>).)*?</p>', ' ', t, flags=re.S)
         if len(PNUM.findall(t)) != 1:
             continue
         pages += 1

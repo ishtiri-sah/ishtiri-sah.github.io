@@ -214,7 +214,9 @@ GATES = [
     # the lines above a hub table are computed from its rows: they run last, after every step
     # that rewrites a row or a page, or they get overwritten by one of them
     ('schema seller', ['build/sync-schema-seller.py', '--apply']),
+    ('localize product photos', ['build/localize-product-photos.py', '--apply']),
     ('product photos', ['build/add-product-photo.py']),
+    ('product photos on every page', ['build/check-product-images.py']),
     ('hero + sitemap count', ['build/check-hero.py']),
     # main, 23 Dec: a page in the sitemap that the site's own search cannot find
     # main, 23 Dec: a listing page carries the struck-through price - a read must name a product page
@@ -592,6 +594,7 @@ WRITER_ORDER = [
     'table rows marked',
     'related lists pruned',
     'product schema late',
+    'localize product photos',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is
 # not deleting: the script stays, the label leaves the phase, and the list says why.

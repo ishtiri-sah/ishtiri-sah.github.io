@@ -1,41 +1,5 @@
 [
  {
-  "slug": "raml-qitat-doodzy",
-  "name": "رمل فضلات قطط متكتل فائق الامتصاص — دودزي",
-  "price": 218,
-  "old": null,
-  "url": "https://www.raneen.com/ar/doodzycat-litter-white-clumping-cat-litter-multiple-scent-options-ultra-absorbent-low-dust-odor-control-easy-to-clean",
-  "img": "img/pet-supplies/raml-doodzy.jpg",
-  "img_source": "https://www.raneen.com/media/catalog/product/p/r/product_image_1766070304266_1.jpg",
-  "specs": [
-   [
-    "النوع",
-    "رمل فضلات"
-   ],
-   [
-    "متكتل",
-    "نعم"
-   ],
-   [
-    "منخفض الغبار",
-    "نعم"
-   ],
-   [
-    "البائع على رنين",
-    "Varmacy"
-   ]
-  ],
-  "date": "28 ديسمبر 2026",
-  "clock": "5:56:00",
-  "half": "مساءً",
-  "read_at_cairo": "2026-12-28T17:56:00+02:00",
-  "store": "RANEEN",
-  "store_label": "رنين",
-  "store_host": "raneen.com",
-  "brand": "غير محدد",
-  "avail": true
- },
- {
   "slug": "forsha-bukhar-3in1",
   "name": "فرشاة بخار 3 في 1 لإزالة الشعر والتدليك — أبيض",
   "price": 554,

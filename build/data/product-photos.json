@@ -477,5 +477,470 @@
   "alt": "سعر أريستون روبيس RUBIS15VEG، 15 لتر في مصر",
   "img": "img/appliances/ariston-rubis15veg.jpg",
   "source": "https://www.raneen.com/media/catalog/product/5/0/50ccbfc9ce0fadcf24e2ae8697d182dbb5befff9-1sarheelrubis15vl001-1_29flfp7aomhzmftd.jpg"
+ },
+ "prices/car-supplies/esfanga-chanilia-ho1110005.html": {
+  "img": "img/car-supplies/esfanga-chanilia-ho1110005.jpg",
+  "alt": "صورة إسفنجة شانيليا لتنظيف السيارات، 14×20 سم · رمادي",
+  "source": "https://www.raneen.com/ar/ho1110005gry"
+ },
+ "prices/car-supplies/esfanga-chanilia-ho1110006.html": {
+  "img": "img/car-supplies/esfanga-chanilia-ho1110006.jpg",
+  "alt": "صورة إسفنجة شانيليا لتنظيف السيارات، 11×25 سم · رمادي",
+  "source": "https://www.raneen.com/ar/ho1110006gry"
+ },
+ "prices/car-supplies/fota-mikrofiber-ho1136835.html": {
+  "img": "img/car-supplies/fota-mikrofiber-ho1136835.jpg",
+  "alt": "صورة فوطة تنظيف سيارة مايكروفايبر دبل فيس، 38×45 سم",
+  "source": "https://www.raneen.com/ar/ho1136835mc1"
+ },
+ "prices/car-supplies/gowanti-tanzif-15x21.html": {
+  "img": "img/car-supplies/gowanti-tanzif-15x21.jpg",
+  "alt": "صورة جوانتي تنظيف سيارات مايكروفايبر، 15×21 سم · أزرق فاتح",
+  "source": "https://www.raneen.com/ar/ho1136820lbl"
+ },
+ "prices/car-supplies/mohawel-car-150w.html": {
+  "img": "img/car-supplies/mohawel-car-150w.jpg",
+  "alt": "صورة محول كهرباء للسيارة 150 واط، 220 فولت · أسود",
+  "source": "https://www.raneen.com/ar/car-power-adapter-inverter-150w-220v-cup-size-portable-power-power"
+ },
+ "prices/car-supplies/mosnad-ras-tx1140328.html": {
+  "img": "img/car-supplies/mosnad-ras-tx1140328.jpg",
+  "alt": "صورة مسند رأس للسيارة ميموري فوم، 25×25 سم · أسود رمادي",
+  "source": "https://www.raneen.com/ar/tx1140328bk1"
+ },
+ "prices/car-supplies/rafea-yadawiya-ta82008.html": {
+  "img": "img/car-supplies/rafea-yadawiya-ta82008.jpg",
+  "alt": "صورة رافعة يدوية APT، سعة 1.5 طن · أزرق وأحمر",
+  "source": "https://www.raneen.com/ar/ta82008"
+ },
+ "prices/food-processors/kenwood-fdp65-750-raneen.html": {
+  "img": "img/food-processors/kenwood-fdp65-750.jpg",
+  "alt": "صورة كينوود FDP65.750 محضر طعام مالتى برو 1000 وات",
+  "source": "https://www.raneen.com/ar/kenwood-fdp65-750wh-food-processor-multipro-express-1000-watt-silver"
+ },
+ "prices/food-processors/mienta-fp141535a-raneen.html": {
+  "img": "img/food-processors/mienta-fp141535a.jpg",
+  "alt": "صورة ميانتا FP141535A محضر طعام ميل 28 وظيفة 1000 وات",
+  "source": "https://www.raneen.com/ar/fp141535a-conf"
+ },
+ "prices/food-processors/moulinex-fp823125-raneen.html": {
+  "img": "img/food-processors/moulinex-fp823125.jpg",
+  "alt": "صورة مولينكس FP823125 محضر طعام 1000 وات",
+  "source": "https://www.raneen.com/ar/moulinex-fp823125-mini-food-processor-1000-watt-white-el1054154wnb-1"
+ },
+ "prices/food-processors/tornado-fp1000sg-raneen.html": {
+  "img": "img/food-processors/tornado-fp1000sg.jpg",
+  "alt": "صورة تورنيدو FP-1000SG محضر طعام 1000 وات 3 سرعات",
+  "source": "https://www.raneen.com/ar/tornado-fp-1000sg-food-processor-1000-watt-3-speeds-with-2-liter-bowl-silver-1"
+ },
+ "prices/home-supplies/gardal-mash-ho1114685.html": {
+  "img": "img/home-supplies/gardal-mash-ho1114685.jpg",
+  "alt": "صورة جردل مسح بعينين وغطاء وماسحة، 22×19×37 سم · بيج رمادي",
+  "source": "https://www.raneen.com/ar/ho1114685bg1"
+ },
+ "prices/home-supplies/korsi-blastik-ho1139514.html": {
+  "img": "img/home-supplies/korsi-blastik-ho1139514.jpg",
+  "alt": "صورة كرسي بلاستيك، 80×45 سم · بيج",
+  "source": "https://www.raneen.com/ar/ho1139514bg1"
+ },
+ "prices/home-supplies/mezan-lezer-dl332302.html": {
+  "img": "img/home-supplies/mezan-lezer-dl332302.jpg",
+  "alt": "صورة ميزان ليزر ديلي، خطان · أصفر",
+  "source": "https://www.raneen.com/ar/dl332302"
+ },
+ "prices/home-supplies/shanta-fahm-ho1083532.html": {
+  "img": "img/home-supplies/shanta-fahm-ho1083532.jpg",
+  "alt": "صورة شنطة فحم شوي طبيعي، 2.25 كجم · أسود",
+  "source": "https://www.raneen.com/ar/ho1083532red"
+ },
+ "prices/home-supplies/shawya-fahm-ho1048660.html": {
+  "img": "img/home-supplies/shawya-fahm-ho1048660.jpg",
+  "alt": "صورة شواية فحم ستانلس ستيل بالغطاء، 27×20 سم · فضي",
+  "source": "https://www.raneen.com/ar/ho1048660slv"
+ },
+ "prices/home-supplies/shawya-seekh-ho1083840.html": {
+  "img": "img/home-supplies/shawya-seekh-ho1083840.jpg",
+  "alt": "صورة شواية سيخ معدن، 26×38 سم · فضي",
+  "source": "https://www.raneen.com/ar/ho1083840slv"
+ },
+ "prices/home-supplies/tarabeeza-makwa-gohar.html": {
+  "img": "img/home-supplies/tarabeeza-makwa-gohar.jpg",
+  "alt": "صورة ترابيزة مكواة معدن جوهار · رمادي",
+  "source": "https://www.raneen.com/ar/gohar-iron-table-grey"
+ },
+ "prices/home-supplies/tarabeeza-makwa-lorah.html": {
+  "img": "img/home-supplies/tarabeeza-makwa-lorah.jpg",
+  "alt": "صورة ترابيزة مكواة لورا · أبيض",
+  "source": "https://www.raneen.com/ar/lorah-iron-table-white-lwrhom03134"
+ },
+ "prices/irons/kenwood-stp46-raneen.html": {
+  "img": "img/irons/kenwood-stp46.jpg",
+  "alt": "صورة كينوود STP46 مكواة بخار 2000 وات 250 مل",
+  "source": "https://www.raneen.com/ar/el1120419ppr"
+ },
+ "prices/lighting-decor/lambadier-lamstofw3.html": {
+  "img": "img/lighting-decor/lambadier-lamstofw3.jpg",
+  "alt": "صورة لمبادير خشب موسكي، 40×165×40 سم · بيج أوف وايت",
+  "source": "https://www.raneen.com/ar/1-40-165-40-q"
+ },
+ "prices/lighting-decor/nagfa-c440blk-6.html": {
+  "img": "img/lighting-decor/nagfa-c440blk-6.jpg",
+  "alt": "صورة نجفة سقف، 55×50 سم، 6 لمبات · أسود",
+  "source": "https://www.raneen.com/ar/edge-light-ceiling-chandelier-55-50-cm-6-lamps-black"
+ },
+ "prices/lighting-decor/nagfa-rl-ch-l-5.html": {
+  "img": "img/lighting-decor/nagfa-rl-ch-l-5.jpg",
+  "alt": "صورة مجموعة نجفة ليد مودرن، قطعتين، 60×60 سم · ذهبي",
+  "source": "https://www.raneen.com/ar/rl-ch-l-5"
+ },
+ "prices/lighting-decor/natabat-sinaiya-6.html": {
+  "img": "img/lighting-decor/natabat-sinaiya-6.jpg",
+  "alt": "صورة طقم نباتات زينة صناعية في أصص، 6 قطع · أسود وأخضر",
+  "source": "https://www.raneen.com/ar/plastic-planter-pot-6-pieces-black-green"
+ },
+ "prices/lighting-decor/saat-hait-lesirit-12.html": {
+  "img": "img/lighting-decor/saat-hait-lesirit-12.jpg",
+  "alt": "صورة ساعة حائط مضيئة صامتة، 12 إنش · أبيض",
+  "source": "https://www.raneen.com/ar/lesirit-12-inch-luminous-silent-wall-clock-night-light-modern-design-white"
+ },
+ "prices/lighting-decor/saat-hait-mz-ag420blk.html": {
+  "img": "img/lighting-decor/saat-hait-mz-ag420blk.jpg",
+  "alt": "صورة ساعة حائط خشب إم دي إف، 420×40 سم · أسود",
+  "source": "https://www.raneen.com/ar/wall-clock-mdf-wood-420-40-40-0-5-black"
+ },
+ "prices/lighting-decor/tabloo-galleria-110x80.html": {
+  "img": "img/lighting-decor/tabloo-galleria-110x80.jpg",
+  "alt": "صورة تابلوه مطبوع خشب طبيعي، 110×80 سم · متعدد الألوان",
+  "source": "https://www.raneen.com/ar/galleria-tableau-natural-wood-printed-painting-110x80-cm-multicolor-3"
+ },
+ "prices/microwaves/ate-mw25lg003-raneen.html": {
+  "img": "img/microwaves/ate-mw25lg003.jpg",
+  "alt": "صورة إيه تي إيه MW25LG003 ميكروويف بالشواية 25 لتر 1400 وات",
+  "source": "https://www.raneen.com/ar/el1120809blk-2"
+ },
+ "prices/microwaves/fresh-fmw25kc-raneen.html": {
+  "img": "img/microwaves/fresh-fmw25kc.jpg",
+  "alt": "صورة فريش FMW-25KC-SW ميكروويف ديجيتال 25 لتر 850 وات",
+  "source": "https://www.raneen.com/ar/el1139025slv-2"
+ },
+ "prices/microwaves/jack-mw25-raneen.html": {
+  "img": "img/microwaves/jack-mw25.jpg",
+  "alt": "صورة جاك ميكروويف 25 لتر 900 وات MW25-JA21D-S",
+  "source": "https://www.raneen.com/ar/el1019420slv"
+ },
+ "prices/microwaves/jack-ngm-2002-raneen.html": {
+  "img": "img/microwaves/jack-ngm-2002.jpg",
+  "alt": "صورة جاك ميكروويف 20 لتر 1200 وات NGM-2002",
+  "source": "https://www.raneen.com/ar/el1019401blk-2"
+ },
+ "prices/microwaves/jack-ngm-2525-raneen.html": {
+  "img": "img/microwaves/jack-ngm-2525.jpg",
+  "alt": "صورة جاك NGM-2525 ميكروويف 25 لتر 1400 وات",
+  "source": "https://www.raneen.com/ar/el1019420blk-conf"
+ },
+ "prices/microwaves/lg-mh8295cis-raneen.html": {
+  "img": "img/microwaves/lg-mh8295cis.jpg",
+  "alt": "صورة إل جي ميكروويف بشواية 42 لتر 1200 وات MH8295CIS",
+  "source": "https://www.raneen.com/ar/lg-42-liters-smart-inverter-microwave-with-grill-silver-1200w"
+ },
+ "prices/office-furniture/korsi-maktab-a011blk.html": {
+  "img": "img/office-furniture/korsi-maktab-a011blk.jpg",
+  "alt": "صورة كرسي مكتب، 150×60×70 سم · أسود",
+  "source": "https://www.raneen.com/ar/office-chair-150-60-70-cm-black-a011blk"
+ },
+ "prices/office-furniture/korsi-maktab-mfnam591ch.html": {
+  "img": "img/office-furniture/korsi-maktab-mfnam591ch.jpg",
+  "alt": "صورة كرسي مكتب متحرك معدني، 120×50×45 سم · أسود",
+  "source": "https://www.raneen.com/ar/metal-moveable-office-chair-120-50-45-cm-black-mfnam591ch"
+ },
+ "prices/office-furniture/korsi-maktab-verna221blk.html": {
+  "img": "img/office-furniture/korsi-maktab-verna221blk.jpg",
+  "alt": "صورة كرسي مكتب، 105×50×62 سم · أسود",
+  "source": "https://www.raneen.com/ar/office-chair-105-x-50-x-62-cm-black-verna221blk"
+ },
+ "prices/office-furniture/maktab-khashab-aadf06wit.html": {
+  "img": "img/office-furniture/maktab-khashab-aadf06wit.jpg",
+  "alt": "صورة مكتب خشبي، 3 درج، 75×50×120 سم · أبيض",
+  "source": "https://www.raneen.com/ar/wooden-desk-3-drawers-75-50-120-cm-white-1"
+ },
+ "prices/office-furniture/maktab-mdf-1242-woodrate.html": {
+  "img": "img/office-furniture/maktab-mdf-1242-woodrate.jpg",
+  "alt": "صورة مكتب مودرن إم دي إف، درج ورفين، 78×110×50 سم · أبيض",
+  "source": "https://www.raneen.com/ar/modern-mdf-desk-1-drawer-2-shelves-78x110x50cm-white"
+ },
+ "prices/office-furniture/maktab-mdf-da76.html": {
+  "img": "img/office-furniture/maktab-mdf-da76.jpg",
+  "alt": "صورة مكتب خشب إم دي إف، 120×50 سم، رف ودرجين · بني",
+  "source": "https://www.raneen.com/ar/mdf-wood-desk-120-x-50-x-50-cm-1-shelf-2-drawers-brown"
+ },
+ "prices/office-furniture/maktab-steel-abhdesk21.html": {
+  "img": "img/office-furniture/maktab-steel-abhdesk21.jpg",
+  "alt": "صورة مكتب ستيل، 150×150×75 سم · خشبي أسود",
+  "source": "https://www.raneen.com/ar/steel-desk-electrostatic-paint-150-150-75-cm-black-wood"
+ },
+ "prices/office-supplies/aqlam-rasm-80.html": {
+  "img": "img/office-supplies/aqlam-rasm-80.jpg",
+  "alt": "صورة مجموعة أقلام رسم، 80 لون · متعدد الألوان",
+  "source": "https://www.raneen.com/ar/set-of-drawing-pencils-80-colors-multicolor-2"
+ },
+ "prices/office-supplies/casio-fx991arx.html": {
+  "img": "img/office-supplies/casio-fx991arx.jpg",
+  "alt": "صورة آلة حاسبة كاسيو علمية FX-991ARX-W-DT · أسود",
+  "source": "https://www.raneen.com/ar/casio-fx-991arx-w-dt-portable-digital-scientific-calculator-black-2"
+ },
+ "prices/office-supplies/casio-fx991es.html": {
+  "img": "img/office-supplies/casio-fx991es.jpg",
+  "alt": "صورة آلة حاسبة كاسيو علمية FX-991ES، الإصدار الثاني · أسود",
+  "source": "https://www.raneen.com/ar/casio-fx-991es-scientific-calculator-second-edition-black-2"
+ },
+ "prices/office-supplies/dabasa-wadfow-wgu2614.html": {
+  "img": "img/office-supplies/dabasa-wadfow-wgu2614.jpg",
+  "alt": "صورة دباسة يدوية وادفو 3×1، WGU2614 · أزرق برتقالي",
+  "source": "https://www.raneen.com/ar/wadfow-manual-stapler-3-1-wgu2614-blue-orange-6"
+ },
+ "prices/office-supplies/hafza-mostaqat-3adrag.html": {
+  "img": "img/office-supplies/hafza-mostaqat-3adrag.jpg",
+  "alt": "صورة حافظة مستندات مكتبية، 3 أدراج قابلة للقفل، بعجلات · أبيض",
+  "source": "https://www.raneen.com/ar/clipop-rolling-cabinet-lockable-filing-cabinet-with-3-drawers-office-cabinet-with-hanging-file-for-a4-and-documents"
+ },
+ "prices/office-supplies/maktaba-mdf-abyad.html": {
+  "img": "img/office-supplies/maktaba-mdf-abyad.jpg",
+  "alt": "صورة مكتبة خشب إم دي إف، 60×28×84 سم · أبيض",
+  "source": "https://www.raneen.com/ar/atbo013-inhomestore-athomefurnisher"
+ },
+ "prices/office-supplies/maktaba-mdf-boni.html": {
+  "img": "img/office-supplies/maktaba-mdf-boni.jpg",
+  "alt": "صورة مكتبة خشب إم دي إف، 60×28×84 سم · بني",
+  "source": "https://www.raneen.com/ar/atbo011-inhomestore-athomefurnisher"
+ },
+ "prices/office-supplies/marker-48.html": {
+  "img": "img/office-supplies/marker-48.jpg",
+  "alt": "صورة مجموعة أقلام ماركر، 48 قطعة · متعدد الألوان",
+  "source": "https://www.raneen.com/ar/marker-pen-set-48-pieces-multi-colored-2"
+ },
+ "prices/pet-supplies/forsha-bukhar-3in1.html": {
+  "img": "img/pet-supplies/forsha-bukhar-3in1.jpg",
+  "alt": "صورة فرشاة بخار 3 في 1 لإزالة الشعر والتدليك · أبيض",
+  "source": "https://www.raneen.com/ar/daga-cat-steam-brush-3-in-1-pet-hair-remover-massager-off-white"
+ },
+ "prices/pet-supplies/gehaz-mana-nubah.html": {
+  "img": "img/pet-supplies/gehaz-mana-nubah.jpg",
+  "alt": "صورة جهاز منع نباح الكلاب بالموجات فوق الصوتية · أسود",
+  "source": "https://www.raneen.com/ar/dog-barking-prevention-device-ultrasonic-led-lights-black"
+ },
+ "prices/pet-supplies/magrafa-qitat.html": {
+  "img": "img/pet-supplies/magrafa-qitat.jpg",
+  "alt": "صورة مجرفة فضلات القطط مع كيس · قطعة واحدة",
+  "source": "https://www.raneen.com/ar/cat-litter-scoop-with-bag-1-piece"
+ },
+ "prices/pet-supplies/serir-qitat-kahf.html": {
+  "img": "img/pet-supplies/serir-qitat-kahf.jpg",
+  "alt": "صورة سرير قطط بتصميم كهف بأذنين ووسادة، 26 و35 سم · تركواز ووردي",
+  "source": "https://www.raneen.com/ar/mz-cat-bed-house-turquoise-and-pink-striped-cotton-rope-cozy-pet-cave-with-ears-design-indoor-cat-hideout-with-cushion-26-cm-and-35-cm"
+ },
+ "prices/pet-supplies/taam-kelab-alpha-20kg.html": {
+  "img": "img/pet-supplies/taam-kelab-alpha-20kg.jpg",
+  "alt": "صورة طعام جاف كلاب البالغين ألفا بالدجاج، 20 كجم",
+  "source": "https://www.raneen.com/ar/alpha-chicken-dry-dog-food-20kg-adult-life-stage"
+ },
+ "prices/pet-supplies/taam-qitat-alpha-10kg.html": {
+  "img": "img/pet-supplies/taam-qitat-alpha-10kg.jpg",
+  "alt": "صورة طعام جاف قطط البالغين ألفا، 10 كجم",
+  "source": "https://www.raneen.com/ar/alpha-adult-cat-dry-food-poultry-flavour-10-kg-rich-in-omega-3-6"
+ },
+ "prices/pet-supplies/taam-qitat-doodzy-1kg.html": {
+  "img": "img/pet-supplies/taam-qitat-doodzy-1kg.jpg",
+  "alt": "صورة طعام قطط دودزي بالدجاج، 1 كجم",
+  "source": "https://www.raneen.com/ar/doodzy-cat-treats-1kg-protein-rich-chicken-flavor"
+ },
+ "prices/school-supplies/shanta-madrasiya-16-mf.html": {
+  "img": "img/school-supplies/shanta-madrasiya-16-mf.jpg",
+  "alt": "صورة شنطة ظهر مدرسية مايكروفايبر، 16 بوصة، 2 سوستة · أسود",
+  "source": "https://www.raneen.com/ar/ho1160675blk"
+ },
+ "prices/school-supplies/shanta-madrasiya-2s-mc1.html": {
+  "img": "img/school-supplies/shanta-madrasiya-2s-mc1.jpg",
+  "alt": "صورة شنطة ظهر مدرسية للأولاد، 42×30 سم، 2 سوستة مع مقلمة",
+  "source": "https://www.raneen.com/ar/ho1154824mc1"
+ },
+ "prices/school-supplies/shanta-madrasiya-30x38.html": {
+  "img": "img/school-supplies/shanta-madrasiya-30x38.jpg",
+  "alt": "صورة شنطة مدرسية ووتر بروف للأولاد، 30×38 سم، 2 سوستة مع مقلمة",
+  "source": "https://www.raneen.com/ar/ho1154826mc2"
+ },
+ "prices/school-supplies/shanta-madrasiya-3d-31x41.html": {
+  "img": "img/school-supplies/shanta-madrasiya-3d-31x41.jpg",
+  "alt": "صورة شنطة مدرسية ووتر بروف للبنات ثري دي، 31×41 سم، 2 سوستة",
+  "source": "https://www.raneen.com/ar/ho1154802mc1"
+ },
+ "prices/school-supplies/shanta-madrasiya-4s-40x30.html": {
+  "img": "img/school-supplies/shanta-madrasiya-4s-40x30.jpg",
+  "alt": "صورة شنطة ظهر مدرسية مايكروفايبر، 4 سوستة، 40×30 سم مع مقلمة",
+  "source": "https://www.raneen.com/ar/ho1154806mc1"
+ },
+ "prices/school-supplies/shanta-madrasiya-star-fc.html": {
+  "img": "img/school-supplies/shanta-madrasiya-star-fc.jpg",
+  "alt": "صورة شنطة ظهر مدرسية قماش للبنات ستار، 42×29 سم، 3 سوستة · فوشيا",
+  "source": "https://www.raneen.com/ar/ho1116458fc1"
+ },
+ "prices/school-supplies/shanta-madrasiya-waterproof-mv.html": {
+  "img": "img/school-supplies/shanta-madrasiya-waterproof-mv.jpg",
+  "alt": "صورة شنطة ظهر مدرسية ووتر بروف للبنات، 41×33 سم · موف",
+  "source": "https://www.raneen.com/ar/ho1151921mv1"
+ },
+ "prices/school-supplies/shanta-madrasiya-wheels.html": {
+  "img": "img/school-supplies/shanta-madrasiya-wheels.jpg",
+  "alt": "صورة حقيبة مدرسية بعجلات مع حافظة أقلام وحقيبة غداء · وردي",
+  "source": "https://www.raneen.com/ar/girls-pink-school-bag-with-wheels-pencil-case-lunch-bag-ideal-for-school-trips"
+ },
+ "prices/storage-units/coffee-corner-80x30x85.html": {
+  "img": "img/storage-units/coffee-corner-80x30x85.jpg",
+  "alt": "صورة ركن قهوة إم دي إف، 80×30×85 سم · أبيض خشبي",
+  "source": "https://www.raneen.com/ar/woodandmore-coffecorner1"
+ },
+ "prices/storage-units/gazama-craft-sh-1.html": {
+  "img": "img/storage-units/gazama-craft-sh-1.jpg",
+  "alt": "صورة جزامة خشب إم دي إف، 100×90×40 سم · أبيض بيج",
+  "source": "https://www.raneen.com/ar/mdf-shoerack-100x90x40-cm-white-beige"
+ },
+ "prices/storage-units/gazama-elbassant-da-86.html": {
+  "img": "img/storage-units/gazama-elbassant-da-86.jpg",
+  "alt": "صورة جزامة خشب إم دي إف، 160×100×30 سم · أبيض بيج",
+  "source": "https://www.raneen.com/ar/elbassant-da-86"
+ },
+ "prices/storage-units/gazama-hadymix-11011.html": {
+  "img": "img/storage-units/gazama-hadymix-11011.jpg",
+  "alt": "صورة جزامة شيب بورد، درفتين، 30×60×90 سم · بني",
+  "source": "https://www.raneen.com/ar/chipboard-shoe-rack-2-doors-60x30x90-cm-brown"
+ },
+ "prices/storage-units/gazama-mp1011.html": {
+  "img": "img/storage-units/gazama-mp1011.jpg",
+  "alt": "صورة جزامة خشبية إم دي إف، 90×120×35 سم · بني أبيض",
+  "source": "https://www.raneen.com/ar/mp1011"
+ },
+ "prices/storage-units/gazama-mzshrack1brw.html": {
+  "img": "img/storage-units/gazama-mzshrack1brw.jpg",
+  "alt": "صورة جزامة خشب إم دي إف، 120×100×40 سم · بني",
+  "source": "https://www.raneen.com/ar/hall-shoe-racks-mdf-wood-120-100-40-brown-mzshrack1brw-1"
+ },
+ "prices/storage-units/gazama-rate-sh-1.html": {
+  "img": "img/storage-units/gazama-rate-sh-1.jpg",
+  "alt": "صورة جزامة خشب شيب بورد، 60×87×31 سم · بني",
+  "source": "https://www.raneen.com/ar/rate-sh-1"
+ },
+ "prices/storage-units/wedha-adrag-1151.html": {
+  "img": "img/storage-units/wedha-adrag-1151.jpg",
+  "alt": "صورة وحدة أدراج خشب إم دي إف، 120×80×40 سم · بني",
+  "source": "https://www.raneen.com/ar/mdf-wooden-shoe-rack-120-80-40-cm-brown-1"
+ },
+ "prices/tools-equipment/bensa-total-tht110806p.html": {
+  "img": "img/tools-equipment/bensa-total-tht110806p.jpg",
+  "alt": "صورة بنسة توتال 8 بوصة THT110806P · أخضر فضي",
+  "source": "https://www.raneen.com/ar/total-tht110806p-combination-pliers-8-inch-green-silver-2"
+ },
+ "prices/tools-equipment/dabasa-total-tht31143.html": {
+  "img": "img/tools-equipment/dabasa-total-tht31143.jpg",
+  "alt": "صورة دباسة 3 في 1 توتال THT31143 · أخضر فضي",
+  "source": "https://www.raneen.com/ar/total-tht31143-3-in-1-staple-gun-green-silver-2"
+ },
+ "prices/tools-equipment/gehaz-naht-tg2006.html": {
+  "img": "img/tools-equipment/gehaz-naht-tg2006.jpg",
+  "alt": "صورة جهاز نحت توتال، 149 قطعة TG2006 · أزرق",
+  "source": "https://www.raneen.com/ar/total-sculpting-machine-149-pieces-tg2006-blue"
+ },
+ "prices/tools-equipment/methqab-dl-dz12-4a2.html": {
+  "img": "img/tools-equipment/methqab-dl-dz12-4a2.jpg",
+  "alt": "صورة مثقاب كهربائي ديلي DL-DZ12-4A2 · أصفر",
+  "source": "https://www.raneen.com/ar/dl-dz12-4a2"
+ },
+ "prices/tools-equipment/shanta-edda-crown-ck10.html": {
+  "img": "img/tools-equipment/shanta-edda-crown-ck10.jpg",
+  "alt": "صورة شنطة عدة بشنيور كراون، 13 مم، 98 قطعة · متعدد الألوان",
+  "source": "https://www.raneen.com/ar/crown-ck10-xa98-tools-bag-with-drill-13-mm-98-peices-multicolor-ck10xa98mlc-2"
+ },
+ "prices/tools-equipment/shanyor-ingco-id6808.html": {
+  "img": "img/tools-equipment/shanyor-ingco-id6808.jpg",
+  "alt": "صورة شنيور إنجكو ID6808 بقوة 680 واط · أصفر رمادي",
+  "source": "https://www.raneen.com/ar/ingco-id6808-professional-percussion-drill-680-watt-corded-electric-screwdriver-chuck-yellow-grey"
+ },
+ "prices/tools-equipment/tqm-allen-hhk11091.html": {
+  "img": "img/tools-equipment/tqm-allen-hhk11091.jpg",
+  "alt": "صورة طقم ألنكيه إنجكو، 9 قطع · فضي",
+  "source": "https://www.raneen.com/ar/ingco-hhk11091-allen-key-set-9-pieces-silver-2"
+ },
+ "prices/tools-equipment/tqm-banat-akdb1125.html": {
+  "img": "img/tools-equipment/tqm-banat-akdb1125.jpg",
+  "alt": "صورة طقم بنط إنجكو، 12 قطعة AKDB1125 · ذهبي",
+  "source": "https://www.raneen.com/ar/ingco-akdb1125-drill-bits-set-12-pieces-gold-4"
+ },
+ "prices/printers/canon-pixma-g3480-2b.html": {
+  "img": "img/printers/canon-pixma-g3480.jpg",
+  "alt": "صورة كانون بيكسما G3480 طابعة الكل في واحد واي فاي",
+  "source": "https://2b.com.eg/ar/canon-pixma-g3480-3-1-all-in-one-wi-fi-printer.html"
+ },
+ "prices/printers/epson-ecotank-l3250-2b.html": {
+  "img": "img/printers/epson-ecotank-l3250.jpg",
+  "alt": "صورة ايبسون ايكو تانك L3250 طابعة الكل في واحد بواي فاي",
+  "source": "https://2b.com.eg/ar/epson-l3250-printer-eco-tank-a4-wi-fi-all-in-one-ink-tank-black.html"
+ },
+ "prices/appliances/refrigerators/samsung-bespoke-ai-sbs-641l.html": {
+  "img": "img/appliances/samsung-bespoke-ai-sbs-641l.jpg",
+  "alt": "صورة سامسونج بيسپوك AI سايد باي سايد SpaceMax، 641 لتر",
+  "source": "https://www.samsung.com/eg/refrigerators/side-by-side/refrigerator-sbs-rs90f-basic-641l-silver-rs70f64katmr/"
+ },
+ "prices/mobiles/samsung-galaxy-a18.html": {
+  "img": "img/mobiles/samsung-galaxy-a18.jpg",
+  "alt": "صورة سامسونج جالاكسي A18",
+  "source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/"
+ },
+ "prices/mobiles/samsung-galaxy-s25-fe.html": {
+  "img": "img/mobiles/samsung-galaxy-s25-fe.jpg",
+  "alt": "صورة سامسونج جالاكسي S25 FE",
+  "source": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/"
+ },
+ "prices/models/samsung-galaxy-a36-256.html": {
+  "img": "img/models/samsung-galaxy-a36-256.jpg",
+  "alt": "صورة سامسونج جالكسي A36، 256 جيجا، رام 8، 4G",
+  "source": "https://btech.com/ar/p/samsung-galaxy-a36-256gb-8gb-ram-4g-dual-sim-awesome-black"
+ },
+ "c29.html": {
+  "img": "img/mobiles/samsung-galaxy-z-fold8.jpg",
+  "alt": "صورة سامسونج جالاكسي Z Fold8",
+  "source": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/"
+ },
+ "c44.html": {
+  "img": "img/appliances/samsung-ua43f6000.jpg",
+  "alt": "صورة سامسونج UA43F6000 43 بوصة",
+  "source": "https://www.samsung.com/eg/tvs/full-hd-tv/f6000-43-inch-ua43f6000fuxeg/"
+ },
+ "prices/appliances/washers/samsung-bespoke-ai-combo-22kg.html": {
+  "img": "img/appliances/samsung-bespoke-ai-combo-22kg.jpg",
+  "alt": "صورة سامسونج غسالة ومجفف بيسپوك AI، 22 كجم",
+  "source": "https://www.samsung.com/ar/washers-and-dryers/washer-dryer-combo/wd8000dk-combo--all-in-one-combo-super-speed-22kg-gray-wd22db8995bzbg/"
+ },
+ "prices/watches/women/q-q-vq68j008y-round-analog-casual-watch-for-women-l-40-48-mm-red.html": {
+  "img": "img/watches/q-q-vq68j008y-round-analog-casual-watch-for-women-l-40-48-mm-red.jpg",
+  "alt": "صورة ساعة كاجوال للنساء انالوج دائرية كيو اند كيو، L /40 - 48 ملم، VQ68J008Y - احمر",
+  "source": "https://www.raneen.com/ar/q-q-vq68j008y-round-analog-casual-watch-for-women-l-40-48-mm-red"
+ },
+ "prices/watches/women/fashion-casio-analog-casual-watch-for-women-stainless-steel-strap-silver.html": {
+  "img": "img/watches/fashion-casio-analog-casual-watch-for-women-stainless-steel-strap-silver.jpg",
+  "alt": "صورة ساعة كاجوال انالوج كاسيو للنساء، سوار ستانلس ستيل - فضي",
+  "source": "https://www.raneen.com/ar/fashion/casio-analog-casual-watch-for-women-stainless-steel-strap-silver"
+ },
+ "prices/watches/women/fashion-seifco-analog-dress-watch-for-women-stainless-steel-strap-gold.html": {
+  "img": "img/watches/fashion-seifco-analog-dress-watch-for-women-stainless-steel-strap-gold.jpg",
+  "alt": "صورة ساعة انالوج سيفكو للنساء، سوار ستانلس ستيل - ذهبى",
+  "source": "https://www.raneen.com/ar/fashion/seifco-analog-dress-watch-for-women-stainless-steel-strap-gold"
+ },
+ "prices/watches/women/fashion-women-vavc-analog-buckle-watch-for-unisex-stainless-steel-strap-silver.html": {
+  "img": "img/watches/fashion-women-vavc-analog-buckle-watch-for-unisex-stainless-steel-strap-silver.jpg",
+  "alt": "صورة ساعة انالوج فافسي للجنسين، سوار ستانلس ستيل - فضي",
+  "source": "https://www.raneen.com/ar/fashion/women/vavc-analog-buckle-watch-for-unisex-stainless-steel-strap-silver"
+ },
+ "prices/watches/women/vavc-analog-buckle-watch-for-unisex-stainless-steel-strap-gold.html": {
+  "img": "img/watches/vavc-analog-buckle-watch-for-unisex-stainless-steel-strap-gold.jpg",
+  "alt": "صورة ساعة انالوج فافسي للجنسين، سوار ستانلس ستيل - ذهبى",
+  "source": "https://www.raneen.com/ar/vavc-analog-buckle-watch-for-unisex-stainless-steel-strap-gold"
  }
 }

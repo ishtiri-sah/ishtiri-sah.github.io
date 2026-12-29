@@ -9,9 +9,19 @@ Computed from the linked page, never typed.
 
     python3 build/check-review-dates.py
 """
-import os, re, sys
+import importlib.util, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# main, 30 Dec: the card's «آخر مراجعة» is the price-read date of the page it links to, not the
+# newest date anywhere on that page. Reading max(date) counted the page's own «آخر تحديث» line,
+# so a page that had merely been edited looked newer than its prices and the card looked wrong.
+# The writer and this gate now ask the same function, so they cannot disagree again.
+_spec = importlib.util.spec_from_file_location(
+    'card_dates', os.path.join(ROOT, 'build', 'fix-card-dates.py'))
+card_dates = importlib.util.module_from_spec(_spec)
+sys.path.insert(0, os.path.join(ROOT, 'build'))
+_spec.loader.exec_module(card_dates)
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
@@ -45,9 +55,10 @@ def main():
                 target = os.path.join(target, 'index.html')
             if not os.path.exists(target):
                 continue
-            want = newest(target)
+            want = card_dates.price_date(open(target, encoding='utf-8').read())
             if not want:
                 continue
+            want = (want.year, want.month, want.day)
             got = (int(m.group(4)), M.get(m.group(3)), int(m.group(2)))
             if got != want:
                 faults.append('%s: card «آخر مراجعة» %s-%02d-%02d but %s says %s-%02d-%02d'
@@ -61,11 +72,20 @@ def main():
         if not os.path.exists(p):
             continue
         text = open(p, encoding='utf-8').read()
-        own = newest(p)
+        own = card_dates.price_date(open(p, encoding='utf-8').read())
+        own = (own.year, own.month, own.day) if own else None
         # a card's own line is the linked page's read, already checked above: skip it here
-        spans = [(c.start(), c.end()) for c in CARD.finditer(text)]
+        # every «آخر مراجعة» inside a card belongs to the page that card links to, and is
+        # checked above. The card regex only reaches 600 characters past the link, so the
+        # article block itself is the span that decides what is "elsewhere".
+        spans = [(c.start(), c.end()) for c in re.finditer(r'<article\b.*?</article>', text, re.S)]
+        # a meta description names one section and its own read date («موبايلات سامسونج …
+        # آخر مراجعة 29 ديسمبر»), so it is not the hub's own byline and is not compared here.
+        metas = [(c.start(), c.end()) for c in re.finditer(r'<meta\b[^>]*>', text)]
         for m in re.finditer(r'آخر مراجعة(?: للأسعار)?:?\s*(\d{1,2})\s+(\S+)\s+(\d{4})', text):
             if m.group(2) not in M:
+                continue
+            if any(a <= m.start() < b for a, b in metas):
                 continue
             if any(a <= m.start() < b for a, b in spans):
                 continue

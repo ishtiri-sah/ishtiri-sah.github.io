@@ -20,6 +20,8 @@ STEPS = [
     # restore runs FIRST: every later writer (description, meta, schema, claims) then reads a
     # page that shows its number, and recomputes the text that used to say «مش منشور».
     ('old prices hidden', ['build/strip-old-prices.py', '--apply', '--restore-all']),
+    # the words follow the number: a page that shows a price may not say it has none
+    ('price claims follow the box', ['build/show-price-claims.py', '--apply']),
     ('guide price lines', ['build/add-guide-prices.py', '--apply']),
     # hub rows first: the rows carry the newest read, and the blocks below quote those rows
     # a hub needs a row for every page in its folder before anything quotes those rows

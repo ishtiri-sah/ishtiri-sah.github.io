@@ -1,53 +1,71 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Gate: no page may show a price whose newest read is older than 7 days.
+"""Gate: a price on record is never hidden, and a price on the page always carries its day.
 
-strip-old-prices.py hides such a number; this gate is what stops it coming back through a build
-step that writes a price without a fresh read.
+main, 29 Dec: «السعر مايتشالش أبدًا لأن قرايته قديمة. الرقم يفضل والتاريخ جنبه، والصفحة تروح
+طابور قراية». So the old rule (hide anything older than 7 days) is reversed:
+
+  * a page that hides its price while the record behind its box holds one -> fault
+  * a page that shows a number with no read day next to it            -> fault
+  * a page that shows a dated price read more than 7 days ago         -> not a fault; counted
+    as due for a read, which is what puts it in the read queue
+
+    python3 build/check-old-prices.py
 """
 import datetime
 import glob
+import importlib.util
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+spec = importlib.util.spec_from_file_location('pt', os.path.join(ROOT, 'build', 'pricetruth.py'))
+pt = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pt)
+
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
 READ = re.compile(r'مقروء\s*(\d{1,2})\s+(\S+)\s+(\d{4})')
 SHOWN = re.compile(r'<p class="pnum"(?![^>]*data-stale)[^>]*>\s*([\d,]+)\s*جنيه')
+BOX = re.compile(r'<div class="pbx"[^>]*>(.*?)</div>', re.S)
+PBTN = re.compile(r'class="pbtn" href="(https?://[^"]+)"')
 
 
 def main():
     now = datetime.datetime.now()
-    faults = shown = hidden = 0
-    pages = 0
+    recs = pt.load()
+    faults = shown = hidden = due = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         t = open(path, encoding='utf-8').read()
         flat = t.translate(AR)
-        # an out-of-stock page keeps its dated price on purpose: it is not a current price, it is
-        # the last one seen, and the notice above it says so
+        box = BOX.search(t)
+        btn = PBTN.search(box.group(1)) if box else None
+        rec = pt.newest_by_url(recs, btn.group(1)) if btn else None
         if 'unavailable-notice' in t:
             continue
         if 'data-stale="1"' in t:
             hidden += 1
+            if rec and rec.get('price'):
+                faults += 1
+                print(' %s: hides a price the record holds (%s, read %s)'
+                      % (rel, '{:,}'.format(int(rec['price'])), (rec.get('read_at') or '')[:10]))
+            continue
         if not SHOWN.search(t):
             continue
-        pages += 1
+        shown += 1
         ds = [datetime.date(int(y), M[m], int(d)) for d, m, y in READ.findall(flat) if m in M]
         if not ds:
+            faults += 1
+            print(' %s: shows a price with no read day next to it' % rel)
             continue
-        shown += 1
         age = now - datetime.datetime.combine(max(ds), datetime.time())
         if age > datetime.timedelta(days=7):
-            faults += 1
-            if faults <= 15:
-                print(' %s: shows a price read %d days ago (%s)'
-                      % (rel, age.days, max(ds).isoformat()))
-    print('old prices: %d pages show a price · %d pages hide one · %d faults (limit 7d)'
-          % (shown, hidden, faults))
+            due += 1
+    print('old prices: %d show a dated price · %d due for a read (older than 7d) · '
+          '%d hide one · %d faults' % (shown, due, hidden, faults))
     return 1 if faults else 0
 
 

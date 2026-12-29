@@ -26,6 +26,9 @@ PRICE_CELL = re.compile(r'<td[^>]*class="[^"]*\bnum\b[^"]*"[^>]*>\s*([\d,]+(?:\.
 PRICE_LABEL = re.compile(r'<td[^>]*data-label="[^"]*السعر[^"]*"[^>]*>\s*([\d,]+(?:\.\d+)?)\s*جنيه')
 PRICE_PNUM = re.compile(r'<p class="pnum">\s*([\d,]+(?:\.\d+)?)')
 PRICE_BLOCK = re.compile(r'class="priceline"><b>([\d,]+)')
+# the hub says «بسعر 99 جنيه» rather than putting the number in a price cell, so a page that
+# names its cheapest product in prose looked like it had no price at all (29 Dec)
+PRICE_BESEAR = re.compile(r'بسعر\s*([\d,]+(?:\.\d+)?)\s*جنيه')
 
 # a claim about the whole market is not something this site can know: it holds prices read off
 # the merchant pages it follows, which is not the market. Without a named outside source it is a
@@ -79,6 +82,7 @@ def main():
         prices += [num(m.group(1)) for m in PRICE_LABEL.finditer(t.translate(AR))]
         prices += [num(m.group(1)) for m in PRICE_PNUM.finditer(t.translate(AR))]
         prices += [num(m.group(1)) for m in PRICE_BLOCK.finditer(t.translate(AR))]
+        prices += [num(m.group(1)) for m in PRICE_BESEAR.finditer(t.translate(AR))]
         prices = [x for x in prices if x]
         if not prices:
             unchecked.append(rel)

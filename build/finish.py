@@ -432,6 +432,9 @@ GATES = [
     # then measure
     ('product schema late', ['build/restore-product-schema.py', '--apply']),
     ('product node', ['build/check-product-node.py']),
+    # main, 29 Dec: two prices were corrected and the sentences that subtract them kept the old
+    # results on the live site. Every gate read the prices; none read the sentences built on them.
+    ('derived numbers', ['build/check-derived-numbers.py']),
     # the meta-versus-box gate cannot see a template's number in both places; the record can:
     # a page's price has to be a price that was read (25 Dec, main)
     ('price matches record', ['build/check-price-matches-record.py']),

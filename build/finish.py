@@ -16,6 +16,10 @@ import sys
 STEPS = [
     # 1. text the pages already carry, normalised and made consistent
     ('model code direction', ['build/normalize-model-bidi.py']),
+    # main, 29 Dec: «السعر المخفي عيب كبير». A dated price stays on the page at any age, so the
+    # restore runs FIRST: every later writer (description, meta, schema, claims) then reads a
+    # page that shows its number, and recomputes the text that used to say «مش منشور».
+    ('old prices hidden', ['build/strip-old-prices.py', '--apply', '--restore-all']),
     ('guide price lines', ['build/add-guide-prices.py', '--apply']),
     # hub rows first: the rows carry the newest read, and the blocks below quote those rows
     # a hub needs a row for every page in its folder before anything quotes those rows
@@ -293,9 +297,6 @@ GATES = [
     ('duplicate headings', ['build/check-duplicate-headings.py']),
     ('cheapest claims', ['build/audit-cheapest-claims.py']),
     ('price attrs', ['build/add-price-attrs.py', '--apply']),
-    # main, 29 Dec: «السعر المخفي عيب كبير». A dated price stays on the page at any age; the
-    # pass now only restores what it hid before and reports the pages due for a read.
-    ('old prices hidden', ['build/strip-old-prices.py', '--apply', '--restore-all']),
     # main, 22 Dec: an unavailable product KEEPS its dated price (this step used to take it off,
     # which is the rule main reversed). The buy button is what goes.
     # a hidden price must not leave a price or a read date in the snippet

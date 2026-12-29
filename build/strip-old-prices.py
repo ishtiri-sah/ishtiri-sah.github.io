@@ -33,11 +33,15 @@ def newest_read(text):
 
 
 def main():
-    days = 7  # main, 22 Dec: a dated 3-day-old price is honest; a price with no date is not
+    # main, 29 Dec: «السعر المخفي عيب كبير». A dated price is honest at any age - the date sits
+    # next to the number. So this pass no longer hides a live product's price unless someone asks
+    # for a limit explicitly with --days; it restores every block it ever hid, and the pages whose
+    # read is past the limit go to the read queue instead.
+    days = 100000
     if '--days' in sys.argv:
         days = int(sys.argv[sys.argv.index('--days') + 1])
     apply = '--apply' in sys.argv
-    restore_oos = '--restore-oos' in sys.argv
+    restore_oos = '--restore-oos' in sys.argv or '--restore-all' in sys.argv
     now = datetime.datetime.now()
     saved = json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
     # an out-of-stock page keeps its dated price: the reader needs to know what it cost, and
@@ -47,13 +51,20 @@ def main():
     if restore_oos:
         # a page that is out of stock keeps its dated price: put back every block this pass
         # would have hidden, so the reader still sees what the product cost
-        for key in oos:
-            rel = 'prices/%s.html' % key
+        keys = list(saved) if '--restore-all' in sys.argv else list(oos)
+        for key in keys:
+            rel = key if key.startswith('prices/') else 'prices/%s.html' % key
             path = os.path.join(ROOT, rel)
             if not os.path.exists(path) or rel not in saved:
                 continue
             t = open(path, encoding='utf-8').read()
             if PLACE not in t:
+                continue
+            block = saved.get(rel) or ''
+            # a block with no read date next to its number is not a price we may show: the
+            # site's rule is a number only with the day it was read (main, 21 Dec). Those pages
+            # keep the placeholder and go to the read queue.
+            if not READ.search(block.translate(AR)):
                 continue
             open(path, 'w', encoding='utf-8').write(t.replace(PLACE, saved.pop(rel), 1))
             restored += 1

@@ -650,5 +650,17 @@
  "prices/dispensers/hyundai-hyu-582s-2b.html": {
   "method": "browser",
   "at": "2026-12-28T19:13"
+ },
+ "prices/mobiles/samsung-galaxy-a17.html": {
+  "method": "browser",
+  "at": "2026-12-29T10:44"
+ },
+ "prices/monitors/lenovo-legion-27-10-2b.html": {
+  "method": "browser",
+  "at": "2026-12-29T10:44"
+ },
+ "prices/monitors/lenovo-legion-25-10-2b.html": {
+  "method": "browser",
+  "at": "2026-12-29T10:44"
  }
 }

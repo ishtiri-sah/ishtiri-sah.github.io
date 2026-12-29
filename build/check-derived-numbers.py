@@ -17,6 +17,11 @@ Each sentence is recomputed from the prices in the same section, never from a ty
 A sentence that names a product the page does not price, or a difference with no prices to
 recompute from, is a fault too: a gate that cannot check a claim must not pass it.
 
+Standing rule (main, 29 Dec): every sentence that carries a worked-out number or a percentage,
+and every «قبل الخصم», has to be covered here. A new kind of sentence is added to this gate before
+the page is published, never after — and a sentence the gate cannot tie to a source fails instead
+of passing quietly.
+
     python3 build/check-derived-numbers.py
 """
 import glob

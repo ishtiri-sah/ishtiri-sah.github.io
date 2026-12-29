@@ -436,6 +436,9 @@ GATES = [
     # site. A model leaves the lists a week after it goes unavailable; a page with no price leaves
     # at once. The writer prunes, the gate refuses to let one back in.
     ('related lists pruned', ['build/prune-related-unavailable.py', '--apply']),
+    # main, 29 Dec: «سعر لمنتج مش متوفر بيبقى كذبة». A table row keeps its number and its day,
+    # and says the product is gone.
+    ('table rows marked', ['build/mark-table-unavailable.py', '--apply']),
     ('related links', ['build/check-related-links.py']),
     # main, 29 Dec: two prices were corrected and the sentences that subtract them kept the old
     # results on the live site. Every gate read the prices; none read the sentences built on them.
@@ -586,6 +589,7 @@ WRITER_ORDER = [
     # 28 Dec. Rendering from the schema has to happen after every writer that can touch it.
     'visible faq',
     'unique notes',
+    'table rows marked',
     'related lists pruned',
     'product schema late',
 ]

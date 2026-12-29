@@ -26,9 +26,9 @@ PAGES = {
         # result that the page can no longer stand behind is worse than no number at all
         # the number goes in the title only while the reading is fresh: «النهاردة» needs today,
         # a three-day-old read may still carry the number, an older one loses it
-        'title_today': 'سعر سامسونج جالاكسي A17 في مصر النهاردة: {price} جنيه',
-        'title_recent': 'سعر سامسونج جالاكسي A17 في مصر: {price} جنيه',
-        'title_old': 'سعر سامسونج جالاكسي A17 في مصر: آخر قراية بتاريخها',
+        'title_today': 'سعر سامسونج جالاكسي A17 في مصر — محدّث ديسمبر 2026',
+        'title_recent': 'سعر سامسونج جالاكسي A17 في مصر — محدّث ديسمبر 2026',
+        'title_old': 'سعر سامسونج جالاكسي A17 في مصر — محدّث ديسمبر 2026',
         'name': 'سامسونج A17',
         'faq': [
             ('كم سعر تليفون سامسونج A17 في مصر؟',

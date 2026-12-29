@@ -350,6 +350,10 @@ GATES = [
     ('out-of-stock placeholder', ['build/check-oos-placeholder.py']),
     ('old prices', ['build/check-old-prices.py']),
     ('offer availability', ['build/offer-availability.py', '--apply']),
+    # main, 29 Dec: 220 priced pages had no Product node at all and every schema gate stayed
+    # green, because they inspected the nodes they found instead of asking whether a page that
+    # shows a price has one. Restored from the page's own evidence, then measured.
+    ('product schema', ['build/restore-product-schema.py', '--apply']),
     ('availability', ['build/check-availability.py']),
     ('all-sections nav', ['build/add-all-sections-nav.py', '--apply']),
     ('hub model lists', ['build/link-orphans.py', '--apply']),
@@ -424,6 +428,10 @@ GATES = [
     # every printed price must be the price of its own newest read, with its store and date.
     ('new page prices', ['build/check-new-page-prices.py']),
     ('schema price parity', ['build/check-schema-price-parity.py']),
+    # a page builder later in the run can regenerate a page without its node: restore again,
+    # then measure
+    ('product schema late', ['build/restore-product-schema.py', '--apply']),
+    ('product node', ['build/check-product-node.py']),
     # the meta-versus-box gate cannot see a template's number in both places; the record can:
     # a page's price has to be a price that was read (25 Dec, main)
     ('price matches record', ['build/check-price-matches-record.py']),
@@ -505,6 +513,7 @@ WRITER_ORDER = [
     'hub section counts',
     'section folder links',
     'hub filters last',
+    'product schema',
     'schema seller',
     'faq wording',
     'foreign faq',
@@ -569,6 +578,7 @@ WRITER_ORDER = [
     # 28 Dec. Rendering from the schema has to happen after every writer that can touch it.
     'visible faq',
     'unique notes',
+    'product schema late',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is
 # not deleting: the script stays, the label leaves the phase, and the list says why.

@@ -432,6 +432,11 @@ GATES = [
     # then measure
     ('product schema late', ['build/restore-product-schema.py', '--apply']),
     ('product node', ['build/check-product-node.py']),
+    # main, 29 Dec: a suggestion list that points at something you cannot buy reads as a stale
+    # site. A model leaves the lists a week after it goes unavailable; a page with no price leaves
+    # at once. The writer prunes, the gate refuses to let one back in.
+    ('related lists pruned', ['build/prune-related-unavailable.py', '--apply']),
+    ('related links', ['build/check-related-links.py']),
     # main, 29 Dec: two prices were corrected and the sentences that subtract them kept the old
     # results on the live site. Every gate read the prices; none read the sentences built on them.
     ('derived numbers', ['build/check-derived-numbers.py']),
@@ -581,6 +586,7 @@ WRITER_ORDER = [
     # 28 Dec. Rendering from the schema has to happen after every writer that can touch it.
     'visible faq',
     'unique notes',
+    'related lists pruned',
     'product schema late',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is

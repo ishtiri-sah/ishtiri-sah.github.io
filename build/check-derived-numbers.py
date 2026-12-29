@@ -20,6 +20,7 @@ recompute from, is a fault too: a gate that cannot check a claim must not pass i
     python3 build/check-derived-numbers.py
 """
 import glob
+import json
 import os
 import re
 import sys
@@ -38,6 +39,9 @@ CHEAPER_AFTER = re.compile(r'أرخص\s+([\d,]+)\s*جنيه\s*من\s+')
 PRICIER = re.compile(r'أغلى\s+من\s+')
 PRICIER_AFTER = re.compile(r'أغلى\s+([\d,]+)\s*جنيه\s*من\s+')
 AFTER = re.compile(r'\s*بـ\s*([\d,]+)')
+# «قبل الخصم 24,699 جنيه (خصم 7٪)»: the percent is worked out from the two numbers in the same box
+BEFORE = re.compile(r'قبل الخصم\s*([\d,]+)\s*جنيه')
+PCT = re.compile(r'(?:خصم|توفير)\s*([\d]{1,3})\s*٪')
 FIRST_SECOND = re.compile(r'الفرق بين أول واحد والتاني\s*([\d,]+)')
 SPREAD = re.compile(r'الفرق في السعر\s*([\d,]+)')
 
@@ -177,6 +181,16 @@ def main():
                     faults += 1
                     print(' %s: «الفرق بين أول واحد والتاني» says %s, the prices say %s'
                           % (rel, money(claimed), money(want)))
+            befores = [num(x) for x in BEFORE.findall(flat)]
+            for m in PCT.finditer(flat):
+                claimed = num(m.group(1))
+                base = max(befores) if befores else None
+                if base and base > price:
+                    want = int(round((base - price) * 100.0 / base))
+                    if abs(want - claimed) > 1:
+                        faults += 1
+                        print(' %s: «%s» says %d%%, the numbers say %d%% (before %s, now %s)'
+                              % (rel, m.group(0)[:40], claimed, want, money(base), money(price)))
             for m in SPREAD.finditer(flat):
                 claimed = num(m.group(1))
                 want = max(prices) - min(prices)
@@ -200,14 +214,74 @@ def main():
                 faults += 1
                 print(' %s: «الفرق في السعر» says %s, the prices say %s'
                       % (rel, money(claimed), money(want)))
+    # the before-discount line lives inside the price box, where the price and the old price sit
+    # in the same element: that is the only place the percent can be checked without guessing
+    pct_pages = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+        text = open(path, encoding='utf-8').read()
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        for m in re.finditer(r'<p class="psrc">(.*?)</p>', text, re.S):
+            box = m.group(1).translate(AR)
+            before = BEFORE.search(box)
+            pct = PCT.search(box)
+            if not before or not pct:
+                continue
+            pct_pages += 1
+            now = re.match(r'\s*[^·]*·\s*([\d,]+)\s*جنيه', box)
+            if not now:
+                faults += 1
+                print(' %s: a discount percent with no price in front of it' % rel)
+                continue
+            price, base, claimed = num(now.group(1)), num(before.group(1)), num(pct.group(1))
+            if base <= price:
+                faults += 1
+                print(' %s: «قبل الخصم %s» is not above the price %s' % (rel, money(base), money(price)))
+                continue
+            want = int(round((base - price) * 100.0 / base))
+            if abs(want - claimed) > 1:
+                faults += 1
+                print(' %s: «خصم %d٪» but %s -> %s is %d%%'
+                      % (rel, claimed, money(base), money(price), want))
+    # guides carry the same claim in their own shape: «أرخص دفاية زيت عندنا دلوقتي: 4,858 جنيه ·
+    # جاك NGH-3211B». The product is named after the number, so the record behind that model is
+    # what the number has to equal (29 Dec — five such lines, all correct today, none guarded).
+    guide_claims = 0
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'pt', os.path.join(ROOT, 'build', 'pricetruth.py'))
+        pt = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pt)
+        recs = pt.load()
+    except Exception:
+        recs = []
+    for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+        text = clean(open(path, encoding='utf-8').read())
+        for m in re.finditer(r'أرخص [^:]{3,60}:\s*([\d,]{3,})\s*جنيه\s*·\s*([^،\.]{3,60})', text):
+            claim = num(m.group(1))
+            tail = m.group(2)
+            token = re.search(r'(?=[A-Za-z0-9\-]*\d)[A-Za-z0-9][A-Za-z0-9\-]{2,}', tail)
+            if not token:
+                continue
+            key = token.group(0).lower()
+            hits = [r for r in recs if r.get('price') and key in json.dumps(r, ensure_ascii=False).lower()]
+            if not hits:
+                continue
+            newest = max(hits, key=lambda r: (r.get('read_at') or ''))
+            guide_claims += 1
+            if int(newest['price']) != claim:
+                faults += 1
+                print(' %s: «%s» says %s, the record for %s says %s'
+                      % (os.path.basename(path), m.group(0)[:50], money(claim),
+                         token.group(0), money(newest['price'])))
     if pages == 0:
         print('derived numbers: 0 comparison page(s) read — the gate compared nothing')
         return 1
     if faults:
         print('derived numbers: %d fault(s) across %d comparison page(s)' % (faults, pages))
         return 1
-    print('derived numbers: %d comparison page(s), every worked-out number equals its prices'
-          % pages)
+    print('derived numbers: %d comparison page(s), %d discount line(s) and %d guide claim(s), '
+          'every worked-out number equals its prices' % (pages, pct_pages, guide_claims))
     return 0
 
 

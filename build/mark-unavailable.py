@@ -112,7 +112,10 @@ def main():
                     print('schema marked discontinued:', slug)
             print('no price box:', slug)
             continue
-        s = s[:box] + notice(meta) + '\n' + s[box:]
+        # no newline after the notice: the box below already starts its own line, and an
+        # inserted newline is a blank line the page did not have before (29 Dec — the blank
+        # line gate compares against the published build)
+        s = s[:box] + notice(meta) + s[box:]
         if meta.get('headline'):
             s = delisted_schema(s)
         else:

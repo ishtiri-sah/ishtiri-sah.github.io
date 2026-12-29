@@ -33,6 +33,18 @@ def cells(row):
             for c in re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)]
 
 
+def at(store):
+    """« عند btech» only when the store column really holds a store.
+
+    main, 29 Dec: prices/index.html printed «بسعر 99 جنيه عند 99 جنيه» — the column the writer read
+    as the store was a second copy of the price. A value with a digit in it is not a store name.
+    """
+    name = (store or '').strip()
+    if not name or re.search(r'\d', name):
+        return ''
+    return ' عند ' + name
+
+
 def main():
     done = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
@@ -120,8 +132,8 @@ def main():
         model_count = len(seen_links) or len(items)
         lines = ['<div class="depth">', '<h2>الصورة الكبيرة</h2>', '<ul>',
                  '<li>عدد الموديلات المعروضة: %d</li>' % model_count,
-                 '<li>أرخص موديل: %s بسعر %s جنيه عند %s</li>' % (iso(cheap[1]), '{:,}'.format(cheap[0]), cheap[2]),
-                 '<li>أغلى موديل: %s بسعر %s جنيه عند %s</li>' % (iso(dear[1]), '{:,}'.format(dear[0]), dear[2]),
+                 '<li>أرخص موديل: %s بسعر %s جنيه%s</li>' % (iso(cheap[1]), '{:,}'.format(cheap[0]), at(cheap[2])),
+                 '<li>أغلى موديل: %s بسعر %s جنيه%s</li>' % (iso(dear[1]), '{:,}'.format(dear[0]), at(dear[2])),
                  '<li>نص المدى: %s جنيه — يعني نص الموديلات تحت الرقم ده ونصها فوقه</li>' % '{:,}'.format(mid)]
         if newest:
             lines.append('<li>أحدث قراية سعر في القسم: %s</li>' % newest[1])

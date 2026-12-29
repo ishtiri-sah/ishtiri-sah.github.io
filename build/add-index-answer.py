@@ -34,7 +34,19 @@ def price_cell(row):
     return re.search(r'>\s*([\d,]{3,})\s*(?:جنيه|ج\.م)', row)
 
 
+DEPTH = re.compile(r'أرخص موديل:\s*(.*?)\s*بسعر\s*([\d,]+)\s*جنيه')
+
+
 def cheapest(t):
+    """The cheapest model on the page — from the page's own summary when it has one.
+
+    main, 29 Dec: prices/index.html said «أرخص اللي في القايمة دي … 129 جنيه» at the top while its
+    own summary block said «أرخص موديل … 99 جنيه». Two writers, two sources, one page. The summary
+    block is computed from the models the page shows, so it wins, and the top line repeats it.
+    """
+    m = DEPTH.search(re.sub(r'<[^>]+>', ' ', t))
+    if m:
+        return (int(m.group(2).replace(',', '')), re.sub(r'\s+', ' ', m.group(1)).strip(), '')
     best = None
     for row in ROW.findall(t):
         flat = row.translate(AR).replace('\u066c', ',')

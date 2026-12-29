@@ -20,6 +20,7 @@ recompute from, is a fault too: a gate that cannot check a claim must not pass i
     python3 build/check-derived-numbers.py
 """
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -243,37 +244,49 @@ def main():
                 print(' %s: «خصم %d٪» but %s -> %s is %d%%'
                       % (rel, claimed, money(base), money(price), want))
     # guides carry the same claim in their own shape: «أرخص دفاية زيت عندنا دلوقتي: 4,858 جنيه ·
-    # جاك NGH-3211B». The product is named after the number, so the record behind that model is
-    # what the number has to equal (29 Dec — five such lines, all correct today, none guarded).
+    # جاك NGH-3211B». The guide writer already knows where each line comes from, so the gate asks
+    # the writer for the price instead of guessing it from the text: one definition, two readers.
+    # A guide line with no source price is a fault, never a skip — an unchecked sentence on the
+    # live site is worse than a wrong one (main, 29 Dec).
     guide_claims = 0
     try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            'pt', os.path.join(ROOT, 'build', 'pricetruth.py'))
-        pt = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(pt)
-        recs = pt.load()
-    except Exception:
-        recs = []
-    for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
-        text = clean(open(path, encoding='utf-8').read())
-        for m in re.finditer(r'أرخص [^:]{3,60}:\s*([\d,]{3,})\s*جنيه\s*·\s*([^،\.]{3,60})', text):
-            claim = num(m.group(1))
-            tail = m.group(2)
-            token = re.search(r'(?=[A-Za-z0-9\-]*\d)[A-Za-z0-9][A-Za-z0-9\-]{2,}', tail)
-            if not token:
-                continue
-            key = token.group(0).lower()
-            hits = [r for r in recs if r.get('price') and key in json.dumps(r, ensure_ascii=False).lower()]
-            if not hits:
-                continue
-            newest = max(hits, key=lambda r: (r.get('read_at') or ''))
-            guide_claims += 1
-            if int(newest['price']) != claim:
-                faults += 1
-                print(' %s: «%s» says %s, the record for %s says %s'
-                      % (os.path.basename(path), m.group(0)[:50], money(claim),
-                         token.group(0), money(newest['price'])))
+        spec2 = importlib.util.spec_from_file_location(
+            'gp', os.path.join(ROOT, 'build', 'add-guide-prices.py'))
+        gp = importlib.util.module_from_spec(spec2)
+        spec2.loader.exec_module(gp)
+        guides = gp.GUIDES
+    except Exception as exc:
+        guides = []
+        faults += 1
+        print(' guide lines: cannot read the guide writer (%s)' % exc)
+    for g in guides:
+        path = os.path.join(ROOT, g['page'])
+        if not os.path.exists(path):
+            continue
+        text = open(path, encoding='utf-8').read()
+        line = re.search(re.escape(gp.START) + r'(.*?)' + re.escape(gp.END), text, re.S)
+        if not line:
+            continue                     # this guide carries no price line at all
+        shown = re.search(r'([\d,]{3,})\s*جنيه', line.group(1))
+        if not shown:
+            continue
+        if g['kind'] == 'compare':
+            best = gp.cheapest_compare(g['src'])
+        elif g['kind'] == 'dir':
+            best = gp.cheapest_dir(g['src'])
+        else:
+            best = gp.cheapest_table(g['src'])
+        guide_claims += 1
+        if not best:
+            faults += 1
+            print(' %s: the guide line shows %s and no source page backs it'
+                  % (g['page'], shown.group(1)))
+            continue
+        if int(best['val']) != num(shown.group(1)):
+            faults += 1
+            print(' %s: the guide line says %s, its source (%s) says %s'
+                  % (g['page'], money(num(shown.group(1))), best['src'].replace(ROOT + os.sep, ''),
+                     money(best['val'])))
     if pages == 0:
         print('derived numbers: 0 comparison page(s) read — the gate compared nothing')
         return 1

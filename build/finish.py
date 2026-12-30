@@ -508,6 +508,11 @@ GATES = [
     # a page's own title, meta and FAQ schema must name its own section, not the one the
     # template was copied from (main, 30 Dec: the washers page shipped a phones title and FAQ)
     ('page topic', ['build/check-page-topic.py']),
+    # 31 Dec: a page was staged with `git add --renormalize` on the slow mount and the blob came
+    # back as 15,906 NUL bytes. The push went through, Pages published it, and the live page
+    # answered 200 with an empty body for four minutes. No step failed, because nothing looked at
+    # the bytes. This one does, on the files this commit touches, and refuses an empty run.
+    ('zeroed blobs', ['build/check-zeroed-blobs.py']),
     # the same rule as a reader: an unavailable product's page shows no number for it anywhere
     ('price summary', ['build/check-price-summary.py']),
     # this ran in the steps, before the writers that fix a claim from the card it sits on, so it

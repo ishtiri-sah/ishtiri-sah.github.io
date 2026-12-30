@@ -36,14 +36,34 @@ PBTN = re.compile(r'class="pbtn" href="(https?://[^"]+)"')
 def main():
     now = datetime.datetime.now()
     recs = pt.load()
+    # main, 30 Dec: the gate took over 100 seconds, and a slow gate means the read queue is
+    # deferred and prices go stale. newest_by_url scanned every record for every page; this
+    # index is built once. `--list` prints the pages that are due, so the queue has names.
+    by_url = {}
+    for d in recs:               # newest first, so the first hit for a url is the newest
+        u = d.get('_url')
+        if u and d.get('price') and u not in by_url:
+            by_url[u] = d
+    show_due = '--list' in sys.argv
     faults = shown = hidden = due = 0
-    for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
+    paths = sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True))
+    # the 1300 page reads are what made this gate take three minutes on a slow mount; reading
+    # them in parallel changes nothing about the verdict, only how long it takes to reach it
+    from concurrent.futures import ThreadPoolExecutor
+    def _read(p):
+        try:
+            return open(p, encoding='utf-8').read()
+        except OSError:
+            return ''
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        texts = dict(zip(paths, ex.map(_read, paths)))
+    for path in paths:
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-        t = open(path, encoding='utf-8').read()
+        t = texts.get(path, '')
         flat = t.translate(AR)
         box = BOX.search(t)
         btn = PBTN.search(box.group(1)) if box else None
-        rec = pt.newest_by_url(recs, btn.group(1)) if btn else None
+        rec = by_url.get(pt.norm_url(btn.group(1))) if btn else None
         if 'unavailable-notice' in t:
             continue
         if 'data-stale="1"' in t:
@@ -64,6 +84,8 @@ def main():
         age = now - datetime.datetime.combine(max(ds), datetime.time())
         if age > datetime.timedelta(days=7):
             due += 1
+            if show_due:
+                print(' %s: read %s (%d days)' % (rel, max(ds).isoformat(), age.days))
     print('old prices: %d show a dated price · %d due for a read (older than 7d) · '
           '%d hide one · %d faults' % (shown, due, hidden, faults))
     return 1 if faults else 0

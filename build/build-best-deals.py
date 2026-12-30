@@ -24,6 +24,18 @@ def ar_date(d):
     return '%d %s %s' % (int(dd), MONTHS[int(m) - 1], y)
 
 
+def is_delisted(page):
+    """A page that is now a redirect stub is not a product any more: it has no price of its own.
+
+    main, 30 Dec: best-deals still listed el1141226wit after its page became a stub, so the deals
+    table quoted a price nobody stands behind and dated it three weeks back.
+    """
+    try:
+        return 'data-delisted="1"' in open(page, encoding='utf-8', errors='replace').read()
+    except OSError:
+        return True
+
+
 def drops():
     reads = collections.defaultdict(list)
     for line in open('build/data/price-history.jsonl', encoding='utf-8'):
@@ -47,6 +59,8 @@ def drops():
         except (TypeError, ValueError):
             continue
         if b > 0 and a < b:
+            if is_delisted(p):
+                continue
             out.append({'page': p, 'now': int(a), 'was': int(b), 'pct': (b - a) / b * 100,
                         'store': new.get('store'), 'read_at': new.get('read_at', '')})
     out.sort(key=lambda r: -r['pct'])

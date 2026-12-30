@@ -28,7 +28,9 @@ def title_of(path):
 
 def main():
     written = 0
-    for hub in sorted(glob.glob(os.path.join(ROOT, 'prices', '*', 'index.html'))):
+    # every folder index, not just the first level: prices/watches/women and the heater
+    # sub-branches have their own indexes and their products were reachable only from the sitemap
+    for hub in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', 'index.html'), recursive=True)):
         folder = os.path.dirname(hub)
         pages = sorted(p for p in glob.glob(os.path.join(folder, '*.html'))
                        if os.path.basename(p) != 'index.html')

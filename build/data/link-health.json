@@ -11,40 +11,44 @@
   "why": "store homepage (credit link on credits.html)"
  },
  "https://2b.com.eg/ar/anker-533-power-bank-10-000mah-25w-a1249h11-black.html": {
-  "at": 1798355618.9481738,
+  "page": "c02.html",
+  "name": "أنكر 533",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أنكر باور بانك 533 سعة 10,000 مللي أمبير بقوة 25 واط A1249H11 - أسود |توبي مصر",
-  "via": "browser",
-  "why": "product page, price 3999"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.646308
  },
  "https://2b.com.eg/ar/anker-eufy-solo-security-cam-indoor-p44.html": {
-  "at": 1798354908.9221442,
+  "page": "c80.html",
+  "name": "انكر يوفي Solo P44 P44",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "انكر يوفي Solo كاميرا مراقبة داخلية - موديل P44| توبي مصر",
-  "via": "browser",
-  "why": "product page, price 1829"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.630961
  },
  "https://2b.com.eg/ar/anker-soundcore-space-one-b2c-a3035011-black.html": {
-  "at": 1798355618.948181,
+  "page": "c03.html",
+  "name": "أنكر ساوندكور Space One",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أنكر ساوندكور سماعة راس Space One B2C موديل A3035011 - أسود |توبي",
-  "via": "browser",
-  "why": "product page, price 7399"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.7824223
  },
  "https://2b.com.eg/ar/anker-soundcore-space-one-pro-b2b-a3062h11-black.html": {
-  "at": 1798355618.9481826,
+  "page": "c03.html",
+  "name": "أنكر ساوندكور Space One Pro",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أنكر ساوندكور سماعة راس Space One Pro B2B موديل A3062H11 - أسود |توبي",
-  "via": "browser",
-  "why": "product page, price 11099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.7782652
  },
  "https://2b.com.eg/ar/apple-ipad-a16-wi-fi-6gb-ram-128gb-blue.html": {
   "at": 1798366613.8051715,
@@ -58,13 +62,14 @@
   "why": "product page, price 43099"
  },
  "https://2b.com.eg/ar/ariston-dishwasher-14-persons-9-programs-60-cm-inverter-inox-lfc3c33wfx.html": {
-  "at": 1798354589.6152785,
+  "page": "c53.html",
+  "name": "أريستون LFC3C33WFX",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "اربستون غسالة اطباق 14 فرد - 9 برامج - 60 سم - أنفرتر - أينوكس - LFC3C33WFX | تو بي",
-  "via": "browser",
-  "why": "product page, price 44099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.720429
  },
  "https://2b.com.eg/ar/ariston-front-loading-washing-machine-8-kg-1400-rpm-inverter-15-program-grey-wfst8gwhr.html": {
   "at": 1798366613.8051715,
@@ -100,22 +105,24 @@
   "why": "no buy button"
  },
  "https://2b.com.eg/ar/arzum-okka-semi-automatic-espresso-machine-1400-watt-barista-solo-capsule-black-copper-ok0059-04-1067.html": {
-  "at": 1798354908.922137,
+  "page": "c76.html",
+  "name": "أرزوم OK0059-04",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أرزوم أوكا ماكينة إسبريسو شبه أوتوماتيكية بقوة 1400 وات - متوافقة مع كبسولات Barista Solo - أسود *نحاسي - OK0059-04 -106",
-  "via": "browser",
-  "why": "product page, price 11899"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.5010402
  },
  "https://2b.com.eg/ar/ata-ceiling-fan-56-inch-3-blades-290-rpm-white-cf236.html": {
-  "at": 1798354782.4467933,
+  "page": "c62.html",
+  "name": "ايه تي ايه CF236",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ايه تي ايه مروحة سقف 56 بوصة - 3 شفرات - 290 دورة في الدقيقة - أبيض - CF236 | توبى مصر",
-  "via": "browser",
-  "why": "product page, price 1599"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.0726783
  },
  "https://2b.com.eg/ar/beko-air-conditioner-1-5-hp-inverter-split-heating-cooling-white-bie-121.html": {
   "at": 1798354589.6152563,
@@ -127,96 +134,104 @@
   "why": "product page, price 32399"
  },
  "https://2b.com.eg/ar/beko-gas-cooker-5-burner-90cm-with-full-safety-silver-bggr-11125-gx.html": {
-  "at": 1798354782.4468071,
+  "page": "c66.html",
+  "name": "بيكو BGGR 11125 GX",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "بيكو بوتاجاز غاز 5 شعلات 90 سم مزود بنظام امان كامل - فضي - موديل BGGR 11125 GX| توبي",
-  "via": "browser",
-  "why": "product page, price 24199"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.2347145
  },
  "https://2b.com.eg/ar/beko-gas-water-heater-with-digital-adaptor-6-liter-natural-gas-ng-white-bgwh-6lw.html": {
-  "at": 1798355044.4106205,
+  "page": "c88.html",
+  "name": "بيكو BGWH 6LW",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "بيكو سخان مياه غاز ديجيتال بأدابتور 6 لتر - يعمل بالغاز الطبيعي - أبيض - BGWH 6LW | تو بي",
-  "via": "browser",
-  "why": "product page, price 6399"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.754413
  },
  "https://2b.com.eg/ar/beko-refrigerator-400-liter-net-capacity-350-liter-2-doors-no-frost-silver-rdne400k02dxieg.html": {
-  "at": 1798354589.615281,
+  "page": "c55.html",
+  "name": "بيكو RDNE400K02DXIEG",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "بيكو ثلاجة سعة400 لتر - صافى 350 لتر - 2 باب - نوفروست - فضي - RDNE400K02DXIEG|توبي",
-  "via": "browser",
-  "why": "product page, price 26749"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.8345797
  },
  "https://2b.com.eg/ar/beko-washing-machine-8kg-front-loading-full-automatic-digital-1400-rpm-inverter-gray-wfst87xa.html": {
-  "at": 1798354589.6152549,
+  "page": "c43.html",
+  "name": "بيكو WFST87XA",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "بيكو غسالة ملابس فول أوتوماتيك سعة 8 كيلو 1400 لفة ديجيتال انفرتر- رمادي - موديل WFST87XA |توبى",
-  "via": "browser",
-  "why": "product page, price 25649"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.4484046
  },
  "https://2b.com.eg/ar/beko-washing-machine-pro-10-kg-smart-inverter-motor-1600-rpm-b3wfu501040mci.html": {
-  "at": 1798354782.4467814,
+  "page": "c58.html",
+  "name": "بيكو B3WFU501040MCI",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "Beko Washing Machine Pro 10 Kg Smart - Inverter Motor 1600 RPM - B3WFU501040MCI | 2B Egypt",
-  "via": "browser",
-  "why": "product page, price 35349"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.8467104
  },
  "https://2b.com.eg/ar/bissell-stick-vacuum-cleaner-200-watt-power-clean-furguard-white-4316.html": {
-  "at": 1798355044.4106252,
+  "page": "c89.html",
+  "name": "بيسيل 4316",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "بيسيل مكنسة كهربائية عصا بقوة 200 وات قوة شفط عالية - تنظيف الفراء - أبيض - 4316 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 26449"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.8352752
  },
  "https://2b.com.eg/ar/bissell-stick-vacuum-cleaner-280-watt-power-clean-furguard-black-4241k.html": {
-  "at": 1798355044.4106266,
+  "page": "c89.html",
+  "name": "بيسيل 4241K",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "بيسيل مكنسة كهربائية عصا بقوة 280 وات قوة شفط عالية - تنظيف الفراء - أسود - 4241K | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 36099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.8937685
  },
  "https://2b.com.eg/ar/black-decker-air-fryer-digital-8-liter-1700-watt-black-saf80w-b5.html": {
-  "at": 1798355044.4106424,
+  "page": "c01.html",
+  "name": "بلاك اند ديكر SAF80W-B5",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "بلاك اند ديكر قلاية هوائية ديجيتال سعة 8 لتر - بقوة 1700 وات - اسود - SAF80W-B5 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 8399"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.6539772
  },
  "https://2b.com.eg/ar/bosch-series-6-vacuum-cleaner-1800-watt-canister-bagless-crystal-blue-bgs412000.html": {
-  "at": 1798355781.067328,
-  "name": "بوش BGS412000",
-  "og": "",
-  "ok": true,
   "page": "c18.html",
-  "status": "200",
-  "title": "بوش السلسله 6 مكنسة كهربائيه بقوة 1800 وات - سعة 2.4 لتر - بدون كيس - أزرق - BGS412000|توبي",
-  "via": "browser",
-  "why": "product page, price 10499"
+  "name": "بوش BGS412000",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.2884421
  },
  "https://2b.com.eg/ar/canon-printer-i-sensys-laser-printer-black-lbp6030b.html": {
-  "at": 1798354908.922122,
+  "page": "c69.html",
+  "name": "كانون LBP6030B",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "كانون طابعة ليزر اي سينس - اسود - LBP6030B | توبي",
-  "via": "browser",
-  "why": "product page, price 9899"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.2935917
  },
  "https://2b.com.eg/ar/condor-air-conditioner-1-5-hp-cooling-heating-smart-inverter-white-cs12-al84st3.html": {
   "at": 1798354589.6152585,
@@ -228,60 +243,64 @@
   "why": "product page, price 33699"
  },
  "https://2b.com.eg/ar/de-longhi-dedica-duo-espresso-machine-with-cold-brew-1450-watt-15-bar-pressure-white-ec890-w.html": {
-  "at": 1798354908.9221387,
+  "page": "c76.html",
+  "name": "ديلونجي EC890.W",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ديلونجي ديديكا ديو ماكينة إسبريسو مع خاصية التخمير البارد، بقوة 1450 واط - ضغط 15 بار - أبيض - EC890.W",
-  "via": "browser",
-  "why": "product page, price 17249"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.4974966
  },
  "https://2b.com.eg/ar/devia-extreme-speed-series-pd-35w-2c-quick-charger-eu-white.html": {
-  "at": 1798355781.067328,
-  "name": "ديفيا MP556",
-  "og": "",
-  "ok": true,
   "page": "c21.html",
-  "status": "200",
-  "title": "ديفيا شاحن سريع Extreme Speed Series PD EU قوة 35 وات - أبيض | توبي مصر",
-  "via": "browser",
-  "why": "product page, price 839"
+  "name": "ديفيا MP556",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.3408391
  },
  "https://2b.com.eg/ar/etrain-hp63r-wired-stereo-foldable-headphone-with-mic-1-5m-red.html": {
-  "at": 1798355618.9481773,
+  "page": "c03.html",
+  "name": "إي ترين HP63R",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "اي ترين (HP63R) سماعة راس سلكية قابلة للطي مع ميكروفون طولة 1.5 متر - أحمر | توبي",
-  "via": "browser",
-  "why": "product page, price 419"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.7727494
  },
  "https://2b.com.eg/ar/fresh-fdf-270-extra-chest-deep-freezer-defrost-200-liters-up-to-32-c-freezing-black-8332.html": {
-  "at": 1798355044.4106166,
+  "page": "c86.html",
+  "name": "فريش FDF-270 Extra",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "فريش ديب فريزر أفقي سعة 200 لتر تبريد يصل الي درجة حرارة 32 درجة - أسود - FDF-270 Extra - 8332 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 17749"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.752719
  },
  "https://2b.com.eg/ar/fresh-jumbo-touch-gas-cooker-5-burners-90-cm-silver-3825.html": {
-  "at": 1798354782.4468057,
+  "page": "c66.html",
+  "name": "فريش جامبو تاتش 3825",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "فريش بوتجاز غاز جامبو تاتش 5 شعلة - 90 سم - فضي - 3825| تو بي",
-  "via": "browser",
-  "why": "product page, price 20899"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.2203333
  },
  "https://2b.com.eg/ar/fresh-kettle-1-7-liter-plastic-black-11638.html": {
-  "at": 1798355618.9481914,
+  "page": "c09.html",
+  "name": "فريش 11638",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "فريش غلاية مياه بلاستيك - 1.7 لتر - اسود - موديل11638 |توبى مصر",
-  "via": "browser",
-  "why": "product page, price 1249"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.9344554
  },
  "https://2b.com.eg/ar/fresh-microwave-20-liter-700-watt-silver-fmw-20mc-s-23231.html": {
   "at": 1798366613.8051715,
@@ -295,15 +314,14 @@
   "why": "product page, price 5049"
  },
  "https://2b.com.eg/ar/fresh-promo-vacuum-cleaner-5-liters-1600-watt-grey-500021785.html": {
-  "at": 1798355781.067328,
-  "name": "فريش Promo 500021785",
-  "og": "",
-  "ok": true,
   "page": "c18.html",
-  "status": "200",
-  "title": "فريش Promo مكنسة كهربائية سعة 5 لتر - 1600 وات - رمادي - 500021785| توبي",
-  "via": "browser",
-  "why": "product page, price 4649"
+  "name": "فريش Promo 500021785",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.2047243
  },
  "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-1200-rpm-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html": {
   "at": 1798366613.8051715,
@@ -326,105 +344,114 @@
   "why": "search results page or no price/cart"
  },
  "https://2b.com.eg/ar/hisense-air-conditioner-1-5-hp-split-cooling-heating-white-as-12hw4swuha00-as-12hw4swu00.html": {
-  "at": 1798355044.4106343,
+  "page": "c94.html",
+  "name": "هايسنس AS-12HW4SWUHA00",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "هايسنس تكييف هواء بقوة 1.5 حصان - سبليت بارد ساخن - أبيض - AS-12HW4SWUHA00//AS-12HW4SWU00| تو بي",
-  "via": "browser",
-  "why": "product page, price 33799"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619603.0142255
  },
  "https://2b.com.eg/ar/hisense-air-conditioner-1-5-hp-split-cooling-only-white-as-12cw4swuha00-as-12cw4swu00.html": {
-  "at": 1798355044.4106321,
+  "page": "c94.html",
+  "name": "هايسنس AS-12CW4SWUHA00",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "هايسنس تكييف هواء 1.5 حصان - سبليت بارد فقط - أبيض - AS-12CW4SWUHA00//AS-12CW4SWU00 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 30999"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.9444008
  },
  "https://2b.com.eg/ar/hp-laser-jet-m111w-wireless-printer-white-7md68a-official-warranty.html": {
-  "at": 1798354908.9221234,
+  "page": "c69.html",
+  "name": "اتش بي M111w",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "اتش بي ليزر جيت M111w طابعه لاسلكيه - ابيض - موديل 7MD68A | توبي",
-  "via": "browser",
-  "why": "product page, price 9189"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.3473227
  },
  "https://2b.com.eg/ar/hp-laserjet-mfp-m141w-wireless-all-in-one-printer-white-7md74a-official-warranty.html": {
-  "at": 1798354908.9221253,
+  "page": "c69.html",
+  "name": "اتش بي M141w",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "اتش بي MFP M141w طابعه ليزر جيت لاسلكيه - ابيض - 7MD74A (ضمان محلي) | توبي",
-  "via": "browser",
-  "why": "product page, price 15379"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.3491979
  },
  "https://2b.com.eg/ar/hp-omen-vector-essential-gaming-mouse-pn-8bc52aa-black.html": {
-  "at": 1798354908.9221313,
+  "page": "c71.html",
+  "name": "اتش بي Omen Vector",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أتش بي Omen Vector ماوس جيمينج موديل PN-8BC52AA - أسود l توبى مصر",
-  "via": "browser",
-  "why": "product page, price 1929"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.4840617
  },
  "https://2b.com.eg/ar/huawei-band-11-black.html": {
-  "at": 1798355618.9481878,
+  "page": "c05.html",
+  "name": "هواوي باند 11",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "هواوي باند 11 أسود | توبي",
-  "via": "browser",
-  "why": "product page, price 3199"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.9050016
  },
  "https://2b.com.eg/ar/huawei-band-11-pro-black.html": {
-  "at": 1798355618.9481893,
+  "page": "c05.html",
+  "name": "هواوي باند 11 Pro",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "هواوي Band 11 Pro سمارت باند أسود | توبي",
-  "via": "browser",
-  "why": "product page, price 4449"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.917391
  },
  "https://2b.com.eg/ar/hyundai-vacuum-cleaner-1800-watt-3-liter-dust-tank-gray-hyucb1601.html": {
-  "at": 1798355781.067328,
-  "name": "هيونداي HYUCB1601",
-  "og": "",
-  "ok": true,
   "page": "c18.html",
-  "status": "200",
-  "title": "هيونداي مكنسة كهربائية بقوة 1800 وات - خزان غبار سعة 3 لترًا - رمادي - HYUCB1601| تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 5049"
+  "name": "هيونداي HYUCB1601",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.2562077
  },
  "https://2b.com.eg/ar/imou-cruiser-sc-3mp-bullet-weatherproof-full-color-h-265-wi-fi-p-t-security-camera-ipc-k7fp-3h0we.html": {
-  "at": 1798354908.9221458,
+  "page": "c80.html",
+  "name": "ايمو Cruiser SC IPC-K7FP-3H0WE",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ايمو Cruiser SC كاميرا مراقبة خارجية بدقة 3 ميجابكسل بتقنية H.265 واى فاى رؤية ملونة بالكامل ومقاومة للعوامل الجوية - IP",
-  "via": "browser",
-  "why": "product page, price 2799"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.6192172
  },
  "https://2b.com.eg/ar/imou-titan-pro-security-camera-6mp-wi-fi-camera-full-color-ipc-u7lp-6v0ne.html": {
-  "at": 1798354908.9221473,
+  "page": "c80.html",
+  "name": "ايمو تيتان برو IPC-U7LP-6V0NE",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ايمو تيتان برو كاميرا مراقبة خارجية بدقة 6 ميجابكسل واى فاى رؤية ملونة بالكامل - IPC-U7LP-6V0NE| توبي",
-  "via": "browser",
-  "why": "product page, price 5279"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.6333444
  },
  "https://2b.com.eg/ar/jbl-tune-530bt-wireless-on-ear-headphone-white.html": {
-  "at": 1798355618.9481795,
+  "page": "c03.html",
+  "name": "جي بي إل Tune 530BT",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "جي بي إل Tune 530BT سماعه رأس لاسلكية - أبيض|توبي",
-  "via": "browser",
-  "why": "product page, price 3999"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.788002
  },
  "https://2b.com.eg/ar/kajito-tv-65-inch-4k-smart-frameless-mini-led-with-built-in-receiver-k65ma500d.html": {
   "at": 1798366613.8051715,
@@ -438,258 +465,284 @@
   "why": "lands on a search-results page"
  },
  "https://2b.com.eg/ar/kenwood-air-fryer-1800-watt-7-liters-black-hfp80-000bk-one-year-warranty.html": {
-  "at": 1798354782.4467869,
+  "page": "c59.html",
+  "name": "كينوود HFP80.000BK",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "كينوود قلاية بقوة 1800 وات سعة 7 لتر - أسود - موديل HFP80.000BK ( َضمان توبى )| توبي",
-  "via": "browser",
-  "why": "product page, price 9249"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.9766622
  },
  "https://2b.com.eg/ar/kieslect-ai-elite2-titan-smart-watch-silicon-yft2173eu-infin-black.html": {
-  "at": 1798355618.9481905,
+  "page": "c05.html",
+  "name": "كيسليكت AI Elite2",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "كيسليكت AI Elite2 ساعة ذكية سوار سيليكون موديل YFT2173EU - أسود| توبي مصر",
-  "via": "browser",
-  "why": "product page, price 6599"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.9287438
  },
  "https://2b.com.eg/ar/kieslect-air-fryer-smart-dual-zone-9-liter-2600-watt-with-12-preset-programs-black-af900b-ks.html": {
-  "at": 1798355044.4106307,
+  "page": "c93.html",
+  "name": "كيسليكت AF900B_KS",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "كيسليكت قلاية هوائية سمارت - مزدوجة سعة 9 لتر - بقوة 2600 وات - مع 12 برنامج - أسود - AF900B_KS | تو بي",
-  "via": "browser",
-  "why": "product page, price 11249"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.9319875
  },
  "https://2b.com.eg/ar/kieslect-digital-air-fryer-with-viewing-window-8-liter-2000-watt-black-af800b-ks.html": {
-  "at": 1798355044.4106438,
+  "page": "c01.html",
+  "name": "كيسليكت AF800B_KS",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "كيسليكت قلاية هوائية ديجيتال بنافذة رؤية - سعة 8 لتر - بقوة 2000 وات - أسود - AF800B_KS| تو بي",
-  "via": "browser",
-  "why": "product page, price 9799"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.6613142
  },
  "https://2b.com.eg/ar/l-avvento-mp367-fast-charger-65w-dual-pd-qc3-white.html": {
-  "at": 1798355781.067328,
-  "name": "لافينتو MP367",
-  "og": "",
-  "ok": true,
   "page": "c21.html",
-  "status": "200",
-  "title": "شاحن سريع 65 وات PD / QC3 3 منافذ من لافينتو MP367 | تو بي",
-  "via": "browser",
-  "why": "product page, price 1259"
+  "name": "لافينتو MP367",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.375904
  },
  "https://2b.com.eg/ar/l-avvento-mp695-nano-power-bank-10000mah-pd-35w-with-charge-lanyard-lcd-indicato-black.html": {
-  "at": 1798355044.410645,
+  "page": "c02.html",
+  "name": "لافينتو MP695",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لافينتو (MP695) نانو باور بانك سعة 10000 مللي أمبير قوة 35 وات مؤشر LCD - أسود | توبي",
-  "via": "browser",
-  "why": "product page, price 1199"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.6504762
  },
  "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15irh10-laptop-intelr-coretm-i5-13420h-16gb-512gb-ssd-intelr-uhd-graphics-15-3-wuxga-60hz-cosmic-blue.html": {
-  "at": 1798354589.6152754,
+  "page": "c52.html",
+  "name": "لينوفو IdeaPad Slim 3 15IRH10",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لينوفو ايديا باد Slim 3 15IRH10 لاب توب - انتل® كور™ i5-13420H - رامات 16جيجا بايت - هارد ديسك 512 جيجا بايت SSD - جرافي",
-  "via": "browser",
-  "why": "product page, price 62399"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.707809
  },
  "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15iru8-laptop-intelr-coretm-i3-1315u-8gb-256gb-ssd-intelr-uhd-graphics-15-6-fhd-arctic-grey.html": {
-  "at": 1798354589.6152737,
+  "page": "c52.html",
+  "name": "لينوفو IdeaPad Slim 3 15IRU8 256GB",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لينوفو ايديا باد Slim 3 15IRU8 لاب توب - انتل® كور™ i3-1315U - رامات 8 جيجا بايت - هارد ديسك 256 جيجا بايت SSD - جرافيك ",
-  "via": "browser",
-  "why": "product page, price 35199"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.7045875
  },
  "https://2b.com.eg/ar/lenovo-ideapad-slim-3-15iru8-laptop-intelr-coretm-i3-1315u-8gb-512gb-ssd-intelr-uhd-graphics-15-6-fhd-arctic-grey.html": {
-  "at": 1798354782.4467773,
+  "page": "c52.html",
+  "name": "لينوفو IdeaPad Slim 3 15IRU8 512GB",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لينوفو ايديا باد Slim 3 15IRU8 لاب توب - انتل® كور™ i3-1315U - رامات 8 جيجا بايت - هارد ديسك 512 جيجا بايت SSD - جرافيك ",
-  "via": "browser",
-  "why": "product page, price 43699"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.7028034
  },
  "https://2b.com.eg/ar/lenovo-legion-25-10-24-5-ips-gaming-monitor-fhd-320hz-67d4gac3eu.html": {
-  "at": 1798355044.4106398,
+  "page": "c98.html",
+  "name": "لينوفو ليجون 25-10 مقاس 24.5 بوصة",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لينوفو ليجون شاشة مونتور 25-10 24.5\" بوصة FHD بتقنية IPS معدل تحديث 320 هرتز - 67D4GAC3EU | توبي",
-  "via": "browser",
-  "why": "product page, price 12199"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798620898.228401
  },
  "https://2b.com.eg/ar/lenovo-legion-27-10-27-led-gaming-monitor-fhd-240hz-68c5gac4eu.html": {
-  "at": 1798355044.4106386,
+  "page": "c98.html",
+  "name": "لينوفو ليجون 27-10 مقاس 27 بوصة",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لينوفو ليجون 27-10 شاشه للالعاب 27\" بوصه FHD معدل تحديث 240 هرتز - موديل 68C5GAC4EU | توبي مصر",
-  "via": "browser",
-  "why": "product page, price 11799"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619603.0268257
  },
  "https://2b.com.eg/ar/lenovo-legion-m220-wireless-rgb-gaming-mouse-gy51u28359-black.html": {
-  "at": 1798354908.9221294,
+  "page": "c71.html",
+  "name": "لينوفو ليجون M220",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لينوفو ليجون M220 ماوس لاسلكي للألعاب RGB موديل GY51U28359 - أسود | توبي",
-  "via": "browser",
-  "why": "product page, price 1989"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.381394
  },
  "https://2b.com.eg/ar/lenovo-thinkvision-s24-4e-23-8-fhd-monitor-fhd-100hz-64b5kat1eu.html": {
-  "at": 1798354782.4467902,
+  "page": "c60.html",
+  "name": "لينوفو ThinkVision S24-4e",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لينوفو ThinkVision S24-4e شاشه 23.8\" بوصه FHD معدل تحديث 100 هرتز - موديل 64B5KAT1EU |توبى مصر",
-  "via": "browser",
-  "why": "product page, price 11399"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.964431
  },
  "https://2b.com.eg/ar/levon-digital-dishwasher-14-place-8-programs-automatic-opening-lv-dwed2rc-di14-4132201.html": {
-  "at": 1798354589.6152768,
+  "page": "c53.html",
+  "name": "ليفون LV-DWED2RC-DI14",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ليفون غسالة أطباق ديجيتال - سعة 14 فرد - 8 برامج - خاصية الفتح التلقائي - LV-DWED2RC-DI14 4132201 | توبي مصر",
-  "via": "browser",
-  "why": "product page, price 29499"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.7155015
  },
  "https://2b.com.eg/ar/lg-air-conditioner-1-5-hp-dual-cool-std-split-inverter-cooling-only-white-s4-q12ja3ae.html": {
-  "at": 1798355044.4106355,
+  "page": "c94.html",
+  "name": "إل جي S4-Q12JA3AE",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ال جي تكييف هواء قياسي مزدوج التبريد سبليت - انفرتر 1.5 حصان بارد فقط - ابيض - S4-Q12JA3AE| تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 42299"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619603.0135436
  },
  "https://2b.com.eg/ar/lg-free-standing-dishwasher-14-place-10-programs-inverter-motor-silver-dfc287hvs.html": {
-  "at": 1798354589.61528,
+  "page": "c53.html",
+  "name": "إل جي DFC287HVS",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ال جي غسالة اطباق 14 فرد- 10 برامج غسيل إنفرتر - فضى - DFC287HVS | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 76099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.774288
  },
  "https://2b.com.eg/ar/lg-microwave-neo-chef-technology-42-liter-smart-inverter-easyclean-grill-mh8265cis.html": {
-  "at": 1798354908.9221177,
+  "page": "c61.html",
+  "name": "إل جي MH8265CIS",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أل جى ميكروويف سمارت أنفرتر Neo Chef تكنولوجى 42 لتر - EasyClean - شوايه - موديل MH8265CIS|توبى مصر",
-  "via": "browser",
-  "why": "product page, price 18499"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.9813044
  },
  "https://2b.com.eg/ar/logitech-g335-wired-gaming-headset-3-5m-black.html": {
-  "at": 1798354782.446799,
+  "page": "c64.html",
+  "name": "لوجيتك G335",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتك سماعة رأس ستيريو للألعاب سلكية موديل G335 منفذ 3.5 ملم - أسودl توبي مصر",
-  "via": "browser",
-  "why": "product page, price 3859"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.1014783
  },
  "https://2b.com.eg/ar/logitech-g435-lightspeed-wireless-rgb-gaming-headset-emea-981-001050-black.html": {
-  "at": 1798354782.4468005,
+  "page": "c64.html",
+  "name": "لوجيتك G435",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتيك G435 لايت سبيد سماعات للألعاب لاسلكية RGB موديل EMEA - 981-001050- أسود| توبي",
-  "via": "browser",
-  "why": "product page, price 4919"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.0959592
  },
  "https://2b.com.eg/ar/logitech-g515-gaming-keyboard-tkl-920-012872-black.html": {
-  "at": 1798354908.922135,
+  "page": "c75.html",
+  "name": "لوجيتك G515 TKL",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتك لوحة مفاتيح G515 للألعاب TKL - 920-012872 - أسود I توبى مصر",
-  "via": "browser",
-  "why": "product page, price 8439"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.4879942
  },
  "https://2b.com.eg/ar/logitech-h390-usb-computer-headset-black.html": {
-  "at": 1798354782.4467971,
+  "page": "c64.html",
+  "name": "لوجيتك H390",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتك سماعة رأس H390 للكمبيوتر USB - أسود l توبى مصر",
-  "via": "browser",
-  "why": "product page, price 1989"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.0979605
  },
  "https://2b.com.eg/ar/logitech-k380s-multi-device-bluetooth-keyboard-ara-920-011867-tonal-graphite.html": {
-  "at": 1798354908.922134,
+  "page": "c75.html",
+  "name": "لوجيتك K380S",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتك لوحة مفاتيح K380S بلوتوث متعدد الاجهزة موديل ARA 920-011867 - جرافيت|توبي مصر",
-  "via": "browser",
-  "why": "product page, price 3559"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.478792
  },
  "https://2b.com.eg/ar/logitech-m196-mouse-bluetooth-graphite.html": {
-  "at": 1798355618.9481947,
+  "page": "c10.html",
+  "name": "لوجيتك M196",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتك ماوس بلوتوث M196 - أسود |توبي",
-  "via": "browser",
-  "why": "product page, price 919"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.0290082
  },
  "https://2b.com.eg/ar/logitech-m240-mouse-bluetooth-silent-graphite.html": {
-  "at": 1798355618.9481962,
+  "page": "c71.html",
+  "name": "لوجيتك M240 Silent",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتك ماوس بلوتوث M240 Silent - أسود |توبي مصر",
-  "via": "browser",
-  "why": "product page, price 1259"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.3588119
  },
  "https://2b.com.eg/ar/logitech-m350s-pebble-mouse-2-bluetooth-graphite.html": {
-  "at": 1798355618.9481971,
+  "page": "c10.html",
+  "name": "لوجيتك M350S",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتك ماوس PEBBLE بلوتوث - M350S - أسود|توبي مصر",
-  "via": "browser",
-  "why": "product page, price 2099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.05994
  },
  "https://2b.com.eg/ar/logitechr-keyboard-desktop-mk120-nsea-ara-920-002546.html": {
-  "at": 1798354908.9221325,
+  "page": "c75.html",
+  "name": "لوجيتك MK120",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "لوجيتك لوحة مفاتيح ARA - NSEA MK120 - موديل 920-002546 |توبى",
-  "via": "browser",
-  "why": "product page, price 929"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.4892454
  },
  "https://2b.com.eg/ar/media-tech-iron-garment-steamer-1750-watt-mt206.html": {
-  "at": 1798355618.948202,
+  "page": "c14.html",
+  "name": "ميديا تك MT206",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميدياتك - steamer - مكواة بخارعمودية 1750 وات - موديل MT206| توبى مصر",
-  "via": "browser",
-  "why": "product page, price 6099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.142604
  },
  "https://2b.com.eg/ar/midea-digital-air-fryer-9-liter-2200-watt-with-heatxpress-technology-black-mfcy85wk.html": {
-  "at": 1798354782.4467833,
+  "page": "c59.html",
+  "name": "ميديا MF-CY85WK",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميديا قلاية هوائية ديجيتال سعة 9 لتر - بقوة 2200 وات مع تكنولوجيا HeatXpress - أسود - MFCY85WK| 2B",
-  "via": "browser",
-  "why": "product page, price 8449"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.8493621
  },
  "https://2b.com.eg/ar/midea-digital-solo-microwave-25-liter-900-watt-inverter-black-am9p022vb.html": {
   "at": 1798366613.8051715,
@@ -703,13 +756,14 @@
   "why": "product page, price 8099"
  },
  "https://2b.com.eg/ar/midea-digital-washing-machine-10-5kg-1400-rpm-front-loading-fully-automatic-with-inverter-titanium-grey-mf205w105wb-tk.html": {
-  "at": 1798354782.4467795,
+  "page": "c58.html",
+  "name": "ميديا MF205W105WB-TK",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميديا غساله ديجيتال فول أوتوماتيك 10 كجم 1400 لفه في الدقيقة تحميل امامي مع انفرتر - رمادي - MF205W105WB/TK| توبي",
-  "via": "browser",
-  "why": "product page, price 29599"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.8412573
  },
  "https://2b.com.eg/ar/midea-xtream-pro-air-conditioner-1-5-hp-cooling-heating-white-mseft-12hrn8f.html": {
   "at": 1798354589.6152596,
@@ -721,69 +775,74 @@
   "why": "search results page or no price/cart"
  },
  "https://2b.com.eg/ar/mienta-countertop-blender-with-2-mills-1-5-liter-600-watt-white-bl1221a.html": {
-  "at": 1798354589.615267,
+  "page": "c47.html",
+  "name": "ميانتا BL1221A",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميانتا خلاط مع مطحنة ومبشرة - سعة 1.5 لتر- بقوة 600 وات - ابيض - BL1221A|توبي مصر",
-  "via": "browser",
-  "why": "product page, price 3449"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.5787525
  },
  "https://2b.com.eg/ar/mienta-essentials-hand-blender-1000-watt-600-mil-silver-hb11938a.html": {
-  "at": 1798354589.615266,
+  "page": "c47.html",
+  "name": "ميانتا HB11938A",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميانتا خلاط يدوي Essentials - بقوة 1000 وات - سعة 600 مل - فضي - HB11938A|توبي مصر",
-  "via": "browser",
-  "why": "product page, price 1949"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.5544472
  },
  "https://2b.com.eg/ar/mienta-food-processor-28-function-1000-w-2-5-l-chopper-2-l-blender-black-fp141535a.html": {
-  "at": 1798355781.067328,
-  "name": "ميانتا FP141535A",
-  "og": "",
-  "ok": true,
   "page": "c15.html",
-  "status": "200",
-  "title": "ميانتا محضر طعام 28 وظيفة بقوة 1000 وات - سعة مفرمة 2.5 لتر - 2 لتر خلاط - اسود - FP141535A | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 4399"
+  "name": "ميانتا FP141535A",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.181025
  },
  "https://2b.com.eg/ar/mienta-garment-steamer-1650-watt-2-1-liter-black-gs42509a.html": {
-  "at": 1798355618.948203,
+  "page": "c14.html",
+  "name": "ميانتا GS42509A",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميانتا مكواه بخار بقوة 1650 وات - سعة 2.1 لتر - أسود - GS42509A | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 6249"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.1745124
  },
  "https://2b.com.eg/ar/mienta-stand-fan-18-inch-7-blades-3-speeds-black-sf351338a.html": {
-  "at": 1798355618.9481852,
+  "page": "c04.html",
+  "name": "ميانتا SF351338A",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميانتا مروحة ستاند 18 بوصة - 7 ريشة - 3 سرعات - أسود - SF351338A| تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 2749"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.7968802
  },
  "https://2b.com.eg/ar/mienta-stand-mixer-5-5-liter-1300-watt-black-km38232c.html": {
-  "at": 1798354782.4468021,
+  "page": "c65.html",
+  "name": "ميانتا KM38232C",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميانتا عجان 1300 وات 5.5 لتر - أسود - KM38232C |توبى مصر",
-  "via": "browser",
-  "why": "product page, price 8249"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.2001996
  },
  "https://2b.com.eg/ar/mienta-steam-iron-2400-watt-350-ml-blue-si181740a.html": {
-  "at": 1798354589.6152618,
+  "page": "c46.html",
+  "name": "ميانتا SI181740A",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ميانتا مكواه بخار بقوة 2400 وات سعة 350 مللى - ازرق - SI181740A | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 2049"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.4598196
  },
  "https://2b.com.eg/ar/mophie-409909304-67w-2-port-gan-fast-wall-charger-840056158269-white.html": {
   "at": 1798355781.067328,
@@ -797,127 +856,134 @@
   "why": "product page, price 2499"
  },
  "https://2b.com.eg/ar/olympic-electric-heroflow-6-gas-water-heater-6-liters-lpg-gas-cylinder-white-and-grey-5585.html": {
-  "at": 1798355044.410622,
+  "page": "c88.html",
+  "name": "أوليمبك HeroFlow 6",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أوليمبيك سخان مياه غاز هيروفلو 6 كهربائي 6 لتر - يعمل بغاز الأنبوبة - أبيض ورمادي - 5585| توبي مصر",
-  "via": "browser",
-  "why": "product page, price 6999"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.7626772
  },
  "https://2b.com.eg/ar/olympic-electric-water-heater-mechanical-with-knob-50-liter-enamel-hero-5411.html": {
-  "at": 1798354589.615248,
+  "page": "c41.html",
+  "name": "أوليمبك Hero 5411",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أوليمبك سخان مياه ميكانيكال knob - أينامل - سعة 50 لتر - هيرو - موديل5411| توبي مصر",
-  "via": "browser",
-  "why": "product page, price 5799"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.4041865
  },
  "https://2b.com.eg/ar/olympic-gas-water-heater-digital-10-liter-lpg-gas-cylinder-white-5580.html": {
-  "at": 1798354589.6152527,
+  "page": "c42.html",
+  "name": "أوليمبك 5580",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "أوليمبيك سخان مياه غاز ديجيتال 10 لتر - يعمل بغاز الأنبوبة - أبيض - 5580 |توبى مصر",
-  "via": "browser",
-  "why": "product page, price 8999"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.4492497
  },
  "https://2b.com.eg/ar/one-life-stand-mixer-10-liter-2000-watt-black-8spds-km10bk.html": {
-  "at": 1798354782.4468036,
+  "page": "c65.html",
+  "name": "وان لايف KM10BK",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "وان لاف عجان سعة 10 لتر- بقوة 2000 وات - أسود - 8SPDS KM10BK |توبي",
-  "via": "browser",
-  "why": "product page, price 9199"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.2222154
  },
  "https://2b.com.eg/ar/one-life-stand-mixer-8-liter-1800-watt-8-digital-speed-silver-km190ds.html": {
-  "at": 1798354782.4468048,
+  "page": "c65.html",
+  "name": "وان لايف KM190DS",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "وان لايف عجان - 8 لتر - 1800 وات - مزود ب8 سرعات - سيلفر- KM190DS | توبي",
-  "via": "browser",
-  "why": "product page, price 11649"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.233743
  },
  "https://2b.com.eg/ar/oppo-reno16f-5g-12gb-ram-256gb-twilight-violet.html": {
-  "at": 1798355781.067328,
-  "name": "أوبو Reno16 F 5G",
-  "og": "",
-  "ok": true,
   "page": "c20.html",
-  "status": "200",
-  "title": "اوبو رينو 16F 5G - رامات 12 جيجا - 256 جيجا بايت - بنفسجي | تو بي",
-  "via": "browser",
-  "why": "product page, price 53599"
+  "name": "أوبو Reno16 F 5G",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.3167946
  },
  "https://2b.com.eg/ar/panasonic-steam-iron-tank-200-ml-1850-watt-blue-nijw650t.html": {
-  "at": 1798354589.615263,
+  "page": "c46.html",
+  "name": "باناسونيك NIJW650T",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "باناسونيك مكواة بخار بقوة 1850 وات - سعة 200 مللى - ازرق - NIJW650T| توبى مصر",
-  "via": "browser",
-  "why": "product page, price 4749"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.4877625
  },
  "https://2b.com.eg/ar/philips-air-fryer-slim-6-2-liter-1700-watt-rapid-air-technology-touch-screen-black-model-na230.html": {
-  "at": 1798354782.4467852,
+  "page": "c59.html",
+  "name": "فيليبس NA230",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "فيليبس قلاية هوائية سعة 6.2 لتر بتقنية رابيد اير و شاشة تعمل باللمس - بقوة 1700 وات - اسود - موديل NA230| تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 9099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.8757153
  },
  "https://2b.com.eg/ar/philips-garment-steamer-1000-series-1800-watt-1-8-liter-red-ste1020-40.html": {
-  "at": 1798355781.067328,
-  "name": "فيليبس STE1020/40",
-  "og": "",
-  "ok": true,
   "page": "c14.html",
-  "status": "200",
-  "title": "فيليبس جهازكي بخار بقوه 1800 وات - سعه 1.8 لتر - أحمر - موديل STE1020/40|توبي",
-  "via": "browser",
-  "why": "product page, price 7549"
+  "name": "فيليبس STE1020/40",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.1859128
  },
  "https://2b.com.eg/ar/philips-hp8216-hair-dryer-1600-watt-black.html": {
-  "at": 1798355618.948198,
+  "page": "c12.html",
+  "name": "فيليبس HP8216",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "فيليبس HP8216 مجفف شعر بقوة 1600 وات - أسود | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 2849"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.062981
  },
  "https://2b.com.eg/ar/philips-hp8230-hair-dryer-2100-watt-3-heat-settings-6-speeds-black.html": {
-  "at": 1798355618.9482007,
+  "page": "c12.html",
+  "name": "فيليبس HP8230",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "فيليبس مجفف شعر بقوة 2100 وات - 3 مستويات حرارة - 6 سرعات - أسود - HP8230 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 3799"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.117189
  },
  "https://2b.com.eg/ar/pre-order-honor-600-8gb-ram-256gb-black.html": {
-  "at": 1798355781.067328,
-  "name": "هونر 600",
-  "og": "",
-  "ok": true,
   "page": "c20.html",
-  "status": "200",
-  "title": "هونر 600 - رامات 8 جيجا - 256 جيجا بايت - أسود| توبي",
-  "via": "browser",
-  "why": "product page, price 42399"
+  "name": "هونر 600",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.3043716
  },
  "https://2b.com.eg/ar/prifix-alpha-ceiling-fan-60-inch-with-remote-control-3-blades-3-speed-black-cfa601.html": {
-  "at": 1798354782.4467957,
+  "page": "c62.html",
+  "name": "بريفكس CFA601",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "بريفيكس ألفا مروحة سقف 60 بوصة مع ريموت كنترول - 3 ريشة -3 سرعات - اسود - CFA601| توبى مصر",
-  "via": "browser",
-  "why": "product page, price 4949"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.0883615
  },
  "https://2b.com.eg/ar/realme-16-pro-12gb-ram-256gb-grey.html": {
   "at": 1798355781.067328,
@@ -931,13 +997,14 @@
   "why": "product page, price 41499"
  },
  "https://2b.com.eg/ar/samsung-24-monitor-flat-ips-2-560-x-1-440-2k-1000-1-16-9-5ms-gtg-max-75-hz-250-cd-flicker-free-game-mode-2-hdmi-usb-c-hdr-hydraulic-ls24a600ucmxeg.html": {
-  "at": 1798354908.9221144,
+  "page": "c60.html",
+  "name": "سامسونج LS24A600UCMXEG",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سامسونج شاشة العاب 24 بوصة - IPS مسطحة - 75 هرتز - QHD - موديل LS24A600UCMXEG | توبي مصر",
-  "via": "browser",
-  "why": "product page, price 15099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.9687436
  },
  "https://2b.com.eg/ar/samsung-galaxy-a07-4gb-ram-64gb-black.html": {
   "at": 1798355781.067328,
@@ -984,15 +1051,14 @@
   "why": "product page, price 28899"
  },
  "https://2b.com.eg/ar/samsung-galaxy-a56-8gb-ram-256gb-black.html": {
-  "at": 1798355781.067328,
-  "name": "سامسونج جالكسي A56 5G",
-  "og": "",
-  "ok": true,
   "page": "c20.html",
-  "status": "200",
-  "title": "سامسونج جلاكسى A56 - رامات 8 جيجا - 256 جيجا بايت - أسود |توبي",
-  "via": "browser",
-  "why": "product page, price 42399"
+  "name": "سامسونج جالكسي A56 5G",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.3235362
  },
  "https://2b.com.eg/ar/samsung-galaxy-tab-a11-plus-5g-6gb-ram-128gb-gray.html": {
   "at": 1798366613.8051715,
@@ -1006,13 +1072,14 @@
   "why": "product page, price 24799"
  },
  "https://2b.com.eg/ar/samsung-odyssey-g5-g55c-27-2k-gaming-curved-monitor-qhd-165hz-ls27cg552emxeg.html": {
-  "at": 1798355044.410637,
+  "page": "c98.html",
+  "name": "سامسونج أوديسي G55C مقاس 27 بوصة",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سامسونج اوديسي G55C G5 شاشة جيمينج منحنية 27 بوصة 2K QHD - معدل تحديث 165 هرتز - LS27CG552EMXEG | توبي",
-  "via": "browser",
-  "why": "product page, price 11299"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619603.0174332
  },
  "https://2b.com.eg/ar/samsung-tv-43-inch-led-fhd-smart-built-in-receiver-black-ua43f6000.html": {
   "at": 1798355781.067328,
@@ -1037,114 +1104,124 @@
   "why": "product page, price 40799"
  },
  "https://2b.com.eg/ar/smeg-toaster-50-s-retro-style-aesthetic-2-slice-950-watt-pastel-pink-tsf01pkau.html": {
-  "at": 1798354589.615271,
+  "page": "c51.html",
+  "name": "سميج TSF01PKAU",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سميج توستر ستايل جمالي مستوحى من الخمسينات سعة 2 قطع توست - بقوة 950 وات - وردي باستيل - TSF01PKAU| تو بي",
-  "via": "browser",
-  "why": "product page, price 14699"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.5994194
  },
  "https://2b.com.eg/ar/smeg-toaster-50-s-style-4-slice-1500-watt-pink-tsf02pkuk.html": {
-  "at": 1798354589.6152725,
+  "page": "c51.html",
+  "name": "سميج TSF02PKUK",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سميج توستر ستايل خمسينات سعة 4 قطع توست - بقوة 1500 وات - وردي - TSF02PKUK | تو بي",
-  "via": "browser",
-  "why": "product page, price 16849"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.665551
  },
  "https://2b.com.eg/ar/sokani-digital-air-fryer-9-5-liter-2200-watt-10-programs-black-silver-sk10044.html": {
-  "at": 1798355044.4106412,
+  "page": "c93.html",
+  "name": "سوكاني SK-10044",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سوكاني قلاية هوائية ديجيتال سعة 9.5 لتر - بقوة 2200 وات 10 برامج - أسود*فضي - SK10044 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 7349"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.8931558
  },
  "https://2b.com.eg/ar/sokany-digital-food-processor-7-1-1500-watt-2-liter-black-sk-03063.html": {
-  "at": 1798355781.067328,
-  "name": "سوكاني SK-03063",
-  "og": "",
-  "ok": true,
   "page": "c15.html",
-  "status": "200",
-  "title": "سوكاني محضر طعام ديجيتال 7*1 بقوة 1500 وات - سعة 2 لتر - أسود - SK-03063 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 6249"
+  "name": "سوكاني SK-03063",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.187333
  },
  "https://2b.com.eg/ar/sokany-digital-hair-shaver-machine-8-watt-gold-sk16048.html": {
-  "at": 1798354908.922142,
+  "page": "c77.html",
+  "name": "سوكاني SK16048",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سوكاني ماكينة حلاقة الشعر ديجيتال بقوة 8 وات - ذهبي - SK16048 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 849"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.6092074
  },
  "https://2b.com.eg/ar/sokany-electric-kettle-2200-watt-1-7-liter-red-sk09110.html": {
-  "at": 1798355618.9481938,
+  "page": "c09.html",
+  "name": "سوكاني SK09110",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سوكاني غلاية مياه بقوة 2200 وات - سعة 1.7 لتر - أحمر- SK09110 | توبي مصر",
-  "via": "browser",
-  "why": "product page, price 2949"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.0095778
  },
  "https://2b.com.eg/ar/sokany-garment-steam-iron-3600-watt-2-8-liter-black-purple-sk-12012.html": {
-  "at": 1798354589.6152647,
+  "page": "c46.html",
+  "name": "سوكاني SK-12012",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سوكاني مكواة بخار للملابس بقدرة 3600 وات - سعة 2.8 لتر - أسود* بنفسجي - SK-12012",
-  "via": "browser",
-  "why": "product page, price 7549"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.5079153
  },
  "https://2b.com.eg/ar/sokany-hair-shaver-machine-8-watt-multi-color-sk9973.html": {
-  "at": 1798354908.922143,
+  "page": "c77.html",
+  "name": "سوكاني SK9973",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "سوكاني ماكينة حلاقة الشعر بقوة 8 وات - متعدد الألوان - SK9973| تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 1649"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.6294117
  },
  "https://2b.com.eg/ar/tank-glass-kettle-1-7-liter-classic-1850-watt-white-kg-2318.html": {
-  "at": 1798355618.9481928,
+  "page": "c49.html",
+  "name": "تانك Kg-2318",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "تانك غلاية مياه سعة 1.7 لتر كلاسيك بقوة 1850 وات - أبيض - Kg-2318 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 2099"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.5963595
  },
  "https://2b.com.eg/ar/tornado-kettle-1-7l-1850-2200-watt-stainless-tks-2217e.html": {
-  "at": 1798354589.61527,
+  "page": "c49.html",
+  "name": "تورنيدو TKS-2217E",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "تورنيدو غلاية مياه سعة 1.7 لتر - بقوة 1850-2200 وات - استانلس - موديلTKS-2217E| توبى مصر",
-  "via": "browser",
-  "why": "product page, price 1849"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.5871649
  },
  "https://2b.com.eg/ar/tornado-refrigerator-351-liter-inverter-no-frost-black-rf45ftvbk.html": {
-  "at": 1798354589.6152825,
+  "page": "c55.html",
+  "name": "تورنيدو RF45FTVBK",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "تورنيدو ثلاجة سعة 351 لتر - انفرتر نو فروست - أسود - RF45FTVBK | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 36149"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.8364909
  },
  "https://2b.com.eg/ar/toshiba-gas-cooker-5-burner-90-cm-full-safety-gray-rla2-90mg5ge-mg-eg.html": {
-  "at": 1798354908.92212,
+  "page": "c66.html",
+  "name": "توشيبا RLA2-90MG5GE",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "توشيبا بوتجاز غاز 5 شعلة - 90 سم أمان كامل - رمادي - RLA2-90MG5GE(MG)-EG | تو بي",
-  "via": "browser",
-  "why": "product page, price 32499"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.2299347
  },
  "https://2b.com.eg/ar/toshiba-inverter-refrigerator-gross-388-liter-net-338-liter-2-doors-no-frost-starry-silver-gr-rt468we-pmn-49-pro.html": {
   "at": 1798355781.067328,
@@ -1169,103 +1246,114 @@
   "why": "product page, price 10299"
  },
  "https://2b.com.eg/ar/toshiba-microwave-45-liter-1200-watt-inverter-digital-mirror-silver-ml3-em45pfi-mb.html": {
-  "at": 1798354782.4467914,
+  "page": "c61.html",
+  "name": "توشيبا ML3-EM45PFI",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "توشيبا ميكرويف سعة 45 لتر - بقوة 1200 وات ديجيتال انفرتر - فضي لامع - ML3-EM45PFI(MB) | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 13399"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.9639955
  },
  "https://2b.com.eg/ar/toshiba-stand-fan-18-inch-with-timer-black-fase50eg-k.html": {
-  "at": 1798355618.9481869,
+  "page": "c04.html",
+  "name": "توشيبا FASE50EG",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "توشيبا مروحة ستاند 18 بوصة 5 ريشة - 3 سرعات مع مؤقت - أسود - FASE50EG(K)| تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 3899"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.8967474
  },
  "https://2b.com.eg/ar/toshiba-vertical-deep-freezer-238-liter-no-frost-silver-gr-ru312we-dmn-57.html": {
-  "at": 1798355044.4106185,
+  "page": "c86.html",
+  "name": "توشيبا GR-RU312WE",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "توشيبا ديب فريزر عمودي سعة 238 لتر - نو فروست - فضي - GR-RU312WE-DMN(57) | تو بي",
-  "via": "browser",
-  "why": "product page, price 40049"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.7595687
  },
  "https://2b.com.eg/ar/tp-link-archer-ax10-ax1500-wi-fi-6-router.html": {
-  "at": 1798354908.9221282,
+  "page": "c70.html",
+  "name": "تي بي لينك Archer AX10",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "تى بى لينك Archer Ax10 AX1500 راوتر واي فاي 6 | توبي",
-  "via": "browser",
-  "why": "product page, price 5719"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.3705497
  },
  "https://2b.com.eg/ar/tp-link-archer-ax1500-dual-band-wi-fi-6-router-ax12-black.html": {
-  "at": 1798354908.9221268,
+  "page": "c70.html",
+  "name": "تي بي لينك Archer AX12",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "راوتر - تي بي لينك راوتر لاسلكي Archer AX1500 بنطاق ثنائي واي فاي 6 - موديل AX12 - أسود | توبي",
-  "via": "browser",
-  "why": "product page, price 3999"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.370848
  },
  "https://2b.com.eg/ar/tp-link-ax1500-whole-home-mesh-wi-fi-6-system-2pack-deco-x10-white.html": {
-  "at": 1798354908.9221487,
+  "page": "c82.html",
+  "name": "تي بي لينك Deco X10 (قطعتين)",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "تي بي لينك AX1500 راوتر نظام شبكة واي فاي للمنزل بالكامل قطعتين - موديل Deco X10 - أبيض | توبي",
-  "via": "browser",
-  "why": "product page, price 8749"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.731724
  },
  "https://2b.com.eg/ar/tp-link-deco-m5-ac1300-whole-home-mesh-wi-fi-system-3-pack-white.html": {
-  "at": 1798355044.4106128,
+  "page": "c82.html",
+  "name": "تي بي لينك Deco M5 (3 قطع)",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "تي بي لينك Deco M5 AC1300 راوتر نظام شبكة واي فاي للمنزل بالكامل - 3 قطع - أبيض| توبي",
-  "via": "browser",
-  "why": "product page, price 12669"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.7260756
  },
  "https://2b.com.eg/ar/ugreen-power-bank-10000mah-20w-two-ways-charging-black.html": {
-  "at": 1798355044.4106464,
+  "page": "c02.html",
+  "name": "يوجرين PB311",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "يوجرين باور بانك سعه 10000 مللي أمبير بقوة 20 وات شحن ثنائي - أسود |توبي",
-  "via": "browser",
-  "why": "product page, price 1599"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.641406
  },
  "https://2b.com.eg/ar/ultra-ceiling-fan-56-inch-3-blades-5-speeds-85-volt-white-ufc56we1.html": {
-  "at": 1798354782.4467945,
+  "page": "c62.html",
+  "name": "ألترا UFC56WE1",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ألترا مروحة سقف 56 بوصة - 3 شفرات 5 سرعات - بقوة 85 فولت - أبيض - UFC56WE1 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 1749"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.1049712
  },
  "https://2b.com.eg/ar/ultra-kettle-1500-watt-capacity-2-liters-stainless-steel-uks15ee1.html": {
-  "at": 1798354589.6152687,
+  "page": "c49.html",
+  "name": "ألترا UKS15EE1",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "الترا غلاية مياه بقوة 1500 وات سعة 2 لتر - ستانلس - UKS15EE1 | تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 899"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.5756528
  },
  "https://2b.com.eg/ar/ultra-stand-fan-18-inch-5-blades-3-speeds-80-watt-black-grey-ufs18e2.html": {
-  "at": 1798355618.9481838,
+  "page": "c04.html",
+  "name": "ألترا UFS18E2",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "ألترا مروحة ستاند 18 بوصة - 5 شفرات 3 سرعات - بقوة 80 وات - أسود*رمادي - UFS18E2| تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 2349"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619600.794873
  },
  "https://2b.com.eg/ar/ultra-tv-43-inch-smart-fhd-led-ut43sel4.html": {
   "at": 1798355781.067328,
@@ -1279,31 +1367,34 @@
   "why": "product page, price 14799"
  },
  "https://2b.com.eg/ar/vgr-v-427-professional-hair-dryer-1900-watt-black.html": {
-  "at": 1798355618.9481995,
+  "page": "c12.html",
+  "name": "في جي أر V-427",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "في جي أر V-427 مجفف شعر احترافي بقوة 1900 وات - أسود| تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 3699"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.0573895
  },
  "https://2b.com.eg/ar/viewsonic-gaming-monitor-24-fhd-240hz-vx2479a-hd-pro.html": {
-  "at": 1798354782.4467885,
+  "page": "c60.html",
+  "name": "فيوسونيك VX2479A",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "فيوسونيك شاشة العاب مونيتور 24 بوصة بدقة Full HD - معدل تحديث 240 هرتز - VX2479A-HD-PRO| توبي مصر",
-  "via": "browser",
-  "why": "product page, price 8699"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.9587615
  },
  "https://2b.com.eg/ar/wahl-colorpro-cord-cordless-clipper-uk-pin-blue-white-3029380.html": {
-  "at": 1798354908.9221401,
+  "page": "c77.html",
+  "name": "وول ColorPro",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "وول ماكينة حلاقة ColorPro سلكي/لا سلكي UK Pin - لبني*أبيض - 3029380 |تو بي مصر",
-  "via": "browser",
-  "why": "product page, price 3549"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.6025765
  },
  "https://2b.com.eg/ar/xiaomi-redmi-note-14-pro-plus-12gb-ram-512gb-black.html": {
   "at": 1798355781.067328,
@@ -1328,13 +1419,14 @@
   "why": "product page, price 17899"
  },
  "https://2b.com.eg/ar/zanussi-electric-water-heater-50-liter-digital-display-termo-plus-white-5422.html": {
-  "at": 1798354589.6152508,
+  "page": "c41.html",
+  "name": "زانوسي Termo Plus ++ 5422",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "زانوسي سخان بالكهرباء سعة 50 لتر Termo Plus ++ بشاشة ديجيتال - ابيض - 5422| تو بي",
-  "via": "browser",
-  "why": "product page, price 6299"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619601.4275253
  },
  "https://2b.com.eg/ar/zanussi-electric-water-heater-50-liter-digital-display-termo-smart-white-5441.html": {
   "at": 1798355781.067328,
@@ -1348,31 +1440,34 @@
   "why": "product page, price 6699"
  },
  "https://2b.com.eg/ar/zanussi-gas-water-heater-6-liter-delta-digital-display-natural-discharge-built-in-adapter-lpg-gas-cylinder-vicky4-white-5567.html": {
-  "at": 1798355044.4106238,
+  "page": "c88.html",
+  "name": "زانوسي Delta 5567",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "زانوسي سخان مياه غاز دلتا 6 لتر بشاشة ديجيتال - طرد طبيعي - أدابتور مدمج - يعمل بغاز الأنبوبة - فيكي 4 - 5567| توبي",
-  "via": "browser",
-  "why": "product page, price 7799"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.8468359
  },
  "https://2b.com.eg/en/anker-soundcore-liberty-4-pro-earbuds-black.html": {
-  "at": 1798355044.410629,
+  "page": "c92.html",
+  "name": "أنكر ساوندكور Liberty 4 Pro",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "Anker Soundcore Liberty 4 Pro Earbuds - Black | 2B Egypt",
-  "via": "browser",
-  "why": "product page, price 5999"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.887773
  },
  "https://2b.com.eg/en/huawei-freebuds-7i-true-wireless-earphones-black.html": {
-  "at": 1798355044.4106278,
+  "page": "c92.html",
+  "name": "هواوي FreeBuds 7i",
+  "status": "403",
+  "title": "Just a moment...",
   "og": "",
-  "ok": true,
-  "status": "200",
-  "title": "Huawei Freebuds 7i True Wireless Earphones - Black| 2B",
-  "via": "browser",
-  "why": "product page, price 5899"
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798619602.8886538
  },
  "https://2b.com.eg/en/samsung-galaxy-a27-5g-8gb-ram-128gb-black.html": {
   "at": 1798366613.8051715,
@@ -1496,14 +1591,14 @@
   "at": 1798579803.4581807
  },
  "https://btech.com/ar/p/lg-built-in-t-shape0hood-60cm-silver-hc7z2425scbkzeec": {
-  "at": 1798354162.5168655,
-  "name": "إل جي HC7Z2425S",
-  "og": "شفاط بلت ان ال جي شكل حرف T، مقاس 60 سم، فضي - HC7Z2425S.CBKZEEC بأفضل سعر من بي تك",
-  "ok": true,
   "page": "c95.html",
+  "name": "إل جي HC7Z2425S",
   "status": "200",
   "title": "شفاط بلت ان ال جي شكل حرف T، مقاس 60 سم، فضي - HC7Z2425S.CBKZEEC بأفضل سعر من بي تك",
-  "why": "matched hc7z2425s"
+  "og": "شفاط بلت ان ال جي شكل حرف T، مقاس 60 سم، فضي - HC7Z2425S.CBKZEEC بأفضل سعر من بي تك",
+  "ok": true,
+  "why": "matched hc7z2425s",
+  "at": 1798619603.247644
  },
  "https://btech.com/ar/p/mienta-oil-heater-11-fin-2300-watt-black-or37719b": {
   "at": 1798314643.5389392,

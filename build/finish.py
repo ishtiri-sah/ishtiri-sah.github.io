@@ -505,6 +505,9 @@ GATES = [
     # a page may not talk about another section's product: the expansion agent's new pages
     # carried the phones paragraph («أندرويد 16… قارنه بسبارك جو 3») into a blender (28 Dec)
     ('section vocabulary', ['build/check-section-vocabulary.py']),
+    # a page's own title, meta and FAQ schema must name its own section, not the one the
+    # template was copied from (main, 30 Dec: the washers page shipped a phones title and FAQ)
+    ('page topic', ['build/check-page-topic.py']),
     # the same rule as a reader: an unavailable product's page shows no number for it anywhere
     ('price summary', ['build/check-price-summary.py']),
     # this ran in the steps, before the writers that fix a claim from the card it sits on, so it

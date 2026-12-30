@@ -46,6 +46,10 @@ def title_of(path):
     return re.sub(r'^سعر\s+', '', t)
 
 
+# a list page at the prices root is not a model in the mobiles section: its neighbours would be
+# phones, so it gets no sibling block (it is linked from its section hub and the price index)
+SKIP = {'prices/half-auto-washers.html', 'prices/auto-washers.html'}
+
 pages = {}
 for p in glob.glob('prices/**/*.html', recursive=True):
     if os.path.basename(p) == 'index.html' or is_stub(p):
@@ -62,7 +66,17 @@ for sec, members in pages.items():
     if len(members) < 2:
         continue
     for i, p in enumerate(members):
-        picks = [members[(i + k) % len(members)] for k in range(1, min(PICK, len(members) - 1) + 1)]
+        if p in SKIP:
+            if OPEN in open(p, encoding='utf-8').read():
+                s0 = open(p, encoding='utf-8').read()
+                i0, j0 = s0.find(OPEN), s0.find(CLOSE) + len(CLOSE)
+                if APPLY:
+                    open(p, 'w', encoding='utf-8').write(s0[:i0].rstrip() + s0[j0:])
+                changed += 1
+            continue
+        pool = [q for q in members if q not in SKIP] or members
+        j = pool.index(p) if p in pool else 0
+        picks = [pool[(j + k) % len(pool)] for k in range(1, min(PICK, len(pool) - 1) + 1)]
         block = (OPEN + '<div class="wrap" id="sib"><div class="sec-h"><h2>موديلات تانية في نفس القسم</h2></div><ul>'
                  + ''.join('<li><a href="%s">%s</a></li>' % (os.path.basename(q), titles[q]) for q in picks)
                  + '</ul><p class="note"><a href="index.html">كل موديلات القسم في جدول واحد بسعرها</a></p></div>' + CLOSE)

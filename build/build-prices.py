@@ -692,6 +692,11 @@ def hub_page(prices_all):
                  '<h3><a href="../best-phones-under-15k.html">أفضل ١٠ موبايلات تحت ١٥ ألف</a></h3>'
                  '<p>عشرة أجهزة مرتبة من الأرخص للأغلى، كل واحد بسعره وتاريخ قرايته ولمين يناسب.</p>'
                  '<div class="tier">بيتحدّث مع كل قراية سعر</div></div></article>')
+    if os.path.exists(os.path.join(ROOT, "prices/half-auto-washers.html")):
+        h.append('<article class="card"><div class="b"><span class="lab">غسالات عادية</span>'
+                 '<h3><a href="half-auto-washers.html">أسعار الغسالات العادية في مصر</a></h3>'
+                 '<p>خمس غسالات نصف أوتوماتيك بحوضين، من 2,899 لـ8,844 جنيه، كل واحدة بسعرها وتاريخ قرايته والمتجر اللي اتقرأ منه.</p>'
+                 '<div class="tier">آخر مراجعة: 30 ديسمبر 2026</div></div></article>')
     if os.path.exists(os.path.join(ROOT, "best-gaming-monitors-under-10k.html")):
         h.append('<article class="card"><div class="b"><span class="lab">دليل شراء</span>'
                  '<h3><a href="../best-gaming-monitors-under-10k.html">أفضل ٥ شاشات تحت ١٠ آلاف</a></h3>'

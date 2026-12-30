@@ -216,6 +216,10 @@ GATES = [
     ('schema seller', ['build/sync-schema-seller.py', '--apply']),
     ('localize product photos', ['build/localize-product-photos.py', '--apply']),
     ('product photos', ['build/add-product-photo.py']),
+    # main, 30 Dec: a link that 404s and two pages with one title are both a promise the site
+    # cannot keep, so they fail the build instead of being found on the live site.
+    ('internal links open', ['build/check-internal-links.py']),
+    ('one title per page', ['build/check-duplicate-titles.py']),
     ('product photos on every page', ['build/check-product-images.py']),
     ('hero + sitemap count', ['build/check-hero.py']),
     # main, 23 Dec: a page in the sitemap that the site's own search cannot find

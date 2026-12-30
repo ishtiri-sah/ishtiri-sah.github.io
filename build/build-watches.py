@@ -56,11 +56,51 @@ def ts_parts(ts):
                 half="صباحاً" if hh < 12 else "مساءً")
 
 
-def watch_page(r, folder, label, sibs):
+def model_code(slug):
+    """The store's own model code, from the slug we already hold: el1117139blk -> EL1117139BLK.
+
+    main, 30 Dec: 27 watch pages carried the same <title> because the store names three colours
+    of one watch identically. The code is in the slug, so nothing is guessed.
+    """
+    s = re.sub(r'-conf$', '', slug or '')
+    m = re.search(r'([a-z]{0,3}\d{3,}[a-z0-9]*)', s)
+    return (m.group(1) if m else s).upper()[:18]
+
+
+SUFFIX = " في مصر | اشتري صح"
+# a model code carries letters: AE-1000W-1AVDF. A long run of digits is the store's barcode,
+# which tells two products apart but means nothing to a reader.
+CODEFIND = re.compile(r'\b([A-Z]{1,4}-?\d{2,}[A-Z0-9\-]*)\b')
+
+
+def watch_title(name, slug):
+    """«سعر <name> — <CODE> في مصر | اشتري صح».
+
+    main, 30 Dec: 27 watch pages carried the same <title>. The store names three colours of one
+    watch with the same words, and fit_title cut the differing part off the end. The code is the
+    thing that tells them apart, so it is kept inside the length budget instead of trailing it:
+    the name gives way, never the code.
+    """
+    code = None
+    m = CODEFIND.search(name or '')
+    # a short code like Y24 sits on two different watches: it names the line, not the product.
+    # main, 30 Dec: the fallback takes the unique part of the slug, never a short first number.
+    if m and len(m.group(1)) >= 5:
+        code = m.group(1).upper()
+        name = (name[:m.start()] + name[m.end():]).strip(' -،,')
+    else:
+        code = model_code(slug)
+    tail = " — %s" % code
+    budget = 62 - len("سعر ") - len(tail) - len(SUFFIX)
+    nm = name[:max(8, budget)].strip(' -،,')
+    return bp.fit_title("سعر %s%s%s" % (nm, tail, SUFFIX))
+
+
+def watch_page(r, folder, label, sibs, shared=False):
     t = ts_parts(r["ts"])
     depth, pre = 3, "../../../"
     canon = "/prices/watches/%s/%s.html" % (folder, r["slug"])
-    title = bp.fit_title("سعر %s في مصر | اشتري صح" % r["ar"])
+    title = watch_title(r["ar"], r.get("slug"))
     desc = ("سعر %s على %s %s جنيه، مقروء %s مع حالة التوفر وتاريخ قراءة السعر."
             % (r["ar"], STORE, egp(r["price"]), t["date"]))[:158]
     crumbs = [("الرئيسية", pre + "index.html", "/"), ("الأسعار", pre + "prices/", "/prices/"),
@@ -212,6 +252,10 @@ def main():
     rows = json.load(open(DATA, encoding="utf-8"))["rows"]
     for r in rows:
         r["ar"] = clean_name(r["ar"])
+    # a name the store gives to more than one colour needs its code in the title, or three
+    # pages end up with the same <title> (main, 30 Dec)
+    from collections import Counter
+    name_count = Counter(r["ar"] for r in rows)
     groups = []
     for kind, folder, label in GROUPS:
         items = sorted([r for r in rows if r["kind"] == kind], key=lambda r: r["price"])
@@ -226,7 +270,8 @@ def main():
             path = os.path.join(d, r["slug"] + ".html")
             if APPLY:
                 os.makedirs(d, exist_ok=True)
-                open(path, "w", encoding="utf-8").write(watch_page(r, folder, label, sibs))
+                open(path, "w", encoding="utf-8").write(
+                    watch_page(r, folder, label, sibs, shared=name_count[r["ar"]] > 1))
             print(("wrote " if APPLY else "would write ") + os.path.relpath(path, ROOT))
         gone = prune(d, {r["slug"] + ".html" for r in items})
         if gone:

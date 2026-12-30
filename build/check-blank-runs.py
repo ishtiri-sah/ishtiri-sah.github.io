@@ -32,9 +32,31 @@ def head_version(path):
         return None
 
 
+def changed_pages():
+    """Only a page that differs from HEAD can have grown a blank line.
+
+    main, 30 Dec: comparing all 1598 pages meant one `git show` per page and the gate never
+    finished inside a shell window, so nobody ever got a verdict. A page identical to HEAD cannot
+    have grown anything, so the comparison starts from `git status`.
+    """
+    out = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=no'],
+                         capture_output=True, text=True, check=True).stdout
+    paths = set()
+    for line in out.splitlines():
+        if len(line) < 4:
+            continue
+        name = line[3:].strip()
+        if ' -> ' in name:
+            name = name.split(' -> ')[-1]
+        name = name.strip('"')
+        if name.endswith('.html'):
+            paths.add(name)
+    return paths
+
+
 def main():
     bad = checked = 0
-    for path in sorted(glob.glob('*.html') + glob.glob('prices/**/*.html', recursive=True)):
+    for path in sorted(changed_pages()):
         text = open(path, encoding='utf-8').read()
         old = head_version(path)
         if old is None:

@@ -494,6 +494,8 @@ GATES = [
     ('merchant fields out', ['build/strip-merchant-fields.py', '--apply']),
     ('cards', ['build/check-cards.py']),
     ('internal links', ['build/check-internal-links.py']),
+    # incremental since 30 Dec: it compares only the pages that differ from HEAD, not all
+    # 1598 with one `git show` each — the full sweep never finished inside a shell window.
     ('no page grows blank lines', ['build/check-blank-runs.py']),
     # a reader, not a step: the writers that create cards and the ones that sync their
     # numbers run in phase 1, so a clean clone's FIRST run must judge their output

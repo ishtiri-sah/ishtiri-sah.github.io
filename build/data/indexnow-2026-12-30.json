@@ -1319,6 +1319,27 @@
 "https://ishtiri-sah.github.io/sitemap.html"
 ],
 "failed": []
+},
+{
+"at": "2026-12-30T09:43:19",
+"count": 14,
+"urls": [
+"https://ishtiri-sah.github.io/prices/appliances/heaters/electric-15l/",
+"https://ishtiri-sah.github.io/prices/appliances/heaters/electric-50l/",
+"https://ishtiri-sah.github.io/prices/appliances/heaters/gas-10l/",
+"https://ishtiri-sah.github.io/prices/appliances/heaters/instant/",
+"https://ishtiri-sah.github.io/prices/appliances/refrigerators/",
+"https://ishtiri-sah.github.io/prices/appliances/tvs/",
+"https://ishtiri-sah.github.io/prices/appliances/washers/",
+"https://ishtiri-sah.github.io/prices/",
+"https://ishtiri-sah.github.io/prices/storage/microsd/",
+"https://ishtiri-sah.github.io/prices/storage/ssd/",
+"https://ishtiri-sah.github.io/prices/storage/usb/",
+"https://ishtiri-sah.github.io/prices/watches/men/",
+"https://ishtiri-sah.github.io/prices/watches/smart/",
+"https://ishtiri-sah.github.io/prices/watches/women/"
+],
+"failed": []
 }
 ]
 }

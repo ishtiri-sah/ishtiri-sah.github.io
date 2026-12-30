@@ -21,13 +21,26 @@ def money(v):
 
 def main():
     hist = {}
+    empty = []
     for line in open(LOG, encoding='utf-8'):
         try:
             o = json.loads(line)
         except ValueError:
             continue
-        hist.setdefault(o['page'], set()).add(float(o['price']))  # a price may carry piastres
+        # main, 30 Dec: a row with no price used to kill this gate with float(None), so the
+        # gate never ran at all. A read that settled nothing is a content error to report, not
+        # an exception: name the page, say what the row was, and keep checking the rest.
+        try:
+            price = float(o['price'])
+        except (TypeError, ValueError, KeyError):
+            empty.append((o.get('page', '?'), o.get('read_at', '?'), o.get('price')))
+            continue
+        hist.setdefault(o['page'], set()).add(price)  # a price may carry piastres
     faults = pages = 0
+    for page, when, value in empty:
+        faults += 1
+        print(' %s: a log row with no price (read_at %s, price %r) — a read that settled nothing '
+              'is not a price' % (page, when, value))
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         if rel.endswith('/index.html') or rel not in hist:

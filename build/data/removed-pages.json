@@ -1,0 +1,23 @@
+[
+ {
+  "page": "prices/watches/women/q-q-q32b-003py-round-analog-dress-watch-for-women-m-26-39-mm-pink.html",
+  "name": "ساعة Q&Q نسائية وردي",
+  "removed": "2026-12-30",
+  "why": "no publishable product photo (raneen original 208x300, resized 700x700, gate needs >=800x480)",
+  "redirect": "../index.html"
+ },
+ {
+  "page": "prices/watches/women/q-q-f203j402y-rectangle-analog-casual-watch-for-women-m-26-39-mm-black-silver.html",
+  "name": "ساعة Q&Q نسائية مستطيلة أسود/فضي",
+  "removed": "2026-12-30",
+  "why": "no publishable product photo (raneen original 208x300, resized 700x700, gate needs >=800x480)",
+  "redirect": "../index.html"
+ },
+ {
+  "page": "prices/watches/men/fashion-skemi-digital-sport-watch-for-men-rubber-strap-black.html",
+  "name": "ساعة سكيمي رياضية رقمية",
+  "removed": "2026-12-30",
+  "why": "no publishable product photo (raneen original 208x300, resized 700x700, gate needs >=800x480)",
+  "redirect": "../index.html"
+ }
+]

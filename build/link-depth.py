@@ -25,6 +25,15 @@ def pages():
         rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
         if rel.startswith(("build/", ".git/")):
             continue
+        # 30 Dec: a redirect stub is not a content page. It exists so an old URL does not 404,
+        # it carries no price and no product, and nothing should link to it — the sitemap pass
+        # already skips it for the same reason. Counting it as an orphan made the depth gate
+        # ask us to link a removed product from its section hub.
+        try:
+            if 'http-equiv="refresh"' in open(p, encoding='utf-8').read():
+                continue
+        except OSError:
+            pass
         out.add(rel)
     return out
 

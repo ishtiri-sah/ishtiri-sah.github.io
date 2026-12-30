@@ -90,7 +90,10 @@ def main():
         _spec.loader.exec_module(_rl)
         known = _rl.load_keys()
         written = 0
-        with open(LOG, 'a', encoding='utf-8') as fh:
+        # 30 Dec: a page's own printed date is not a read. Writing it into price-history made
+        # rows that looked like reads and dated pages as fresh when nobody had opened the store
+        # (517 such rows were purged on 30 Dec). This pass now writes a separate seen-log.
+        with open(os.path.join(ROOT, 'build', 'data', 'page-seen.jsonl'), 'a', encoding='utf-8') as fh:
             for row in rows:
                 if _rl.key(row) in known:
                     continue

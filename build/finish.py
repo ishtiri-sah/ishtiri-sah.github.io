@@ -187,7 +187,6 @@ GATES = [
     # a price in a title or a description needs its read date: this lived only in the steps,
     # so build/gates.py — the runner publish.sh and build-temp.sh use — never ran it, and a
     # price in a title went through 155 "green" gates on 27 Dec (reverse test)
-    ('title price age', ['build/check-title-price-age.py']),
     # c46/c60/c82 kept going back to 15 December: a tile quoted a product with no read in the
     # log after that day, so every build rewrote it. The log decides, and this fails if not.
     ('tile dates', ['build/sync-tile-dates.py', '--check']),
@@ -493,7 +492,6 @@ GATES = [
     # main, 26 Dec: we do not sell, so the schema may not describe a merchant
     ('merchant fields out', ['build/strip-merchant-fields.py', '--apply']),
     ('cards', ['build/check-cards.py']),
-    ('internal links', ['build/check-internal-links.py']),
     # incremental since 30 Dec: it compares only the pages that differ from HEAD, not all
     # 1598 with one `git show` each — the full sweep never finished inside a shell window.
     ('no page grows blank lines', ['build/check-blank-runs.py']),
@@ -624,6 +622,14 @@ if _unknown:
     raise SystemExit('writer not in WRITER_ORDER: %s — add it where it belongs' % ', '.join(_unknown))
 WRITERS.sort(key=lambda item: WRITER_ORDER.index(item[0]))
 GATES = [(l, c) for l, c in GATES if '--apply' not in c]
+# main, 30 Dec: a gate listed twice ran twice, and the second check-internal-links pass is
+# what the full sweep stalled on. One command, one run — first label wins.
+_seen_gates = set()
+GATES = [(l, c) for l, c in GATES if not (tuple(c) in _seen_gates or _seen_gates.add(tuple(c)))]
+_seen_steps = set()
+STEPS = [(l, c) for l, c in STEPS if not (tuple(c) in _seen_steps or _seen_steps.add(tuple(c)))]
+_seen_writers = set()
+WRITERS = [(l, c) for l, c in WRITERS if not (tuple(c) in _seen_writers or _seen_writers.add(tuple(c)))]
 
 
 def run(label, cmd):

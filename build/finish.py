@@ -194,7 +194,6 @@ GATES = [
     # main, 26 Dec: a Jumia page carried the Amazon Associate line while holding no Amazon
     # link. The block names the programs the page actually earns from, and the gate below
     # proves it from the page's own links.
-    ('disclosure blocks', ['build/disclosure.py', '--apply']),
     # a hub rewritten late in the run loses its row tags: retag it before the gates read it
     # a hub card quotes the date its guide's price was read; the guide is re-read every round,
     # so the hub's date is synced to the page it points at (26 Dec: 38 cards were stale)
@@ -622,14 +621,9 @@ if _unknown:
     raise SystemExit('writer not in WRITER_ORDER: %s — add it where it belongs' % ', '.join(_unknown))
 WRITERS.sort(key=lambda item: WRITER_ORDER.index(item[0]))
 GATES = [(l, c) for l, c in GATES if '--apply' not in c]
-# main, 30 Dec: a gate listed twice ran twice, and the second check-internal-links pass is
-# what the full sweep stalled on. One command, one run — first label wins.
-_seen_gates = set()
-GATES = [(l, c) for l, c in GATES if not (tuple(c) in _seen_gates or _seen_gates.add(tuple(c)))]
-_seen_steps = set()
-STEPS = [(l, c) for l, c in STEPS if not (tuple(c) in _seen_steps or _seen_steps.add(tuple(c)))]
-_seen_writers = set()
-WRITERS = [(l, c) for l, c in WRITERS if not (tuple(c) in _seen_writers or _seen_writers.add(tuple(c)))]
+# main, 30 Dec: a command may appear twice on purpose — disclosure runs again after the amazon
+# strip — so this list is NOT de-duplicated by command. The two entries that really were
+# copies (check-internal-links, check-title-price-age) were removed from the list itself.
 
 
 def run(label, cmd):
@@ -773,6 +767,13 @@ def main():
         print('site is consistent')
         return 0
     steps = present(stage_steps(stage))
+    # main, 30 Dec: the disk stalls often enough that one gate sweep does not always finish, and
+    # re-running from the first gate wastes the work already done. --gates-from/--gates-to run a
+    # slice: `--stage gates --gates-from 55` runs gate 55 to the end.
+    lo = int(args[args.index('--gates-from') + 1]) if '--gates-from' in args else 1
+    hi = int(args[args.index('--gates-to') + 1]) if '--gates-to' in args else len(steps)
+    if '--gates-from' in args or '--gates-to' in args:
+        steps = steps[max(0, lo - 1):hi]
     if stage == 'gates':
         bad = [l for l, c in steps if run('gate: ' + l, c) != 0]
         print('-' * 60)

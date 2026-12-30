@@ -697,6 +697,11 @@ def hub_page(prices_all):
                  '<h3><a href="half-auto-washers.html">أسعار الغسالات العادية في مصر</a></h3>'
                  '<p>خمس غسالات نصف أوتوماتيك بحوضين، من 2,899 لـ8,844 جنيه، كل واحدة بسعرها وتاريخ قرايته والمتجر اللي اتقرأ منه.</p>'
                  '<div class="tier">آخر مراجعة: 30 ديسمبر 2026</div></div></article>')
+    if os.path.exists(os.path.join(ROOT, "prices/fridges.html")):
+        h.append('<article class="card"><div class="b"><span class="lab">ثلاجات</span>'
+                 '<h3><a href="fridges.html">أسعار الثلاجات في مصر</a></h3>'
+                 '<p>سبع ثلاجات من 9,699 لـ68,249 جنيه، كل واحدة بسعرها وتاريخ قرايته ولينك صفحتها.</p>'
+                 '<div class="tier">آخر مراجعة: 30 ديسمبر 2026</div></div></article>')
     if os.path.exists(os.path.join(ROOT, "best-gaming-monitors-under-10k.html")):
         h.append('<article class="card"><div class="b"><span class="lab">دليل شراء</span>'
                  '<h3><a href="../best-gaming-monitors-under-10k.html">أفضل ٥ شاشات تحت ١٠ آلاف</a></h3>'

@@ -23,6 +23,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIST = re.compile(r'<!--history:start-->.*?<!--history:end-->', re.S)
 PRICE = re.compile(r'([\d]{1,3}(?:,\d{3})*)\s*جنيه')
 PAST = ('نزل من', 'طلع لـ', 'أعلى سعر', 'أقل سعر', 'كان', 'بدل', 'وفر', 'قبل')
+# A page compares itself with the models beside it and names their prices, and it says how much
+# cheaper or dearer one of them is. Those numbers are not this page's price: a delta is a
+# difference, and another model's price is that model's record, not this one's. Both are only
+# excused when they are provably about something else: a delta carries أرخص/أغلى/فرق right
+# before the number, and another model's price must equal that model's own record in the same
+# section. Anything else is still a fault, so a stale comparison number still fails.
+DELTA_BEFORE = re.compile(r'(?:أرخص|أغلى|فرق)\s*(?:منه\s*)?(?:بـ?)?$')
+DELTA_AFTER = re.compile(r'^\s*(?:جنيه\s*)?(?:زيادة|أقل|أرخص|أغلى|فرق)')
+CUE = ('موديل مختلف', 'قارنه', 'بديل', 'في الصفحة أرخص', 'مقارنة')
 
 
 def records(section):
@@ -44,10 +53,13 @@ def main():
         if len(parts) < 3:
             continue
         section, slug = parts[1], parts[-1][:-5]
-        rec = records(section).get(slug)
+        section_recs = records(section)
+        rec = section_recs.get(slug)
         if not rec or not rec.get('price'):
             continue
         want = int(rec['price'])
+        others = {int(r['price']) for k, r in section_recs.items()
+                  if k != slug and r.get('price') and str(r['price']).isdigit()}
         text = open(path, encoding='utf-8').read()
         body = HIST.sub(' ', text)
         seen = set()
@@ -57,6 +69,11 @@ def main():
                 continue
             ctx = body[max(0, m.start() - 30):m.start()]
             if any(p in ctx for p in PAST):
+                continue
+            if DELTA_BEFORE.search(ctx) or DELTA_AFTER.match(body[m.end():m.end() + 30]):
+                continue
+            wide = body[max(0, m.start() - 200):m.end() + 40]
+            if val in others and any(c in wide for c in CUE):
                 continue
             seen.add(val)
         checked += 1

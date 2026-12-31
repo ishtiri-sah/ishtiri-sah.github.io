@@ -181,6 +181,18 @@ def main():
                     continue
                 new = new[:anchor.start()] + block + new[anchor.start():]
 
+        # main, 31 Dec: the number the page prints is the number of rows the visitor can see, not
+        # the number of pages in the folder. The two drifted (chargers: folder 169, table 168) and
+        # the gate was right to fail: a page that says 169 and shows 168 contradicts itself. The
+        # table is the truth, and it is counted the same way check-index-claims counts it.
+        row_links = set()
+        for _attrs, _body in re.findall(r'<tr\b([^>]*)>(.*?)</tr>', new, re.S):
+            _lk = re.search(r'<a href="([^"#]+\.html)"', _body)
+            if _lk:
+                row_links.add(os.path.normpath(os.path.join(folder, _lk.group(1))))
+        if row_links:
+            n_products = len(row_links)
+
         # the depth block is recomputed from the folder, not from the table rows
         if DEPTH.search(new):
             prices = sorted(f['price'] for f in facts)
@@ -211,6 +223,8 @@ def main():
                 lines.append('<li>أحدث قراية سعر في القسم: %s</li>' % iso(newest['date']))
             lines += ['</ul>', '</div>']
             new = DEPTH.sub('\n'.join(lines) + '\n', new, count=1)
+
+        new = COUNT.sub(lambda m: m.group(1) + str(n_products), new)
 
         if new != text:
             open(hub, 'w', encoding='utf-8').write(new)

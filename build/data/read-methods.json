@@ -666,5 +666,61 @@
  "prices/appliances/refrigerators/samsung-bespoke-ai-sbs-641l.html": {
   "method": "browser",
   "at": "2026-12-29T12:53"
+ },
+ "prices/appliances/tvs/samsung-43-m60h.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/appliances/tvs/samsung-55-qn70h.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/appliances/tvs/samsung-55-s85h.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/appliances/tvs/samsung-75-qn80h.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/appliances/tvs/samsung-85-u8000h.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/appliances/washers/samsung-bespoke-ai-combo-25-15kg.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/appliances/washers/samsung-front-load-ww5000t-8kg.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/mobiles/samsung-galaxy-s25-ultra.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/mobiles/samsung-galaxy-s26-plus.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/mobiles/samsung-galaxy-s26-ultra.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/mobiles/samsung-galaxy-s26.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:45"
+ },
+ "prices/appliances/refrigerators/samsung-bottom-mount-freezer-340l.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:49"
+ },
+ "prices/appliances/washers/samsung-bespoke-ai-combo-22kg.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:49"
+ },
+ "prices/accessories/el1145758blk.html": {
+  "method": "browser",
+  "at": "2026-12-31T06:49"
  }
 }

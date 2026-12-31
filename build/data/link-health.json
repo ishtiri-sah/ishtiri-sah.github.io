@@ -83,15 +83,14 @@
   "why": "product page, price 29399"
  },
  "https://2b.com.eg/ar/ariston-washing-machine-8-kg-1400-rpm-front-load-inverter-motor-grey-wfst8gwhr.html": {
-  "at": 1798366613.8051715,
-  "name": "أريستون WFST8GWHR",
-  "og": "",
-  "ok": true,
   "page": "c43.html",
-  "status": "200",
-  "title": "أريستون غسالة ملابس سعة 8 كيلو - 1400 لفة في الدقيقة تحميل امامي -انفرتر - رمادي - WFST8GWHR| تو بي",
-  "via": "browser",
-  "why": "product page, price 30649"
+  "name": "أريستون WFST8GWHR",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798683230.87094
  },
  "https://2b.com.eg/ar/ariston-washing-machine-8-kg-front-load-inverter-motor-grey-wfst8gwhr.html": {
   "at": 1798366613.8051715,
@@ -324,15 +323,14 @@
   "at": 1798619601.2047243
  },
  "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-1200-rpm-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html": {
-  "at": 1798366613.8051715,
-  "name": "فريش PC-BLS2874",
-  "og": "",
-  "ok": true,
   "page": "c43.html",
-  "status": "200",
-  "title": "فريش غسالة ملابس سعة 8 كيلو - 1200 لفة في الدقيقة - أنفرتر تحميل أمامي - فول أوتوماتيك - دفع مباشر - فضي - PC-",
-  "via": "browser",
-  "why": "product page, price 27249"
+  "name": "فريش PC-BLS2874",
+  "status": "403",
+  "title": "Just a moment...",
+  "og": "",
+  "ok": null,
+  "why": "blocked 403",
+  "at": 1798683230.8724434
  },
  "https://2b.com.eg/ar/fresh-washing-machine-8-kgs-inverter-front-loading-full-automatic-direct-drive-silver-pc-bls2874.html": {
   "at": 1798354782.4467733,

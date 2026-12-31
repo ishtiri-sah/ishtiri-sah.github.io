@@ -24,15 +24,38 @@ DATE_RE = re.compile(r'(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(20\d\d)')
 MARK_RE = re.compile(r'<p class="stale"[^>]*>.*?</p>\n?', re.S)
 
 
+SRC_RE = re.compile(r'<p class="psrc">(.*?)</p>', re.S)
+READ_RE = re.compile(r'مقروء\s+(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(20\d\d)')
+UPDATED_RE = re.compile(r'آخر تحديث\s+(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(20\d\d)')
+
+
+def _one(m):
+    try:
+        return datetime.date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))
+    except (ValueError, AttributeError):
+        return None
+
+
 def read_date(html):
-    """Newest date the page carries, as a date, or None."""
-    found = []
-    for m in DATE_RE.finditer(html):
-        try:
-            found.append(datetime.date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1))))
-        except ValueError:
-            pass
-    return max(found) if found else None
+    """The date the page says its price was read, or None.
+
+    It used to take the newest date anywhere on the page, so any newer date — a neighbour's
+    read, a section date, a footer — made a 12-day-old price look 8 days old. Three shoe pages
+    read on 19 December were reported as 23 December that way (main, 31 Dec). The price's own
+    line is the only one that answers this question, and it says «مقروء».
+    """
+    src = SRC_RE.search(html)
+    if src:
+        d = _one(READ_RE.search(src.group(1)))
+        if d:
+            return d
+    d = _one(READ_RE.search(html))
+    if d:
+        return d
+    d = _one(UPDATED_RE.search(html))
+    if d:
+        return d
+    return None
 
 
 def main():

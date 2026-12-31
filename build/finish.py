@@ -466,9 +466,9 @@ GATES = [
     ('link model', ['build/check-link-model.py']),
     # it was written and never registered, so four stale comparison numbers sat on live pages
     # with a green build on top of them (main, 31 Dec). A gate that is not in the build is not a gate.
-    # 'price places' is NOT here yet: see GATES_OUT. It found four live notes that name another
-    # model at a price no record holds, and the notes are hand-written prose in
-    # build/data/product-notes.json, so each fix uncovers the next number.
+    ('price places', ['build/check-price-places.py']),
+    # a number in a note block has to be the newest read of the product it names (main, 31 Dec)
+    ('note numbers', ['build/check-note-numbers.py']),
     # main, 31 Dec: a gate that is not in the build is not a gate. These nine were written and
     # left out; the audit on 31 Dec ran them and every one came back green, so they go in. The
     # rest of the unregistered scripts are red or need the network, and are listed in GATES_OUT
@@ -583,10 +583,6 @@ GATES = [
 # "not yet" half of that: the audit of 31 Dec ran each one and it is red or needs the network,
 # so it is a job, not a silent gap. Move a line to GATES the day its reason stops being true.
 GATES_OUT = {
-    'check-price-places.py': 'red: 3 note sentences name another model at a price no record holds '
-                             '(two printer notes at 10,799 / 7,500, one monitor note) — the notes '
-                             'are hand-written in build/data/product-notes.json and need a pass, '
-                             'not a gate. It runs green on the 368 section pages otherwise.',
     'check-compare-stock.py': 'red: an unavailable product is presented as part of a live comparison',
     'check-doubled-words.py': 'red: 7 pages repeat a word twice in a row',
     'check-free-text-prices.py': 'red: 647 prices outside the cards on 100 pages — needs a rule, not a gate',

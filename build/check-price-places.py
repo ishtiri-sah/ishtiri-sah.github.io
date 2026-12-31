@@ -26,6 +26,9 @@ HIST = re.compile(r'<!--history:start-->.*?<!--history:end-->', re.S)
 # those products' records by check-unavailable-alternatives.py, so they are read out of the body
 # here instead of being excused number by number.
 ALT = re.compile(r'<!--alt-current-->.*?</div>', re.S)
+# the note block compares this page with the models beside it, and every number in it is checked
+# against the newest read of the product it names by check-note-numbers.py — one owner per rule
+NOTE = re.compile(r'<!-- note:start -->.*?<!-- note:end -->', re.S)
 PRICE = re.compile(r'([\d]{1,3}(?:,\d{3})*)\s*جنيه')
 PAST = ('نزل من', 'طلع لـ', 'أعلى سعر', 'أقل سعر', 'كان', 'بدل', 'وفر', 'قبل')
 # A page compares itself with the models beside it and names their prices, and it says how much
@@ -66,7 +69,7 @@ def main():
         others = {int(r['price']) for k, r in section_recs.items()
                   if k != slug and r.get('price') and str(r['price']).isdigit()}
         text = open(path, encoding='utf-8').read()
-        body = ALT.sub(' ', HIST.sub(' ', text))
+        body = NOTE.sub(' ', ALT.sub(' ', HIST.sub(' ', text)))
         seen = set()
         for m in PRICE.finditer(body):
             val = int(m.group(1).replace(',', ''))

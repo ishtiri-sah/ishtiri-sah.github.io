@@ -73,7 +73,7 @@ def main():
     if os.path.exists(DEAD):
         dead = {d['url'] if isinstance(d, dict) else d
                 for d in json.load(open(DEAD, encoding='utf-8'))}
-    added, no_source, no_host, dead_link = 0, [], [], []
+    added, no_source, no_host, dead_link, media_link = 0, [], [], [], []
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         if path.endswith('index.html'):
             continue
@@ -91,6 +91,11 @@ def main():
         lab = LABEL.search(box.group(0))
         host, name = store_for(lab.group(1) if lab else '')
         url = rec['source']
+        # a read whose source is a picture is not a product page: two Toshiba kitchen pages had a
+        # button pointing at a .jpg, so the reader landed on an image instead of the product
+        if '/media/' in url or url.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+            media_link.append(rel)
+            continue
         if url in dead:
             dead_link.append(rel)
             continue
@@ -108,11 +113,14 @@ def main():
         print('no source in the record: ' + s)
     for s in no_host[:10]:
         print('SKIP ' + s)
+    for s in media_link[:10]:
+        print('no button, the recorded link is a picture, not a product: ' + s)
     for s in dead_link[:10]:
         print('no button, the recorded link is dead: ' + s)
     print('store link repair: %d button(s) %s · %d page(s) with no source · %d refused · '
-          '%d left without a button because the link is dead'
-          % (added, 'added' if APPLY else '[dry]', len(no_source), len(no_host), len(dead_link)))
+          '%d left without a button because the link is dead · %d because it is a picture'
+          % (added, 'added' if APPLY else '[dry]', len(no_source), len(no_host), len(dead_link),
+             len(media_link)))
     return 0
 
 

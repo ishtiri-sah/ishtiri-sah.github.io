@@ -28,6 +28,60 @@ WAS = re.compile(r'<span class="was">([\d,]+) ج\.م</span>')
 PRICELINE = re.compile(r'<div class="priceline">\s*<b>([\d,]+) ج\.م</b>\s*<span class="was">([\d,]+)')
 
 
+LOG = os.path.join(ROOT, 'build', 'data', 'price-history.jsonl')
+
+
+def stale_was():
+    """Rows where the struck price comes from an older read than the price beside it.
+
+    main, 31 Dec: the struck price and the price have to come from the same read. c43 showed a
+    price from 31 Dec next to a struck price from a 30 Dec page read, so the page mixed two days
+    and promised a discount nobody had seen that day. The newest row for a page is the read the
+    price comes from; if it carries no `was`, any struck price on that page is older than the
+    price and is a fault.
+    """
+    newest = {}
+    for line in open(LOG, encoding='utf-8'):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        page = r.get('page')
+        if not page or not isinstance(r.get('price'), (int, float)):
+            continue
+        at = str(r.get('read_at') or '')
+        cur = newest.get(page)
+        if cur is None or at >= str(cur.get('read_at') or ''):
+            newest[page] = r
+    out = []
+    for page, r in newest.items():
+        if r.get('was'):
+            continue
+        older = None
+        for line in open(LOG, encoding='utf-8'):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if o.get('page') != page or not o.get('was'):
+                continue
+            if str(o.get('read_at') or '') >= str(r.get('read_at') or ''):
+                continue
+            if older is None or str(o.get('read_at') or '') > str(older.get('read_at') or ''):
+                older = o
+        if older:
+            out.append('%s: the price comes from the read at %s and the struck price from %s '
+                       '(%s) — one read has to give both'
+                       % (page, r.get('read_at'), older.get('read_at'), older.get('method') or 'no method'))
+    return out
+
+
 def main():
     if not os.path.exists(DATA):
         print('struck prices: no browser re-read recorded yet · 0 fault(s)')
@@ -52,10 +106,23 @@ def main():
             elif seen != was:
                 faults.append('%s: shows «كان %s» at %s but the browser read saw %s'
                               % (rel, m.group(2), m.group(1), '{:,}'.format(seen)))
+    # a struck price older than the price beside it is a fault only while the page still prints
+    # it: drop-stale-was takes it off, and a page with no discount line has nothing to prove
+    stale = []
+    for msg in stale_was():
+        rel = msg.split(':', 1)[0]
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        text = open(path, encoding='utf-8').read()
+        if '<span class="was">' in text or 'class="pold"' in text:
+            stale.append(msg)
+    faults.extend(stale)
     for f in faults[:15]:
         print('FAULT ' + f)
-    print('struck prices: %d struck price(s) checked · %d fault(s) · %d with no browser read (queue)'
-          % (checked, len(faults), len(queue)))
+    print('struck prices: %d struck price(s) checked · %d fault(s) · %d with no browser read '
+          '(queue) · %d page(s) with a struck price older than its price'
+          % (checked, len(faults), len(queue), len(stale)))
     for q in queue[:8]:
         print('  ' + q)
     if checked == 0:

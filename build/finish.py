@@ -458,6 +458,7 @@ GATES = [
     ('price matches record', ['build/check-price-matches-record.py']),
     # a row says how it was read; web_fetch on a JavaScript store is not a read (26 Dec: 2B
     # answered 11,599 to a fetch and 12,999 to the browser for the same URL)
+    ('stale struck prices', ['build/drop-stale-was.py', '--apply']),
     ('read method', ['build/check-read-method.py']),
     # a struck price with no browser read behind it is a discount we invented (main, 31 Dec)
     ('struck provenance', ['build/check-struck-provenance.py']),
@@ -632,6 +633,7 @@ WRITER_ORDER = [
     'page reads logged',
     'alternatives after 30 days',
     'suspect prices held',
+    'stale struck prices',
     'offer availability',
     'all-sections nav',
     'hub model lists',

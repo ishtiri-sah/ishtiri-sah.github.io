@@ -534,6 +534,9 @@ GATES = [
     # products in the same section that are in stock at a close price. A page that cannot be
     # bought from and offers no way forward is the same dead end as a 404.
     ('unavailable alternatives', ['build/check-unavailable-alternatives.py']),
+    # main, 31 Dec: two samsung pages lost their product button on every build. This pass puts it
+    # back from the record's own source, after every writer has run and before the gate reads it.
+    ('store link repair', ['build/ensure-store-link.py', '--apply']),
     # these two read the page the build finally wrote, so they go last: a writer gate above
     # rewrites a price box, and a check that ran before it would judge a page about to change
     ('store link', ['build/check-store-link.py']),

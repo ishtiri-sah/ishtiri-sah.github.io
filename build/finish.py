@@ -109,6 +109,9 @@ STEPS = [
     ('category cards', ['build/check-cat-cards.py']),
 
     ('sitemap urls', ['build/check-sitemap-urls.py']),
+    # main, 31 Dec: 189 pages showed a store price with nothing to click. A price the reader
+    # cannot act on is a dead end, so the page that prints it has to offer the way to the product.
+    ('store link', ['build/check-store-link.py']),
     ('canonical', ['build/check-canonical.py']),
     ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),

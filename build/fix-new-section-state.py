@@ -46,6 +46,9 @@ def main():
         orig = s
         price, old = egp(rec['price']), rec.get('old')
         label, host = rec.get('store_label', '2B'), rec.get('store_host', '2b.com.eg')
+        # a section record that never says whether the store has it was read as in stock when the
+        # page was built; absence of the field is not evidence that it went out of stock.
+        rec.setdefault('avail', True)
         state = 'متوفر وقت القراءة' if rec['avail'] else 'مش متوفر وقت القراءة'
         clock = rec['clock']
         # 1. the price box
@@ -53,19 +56,32 @@ def main():
         if old and old > rec['price']:
             pct = round((old - rec['price']) * 100.0 / old)
             pold = (' <span class="pold"><s>قبل الخصم %s جنيه</s> · خصم %d%%</span>' % (egp(old), pct))
-        if rec['avail']:
+        # main, 31 Dec: 189 pages showed a store price with no way to reach the product — the box
+        # was written here without the button, and only a CDN image linked to the store. A price
+        # with no exit is a dead end for the reader, so the button is part of the box now, and a
+        # record with no product URL does not publish a price at all.
+        url = (rec.get('url') or '').strip()
+        btn = ('<a class="pbtn" href="%s" target="_blank" rel="noopener">شوف المنتج على %s</a>'
+               % (H.escape(url), label)) if url else ''
+        if rec['avail'] and not url:
+            box = ('<div class="pbx" style="background:#f4f4f5;border-color:#d4d4d8">'
+                   '<p class="plab">السعر على %s مش متاح دلوقتي</p>'
+                   '<p class="psrc">السعر مقروء %s الساعة %s %s من صفحة المنتج على %s، بس مفيش لينك '
+                   'للمنتج في الداتا، فمبنعرضش رقم من غير مخرج.</p></div>'
+                   % (label, rec['date'], clock, rec['half'], host))
+        elif rec['avail']:
             box = ('<div class="pbx"><p class="plab">السعر على %s</p><p class="pnum">%s جنيه%s</p>'
                    '<p class="psrc">%s · %s جنيه · %s · مقروء %s الساعة %s %s بتوقيت القاهرة، من صفحة '
                    'المنتج على <span class="mdl" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">%s</span>. '
-                   'ده السعر المعروض على الصفحة في اللحظة دي، وممكن يتغيّر بعدها بدقايق.</p></div>'
-                   % (label, price, pold, label, price, state, rec['date'], clock, rec['half'], host))
+                   'ده السعر المعروض على الصفحة في اللحظة دي، وممكن يتغيّر بعدها بدقايق.</p>%s</div>'
+                   % (label, price, pold, label, price, state, rec['date'], clock, rec['half'], host, btn))
         else:
             box = ('<div class="pbx" style="background:#f4f4f5;border-color:#d4d4d8"><p class="plab">آخر سعر مقروء على %s</p>'
                    '<p class="pnum">%s جنيه%s</p>'
                    '<p class="psrc">%s · %s جنيه · %s · مقروء %s الساعة %s %s بتوقيت القاهرة، من صفحة '
                    'المنتج على <span class="mdl" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">%s</span>. '
-                   'ده آخر سعر ظهر على الصفحة، مش سعر بيع دلوقتي.</p></div>'
-                   % (label, price, pold, label, price, state, rec['date'], clock, rec['half'], host))
+                   'ده آخر سعر ظهر على الصفحة، مش سعر بيع دلوقتي.</p>%s</div>'
+                   % (label, price, pold, label, price, state, rec['date'], clock, rec['half'], host, btn))
         s = re.sub(r'<div class="pbx"[^>]*>.*?</div>', box, s, count=1, flags=re.S)
         # 2. the stock notice
         # 28 Dec: a page that was out of stock and is back in stock kept its notice, because the

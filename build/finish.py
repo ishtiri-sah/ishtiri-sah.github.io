@@ -524,6 +524,10 @@ GATES = [
     # stage rewrote four of the six on 31 Dec and nothing noticed. This one notices, and carries
     # its own end date (build/data/frozen-pages.json) so the freeze lifts itself on 5 Jan.
     ('frozen pages', ['build/check-frozen.py', '--restore']),
+    # main, 31 Dec: an out-of-stock page keeps its visit — it says it is out and shows three
+    # products in the same section that are in stock at a close price. A page that cannot be
+    # bought from and offers no way forward is the same dead end as a 404.
+    ('unavailable alternatives', ['build/check-unavailable-alternatives.py']),
 ]
 # ---- two phases -------------------------------------------------------------
 # Phase 1 writes, phase 2 only reads. A gate that rewrote a page made the run

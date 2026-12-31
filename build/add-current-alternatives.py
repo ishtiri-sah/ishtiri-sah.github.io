@@ -9,7 +9,7 @@ own product pages, so every number on the block already has a read behind it.
 
     python3 build/add-current-alternatives.py [--apply]
 """
-import glob, os, re, sys
+import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
@@ -37,11 +37,13 @@ def page_facts(path):
         'numeric': bool(re.search(r'\d', price)),
         'name': text(h1.group(1)) if h1 else '',
         'read': ('%s %s %s' % (r.group(1), r.group(2), r.group(3))) if r else '',
-        'unavailable': '<div class="unavail"' in t,
+        'unavailable': ('<div class="unavail"' in t
+                        or 'مش متوفر وقت القراءة' in t
+                        or 'غير متوفر حاليًا' in t),
     }
 
 
-def block(alts):
+def block(alts, has_price):
     rows = ''.join(
         '<li><a href="%s">%s</a> — <b>%s</b> <span style="color:#5b6773">(مقروء %s)</span></li>'
         % (os.path.relpath(a['path'], os.path.dirname(a['path'])).replace(os.sep, '/'),
@@ -50,8 +52,12 @@ def block(alts):
         for a in alts)
     return (MARK + '<div class="alts" style="border:1px solid #d8e0da;background:#f7faf8;'
             'border-radius:12px;padding:12px 14px;margin:10px 0 14px">'
-            '<b>البديل الحالي</b> — الموديل ده مش بسعر متاح دلوقتي، ودي موديلات في نفس القسم '
-            'بسعر مقروء بتاريخه:<ul style="margin:8px 0 0;padding-inline-start:18px">'
+            + ('<b>البدائل المتوفرة</b> — الموديل ده مش متوفر دلوقتي، ودي موديلات متوفرة في نفس '
+               'القسم بسعر قريب، كل سعر مقروء بتاريخه:'
+               if has_price else
+               '<b>البديل الحالي</b> — الموديل ده مش بسعر متاح دلوقتي، ودي موديلات في نفس القسم '
+               'بسعر مقروء بتاريخه:')
+            + '<ul style="margin:8px 0 0;padding-inline-start:18px">'
             + rows + '</ul></div>')
 
 
@@ -61,16 +67,31 @@ def main():
     facts = {}
     for p in files:
         t = open(p, encoding='utf-8').read()
-        if 'class="pnum"' in t:
+        # a page whose price was withdrawn keeps its price box but loses the pnum element, so
+        # the box is the mark of a product page, not the number (31 Dec: 177 pages were skipped
+        # because they had a box and no pnum)
+        if 'class="pbx"' in t or 'class="pnum"' in t:
             facts[p] = page_facts(p)
-    empty = [f for f in facts.values() if not f['numeric']]
+    # main, 31 Dec: an out-of-stock page keeps its price and its visit, and still has to offer a
+    # way forward. A page with no price at all is the same case with one less number.
+    frozen = set(json.load(open(os.path.join(ROOT, 'build', 'data', 'frozen-pages.json'),
+                                encoding='utf-8'))['pages']) \
+        if os.path.exists(os.path.join(ROOT, 'build', 'data', 'frozen-pages.json')) else set()
+    empty = [f for f in facts.values()
+             if (not f['numeric'] or f['unavailable'])
+             and os.path.relpath(f['path'], ROOT).replace(os.sep, '/') not in frozen]
     written = 0
     for f in empty:
         section = os.path.dirname(f['path'])
         pool = [g for g in facts.values()
                 if os.path.dirname(g['path']) == section and g['numeric']
                 and not g['unavailable'] and g['path'] != f['path']]
-        pool.sort(key=lambda g: int(re.sub(r'[^\d]', '', g['price']) or 0))
+        here = int(re.sub(r'[^\d]', '', f['price']) or 0)
+        if here:
+            # "بسعر قريب": nearest three, so the reader is not sent to a different budget
+            pool.sort(key=lambda g: abs(int(re.sub(r'[^\d]', '', g['price']) or 0) - here))
+        else:
+            pool.sort(key=lambda g: int(re.sub(r'[^\d]', '', g['price']) or 0))
         alts = pool[:3]
         if not alts:
             print('%s: no priced product in its own section to offer' % os.path.relpath(f['path'], ROOT))
@@ -78,17 +99,19 @@ def main():
         if MARK in f['text']:
             print('%s: already carries the alternative block' % os.path.relpath(f['path'], ROOT))
             continue
-        i = f['text'].find('<div class="pbx">')
+        m_box = re.search(r'<div class="pbx"[^>]*>', f['text'])
+        i = m_box.start() if m_box else -1
         if i < 0:
             print('%s: no price box to sit above' % os.path.relpath(f['path'], ROOT))
             continue
-        new = f['text'][:i] + block(alts) + ' ' + f['text'][i:]
+        new = f['text'][:i] + block(alts, f['numeric']) + ' ' + f['text'][i:]
         written += 1
         print('%s: %d alternatives (%s)' % (os.path.relpath(f['path'], ROOT), len(alts),
                                            ', '.join(a['name'][:28] for a in alts)))
         if APPLY:
             open(f['path'], 'w', encoding='utf-8').write(new)
-    print('no-price pages: %d · alternative blocks %s: %d' % (len(empty), 'written' if APPLY else '[dry]', written))
+    print('unavailable or unpriced pages: %d · alternative blocks %s: %d'
+          % (len(empty), 'written' if APPLY else '[dry]', written))
     return 0
 
 

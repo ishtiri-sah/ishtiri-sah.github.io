@@ -516,10 +516,10 @@
 "mobiles/samsung-galaxy-a17-5g": {
 "since": "2026-12-31"
 },
-"mobiles/samsung-galaxy-a26-5g": {
+"mobiles/samsung-galaxy-a18": {
 "since": "2026-12-31"
 },
-"mobiles/samsung-galaxy-a18": {
+"mobiles/samsung-galaxy-a26-5g": {
 "since": "2026-12-31"
 },
 "mobiles/samsung-galaxy-s26": {
@@ -537,6 +537,9 @@
 "since": "2026-12-22"
 },
 "printers/canon-pixma-g3480-2b": {
+"since": "2026-12-31"
+},
+"printers/canon-pixma-g640-2b": {
 "since": "2026-12-31"
 },
 "shoes/go-men-filp-flop-slipper": {
@@ -687,6 +690,9 @@
 "since": "2026-12-21"
 },
 "vacuums/hyundai-1800-3l-2b": {
+"since": "2026-12-31"
+},
+"vacuums/panasonic-mc-cl603-2b": {
 "since": "2026-12-31"
 }
 }

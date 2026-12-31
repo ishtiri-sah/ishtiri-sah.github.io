@@ -112,12 +112,6 @@ STEPS = [
     ('category cards', ['build/check-cat-cards.py']),
 
     ('sitemap urls', ['build/check-sitemap-urls.py']),
-    # main, 31 Dec: 189 pages showed a store price with nothing to click. A price the reader
-    # cannot act on is a dead end, so the page that prints it has to offer the way to the product.
-    ('store link', ['build/check-store-link.py']),
-    # main, 31 Dec: a read recorded 2b's struck-through price as the price on three pages. Both
-    # numbers are real and both are the store's, so only a check that compares them catches it.
-    ('price not was', ['build/check-price-not-was.py']),
     ('canonical', ['build/check-canonical.py']),
     ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),
@@ -540,6 +534,10 @@ GATES = [
     # products in the same section that are in stock at a close price. A page that cannot be
     # bought from and offers no way forward is the same dead end as a 404.
     ('unavailable alternatives', ['build/check-unavailable-alternatives.py']),
+    # these two read the page the build finally wrote, so they go last: a writer gate above
+    # rewrites a price box, and a check that ran before it would judge a page about to change
+    ('store link', ['build/check-store-link.py']),
+    ('price not was', ['build/check-price-not-was.py']),
 ]
 # ---- two phases -------------------------------------------------------------
 # Phase 1 writes, phase 2 only reads. A gate that rewrote a page made the run

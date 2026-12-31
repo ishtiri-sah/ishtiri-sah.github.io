@@ -466,7 +466,10 @@ def device_page(key, price, spec, order, prices_all, cmp_titles):
          f'<div class="pbx"><p class="plab">سعر متجر سامسونج مصر</p><p class="pnum">{egp(price["price"])} جنيه</p>'
          f'<p class="psrc">مقروء {t["date"]} الساعة {t["clock"]} {t["half"]} بتوقيت القاهرة، من صفحة المنتج على samsung.com/eg. '
          f'ده سعر المتجر نفسه، مش أقل سعر في السوق.</p>'
-         f'<a class="pbtn" href="{price["url"]}" target="_blank" rel="noopener">شوف المنتج على سامسونج مصر</a></div>',
+         # main, 31 Dec: a price with no way to the product is a dead end — the samsung pages were
+         # the last ones printing a price and offering nothing to press
+         (f'<a class="pbtn" href="{price["url"]}" target="_blank" rel="noopener">شوف المنتج على سامسونج مصر</a></div>'
+          if (price.get('url') or '').strip() else '</div>'),
          f'<p class="updline">آخر تحديث للصفحة: {t["date"]}، {t["clock"]} {t["half"]} بتوقيت القاهرة. الأسعار بتتراجع كل أسبوع.</p>',
          ]
     intro = f"<p>{disp} سعره {egp(price['price'])} جنيه على متجر سامسونج مصر، والسعر ده مقروء {t['date']} الساعة {t['clock']} {t['half']}. "

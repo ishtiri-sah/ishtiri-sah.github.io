@@ -3,7 +3,7 @@
   "slug": "hp-smart-tank-596-2b",
   "name": "إتش بي سمارت تانك 596، الكل في واحد",
   "brand": "",
-  "price": 6899,
+  "price": 7099,
   "date": "28 ديسمبر 2026",
   "clock": "6:55:00",
   "half": "مساءً",
@@ -450,7 +450,7 @@
  {
   "slug": "hp-smart-tank-585-2b",
   "name": "اتش بي سمارت تانك 585 طابعة لاسلكية الكل في واحد",
-  "price": 7499,
+  "price": 7699,
   "old": 9599,
   "url": "https://2b.com.eg/ar/hp-printer-smart-tank-585-wireless-all-in-one-1f3y4a.html",
   "img": "img/printers/hp-smart-tank-585.jpg",
@@ -604,7 +604,7 @@
   "clock": "7:00:00",
   "half": "مساءً",
   "read_at_cairo": "2026-12-28T19:00:00+02:00",
-  "url": "https://2b.com.eg/ar/canon-pixma-g3480-3-1-all-in-one-wi-fi-printer.html",
+  "url": null,
   "img": "",
   "img_source": "",
   "store": "2B",
@@ -655,6 +655,7 @@
     "الضمان",
     "سنة"
    ]
-  ]
+  ],
+  "avail": false
  }
 ]

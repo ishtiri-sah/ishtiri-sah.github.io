@@ -48,7 +48,7 @@ def title_of(path):
 
 # a list page at the prices root is not a model in the mobiles section: its neighbours would be
 # phones, so it gets no sibling block (it is linked from its section hub and the price index)
-SKIP = {'prices/half-auto-washers.html', 'prices/auto-washers.html', 'prices/fridges.html'}
+SKIP = {'prices/half-auto-washers.html', 'prices/auto-washers.html', 'prices/fridges.html', 'prices/microwaves.html'}
 
 pages = {}
 for p in glob.glob('prices/**/*.html', recursive=True):

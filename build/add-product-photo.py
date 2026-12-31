@@ -72,6 +72,10 @@ def main():
             continue  # «_rule» carries the size rule a photo has to meet, not a photo
         if not os.path.exists(page):
             print('missing page: %s' % page); refused += 1; continue
+        # main, 31 Dec: a page that was removed and now redirects is not a page — it has nowhere to
+        # put a photo, and counting it as "refused" made this gate red over a page that is gone
+        if 'http-equiv="refresh"' in open(page, encoding='utf-8', errors='replace').read():
+            continue
         img = item.get('img') or ''
         if not img or not os.path.exists(img):
             print('missing image file for %s: %r' % (page, img)); refused += 1; continue

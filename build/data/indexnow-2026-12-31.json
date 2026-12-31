@@ -32,6 +32,18 @@
 "https://ishtiri-sah.github.io/prices/mobiles/infinix-smart-20-2b.html"
 ],
 "failed": []
+},
+{
+"at": "2026-12-31T06:35:09",
+"count": 5,
+"urls": [
+"https://ishtiri-sah.github.io/c04.html",
+"https://ishtiri-sah.github.io/c18.html",
+"https://ishtiri-sah.github.io/c62.html",
+"https://ishtiri-sah.github.io/c70.html",
+"https://ishtiri-sah.github.io/c82.html"
+],
+"failed": []
 }
 ]
 }

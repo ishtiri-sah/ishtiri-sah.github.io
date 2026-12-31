@@ -628,6 +628,14 @@ RETIRED = {
 # do not stop a publish. main, 28 Dec: «اعتبر amazon asins بوابة معروفة-حمرا مؤقتًا … ومتسيبهاش
 # تمنع النشر: انشر لما كل البوابات التانية تكون خضرا، وقولي في التقرير نشرت مع amazon asins
 # حمرا معروفة.» The reason is written here so it cannot be quietly forgotten.
+# main, 31 Dec: the gates now run on every push in GitHub Actions. One of them cannot:
+# 'zeroed blobs' reads the deployed site, and a commit that was just pushed is not live yet, so
+# in CI it would be red on every push for a reason that is not the commit's fault. It stays in
+# the local run (after a deploy, which is when it means something) and `--offline` skips it.
+NETWORK_GATES = {
+    'zeroed blobs': 'reads the deployed site, so it can only be green after a deploy',
+}
+
 KNOWN_RED = {
     'amazon asins': 'amazon.eg is blocked for us and the ASIN record is from 21 Dec 2026, so '
                     'this cannot go green until a read is possible (main, 28 Dec)',
@@ -768,10 +776,16 @@ def main():
     import atexit
     atexit.register(lambda: os.path.exists(LOCK) and os.remove(LOCK))
     print('page universe             %d html pages' % universe())
+    offline = '--offline' in args
     if stage == 'all':
         failed = [l for l, c in present(STEPS) + present(WRITERS) if run(l, c) != 0]
         print('-' * 60)
         gates = present(GATES)
+        if offline:
+            skipped = [l for l, _ in gates if l in NETWORK_GATES]
+            gates = [(l, c) for l, c in gates if l not in NETWORK_GATES]
+            for l in skipped:
+                print('gate: %-17s skipped (needs the network: %s)' % (l, NETWORK_GATES[l]))
         bad = [l for l, c in gates if run('gate: ' + l, c) != 0]
         print('-' * 60)
         for l in [x for x in bad if x in KNOWN_RED]:
@@ -784,6 +798,18 @@ def main():
         print('site is consistent')
         return 0
     steps = present(stage_steps(stage))
+    if offline:
+        for l in [l for l, _ in steps if l in NETWORK_GATES]:
+            print('gate: %-17s skipped (needs the network: %s)' % (l, NETWORK_GATES[l]))
+        steps = [(l, c) for l, c in steps if l not in NETWORK_GATES]
+        # main, 31 Dec: this stage also carries steps that WRITE the tree (the ones with --apply).
+        # In a build they run before the gates read the pages, which is right. In CI they would
+        # repair the commit before it is checked, and a stale page would go through green — the
+        # exact failure this Action exists to catch. CI reads the commit as it is.
+        writers = [l for l, c in steps if '--apply' in c]
+        for l in writers:
+            print('gate: %-17s skipped (writes the tree; CI checks the commit as it is)' % l)
+        steps = [(l, c) for l, c in steps if '--apply' not in c]
     # main, 30 Dec: the disk stalls often enough that one gate sweep does not always finish, and
     # re-running from the first gate wastes the work already done. --gates-from/--gates-to run a
     # slice: `--stage gates --gates-from 55` runs gate 55 to the end.

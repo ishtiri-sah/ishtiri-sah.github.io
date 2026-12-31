@@ -61,10 +61,27 @@ def delisted():
     return {k: v for k, v in d.items() if not k.startswith('_')}
 
 
+# main, 31 Dec: a guide can quote a store page this site has no product page for. That read has no
+# page to live on in price-history, so it lives here, keyed by the store url the card carries — the
+# same key the guide writer matches on. Without it c03 offered a product 2B had stopped selling.
+STORE_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'store-out-of-stock.json')
+
+
+def store_state():
+    try:
+        d = json.load(open(STORE_STATE, encoding='utf-8'))
+    except Exception:
+        return {}
+    return {k: v for k, v in d.items() if not k.startswith('_')}
+
+
 def out_of_stock(newest=None):
     """{source url: read} for every product whose newest read came back out of stock."""
     newest = newest if newest is not None else newest_by_source()
     dead = {s: r for s, r in newest.items() if (r.get('available') or '') == 'out_of_stock'}
+    for url, rec in store_state().items():
+        dead.setdefault(url, {'available': 'out_of_stock', 'note': rec.get('note', ''),
+                              'read_at': rec.get('read_at', '')})
     for url, rec in delisted().items():
         dead.setdefault(url, {'available': 'delisted', 'note': rec.get('why', ''),
                               'read_at': rec.get('checked', '')})

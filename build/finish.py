@@ -538,6 +538,9 @@ GATES = [
     # rewrites a price box, and a check that ran before it would judge a page about to change
     ('store link', ['build/check-store-link.py']),
     ('price not was', ['build/check-price-not-was.py']),
+    # main, 31 Dec: 117 pages carried a date older than their own newest read. A price whose date
+    # cannot be traced to a reading is a price without a source.
+    ('read date known', ['build/check-read-date-known.py']),
 ]
 # ---- two phases -------------------------------------------------------------
 # Phase 1 writes, phase 2 only reads. A gate that rewrote a page made the run

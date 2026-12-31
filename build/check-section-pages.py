@@ -76,6 +76,11 @@ def check(page, rec, recs):
                 faults.append('price box prints no price and does not say why')
         elif abs(float(m.group(1).replace(',', '')) - float(rec['price'])) > 0.005:
             faults.append('price box %s is not the record price %s' % (m.group(1), rec['price']))
+    elif 'السعر مش متاح دلوقتي' in s:
+        # main, 31 Dec: a store that publishes no final price leaves the page with no number at
+        # all. The page says so in the price box, and that is the honest state — what is forbidden
+        # is an old number shown as if it were the current price.
+        pass
     elif 'data-delisted="1"' not in s:
         # an unavailable product carries no published price: the missing box is the policy
         faults.append('no price box')

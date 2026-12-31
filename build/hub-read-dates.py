@@ -14,6 +14,9 @@ import priceread  # noqa: E402  one definition of a hub's date, shared with chec
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
+# 31 Dec: writing every hub at once moved 90 pages, so a fix for two of them landed on 88 others.
+# --only names the pages a run may touch; the whole-site run stays available when it is wanted.
+ONLY = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == '--only' and i + 1 < len(sys.argv)]
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 M = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6,
      'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
@@ -50,6 +53,9 @@ def main():
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)) + \
             sorted(glob.glob(os.path.join(ROOT, '*.html'))) + [os.path.join(ROOT, 'sitemap.html')]:
         if not os.path.exists(path):
+            continue
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if ONLY and rel not in ONLY:
             continue
         text = open(path, encoding='utf-8').read()
         # a hub is any page that already carries this line, or a section index

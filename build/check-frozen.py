@@ -31,6 +31,13 @@ def main():
     data = json.load(open(DATA, encoding='utf-8'))
     until = datetime.date.fromisoformat(data['until'])
     today = datetime.date.today()
+    # main, 31 Dec: «افك التجميد عنهم للشغل المباشر بس». The lift is recorded with its date and
+    # reason, so the freeze can end without deleting the record that it once existed. Without
+    # this, every finish.py run restored the six pages and silently undid the work on them.
+    lifted = data.get('lifted')
+    if lifted and datetime.date.fromisoformat(lifted) <= today:
+        print('frozen pages: the freeze was lifted on %s (%s)' % (lifted, data.get('lifted_by', '')))
+        return 0
     if today > until:
         print('frozen pages: the freeze ended on %s, nothing is held back' % data['until'])
         return 0

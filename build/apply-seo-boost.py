@@ -26,9 +26,9 @@ PAGES = {
         # result that the page can no longer stand behind is worse than no number at all
         # the number goes in the title only while the reading is fresh: «النهاردة» needs today,
         # a three-day-old read may still carry the number, an older one loses it
-        'title_today': 'سعر سامسونج جالاكسي A17 في مصر — محدّث ديسمبر 2026',
-        'title_recent': 'سعر سامسونج جالاكسي A17 في مصر — محدّث ديسمبر 2026',
-        'title_old': 'سعر سامسونج جالاكسي A17 في مصر — محدّث ديسمبر 2026',
+        'title_today': 'سعر سامسونج A17 في مصر النهاردة: {price} جنيه (قراية النهاردة)',
+        'title_recent': 'سعر سامسونج A17 في مصر: {price} جنيه (مقروء {readdate})',
+        'title_old': 'سعر سامسونج A17 في مصر — محدّث ديسمبر 2026',
         'name': 'سامسونج A17',
         'faq': [
             ('كم سعر تليفون سامسونج A17 في مصر؟',
@@ -85,15 +85,24 @@ for path, cfg in PAGES.items():
                 if m and m.group(2) in MONTHS else None)
     age = (today - read_day).days if read_day else 99
     if age <= 0:
-        title = cfg['title_today'].format(price=price)
+        title = cfg['title_today'].format(price=price, read=read)
     elif age <= 3:
-        title = cfg['title_recent'].format(price=price)
+        title = cfg['title_recent'].format(price=price, readdate=read.split('الساعة')[0].strip())
     else:
         title = cfg['title_old']
     s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % title, s, count=1)
     i = s.find('<div class="pbx">')
     if i > 0:
-        s = s[:i] + lede + s[i:]
+        # 31 Dec: the cross-link block sat between the h1 and the price, so the first thing a
+        # reader met was a link to another page. The answer goes first, the link right after it.
+        xl = re.search(r'<!--cross-link-->.*?</p>', s, re.S)
+        if xl and xl.start() < i:
+            block = xl.group(0)
+            s = s[:xl.start()] + s[xl.end():]
+            i = s.find('<div class="pbx">')
+            s = s[:i] + lede + block + s[i:]
+        else:
+            s = s[:i] + lede + s[i:]
     f = s.find('<footer')
     if f > 0:
         s = s[:f] + faq + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + s[f:]

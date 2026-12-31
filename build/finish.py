@@ -72,6 +72,9 @@ STEPS = [
     # main, 23 Dec: c55 offered a fridge 2B had stopped selling. A guide card quotes the same
     # store page a prices/ page does, and had no writer for that state at all.
     ('guide cards unavailable', ['build/mark-guide-unavailable.py', '--apply']),
+    # main, 31 Dec: a hub row for an out-of-stock product kept a bare price at the top of the
+    # table. The row says «غير متوفر» and the available rows come first.
+    ('hub rows unavailable', ['build/mark-hub-unavailable.py', '--apply']),
     ('home moved stubs', ['build/home-moved.py', '--apply']),
     # two URLs for one SKU: the loser is a noindex stub pointing at the page that stays
     ('merged pages', ['build/merge-pages.py', '--apply']),

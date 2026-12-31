@@ -874,5 +874,17 @@
  "prices/kitchen-tools/ho1141688bnb.html": {
   "method": "browser",
   "at": "2026-12-31T08:23"
+ },
+ "prices/dispensers/fresh-fw17v-2b.html": {
+  "method": "browser",
+  "at": "2026-12-31T13:20"
+ },
+ "prices/fans/arzum-stand-fan-16-2b.html": {
+  "method": "browser",
+  "at": "2026-12-31T13:20"
+ },
+ "prices/vacuums/bosch-series-6-2b.html": {
+  "method": "browser",
+  "at": "2026-12-31T13:20"
  }
 }

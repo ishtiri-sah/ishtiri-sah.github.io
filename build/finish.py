@@ -115,6 +115,9 @@ STEPS = [
     # main, 31 Dec: 189 pages showed a store price with nothing to click. A price the reader
     # cannot act on is a dead end, so the page that prints it has to offer the way to the product.
     ('store link', ['build/check-store-link.py']),
+    # main, 31 Dec: a read recorded 2b's struck-through price as the price on three pages. Both
+    # numbers are real and both are the store's, so only a check that compares them catches it.
+    ('price not was', ['build/check-price-not-was.py']),
     ('canonical', ['build/check-canonical.py']),
     ('schema placeholders', ['build/check-schema-placeholders.py']),
     ('page dates', ['build/page-dates.py', '--apply']),

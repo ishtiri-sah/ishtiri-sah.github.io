@@ -32,24 +32,9 @@ END = '<!-- video:end -->'
 #   private 84-_5msUtRA (camera),
 #           NAQWs598oqQ (coffee grinder), kmywEATlR5M (UPS)
 # The five private ones go in as soon as they are published — same block, nothing else to change.
-VIDEOS = {
-    # a long video is 16:9: a 9:16 frame would put black bars down both sides of it
-    'prices/monitors/samsung-odyssey-g55c-27-2b.html': ('2GxGNOxt7OE', 'شوف المقارنة دي بالفيديو', None, 'wide'),
-    'prices/monitors/lenovo-legion-27-10-2b.html': ('2GxGNOxt7OE', 'شوف المقارنة دي بالفيديو', None, 'wide'),
-    'prices/monitors/lenovo-legion-25-10-2b.html': ('2GxGNOxt7OE', 'شوف المقارنة دي بالفيديو', None, 'wide'),
-    'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو', None),
-    # the long monitors video, published 21 Dec 7:00 PM, sits where the pulled Short was: the
-    # page compares exactly these three screens and now carries the same three reads
-    # c98.html: the video names the monitors at 8,449, and the page's Samsung G5 is 7,999 after
-    # the 31 Dec browser re-read. A video that quotes another price is not this page's video
-    # (main's rule: same models, same figures), so it comes off until it is re-made.
-
-    # c98.html: the monitors Short (tynMRu9psDg) was pulled on 20 Dec — it shows 8,849 read
-    # 17 Dec while the page moved to 8,999 read 20 Dec. The new long goes here once it is out.
-    'prices/routers/index.html': ('lm5ET44Myl0', 'الواي فاي بيقطع في آخر أوضة؟ نصيحة المِش', None),
-    'prices/printers/index.html': ('FC10nUy4-dM', 'دوبلكس طباعة مش دوبلكس سكان: شوف الفيديو',
-                                   'الفيديو بيشرح الفرق بمثال من براذر، والقاعدة تنطبق على أي طابعة.'),
-}
+# The map lives in build/data/page-videos.json — one copy, read by this writer and by
+# check-page-videos.py. A dict here was a second map, and the two drifted (c98).
+VIDEOS = {}
 
 # Waiting for their publish time, with the page each one actually belongs on. A video goes only
 # where the page is about the same thing: the mesh short belongs to the routers section, not to a

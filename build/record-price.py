@@ -50,8 +50,12 @@ def reading(path):
     day, month, year, clock, half = r.groups()
     if month not in MONTHS:
         return None
-    parts = [int(x) for x in clock.split(':')]
-    hh, mm = parts[0], parts[1]
+    parts = [int(x) for x in clock.split(':') if x.strip().isdigit()]
+    if not parts:
+        return None
+    # a page may print the hour without minutes («الساعة 12 مساءً»): a valid read time, not a crash
+    hh = parts[0]
+    mm = parts[1] if len(parts) > 1 else 0
     ss = parts[2] if len(parts) > 2 else 0
     if half.startswith('مساء') and hh != 12:
         hh += 12
@@ -74,6 +78,10 @@ def reading(path):
         'available': avail,
         'read_at': read_at,
         'source': u.group(1) if u else None,
+        # main, 31 Dec: this pass reads a page, not a store. A row it writes can only be
+        # attributed if the page states how the price was read and where from; without both the
+        # row is refused rather than logged without a method (the 10:32 rows had no method).
+        'method': None,
     }
 
 
@@ -103,6 +111,7 @@ def main():
     future = []
     now = datetime.now().replace(microsecond=0).isoformat()
     out = []
+    unattributed = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         if path.endswith('index.html'):
             continue
@@ -119,8 +128,14 @@ def main():
             # that trusts the log wrong, so it is refused here and named.
             future.append(r['page'] + ' ' + r['read_at'])
             continue
+        if not (r.get('method') and (r.get('source') or '').strip()):
+            unattributed.append(r['page'])
+            continue
         r['logged_at'] = now
         out.append(r)
+    if unattributed:
+        print('refused %d row(s) with no method and no source: %s'
+              % (len(unattributed), ', '.join(sorted(set(unattributed))[:5])))
     if APPLY and out:
         # the same read logged by apply-reads is the same key: (page, price, minute), store
         # normalised first. Writing twice is a no-op, not a second row.

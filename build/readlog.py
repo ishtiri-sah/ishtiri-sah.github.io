@@ -60,6 +60,33 @@ def load_keys():
     return keys
 
 
+# main, 31 Dec: a fetched copy of a 2B page is not the page the buyer sees. On 31 Dec the same
+# six URLs came back different over html-fetch than in the browser (LG 11,599 fetched, 12,999 in
+# the browser; two struck prices off by 100-700), and the JSON-LD is generated with the old number
+# too, so "the offers.price matches" proves nothing on a store that renders its price with
+# JavaScript. On those stores only a browser read may be recorded: no method, or any method that
+# is not a browser, is refused here, before a line is written.
+JS_STORES = ('2b', 'btech', 'samsung')
+BROWSER_METHODS = ('browser', 'browser+json-ld', 'browser+two-reads')
+
+
+class NotARead(ValueError):
+    pass
+
+
+def refuse_unless_read(row):
+    """Raise NotARead when a row on a JavaScript store was not read in a browser."""
+    store = norm_store(row.get('store')) or ''
+    if not any(s in store.lower() for s in JS_STORES):
+        return
+    method = (row.get('method') or '').strip().lower()
+    if method in BROWSER_METHODS:
+        return
+    raise NotARead('%s on %s: a %s row is not a read — %s renders its price with JavaScript, so '
+                   'only a browser read (two reads 1.5s apart, agreeing) may be recorded'
+                   % (row.get('page'), store, method or 'no-method', store))
+
+
 def append(rows):
     """Write the rows whose key is new. Returns (written, skipped)."""
     keys = load_keys()
@@ -69,6 +96,7 @@ def append(rows):
     for row in rows:
         row = dict(row)
         row['store'] = norm_store(row.get('store'))
+        refuse_unless_read(row)
         row['read_at'] = minute(row.get('read_at'))
         k = key(row)
         if k in keys:

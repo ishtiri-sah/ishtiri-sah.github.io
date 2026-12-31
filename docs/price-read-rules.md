@@ -46,3 +46,15 @@ obligations:
 
 A number with no date and no link is a source of failure, not a citation. The guide owner keeps
 this in step on their next editorial pass.
+
+## ٦. على 2B: مفيش قراية إلا من المتصفح (٣١ ديسمبر ٢٠٢٦)
+
+جلب HTML الصفحة (`fetch` أو `curl`) **مش قراية على 2B**. الصفحة بتحط `finalPrice` بعد التحميل،
+والـHTML بيرجّع رقم قبل النهائي، و`offers.price` في JSON-LD بيتولد هو كمان بالسعر القديم — فمطابقته
+مش ضمان. الوكيل الموسّع جرّب الطريقة دي على ١٥٩ صفحة، والناشر لقط منها فروق على ٣ صفحات من ٦.
+
+القاعدة: أي سعر على 2B يتقرا من **متصفح**، قراءتين بينهم ١.٥ ثانية، من `[data-price-type=finalPrice] .price`
+بس. المشطوب من `[data-price-type=oldPrice]` وميتسجلش في `price`. التوفر من النص الظاهر
+«غير متوفر بالمخزن» + `availability` في JSON-LD، والاتنين لازم يتفقوا.
+
+أي صف مصدره `html-fetch` على 2B = **صفر**، مش قراية.

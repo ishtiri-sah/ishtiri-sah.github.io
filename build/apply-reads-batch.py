@@ -141,6 +141,10 @@ def main():
         _rl = importlib.util.module_from_spec(_spec)
         _spec.loader.exec_module(_rl)
         known = _rl.load_keys()
+        for r in rows:
+            # a row on a JavaScript store that was not read in a browser is refused before it is
+            # written; this raises, so a batch carrying one stops instead of logging a price
+            _rl.refuse_unless_read(r)
         with open(os.path.join(ROOT, 'build', 'data', 'price-history.jsonl'), 'a', encoding='utf-8') as f:
             for r in rows:
                 if _rl.key(r) in known:

@@ -168,6 +168,9 @@ STEPS = [
     # reports, not gates: an identical price block can be real, a hub mismatch can be one page
     ('duplicate price blocks', ['build/check-dup-prices.py']),
     ('hub audit', ['build/audit-hubs.py', '--json']),
+    # main, 31 Dec: a read date in a title is only good for three days; after that the title
+    # drops the date and the price it belonged to, and the page keeps both.
+    ('title read date age', ['build/title-read-date-age.py', '--apply']),
     # the title rule in code: a price in a title needs a read from the last three days
     ('title price age', ['build/check-title-price-age.py']),
     # a preference claim («أرخص»), a difference derived from two prices («أغلى 150 جنيه») and a

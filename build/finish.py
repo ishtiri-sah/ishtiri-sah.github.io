@@ -459,6 +459,8 @@ GATES = [
     # a row says how it was read; web_fetch on a JavaScript store is not a read (26 Dec: 2B
     # answered 11,599 to a fetch and 12,999 to the browser for the same URL)
     ('read method', ['build/check-read-method.py']),
+    # a struck price with no browser read behind it is a discount we invented (main, 31 Dec)
+    ('struck provenance', ['build/check-struck-provenance.py']),
     # it was written and never registered, so four stale comparison numbers sat on live pages
     # with a green build on top of them (main, 31 Dec). A gate that is not in the build is not a gate.
     # 'price places' is NOT here yet: see GATES_OUT. It found four live notes that name another

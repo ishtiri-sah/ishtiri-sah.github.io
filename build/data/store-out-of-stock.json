@@ -5,5 +5,19 @@
   "read_at": "2026-12-31T16:18",
   "page": "c03.html",
   "why": "قراية 31 ديسمبر 2026 (تمريرتين، JSON-LD مطابق): OutOfStock بسعر 8,499 — والدليل c03 كان لسه بيعرضه كأنه متاح. المنتج ده ملهوش صفحة سعر على الموقع، فحالته متسجلة هنا بمفتاح URL المتجر."
+ },
+ "https://2b.com.eg/ar/toshiba-microwave-45-liter-1200-watt-inverter-digital-mirror-silver-ml3-em45pfi-mb.html": {
+  "available": "out_of_stock",
+  "note": "المتجر مش عارضه للبيع",
+  "read_at": "2026-12-31T17:55",
+  "page": "c61.html",
+  "why": "قراية متصفح 31 ديسمبر 2026 (قراءتين متطابقتين، JSON-LD OutOfStock) على c61.html"
+ },
+ "https://2b.com.eg/ar/sokani-digital-air-fryer-9-5-liter-2200-watt-10-programs-black-silver-sk10044.html": {
+  "available": "out_of_stock",
+  "note": "المتجر مش عارضه للبيع",
+  "read_at": "2026-12-31T17:55",
+  "page": "c93.html",
+  "why": "قراية متصفح 31 ديسمبر 2026 (قراءتين متطابقتين، JSON-LD OutOfStock) على c93.html"
  }
 }

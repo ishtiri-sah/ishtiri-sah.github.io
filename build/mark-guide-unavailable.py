@@ -61,9 +61,51 @@ def model_tokens(src):
     return out
 
 
+class _Window(object):
+    """A block of the page that stands in for a card when the page has no <section class="model">.
+
+    main, 31 Dec: c48 quotes a product the store stopped selling, and the page has no card
+    structure at all — only a heading and a priceline per product. The gate asked for a notice the
+    writer could never place there. The writer now reads the page it is given: when there are no
+    cards, the product's own block is the text from the heading before its link to the heading
+    after it, and the notice goes at the top of that.
+    """
+
+    def __init__(self, text, start, end):
+        self._text, self._start, self._end = text, start, end
+
+    def group(self, n=0):
+        return self._text
+
+    def start(self):
+        return self._start
+
+    def end(self):
+        return self._end
+
+
+def window_for(html, src):
+    """The block around a product link on a page that has no cards."""
+    i = html.find(src)
+    if i < 0:
+        return None
+    head = html.rfind('<div class="sec-h">', 0, i)
+    start = head if head >= 0 else max(0, i - 1500)
+    nxt = html.find('<div class="sec-h">', i)
+    end = nxt if nxt >= 0 else min(len(html), i + 2000)
+    return _Window(html[start:end], start, end)
+
+
 def card_for(html, src, rec):
     """The one card that carries this read, or (None, why)."""
     cards = list(CARD.finditer(html))
+    if not cards:
+        # a guide with no card structure: the product's own block is the unit, and it is found by
+        # its store link rather than by a section the page does not have
+        w = window_for(html, src)
+        if w is not None:
+            return w, ''
+        return None, 'the product link is not on the page' 
     by_url = [m for m in cards if src in m.group(0)]
     if len(by_url) == 1:
         return by_url[0], ''

@@ -40,7 +40,10 @@ VIDEOS = {
     'c26.html': ('c9kO7bquV6Q', 'شوف المقارنة دي بالفيديو', None),
     # the long monitors video, published 21 Dec 7:00 PM, sits where the pulled Short was: the
     # page compares exactly these three screens and now carries the same three reads
-    'c98.html': ('2GxGNOxt7OE', 'شوف المقارنة دي بالفيديو', None, 'wide'),
+    # c98.html: the video names the monitors at 8,449, and the page's Samsung G5 is 7,999 after
+    # the 31 Dec browser re-read. A video that quotes another price is not this page's video
+    # (main's rule: same models, same figures), so it comes off until it is re-made.
+
     # c98.html: the monitors Short (tynMRu9psDg) was pulled on 20 Dec — it shows 8,849 read
     # 17 Dec while the page moved to 8,999 read 20 Dec. The new long goes here once it is out.
     'prices/routers/index.html': ('lm5ET44Myl0', 'الواي فاي بيقطع في آخر أوضة؟ نصيحة المِش', None),
@@ -70,7 +73,7 @@ FIGURES = {
     'prices/monitors/samsung-odyssey-g55c-27-2b.html': ['8,449'],
     'prices/monitors/lenovo-legion-27-10-2b.html': ['8,849'],
     'prices/monitors/lenovo-legion-25-10-2b.html': ['9,099'],
-    'c98.html': ['8,449', '8,849', '9,099'],
+    'c98.html': ['7,999', '8,849', '9,099'],
 }
 
 CSS = ('<style>.vblock{margin:22px 0}.vblock h2{font-size:1.05rem;margin:0 0 10px}'

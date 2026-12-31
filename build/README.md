@@ -138,3 +138,17 @@ python3 build/header-search.py    # لو اتضافت صفحة جديدة أو �
 ## sitemap.xml — one writer
 
 `build/build-sitemaps.py` is the only script allowed to write `sitemap.xml`, `sitemap-main.xml` or `sitemap-2026.xml`. It writes the index and the two children from the pages on disk. Nothing else writes them: the batch runners `build/content/run*.py` were deleted on 14 Dec 2026 for exactly that reason.
+
+## قبل أي push: قراية السعر (main، 31 ديسمبر 2026)
+
+2B بتحط `finalPrice` بعد تحميل الصفحة، فقراية سريعة (ثانيتين) بتمسك رقم في الماركب الأول — الوكيل
+طلع 19 «سعر متغيّر» منهم 16 مش حقيقيين، وتلاتة منهم كانوا السعر المشطوب مش السعر اللي المشتري بيدفعه.
+
+القاعدة قبل ما أي سعر يتسجل:
+
+1. **قراءتين بينهم 1.5 ثانية على الأقل**، ومفيش تسجيل إلا لو الرقمين اتطابقوا. اختلفوا → مفيش قراية،
+   والصفحة تفضل على آخر قراية مؤكدة.
+2. **`offers.price` في JSON-LD لازم يكون موجود ومطابق للسعر الظاهر.** `record-price.py` بيرفض أي صف
+   الصفحة وسكيما الصفحة مش متطابقين، و`check-price-not-was.py` بيفشل لو السعر المعروض = السعر المشطوب.
+3. أي قراية قديمة اتاخدت بقراية واحدة سريعة **بتتعلّم `confirmed: false`** ومش بتتشال:
+   `python3 build/record-price.py --mark-unconfirmed --apply`.

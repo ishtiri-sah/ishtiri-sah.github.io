@@ -65,6 +65,23 @@
 "https://ishtiri-sah.github.io/prices/mobiles/samsung-galaxy-s26.html"
 ],
 "failed": []
+},
+{
+"at": "2026-12-31T06:53:13",
+"count": 10,
+"urls": [
+"https://ishtiri-sah.github.io/p11.html",
+"https://ishtiri-sah.github.io/p38.html",
+"https://ishtiri-sah.github.io/phones.html",
+"https://ishtiri-sah.github.io/prices/120hz.html",
+"https://ishtiri-sah.github.io/prices/all.html",
+"https://ishtiri-sah.github.io/prices/camera.html",
+"https://ishtiri-sah.github.io/prices/light.html",
+"https://ishtiri-sah.github.io/prices/mobiles/samsung-galaxy-s26-plus.html",
+"https://ishtiri-sah.github.io/prices/mobiles/samsung-galaxy-s26-ultra.html",
+"https://ishtiri-sah.github.io/prices/mobiles/samsung-galaxy-s26.html"
+],
+"failed": []
 }
 ]
 }

@@ -57,6 +57,8 @@ def changed_pages():
 def main():
     bad = checked = 0
     for path in sorted(changed_pages()):
+        if not os.path.exists(path):
+            continue  # a page this build deleted cannot have grown a blank line
         text = open(path, encoding='utf-8').read()
         old = head_version(path)
         if old is None:

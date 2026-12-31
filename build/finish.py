@@ -617,6 +617,8 @@ WRITER_ORDER = [
     'meta price matches the page',
     'offers complete',
     'blank runs collapse',
+    # after every writer that rewrites a price box, before the gates read one
+    'store link repair',
     'schema dates',
     'merchant fields out',
     # LAST: it reads the cards as written. 'offers complete' rebuilds the ItemList

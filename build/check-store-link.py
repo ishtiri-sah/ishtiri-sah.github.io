@@ -71,6 +71,11 @@ def main():
         if 'آخر سعر' in label:
             checked -= 1
             continue
+        # a page the store is not selling shows the last price it saw; it is not offering a buy,
+        # so a missing button is the honest state, not the defect this gate is about
+        if 'مش متوفر وقت القراءة' in box or 'غير متوفر حاليًا' in box:
+            checked -= 1
+            continue
         if not label:
             src = SRC.search(box)
             label = (src.group(1).split('·')[0] if src else '').strip()

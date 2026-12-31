@@ -23,6 +23,13 @@ spec = importlib.util.spec_from_file_location("bp", os.path.join(HERE, "build-pr
 bp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bp)
 
+# main, 31 Dec: this page printed a count of its own, from a glob, so after a deletion it said
+# 1586 while the hero said 1584 and the sitemap promised 1577. The site's page set is defined
+# once, in build/pages.py; this page reads it like the hero does.
+pspec = importlib.util.spec_from_file_location("pages", os.path.join(HERE, "pages.py"))
+pages_mod = importlib.util.module_from_spec(pspec)
+pspec.loader.exec_module(pages_mod)
+
 SECTIONS = [
     ("prices/appliances/", "أجهزة كبيرة"),
     ("prices/appliances/heaters/", "سخانات المياه"),
@@ -58,11 +65,8 @@ def page_label(rel):
 
 
 def main():
-    all_html = [os.path.relpath(p, ROOT).replace(os.sep, "/")
-                for p in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)]
-    all_html = [p for p in all_html if p != "404.html" and p != "sitemap.html"]
-    all_html = [p for p in all_html
-                if 'http-equiv="refresh"' not in open(os.path.join(ROOT, p), encoding="utf-8", errors="ignore").read()]
+    all_html = [os.path.relpath(p, ROOT).replace(os.sep, "/") for p in pages_mod.page_list()]
+    all_html = [p for p in all_html if p != "sitemap.html"]
     price_pages = [p for p in all_html if p.startswith("prices/")]
 
     groups = []
@@ -88,7 +92,7 @@ def main():
          '<div class="wrap"><div class="simple">',
          '<span class="meta"><a href="index.html">الرئيسية</a> / خريطة الموقع</span>',
          "<h1>خريطة الموقع</h1>",
-         f"<p>كل صفحات الموقع ({len(all_html)} صفحة) في قايمة واحدة. فيه كمان ملفات الخريطة "
+         f"<p>كل صفحات الموقع ({pages_mod.page_count()} صفحة) في قايمة واحدة. فيه كمان ملفات الخريطة "
          'اللي بتقراها محركات البحث: <a href="sitemap.xml">sitemap.xml</a> و'
          '<a href="sitemap-main.xml">sitemap-main.xml</a>.</p>']
     for label, pages in groups:

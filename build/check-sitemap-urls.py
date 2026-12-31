@@ -17,13 +17,20 @@ against the pages in the repo:
 The live status of every URL was swept once by hand on 20 Dec (990/990 answered 200); a build
 gate cannot make 990 requests, so it checks the same facts from the files that serve them.
 
-    python3 build/check-sitemap-urls.py
+main, 31 Dec: a page was deleted and the sitemap kept promising it, because the sitemap had been
+written before the deletion and no gate ran after it. Two things came out of that: a redirect stub
+is not a page and must not be promised (it answers 200, so only reading it catches it), and the
+promise has to be checkable against the live site — `--live` fetches every URL and requires 200.
+
+    python3 build/check-sitemap-urls.py           # the files that serve the URLs
+    python3 build/check-sitemap-urls.py --live    # and the live site, 24 at a time
 """
-import glob, os, re, sys
+import concurrent.futures, glob, os, re, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://ishtiri-sah.github.io/'
 NOINDEX = re.compile(r'<meta name="robots" content="[^"]*noindex')
+REDIRECT = re.compile(r'http-equiv="refresh"|location\.replace\(')
 
 
 def locs(path):
@@ -81,12 +88,40 @@ def main():
             if not os.path.exists(path):
                 faults.append('%s: %s has no file, so it cannot serve 200' % (rel, u))
                 continue
-            if NOINDEX.search(open(path, encoding='utf-8', errors='replace').read()):
+            body = open(path, encoding='utf-8', errors='replace').read()
+            if NOINDEX.search(body):
                 faults.append('%s: %s is noindex and must not be in a sitemap' % (rel, u))
+                continue
+            if REDIRECT.search(body):
+                faults.append('%s: %s is a redirect stub, not a page' % (rel, u))
+    live_bad = 0
+    if '--live' in sys.argv:
+        def fetch(url):
+            try:
+                req = urllib.request.Request(url, method='GET',
+                                             headers={'User-Agent': 'ishtiri-sah sitemap gate'})
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    return url, r.status
+            except urllib.error.HTTPError as e:
+                return url, e.code
+            except Exception as e:
+                return url, str(e)[:40]
+        urls = locs(os.path.join(ROOT, MIRROR))
+        with concurrent.futures.ThreadPoolExecutor(24) as ex:
+            for url, status in ex.map(fetch, urls):
+                if status != 200:
+                    live_bad += 1
+                    if live_bad <= 20:
+                        print('live: %s -> %s' % (url, status))
     for f in faults[:20]:
         print(f)
-    print('%d URLs across %d sitemaps · %d faults' % (total, len(children), len(faults)))
-    return 1 if faults else 0
+    print('%d URLs across %d sitemaps · %d faults%s'
+          % (total, len(children), len(faults),
+             ' · %d live non-200' % live_bad if '--live' in sys.argv else ''))
+    if total == 0:
+        print('no URL was read, so this run proves nothing')
+        return 1
+    return 1 if faults or live_bad else 0
 
 
 if __name__ == '__main__':

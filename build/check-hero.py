@@ -27,6 +27,18 @@ def main():
     if 'getElementById("pagecount")' in h:
         faults.append('hero page count is still overwritten by the sitemap-count script')
 
+    # main, 31 Dec: the human sitemap carried its own count, from its own glob, and said 1586
+    # while the hero said 1584 and the sitemaps promised 1577. Every number the site prints
+    # about itself comes from build/pages.py, and this is where that is enforced.
+    sp = os.path.join(ROOT, 'sitemap.html')
+    if os.path.exists(sp):
+        m = re.search(r'كل صفحات الموقع \((\d+) صفحة\)', open(sp, encoding='utf-8').read())
+        if not m:
+            faults.append('sitemap.html has no page count')
+        elif int(m.group(1)) != page_mod.page_count():
+            faults.append('sitemap.html says %s pages, the build counts %d'
+                          % (m.group(1), page_mod.page_count()))
+
     pages = page_mod.page_list()
     best = None
     for p in pages:

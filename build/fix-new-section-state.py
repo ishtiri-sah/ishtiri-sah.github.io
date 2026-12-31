@@ -24,7 +24,10 @@ def arg(n):
 
 
 def egp(n):
-    return '{:,}'.format(n)
+    # main, 31 Dec: a store's strikethrough price arrived with piasters (11,748.75) and the page
+    # printed them, so the page carried a price no store quotes and the section gate read the
+    # decimal tail as a second price. A pound price on a page is a whole pound.
+    return '{:,}'.format(int(round(float(n))))
 
 
 NOTE = ('<div class="unavail" style="border:2px solid #b45309;background:#fff7ed;border-radius:12px;'

@@ -10,6 +10,9 @@ no longer exists and stops claiming InStock.
 """
 import json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from barelabel import strip  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 DEAD = os.path.join(ROOT, 'build', 'data', '2b-dead.json')
@@ -29,10 +32,13 @@ def main():
             continue
         new = s
         for u in dead:
-            new = re.sub(r'<a([^>]*)href="%s"([^>]*)>(.*?)</a>' % re.escape(u), r'\3', new, flags=re.S)
-            new = re.sub(r',\s*"url": "%s"' % re.escape(u), '', new)
+            # the link goes, and so does its label: unwrapping the anchor to its text left
+            # «شوف المنتج على 2B» printed as plain text, one more copy on every build
+            new = re.sub(r'<a([^>]*)href="%s"([^>]*)>.*?</a>' % re.escape(u), '', new, flags=re.S)
+            new = re.sub(r',\s*"url":\s*"%s"' % re.escape(u), '', new)
             new = new.replace('"%s"' % u, '""')
         new = new.replace('https://schema.org/InStock', 'https://schema.org/OutOfStock')
+        new = strip(new)
         if 'المنتج مش متاح دلوقتي على المتجر' not in new and 'class="pnum"' in new:
             new = re.sub(r'(<p class="pnum"[^>]*>.*?</p>)', r'\1' + NOTE, new, count=1, flags=re.S)
         if new != s:

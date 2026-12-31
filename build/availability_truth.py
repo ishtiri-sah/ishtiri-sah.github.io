@@ -13,6 +13,10 @@ MARKERS = (
     'class="unavail"',
     'غير متوفر حاليًا',
     'مش معروض للبيع',
+    # the wording a page gets when the shop stopped selling the product it was read from
+    # (mark-2b-dead.py). Without it the schema gate saw no notice and the availability writers
+    # read those pages as on sale.
+    'المنتج مش متاح دلوقتي على المتجر',
 )
 
 

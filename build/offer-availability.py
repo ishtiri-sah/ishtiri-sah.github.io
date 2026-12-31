@@ -17,6 +17,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
 OFFER = re.compile(r'"@type"\s*:\s*"Offer".{0,600}?\}', re.S)
+AVAIL = re.compile(r'"availability"\s*:\s*"https://schema\.org/[A-Za-z]+"')
 from availability_truth import page_says_out_of_stock
 
 
@@ -27,7 +28,13 @@ def fix(text):
 
     def one(m):
         block = m.group(0)
-        if '"price"' not in block or '"availability"' in block:
+        if '"price"' not in block:
+            return block
+        if '"availability"' in block:
+            # a later writer rebuilds the Offer from the price record and puts InStock back on a
+            # page that says the shop stopped selling it. The page wins: the reader reads the page.
+            if out_of_stock:
+                return AVAIL.sub('"availability": "https://schema.org/OutOfStock"', block)
             return block
         return block.replace('"price"', want + '"price"', 1)
 

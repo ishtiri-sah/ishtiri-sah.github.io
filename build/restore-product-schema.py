@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from importlib import import_module  # noqa: E402
+from availability_truth import page_says_out_of_stock  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
@@ -155,8 +156,9 @@ def main():
             continue
         desc = DESC.search(text)
         link = PBTN.search(text) or CANON.search(text)
-        out_of_stock = ('class="unavail"' in text or 'مش متوفر وقت القراءة' in text
-                        or 'غير متوفر حاليًا' in text)
+        # one definition, one module: availability_truth decides what "not available" means.
+        # The extra phrase is the page's own read-time note, which that module does not count.
+        out_of_stock = (page_says_out_of_stock(text) or 'مش متوفر وقت القراءة' in text)
         product = {'@context': 'https://schema.org', '@type': 'Product', 'name': html.unescape(name)}
         if desc:
             product['description'] = html.unescape(desc.group(1)).strip()[:320]

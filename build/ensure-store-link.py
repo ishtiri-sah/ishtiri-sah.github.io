@@ -20,6 +20,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = '--apply' in sys.argv
+DEAD = os.path.join(ROOT, 'build', 'data', '2b-dead.json')
 
 PNUM = re.compile(r'class="pnum"[^>]*>\s*[\d,٠-٩]')
 BOX = re.compile(r'<div class="pbx"[^>]*>.*?</div>', re.S)
@@ -66,7 +67,13 @@ def newest_sources():
 
 def main():
     newest = newest_sources()
-    added, no_source, no_host = 0, [], []
+    # a url the browser sweep found dead is not a way to the product: the shop answers it with a
+    # search page, and a button that lands the reader somewhere else is worse than no button
+    dead = set()
+    if os.path.exists(DEAD):
+        dead = {d['url'] if isinstance(d, dict) else d
+                for d in json.load(open(DEAD, encoding='utf-8'))}
+    added, no_source, no_host, dead_link = 0, [], [], []
     for path in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         if path.endswith('index.html'):
             continue
@@ -84,6 +91,9 @@ def main():
         lab = LABEL.search(box.group(0))
         host, name = store_for(lab.group(1) if lab else '')
         url = rec['source']
+        if url in dead:
+            dead_link.append(rel)
+            continue
         if host and host not in url:
             no_host.append('%s: page says %s, the record points at %s' % (rel, name, url))
             continue
@@ -98,8 +108,11 @@ def main():
         print('no source in the record: ' + s)
     for s in no_host[:10]:
         print('SKIP ' + s)
-    print('store link repair: %d button(s) %s · %d page(s) with no source · %d refused'
-          % (added, 'added' if APPLY else '[dry]', len(no_source), len(no_host)))
+    for s in dead_link[:10]:
+        print('no button, the recorded link is dead: ' + s)
+    print('store link repair: %d button(s) %s · %d page(s) with no source · %d refused · '
+          '%d left without a button because the link is dead'
+          % (added, 'added' if APPLY else '[dry]', len(no_source), len(no_host), len(dead_link)))
     return 0
 
 

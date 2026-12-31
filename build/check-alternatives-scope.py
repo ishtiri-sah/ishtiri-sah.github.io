@@ -15,7 +15,7 @@ def main():
     for path in __import__('glob').glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         t = open(path, encoding='utf-8').read()
-        if '<!--alternatives:start-->' not in t:
+        if '<!--alternatives:start-->' not in t and '<!--alt-current-->' not in t:
             continue
         checked += 1
         key = rel[len('prices/'):-len('.html')]

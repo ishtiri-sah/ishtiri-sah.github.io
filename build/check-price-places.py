@@ -21,6 +21,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIST = re.compile(r'<!--history:start-->.*?<!--history:end-->', re.S)
+# the alternatives block on an out-of-stock page names other products' prices on purpose, with
+# their own read dates (main, 31 Dec). They are not this page's price and are checked against
+# those products' records by check-unavailable-alternatives.py, so they are read out of the body
+# here instead of being excused number by number.
+ALT = re.compile(r'<!--alt-current-->.*?</div>', re.S)
 PRICE = re.compile(r'([\d]{1,3}(?:,\d{3})*)\s*جنيه')
 PAST = ('نزل من', 'طلع لـ', 'أعلى سعر', 'أقل سعر', 'كان', 'بدل', 'وفر', 'قبل')
 # A page compares itself with the models beside it and names their prices, and it says how much
@@ -61,7 +66,7 @@ def main():
         others = {int(r['price']) for k, r in section_recs.items()
                   if k != slug and r.get('price') and str(r['price']).isdigit()}
         text = open(path, encoding='utf-8').read()
-        body = HIST.sub(' ', text)
+        body = ALT.sub(' ', HIST.sub(' ', text))
         seen = set()
         for m in PRICE.finditer(body):
             val = int(m.group(1).replace(',', ''))

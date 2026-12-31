@@ -110,6 +110,15 @@ def main():
                                            ', '.join(a['name'][:28] for a in alts)))
         if APPLY:
             open(f['path'], 'w', encoding='utf-8').write(new)
+            # the registry of what cannot be bought from is the single source the other gates
+            # read; a page that gets a block is a page that belongs in it (31 Dec)
+            reg_key = os.path.relpath(f['path'], os.path.join(ROOT, 'prices'))[:-len('.html')]
+            reg = json.load(open(os.path.join(ROOT, 'build', 'data', 'unavailable-now.json'),
+                                 encoding='utf-8'))
+            if reg_key not in reg:
+                reg[reg_key] = {'since': __import__('datetime').date.today().isoformat()}
+                json.dump(reg, open(os.path.join(ROOT, 'build', 'data', 'unavailable-now.json'),
+                                    'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
     print('unavailable or unpriced pages: %d · alternative blocks %s: %d'
           % (len(empty), 'written' if APPLY else '[dry]', written))
     return 0

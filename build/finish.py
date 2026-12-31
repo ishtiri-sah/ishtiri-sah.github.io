@@ -519,6 +519,11 @@ GATES = [
     # judged a half-updated tree and failed on a page the build itself corrected a step later
     # (28 Dec: 1 fault in the build, 0 on the same tree afterwards). A reader belongs in phase 2.
     ('preference claims', ['build/preference-claims.py']),
+    # main, 31 Dec: any step that writes files must prove the six frozen pages are still the
+    # bytes they were, and put them back if they are not. A full build walks every page, so a
+    # stage rewrote four of the six on 31 Dec and nothing noticed. This one notices, and carries
+    # its own end date (build/data/frozen-pages.json) so the freeze lifts itself on 5 Jan.
+    ('frozen pages', ['build/check-frozen.py', '--restore']),
 ]
 # ---- two phases -------------------------------------------------------------
 # Phase 1 writes, phase 2 only reads. A gate that rewrote a page made the run

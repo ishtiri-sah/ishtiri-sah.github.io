@@ -1,0 +1,13 @@
+{
+ "until": "2027-01-05",
+ "baseline": "f1fed03",
+ "set_by": "main, 29 Dec 2026: «تجميد لحد ٥ يناير: صفر تعديل على الموقع، صفر عناوين، صفر سكيما.»",
+ "pages": {
+  "c08.html": "d5ec4e13f7f95c23c08e3ff8c9ab5ccb",
+  "c100.html": "2d390226fcb968ecc04ac796270e4e60",
+  "prices/under-15k.html": "65fb89bbcbb62d8db7be14b31cbc28a9",
+  "prices/20-30k.html": "4e2b64397ff3a27cc4f03b8681dbac18",
+  "prices/5g.html": "d6cf02f5cffefa244958f870d8c21e0b",
+  "prices/mobiles/samsung-galaxy-a17.html": "1f76eed2733cef7365f5a4ec925d8e96"
+ }
+}

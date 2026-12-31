@@ -162,6 +162,14 @@ def main():
         if APPLY and os.path.exists(e):
             os.remove(e)
 
+    if APPLY:
+        # main, 31 Dec: a deletion that does not rewrite the sitemaps leaves them promising a page
+        # that answers 404. The sitemaps are the build's job, and this patch is not a build.
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'build', 'after-move.py')])
+        if r.returncode != 0:
+            print('remove-model: the sitemaps still disagree with the tree — do not commit this')
+
     print('remove-model: %d page(s) %s' % (len(touched), 'cleaned' if APPLY else 'to clean'))
     for t in touched[:12]:
         print(' ', t)

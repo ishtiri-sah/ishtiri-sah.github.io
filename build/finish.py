@@ -680,7 +680,7 @@ def universe():
 
 
 STAGE_ORDER = ['build-hubs', 'build-sections', 'build-jsonld', 'build-tokens',
-               'build-misc', 'gates']
+               'build-misc', 'after-move', 'gates']
 
 
 def stage_of(command):
@@ -720,6 +720,14 @@ def stage_of(command):
 
 
 def stage_steps(stage):
+    # main, 31 Dec: a delete or a rename is the one patch that breaks the sitemaps, and it is the
+    # one patch that does not run a build. This stage is what those patches call before they exit:
+    # the sitemaps are rewritten from the tree and the gate reads every promise back.
+    if stage == 'after-move':
+        return [('sitemaps', ['build/build-sitemaps.py']),
+                ('html sitemap', ['build/build-html-sitemap.py']),
+                ('sitemap gate', ['build/check-sitemap-urls.py'])]
+
     steps = [(l, c) for l, c in STEPS if stage_of(c) == stage]
     if stage == 'gates':
         return steps + WRITERS + GATES

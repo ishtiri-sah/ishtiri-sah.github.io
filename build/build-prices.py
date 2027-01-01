@@ -41,6 +41,33 @@ If the TSV is older than the page it would overwrite, it refuses to run.
 To run it on purpose:  PRICES_TSV_OK=1 python3 build/build-prices.py
 """
 
+def newest_reads():
+    """The newest dated read of every page in price-history.jsonl.
+
+    The TSV a build starts from can be older than a read that landed after it: on 1 Jan 2027 the
+    A07s page printed 14 Dec while a 26 Dec read of the same price sat in the history. A page's
+    date is the date its price was read, so the newest read wins over the TSV.
+    """
+    path = os.path.join(DATA, "price-history.jsonl")
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        page, ts, price = r.get("page"), (r.get("read_at") or "").strip(), r.get("price")
+        if not page or not ts or not isinstance(price, int):
+            continue
+        if page not in out or ts > out[page]["read_at"]:
+            out[page] = dict(read_at=ts, price=price, url=(r.get("source") or "").strip())
+    return out
+
+
 def load_prices():
     f = sorted(x for x in glob.glob(os.path.join(DATA, "prices", "*.tsv"))
                 if "appliances" not in os.path.basename(x))[-1]
@@ -64,6 +91,17 @@ def load_prices():
             continue
         store, name, src, price, ts, url = p[:6]
         rows[norm(name)] = dict(store=store, raw=name, price=int(price), ts=ts.strip(), url=url.strip(), tsv=os.path.basename(f))
+    hist = newest_reads()
+    for k, row in rows.items():
+        slug = (DEV.get(k) or {}).get("slug")
+        if not slug:
+            continue
+        h = hist.get("prices/mobiles/%s.html" % slug)
+        if h and h["read_at"][:16] > row["ts"][:16]:
+            row["price"] = h["price"]
+            row["ts"] = h["read_at"]
+            if h["url"]:
+                row["url"] = h["url"]
     return rows
 
 def load_specs():
@@ -465,7 +503,7 @@ def device_page(key, price, spec, order, prices_all, cmp_titles):
          f'<div class="meta">بقلم محمود صلاح | آخر تحديث {t["date"]}</div>',
          f'<div class="pbx"><p class="plab">سعر متجر سامسونج مصر</p><p class="pnum">{egp(price["price"])} جنيه</p>'
          f'<p class="psrc">مقروء {t["date"]} الساعة {t["clock"]} {t["half"]} بتوقيت القاهرة، من صفحة المنتج على samsung.com/eg. '
-         f'ده سعر المتجر نفسه، مش أقل سعر في السوق.</p>'
+         f'ده سعر المتجر نفسه، مش أقل سعر في السوق.</p>',
          # main, 31 Dec: a price with no way to the product is a dead end — the samsung pages were
          # the last ones printing a price and offering nothing to press
          (f'<a class="pbtn" href="{price["url"]}" target="_blank" rel="noopener">شوف المنتج على سامسونج مصر</a></div>'

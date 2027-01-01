@@ -31,28 +31,28 @@ STYLE = ('<style>'
          '.kit h2{margin:34px 0 10px;font-size:1.35rem}'
          '.kit h3{margin:22px 0 8px;font-size:1.08rem}'
          '.kit p{line-height:1.9}'
-         '.hero{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:22px;margin:16px 0 8px}'
-         '.hero .big{font-size:2.6rem;font-weight:800;color:var(--green);line-height:1.1;margin:6px 0 2px}'
-         '.hero .cap{font-size:.9rem;color:#41645a}'
-         '.cta{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:11px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}'
-         '.cta.ghost{background:#fff;color:var(--green);border:1px solid var(--green);margin-inline-start:8px}'
-         'table.k{width:100%;border-collapse:collapse;margin:10px 0 18px}'
-         'table.k th,table.k td{padding:9px 12px;border-bottom:1px solid #e3eae5;text-align:right;font-size:.95rem}'
-         'table.k th{font-weight:700;color:var(--ink);width:64%}'
-         'table.k td{font-weight:800;color:var(--green);white-space:nowrap}'
-         '.fmt{border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0;background:#fff}'
-         '.fmt h3{margin-top:0}'
-         '.shots{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}'
-         '.shots figure{margin:0;flex:1 1 260px}'
-         '.shots img{width:100%;height:auto;border:1px solid #dfe7e2;border-radius:10px;display:block}'
-         '.shots figcaption{font-size:.82rem;color:#5b6b66;margin-top:6px}'
-         '.shots .m{flex:0 1 190px}'
-         '.mailcard{border:1px dashed #9dc9b4;background:#f7fdfa;border-radius:12px;padding:14px;margin-top:12px;font-size:.95rem;line-height:1.9}'
-         '.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}'
-         '.steps li{position:relative;padding:0 40px 14px 0;line-height:1.9}'
-         '.steps li:before{counter-increment:s;content:counter(s);position:absolute;right:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;text-align:center;line-height:26px;font-size:.85rem}'
-         '.honest{border-right:4px solid var(--green);background:#f6faf8;padding:12px 14px;border-radius:10px;font-size:.93rem;color:#3d5a4f}'
-         '@media(max-width:560px){.hero .big{font-size:2.1rem}.shots .m{flex:1 1 100%}}'
+         '.kit-hero{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:22px;margin:16px 0 8px}'
+         '.kit-hero .kit-big{font-size:2.6rem;font-weight:800;color:var(--green);line-height:1.1;margin:6px 0 2px}'
+         '.kit-hero .kit-cap{font-size:.9rem;color:#41645a}'
+         '.kit-cta{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:11px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}'
+         '.kit-cta.ghost{background:#fff;color:var(--green);border:1px solid var(--green);margin-inline-start:8px}'
+         'table.kit-t{width:100%;border-collapse:collapse;margin:10px 0 18px}'
+         'table.kit-t th,table.kit-t td{padding:9px 12px;border-bottom:1px solid #e3eae5;text-align:right;font-size:.95rem}'
+         'table.kit-t th{font-weight:700;color:var(--ink);width:64%}'
+         'table.kit-t td{font-weight:800;color:var(--green);white-space:nowrap}'
+         '.kit-fmt{border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0;background:#fff}'
+         '.kit-fmt h3{margin-top:0}'
+         '.kit-shots{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}'
+         '.kit-shots figure{margin:0;flex:1 1 260px}'
+         '.kit-shots img{width:100%;height:auto;border:1px solid #dfe7e2;border-radius:10px;display:block}'
+         '.kit-shots figcaption{font-size:.82rem;color:#5b6b66;margin-top:6px}'
+         '.kit-shots .m{flex:0 1 190px}'
+         '.kit-mail{border:1px dashed #9dc9b4;background:#f7fdfa;border-radius:12px;padding:14px;margin-top:12px;font-size:.95rem;line-height:1.9}'
+         '.kit-steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}'
+         '.kit-steps li{position:relative;padding:0 40px 14px 0;line-height:1.9}'
+         '.kit-steps li:before{counter-increment:s;content:counter(s);position:absolute;right:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;text-align:center;line-height:26px;font-size:.85rem}'
+         '.kit-honest{border-right:4px solid var(--green);background:#f6faf8;padding:12px 14px;border-radius:10px;font-size:.93rem;color:#3d5a4f}'
+         '@media(max-width:560px){.kit-hero .kit-big{font-size:2.1rem}.kit-shots .m{flex:1 1 100%}}'
          '</style>')
 
 
@@ -86,9 +86,9 @@ def rows(pairs):
 
 
 def fmt_block(title, where, size, desktop, mobile, note=''):
-    return ('<div class="fmt"><h3>%s</h3>'
+    return ('<div class="kit-fmt"><h3>%s</h3>'
             '<p><b>المكان:</b> %s<br><b>المقاس:</b> %s</p>%s'
-            '<div class="shots">'
+            '<div class="kit-shots">'
             '<figure><img src="img/%s" alt="%s على الديسكتوب" loading="lazy">'
             '<figcaption>ديسكتوب · من الموقع الحقيقي</figcaption></figure>'
             '<figure class="m"><img src="img/%s" alt="%s على الموبايل" loading="lazy">'
@@ -127,29 +127,29 @@ def main():
         '<div class="wrap"><div class="simple kit">'
         '<span class="meta"><a href="../index.html">الرئيسية</a> / أعلن معانا</span>'
         '<h1>أعلن على اشتري صح</h1>'
-        '<div class="hero">'
+        '<div class="kit-hero">'
         '<p style="margin:0">موقع أسعار ومقارنات في مصر. الزائر بيدخل يدوّر على سعر منتج قبل ما يشتري، '
         'وكل سعر على الموقع مكتوب جنبه المتجر والتاريخ اللي اتقرأ فيه.</p>'
-        '<p class="big">٦٣ جلسة</p>'
-        '<p class="cap">في آخر ٧ أيام (٢٥ – ٣١ ديسمبر ٢٠٢٦) · من Google Analytics · '
+        '<p class="kit-big">٦٣ جلسة</p>'
+        '<p class="kit-cap">في آخر ٧ أيام (٢٥ – ٣١ ديسمبر ٢٠٢٦) · من Google Analytics · '
         'ومنه: بحث عضوي ٢٢ · مباشر ٢٧ · سوشيال ١٢ · مساعد ذكاء اصطناعي ٢</p>'
-        '<a class="cta" href="../contact.html">اطلب عرض سعر</a>'
-        '<a class="cta ghost" href="#numbers">شوف الأرقام</a>'
+        '<a class="kit-cta" href="../contact.html">اطلب عرض سعر</a>'
+        '<a class="kit-cta ghost" href="#numbers">شوف الأرقام</a>'
         '</div>'
 
         '<h2 id="numbers">الأرقام، بالفترة اللي اتقاست فيها</h2>'
         '<p>مفيش رقم متوقع ولا رقم «تقديري» على الصفحة دي. كل رقم مقروء من تقرير %s في %s.</p>'
         % (html.escape(d['sources']), html.escape(d['read_on'])) +
-        '<h3>الزيارات</h3><table class="k">%s</table>' % rows(d['analytics']) +
-        '<h3>جوجل (Search Console)</h3><table class="k">%s</table>' % rows(d['search_console']) +
-        '<h3>حجم الموقع</h3><table class="k">%s</table>' % rows(d['site']) +
+        '<h3>الزيارات</h3><table class="kit-t">%s</table>' % rows(d['analytics']) +
+        '<h3>جوجل (Search Console)</h3><table class="kit-t">%s</table>' % rows(d['search_console']) +
+        '<h3>حجم الموقع</h3><table class="kit-t">%s</table>' % rows(d['site']) +
 
         '<h2>مين بيقرا الموقع</h2>'
         '<p>اللي بيتفتح أكتر في آخر ٢٨ يوم، زي ما تقرير الصفحات في Google Analytics بيوريه: '
         'الصفحة الرئيسية، صفحة المقارنات، وصفحات أسعار الأجهزة (موبايلات ولابتوبات وأجهزة منزلية). '
         'واللي الناس بتدوّر عليه هو السعر: كل صفحة منتج فيها السعر وتاريخه، وصفحة القسم فيها كل '
         'منتجات القسم في جدول واحد.</p>'
-        '<p class="honest">مفيش عندنا جدول زيارات مفصّل لكل قسم من ٤١ قسم — التقارير اللي معانا '
+        '<p class="kit-honest">مفيش عندنا جدول زيارات مفصّل لكل قسم من ٤١ قسم — التقارير اللي معانا '
         'بتدّي إجمالي الزيارات وأكتر الصفحات، مش توزيع كامل. بنكتب ده بدل ما نخمّن أرقام.</p>'
 
         '<h2>صيغ الإعلان</h2>'
@@ -163,12 +163,12 @@ def main():
                   'بلوك السعر في صفحة المنتج، فوق زرار «شوف المنتج» وعلى طول تحت السعر',
                   'سطر واحد داخل بلوك السعر (حوالي ٩٠٠ بكسل على الديسكتوب، بعرض الشاشة على الموبايل)',
                   'alert-desktop.png', 'alert-mobile.png') +
-        '<div class="fmt"><h3>سطر في رسالة نزول الأسعار</h3>'
+        '<div class="kit-fmt"><h3>سطر في رسالة نزول الأسعار</h3>'
         '<p><b>المكان:</b> رسالة الإيميل اللي بتوصل للمشتركين لما سعر منتج ينزل · '
         '<b>المقاس:</b> سطر واحد جوه الرسالة، جنب اسم المنتج والسعر القديم والجديد واللينك.</p>'
-        '<div class="mailcard">📉 <b>اسم المنتج</b><br>من ٩٬٤٩٩ إلى ٨٬٤٩٩ جنيه (نزل ١٠٫٥٪)<br>'
+        '<div class="kit-mail">📉 <b>اسم المنتج</b><br>من ٩٬٤٩٩ إلى ٨٬٤٩٩ جنيه (نزل ١٠٫٥٪)<br>'
         'السعر مقروء ٣١ ديسمبر ٢٠٢٦<br>اللينك · <span style="color:#0b6e4f">سطر الراعي هنا</span></div>'
-        '<p class="cap" style="font-size:.85rem;color:#5b6b66">دي صيغة الرسالة زي ما بتبنيها الأداة عندنا — '
+        '<p class="kit-cap" style="font-size:.85rem;color:#5b6b66">دي صيغة الرسالة زي ما بتبنيها الأداة عندنا — '
         'مفيش رسالة اتبعتت لحد الآن.</p></div>' +
         fmt_block('مقال برعاية في المدونة',
                   'مدونة الموقع /blog/ — مقال كامل بصيغة مقالات المدونة، وبيوصل لأقسامه',
@@ -176,7 +176,7 @@ def main():
                   'article-desktop.png', 'article-mobile.png') +
 
         '<h2>إزاي بيشتغل</h2>'
-        '<ol class="steps">'
+        '<ol class="kit-steps">'
         '<li>تبعتلنا من <a href="../contact.html">صفحة اتصل بينا</a> و«إعلان» في أول السطر: الصيغة اللي '
         'مهماك والمنتج أو القسم.</li>'
         '<li>نرد بعرض سعر ومدة، والمكان المتاح فعلًا في القسم اللي اخترته.</li>'
@@ -188,10 +188,10 @@ def main():
         '<p><b>الأسعار:</b> مفيش rate card على الصفحة. اطلب عرض سعر وقوللنا الصيغة والمدة.</p>'
 
         '<h2>نتكلم</h2>'
-        '<p><a class="cta" href="../contact.html">اطلب عرض سعر</a></p>'
+        '<p><a class="kit-cta" href="../contact.html">اطلب عرض سعر</a></p>'
         '<p>أو من صفحة <a href="../contact.html">اتصل بينا</a>، واكتب «إعلان» في أول السطر.</p>'
 
-        '<p class="honest" style="margin-top:26px">الموقع جديد، والأرقام فوق صغيرة وحقيقية ومحدّثة في '
+        '<p class="kit-honest" style="margin-top:26px">الموقع جديد، والأرقام فوق صغيرة وحقيقية ومحدّثة في '
         '١ يناير ٢٠٢٧. بنكتبها زي ما هي، ومش بنحط شعار عميل ولا صورة من برّه الموقع.</p>'
         '</div></div>')
 

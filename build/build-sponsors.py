@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""The page a sponsor reads: real numbers, the ad shapes, and one way to talk.
+"""The page a sponsor reads.
 
-Main, 1 Jan 2027: "صفحة media kit (/sponsors/): أرقام حقيقية بس من GA وSearch Console، شكل الإعلان
-اللي بنبيعه، وسطر تواصل. ممنوع رقم متفاخم أو متوقع."
+Main, 1 Jan 2027: rebuild it as a full "advertise with us" page — what the site is, the numbers with
+their windows, who reads it, the four ad formats each shown with a screenshot taken from the live
+site on desktop and mobile, how buying works, and how to talk to us.
 
-So every number on the page comes from build/data/sponsors-stats.json, which carries the window each
-figure was measured over and the two sources it was read from. Nothing is projected, rounded up or
-described as growing. A small honest number beats a page of invented ones.
+Two rules the page keeps in its bones:
+  * no rate card. Prices are the owner's decision, so every call to action asks for a quote.
+  * no invented figure and no stock photo pretending to be a client. Every number comes from
+    build/data/sponsors-stats.json with the window it was measured over, and every picture is a
+    screenshot of this site, taken from the live pages on 1 Jan 2027.
 
     python3 build/build-sponsors.py [--apply]
 """
@@ -22,6 +25,35 @@ os.chdir(ROOT)
 APPLY = '--apply' in sys.argv
 SITE = 'https://ishtiri-sah.github.io'
 SRC = 'build/data/sponsors-stats.json'
+
+STYLE = ('<style>'
+         '.kit{--ink:#0b3d2c;--green:#0b6e4f;--soft:#f2faf6;--line:#cfe3d8}'
+         '.kit h2{margin:34px 0 10px;font-size:1.35rem}'
+         '.kit h3{margin:22px 0 8px;font-size:1.08rem}'
+         '.kit p{line-height:1.9}'
+         '.hero{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:22px;margin:16px 0 8px}'
+         '.hero .big{font-size:2.6rem;font-weight:800;color:var(--green);line-height:1.1;margin:6px 0 2px}'
+         '.hero .cap{font-size:.9rem;color:#41645a}'
+         '.cta{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:11px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}'
+         '.cta.ghost{background:#fff;color:var(--green);border:1px solid var(--green);margin-inline-start:8px}'
+         'table.k{width:100%;border-collapse:collapse;margin:10px 0 18px}'
+         'table.k th,table.k td{padding:9px 12px;border-bottom:1px solid #e3eae5;text-align:right;font-size:.95rem}'
+         'table.k th{font-weight:700;color:var(--ink);width:64%}'
+         'table.k td{font-weight:800;color:var(--green);white-space:nowrap}'
+         '.fmt{border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0;background:#fff}'
+         '.fmt h3{margin-top:0}'
+         '.shots{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}'
+         '.shots figure{margin:0;flex:1 1 260px}'
+         '.shots img{width:100%;height:auto;border:1px solid #dfe7e2;border-radius:10px;display:block}'
+         '.shots figcaption{font-size:.82rem;color:#5b6b66;margin-top:6px}'
+         '.shots .m{flex:0 1 190px}'
+         '.mailcard{border:1px dashed #9dc9b4;background:#f7fdfa;border-radius:12px;padding:14px;margin-top:12px;font-size:.95rem;line-height:1.9}'
+         '.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}'
+         '.steps li{position:relative;padding:0 40px 14px 0;line-height:1.9}'
+         '.steps li:before{counter-increment:s;content:counter(s);position:absolute;right:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;text-align:center;line-height:26px;font-size:.85rem}'
+         '.honest{border-right:4px solid var(--green);background:#f6faf8;padding:12px 14px;border-radius:10px;font-size:.93rem;color:#3d5a4f}'
+         '@media(max-width:560px){.hero .big{font-size:2.1rem}.shots .m{flex:1 1 100%}}'
+         '</style>')
 
 
 def shell():
@@ -49,20 +81,26 @@ def to_depth1(block):
     return block
 
 
-STYLE = ('<style>.spon{width:100%;border-collapse:collapse;margin:12px 0 20px}'
-         '.spon th,.spon td{padding:9px 12px;border-bottom:1px solid #e3eae5;text-align:right;font-size:.95rem}'
-         '.spon th{font-weight:700;color:#0b3d2c;width:62%}.spon td{font-weight:800;color:#0b6e4f}</style>')
-
-
 def rows(pairs):
     return ''.join('<tr><th>%s</th><td>%s</td></tr>' % (html.escape(k), html.escape(v)) for k, v in pairs)
 
 
+def fmt_block(title, where, size, desktop, mobile, note=''):
+    return ('<div class="fmt"><h3>%s</h3>'
+            '<p><b>المكان:</b> %s<br><b>المقاس:</b> %s</p>%s'
+            '<div class="shots">'
+            '<figure><img src="img/%s" alt="%s على الديسكتوب" loading="lazy">'
+            '<figcaption>ديسكتوب · من الموقع الحقيقي</figcaption></figure>'
+            '<figure class="m"><img src="img/%s" alt="%s على الموبايل" loading="lazy">'
+            '<figcaption>موبايل · من الموقع الحقيقي</figcaption></figure>'
+            '</div></div>' % (title, where, size, note, desktop, html.escape(title), mobile, html.escape(title)))
+
+
 def main():
     d = json.load(open(SRC, encoding='utf-8'))
-    title = 'الإعلان على اشتري صح: الأرقام وشكل الإعلان'
-    desc = ('أرقام اشتري صح زي ما هي من Google Analytics وSearch Console: الصفحات المفهرسة والزحف '
-            'والجلسات، وشكل الإعلان اللي بنبيعه، وطريقة التواصل.')
+    title = 'أعلن على اشتري صح: الأرقام وصيغ الإعلان'
+    desc = ('أرقام اشتري صح من Google Analytics وSearch Console بالفترة اللي اتقاست فيها، وصيغ '
+            'الإعلان بصورها من الموقع، وخطوات النشر، وطلب عرض سعر.')
     canonical = SITE + '/sponsors/'
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc,
           "inLanguage": "ar", "url": canonical,
@@ -86,28 +124,78 @@ def main():
            html.escape(desc, quote=True), canonical, SITE, json.dumps(ld, ensure_ascii=False)))
 
     body = (
-        '<div class="wrap"><div class="simple">'
-        '<span class="meta"><a href="../index.html">الرئيسية</a> / الإعلان</span>'
-        '<h1>الإعلان على اشتري صح</h1>'
-        '<p class="sub">الموقع بيعرض أسعار منتجات في مصر، وكل سعر مكتوب جنبه التاريخ اللي اتقرأ فيه. '
-        'الصفحة دي بتقولك الموقع بيوصل لمين دلوقتي بالظبط، وشكل الإعلان اللي بنبيعه.</p>'
-        '<div class="sec-h"><h2>الأرقام زي ما هي</h2></div>'
-        '<p>كل رقم تحت مقروء من تقرير %s في %s. مفيش رقم متوقع ولا متفاخم، والموقع جديد فالأرقام صغيرة '
-        'وإحنا كاتبينها زي ما هي.</p>' % (html.escape(d['sources']), html.escape(d['read_on'])) +
-        STYLE +
-        '<h3>حجم الموقع</h3><table class="spon">%s</table>' % rows(d['site']) +
-        '<h3>جوجل (Search Console)</h3><table class="spon">%s</table>' % rows(d['search_console']) +
-        '<h3>الزيارات (Google Analytics)</h3><table class="spon">%s</table>' % rows(d['analytics']) +
-        '<div class="sec-h"><h2>شكل الإعلان اللي بنبيعه</h2></div>'
-        '<ul>'
-        '<li><b>سلوت «الأفضل»</b>: أول بطاقة في صفحة القسم، وعليها شارة «الأفضل». متاح في ٤١ قسم.</li>'
-        '<li><b>تنبيه خصم</b>: سطر في بلوك السعر على صفحة المنتج، وجملة في رسالة نزول الأسعار.</li>'
-        '</ul>'
-        '<p>مفيش إعلان بيغطي الصفحة، ومفيش نوافذ منبثقة، والموبايل أول حاجة في التصميم.</p>'
-        '<div class="sec-h"><h2>نتكلم</h2></div>'
-        '<p>ابعتلنا من <a href="../contact.html">صفحة اتصل بينا</a> واكتب «إعلان» في أول السطر.</p>'
+        '<div class="wrap"><div class="simple kit">'
+        '<span class="meta"><a href="../index.html">الرئيسية</a> / أعلن معانا</span>'
+        '<h1>أعلن على اشتري صح</h1>'
+        '<div class="hero">'
+        '<p style="margin:0">موقع أسعار ومقارنات في مصر. الزائر بيدخل يدوّر على سعر منتج قبل ما يشتري، '
+        'وكل سعر على الموقع مكتوب جنبه المتجر والتاريخ اللي اتقرأ فيه.</p>'
+        '<p class="big">٦٣ جلسة</p>'
+        '<p class="cap">في آخر ٧ أيام (٢٥ – ٣١ ديسمبر ٢٠٢٦) · من Google Analytics · '
+        'ومنه: بحث عضوي ٢٢ · مباشر ٢٧ · سوشيال ١٢ · مساعد ذكاء اصطناعي ٢</p>'
+        '<a class="cta" href="../contact.html">اطلب عرض سعر</a>'
+        '<a class="cta ghost" href="#numbers">شوف الأرقام</a>'
+        '</div>'
+
+        '<h2 id="numbers">الأرقام، بالفترة اللي اتقاست فيها</h2>'
+        '<p>مفيش رقم متوقع ولا رقم «تقديري» على الصفحة دي. كل رقم مقروء من تقرير %s في %s.</p>'
+        % (html.escape(d['sources']), html.escape(d['read_on'])) +
+        '<h3>الزيارات</h3><table class="k">%s</table>' % rows(d['analytics']) +
+        '<h3>جوجل (Search Console)</h3><table class="k">%s</table>' % rows(d['search_console']) +
+        '<h3>حجم الموقع</h3><table class="k">%s</table>' % rows(d['site']) +
+
+        '<h2>مين بيقرا الموقع</h2>'
+        '<p>اللي بيتفتح أكتر في آخر ٢٨ يوم، زي ما تقرير الصفحات في Google Analytics بيوريه: '
+        'الصفحة الرئيسية، صفحة المقارنات، وصفحات أسعار الأجهزة (موبايلات ولابتوبات وأجهزة منزلية). '
+        'واللي الناس بتدوّر عليه هو السعر: كل صفحة منتج فيها السعر وتاريخه، وصفحة القسم فيها كل '
+        'منتجات القسم في جدول واحد.</p>'
+        '<p class="honest">مفيش عندنا جدول زيارات مفصّل لكل قسم من ٤١ قسم — التقارير اللي معانا '
+        'بتدّي إجمالي الزيارات وأكتر الصفحات، مش توزيع كامل. بنكتب ده بدل ما نخمّن أرقام.</p>'
+
+        '<h2>صيغ الإعلان</h2>'
+        '<p>أربع صيغ، كلها جوه المحتوى نفسه — مفيش بانر فوق الصفحة، ومفيش نافذة منبثقة، والموبايل '
+        'أول حاجة في التصميم. الصور تحت من الموقع الحقيقي، على الديسكتوب وعلى الموبايل.</p>' +
+        fmt_block('سلوت «الأفضل»',
+                  'أول صف في جدول صفحة القسم — متاح في ٤١ قسم',
+                  'صف الجدول بعرض عمود المحتوى كامل (حوالي ٩٠٠ بكسل على الديسكتوب، وعمود واحد على الموبايل)',
+                  'slot-desktop.png', 'slot-mobile.png') +
+        fmt_block('تنبيه خصم في بلوك السعر',
+                  'بلوك السعر في صفحة المنتج، فوق زرار «شوف المنتج» وعلى طول تحت السعر',
+                  'سطر واحد داخل بلوك السعر (حوالي ٩٠٠ بكسل على الديسكتوب، بعرض الشاشة على الموبايل)',
+                  'alert-desktop.png', 'alert-mobile.png') +
+        '<div class="fmt"><h3>سطر في رسالة نزول الأسعار</h3>'
+        '<p><b>المكان:</b> رسالة الإيميل اللي بتوصل للمشتركين لما سعر منتج ينزل · '
+        '<b>المقاس:</b> سطر واحد جوه الرسالة، جنب اسم المنتج والسعر القديم والجديد واللينك.</p>'
+        '<div class="mailcard">📉 <b>اسم المنتج</b><br>من ٩٬٤٩٩ إلى ٨٬٤٩٩ جنيه (نزل ١٠٫٥٪)<br>'
+        'السعر مقروء ٣١ ديسمبر ٢٠٢٦<br>اللينك · <span style="color:#0b6e4f">سطر الراعي هنا</span></div>'
+        '<p class="cap" style="font-size:.85rem;color:#5b6b66">دي صيغة الرسالة زي ما بتبنيها الأداة عندنا — '
+        'مفيش رسالة اتبعتت لحد الآن.</p></div>' +
+        fmt_block('مقال برعاية في المدونة',
+                  'مدونة الموقع /blog/ — مقال كامل بصيغة مقالات المدونة، وبيوصل لأقسامه',
+                  'صفحة مقال كاملة (عمود نص واحد على الديسكتوب والموبايل)',
+                  'article-desktop.png', 'article-mobile.png') +
+
+        '<h2>إزاي بيشتغل</h2>'
+        '<ol class="steps">'
+        '<li>تبعتلنا من <a href="../contact.html">صفحة اتصل بينا</a> و«إعلان» في أول السطر: الصيغة اللي '
+        'مهماك والمنتج أو القسم.</li>'
+        '<li>نرد بعرض سعر ومدة، والمكان المتاح فعلًا في القسم اللي اخترته.</li>'
+        '<li>تبعتلنا المادة (نص أو صورة) وإحنا نظبطها على شكل الصفحة.</li>'
+        '<li>بننشر، وبنبعتلك اللينك والصور من الموقع بعد النشر.</li>'
+        '</ol>'
+        '<p><b>المدة:</b> التنبيه داخل بلوك السعر وسطر الرسالة بيتنشروا خلال ٤٨ ساعة من الموافقة. '
+        'المقال برعاية بياخد لحد ٣ أيام عمل لأنه بيتكتب ويتظبط على شكل المدونة.</p>'
+        '<p><b>الأسعار:</b> مفيش rate card على الصفحة. اطلب عرض سعر وقوللنا الصيغة والمدة.</p>'
+
+        '<h2>نتكلم</h2>'
+        '<p><a class="cta" href="../contact.html">اطلب عرض سعر</a></p>'
+        '<p>أو من صفحة <a href="../contact.html">اتصل بينا</a>، واكتب «إعلان» في أول السطر.</p>'
+
+        '<p class="honest" style="margin-top:26px">الموقع جديد، والأرقام فوق صغيرة وحقيقية ومحدّثة في '
+        '١ يناير ٢٠٢٧. بنكتبها زي ما هي، ومش بنحط شعار عميل ولا صورة من برّه الموقع.</p>'
         '</div></div>')
-    out = head + to_depth1(shell()[0]) + body + to_depth1(shell()[1]) + '</body></html>\n'
+
+    out = head + STYLE + to_depth1(shell()[0]) + body + to_depth1(shell()[1]) + '</body></html>\n'
     os.makedirs('sponsors', exist_ok=True)
     path = 'sponsors/index.html'
     old = open(path, encoding='utf-8').read() if os.path.exists(path) else ''

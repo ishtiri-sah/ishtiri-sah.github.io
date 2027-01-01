@@ -485,6 +485,10 @@ GATES = [
     # 27 Dec 2026: "Alternative page with proper canonical tag". Both are publish faults now.
     ('json-ld clean', ['build/check-jsonld-clean.py']),
     ('canonical self', ['build/check-canonical-self.py']),
+    # main, 1 Jan 2027: the indexed pages linked to between one and five section indexes; the
+    # link from a page Google already has is what gets another page crawled.
+    ('sector nav', ['build/sector-nav.py', '--apply']),
+    ('sector nav coverage', ['build/check-sector-nav.py']),
     ('orphan links', ['build/link-orphans-fix.py', '--apply']),
     ('orphan pages', ['build/check-orphan-pages.py']),
     ('lengthen descriptions', ['build/lengthen-descriptions.py', '--apply']),
@@ -690,6 +694,7 @@ WRITER_ORDER = [
     'localize product photos',
     'lengthen descriptions',
     'orphan links',
+    'sector nav',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is
 # not deleting: the script stays, the label leaves the phase, and the list says why.

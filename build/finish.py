@@ -487,6 +487,9 @@ GATES = [
     ('canonical self', ['build/check-canonical-self.py']),
     # main, 1 Jan 2027: the indexed pages linked to between one and five section indexes; the
     # link from a page Google already has is what gets another page crawled.
+    # main, 1 Jan 2027: the twelve articles live at /blog/ on the site's own domain.
+    ('blog posts', ['build/build-blog.py', '--apply']),
+    ('blog coverage', ['build/check-blog.py']),
     ('sector nav', ['build/sector-nav.py', '--apply']),
     ('sector nav coverage', ['build/check-sector-nav.py']),
     ('orphan links', ['build/link-orphans-fix.py', '--apply']),
@@ -693,6 +696,7 @@ WRITER_ORDER = [
     'product schema late',
     'localize product photos',
     'lengthen descriptions',
+    'blog posts',
     'orphan links',
     'sector nav',
 ]

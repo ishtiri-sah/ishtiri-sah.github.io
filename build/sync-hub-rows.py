@@ -81,6 +81,15 @@ def sync_row(row, f):
         body = m.group(2)
         if not any(mo in body for mo in MONTHS):
             continue
+        # main, 1 Jan: the mobiles table keeps its date in the fourth of five cells with no
+        # «مقروء» in it, so the old rule skipped it and the hub showed 28 December beside a
+        # price read on 31 December. A cell whose whole text is one date is a date cell.
+        bare = re.sub(r'<[^>]+>', '', body).strip()
+        if re.fullmatch(r'\d{1,2}\s+(?:%s)\s+20\d\d' % '|'.join(MONTHS), bare):
+            new_body = DATE.sub(lambda x: want, body, count=1)
+            if new_body != body:
+                return out[:m.start(2)] + new_body + out[m.end(2):]
+            continue
         if 'مقروء' not in body and i != len(cells) - 1:
             continue  # a date cell is the read-date one, or the last cell of the row
         new_body = DATE.sub(lambda x: want, body, count=1)

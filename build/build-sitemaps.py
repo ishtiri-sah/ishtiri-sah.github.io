@@ -140,8 +140,35 @@ def urlset(entries):
     return '\n'.join(out) + '\n'
 
 
+def self_canonical(rel):
+    """A sitemap must not list a page whose canonical points somewhere else.
+
+    Google's 27 Dec 2026 mail named "Alternative page with proper canonical tag" as a reason pages
+    are not indexed. A URL listed in a sitemap while its own <link rel=canonical> names another
+    page is that exact case: the sitemap is promising a page the page itself disowns. Three
+    chargers pages are the same product as their accessories twins and say so; they leave the
+    sitemap and keep their canonical (main, 1 Jan 2027).
+    """
+    path = os.path.join(ROOT, rel)
+    try:
+        head = open(path, encoding='utf-8', errors='ignore').read(6000)
+    except OSError:
+        return False
+    if 'http-equiv="refresh"' in head[:1500].lower():
+        return False
+    m = re.search(r'<link rel="canonical" href="([^"]+)"', head)
+    if not m:
+        return True
+    return m.group(1).rstrip('/') == loc(rel).rstrip('/')
+
+
 def main():
     front, rest = collect()
+    dropped = [r for r in front + rest if not self_canonical(r)]
+    front = [r for r in front if r not in dropped]
+    rest = [r for r in rest if r not in dropped]
+    if dropped:
+        print('not in the sitemap (canonical points elsewhere):', ', '.join(dropped))
     assert not (set(front) & set(rest)), 'a URL may not be in both child sitemaps'
     # Google has never read this sitemap: its "last read" is empty while the file answers 200
     # with a valid urlset. One 1,438-URL child is the only shape it has ever been offered, so

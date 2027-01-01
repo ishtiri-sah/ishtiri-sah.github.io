@@ -481,6 +481,10 @@ GATES = [
     # appends a whole clause the page itself backs up; it never cuts one short.
     # main, 1 Jan 2027: a page nothing links to is a page the crawl never reaches. 31 sitemap
     # URLs had no inbound link at all; the writer lists each one from its nearest reachable index.
+    # Search Console mail, 30 Dec 2026: "Unparsable structured data — Duplicate unique property";
+    # 27 Dec 2026: "Alternative page with proper canonical tag". Both are publish faults now.
+    ('json-ld clean', ['build/check-jsonld-clean.py']),
+    ('canonical self', ['build/check-canonical-self.py']),
     ('orphan links', ['build/link-orphans-fix.py', '--apply']),
     ('orphan pages', ['build/check-orphan-pages.py']),
     ('lengthen descriptions', ['build/lengthen-descriptions.py', '--apply']),

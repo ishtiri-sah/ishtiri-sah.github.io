@@ -33,9 +33,9 @@ def ar(d):
 
 def main():
     oldest = {}
-    for p in glob.glob('prices/*/*.html'):
+    for p in glob.glob('prices/**/*.html', recursive=True):
         parts = p.split('/')
-        if len(parts) != 3 or parts[2] == 'index.html':
+        if len(parts) < 3 or parts[-1] == 'index.html':
             continue
         s = open(p, encoding='utf-8', errors='ignore').read()
         m = PBX.search(s)
@@ -53,6 +53,24 @@ def main():
         s = open(hub, encoding='utf-8').read()
         m = LINE.search(s)
         if not m:
+            # some hubs were written with the phrase and no date at all: "أقدم قراية: ."
+            empty = re.search(r'(أقدم قراية:\s*)(?=\s*(?:\.|</p>|·))', s)
+            if not empty:
+                # the phrase was dropped entirely and the sentence ends on a bare "· ."
+                broken = re.search(r'(<p class="sub readline">[^<]*?)·\s*\.\s*</p>', s)
+                if broken:
+                    new = (s[:broken.start()] + broken.group(1) + '· أقدم قراية: <b>'
+                           + ar(when) + '</b>.</p>' + s[broken.end():])
+                    changed += 1
+                    if APPLY:
+                        open(hub, 'w', encoding='utf-8').write(new)
+                    continue
+            if not empty:
+                continue
+            new = s[:empty.end()] + '<b>' + ar(when) + '</b>' + s[empty.end():]
+            changed += 1
+            if APPLY:
+                open(hub, 'w', encoding='utf-8').write(new)
             continue
         stated = '%s %s %s' % (m.group(2), m.group(3), m.group(4))
         if stated == ar(when):

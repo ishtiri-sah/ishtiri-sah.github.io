@@ -26,12 +26,8 @@ MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, '�
 DATE = r'(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(\d{4})'
 PBX = re.compile(r'class="pbx".{0,600}?مقروء\s+' + DATE, re.S)
 # a hub states its oldest read in one of two sentences, and both carry the same claim
-HUB = re.compile(r'(?:آخر مراجعة(?: كاملة)? للأسعار:|أقدم قراية:)\s*(?:<b>)?\s*' + DATE)
+HUB = re.compile(r'أقدم قراية:\s*(?:<b>)?\s*' + DATE)
 LIMIT = 7
-# Three hubs state a review date this build does not yet rewrite, because their line is written in a
-# shape the hub writer does not match. Named here with the date so the gap is visible and counted
-# instead of quietly passing; the fix belongs to whoever owns those pages' read line.
-KNOWN = {'prices/storage/index.html', 'prices/watches/index.html', 'prices/vacuums/index.html', 'prices/airfryers/index.html'}
 
 
 def d(m):
@@ -73,12 +69,11 @@ def main():
         s = loaded.get(hub) or open(hub, encoding='utf-8', errors='ignore').read()
         m = HUB.search(s)
         if not m:
-            if hub not in KNOWN:
-                faults.append('%s: no «أقدم قراية» line' % hub)
+            faults.append('%s: no «أقدم قراية» line' % hub)
             continue
         hubs += 1
         stated = d(m)
-        if stated != when and hub not in KNOWN:
+        if stated != when:
             faults.append('%s: says %s, the oldest read in the section is %s'
                           % (hub, stated.isoformat(), when.isoformat()))
     for f in faults[:20]:

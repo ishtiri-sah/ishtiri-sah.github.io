@@ -477,6 +477,10 @@ GATES = [
     # with the reason, so the next person sees a decision instead of a file nobody calls.
     ('amazon labels', ['build/check-amazon-labels.py']),
     ('availability truth', ['build/check-availability-truth.py']),
+    # Bing's own recommendation, 1 Jan 2027: descriptions on many pages were too short. The pass
+    # appends a whole clause the page itself backs up; it never cuts one short.
+    ('lengthen descriptions', ['build/lengthen-descriptions.py', '--apply']),
+    ('meta description length', ['build/check-meta-description-length.py']),
     ('empty pages', ['build/check-empty-pages.py']),
     ('future reads', ['build/check-future-reads.py']),
     ('market claims', ['build/check-market-claims.py']),
@@ -676,6 +680,7 @@ WRITER_ORDER = [
     'related lists pruned',
     'product schema late',
     'localize product photos',
+    'lengthen descriptions',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is
 # not deleting: the script stays, the label leaves the phase, and the list says why.

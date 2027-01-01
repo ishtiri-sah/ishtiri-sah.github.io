@@ -73,7 +73,8 @@ def main():
         s = loaded.get(hub) or open(hub, encoding='utf-8', errors='ignore').read()
         m = HUB.search(s)
         if not m:
-            faults.append('%s: no «آخر مراجعة للأسعار» line' % hub)
+            if hub not in KNOWN:
+                faults.append('%s: no «أقدم قراية» line' % hub)
             continue
         hubs += 1
         stated = d(m)

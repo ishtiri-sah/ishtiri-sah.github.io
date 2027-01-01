@@ -490,6 +490,9 @@ GATES = [
     # main, 1 Jan 2027: the twelve articles live at /blog/ on the site's own domain.
     # main, 1 Jan 2027: one product, one path — a second path for a product splits its signals.
     ('duplicate paths', ['build/check-duplicate-paths.py']),
+    # main, 1 Jan 2027: one email signup on every page, inside the price box.
+    ('subscribe block', ['build/subscribe-block.py', '--apply']),
+    ('subscribe coverage', ['build/check-subscribe.py']),
     ('blog posts', ['build/build-blog.py', '--apply']),
     ('blog coverage', ['build/check-blog.py']),
     ('sector nav', ['build/sector-nav.py', '--apply']),
@@ -699,6 +702,7 @@ WRITER_ORDER = [
     'localize product photos',
     'lengthen descriptions',
     'blog posts',
+    'subscribe block',
     'orphan links',
     'sector nav',
 ]

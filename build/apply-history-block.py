@@ -62,7 +62,15 @@ def block(readings):
     lo = min(readings, key=lambda r: r['price'])
     hi = max(readings, key=lambda r: r['price'])
     last, prev = readings[-1], readings[-2]
-    if last['price'] == prev['price']:
+    # main, 1 Jan: a price that moved between two stores is a change of source, not a change of
+    # price. Comparing them puts «نزل من 14,240 لـ13,949» on a page whose two numbers came from
+    # two different listings (samsung.com then 2b on A18), and the change-claim gate refuses it.
+    same_place = ((last.get('source') or '').strip().rstrip('/') == (prev.get('source') or '').strip().rstrip('/')
+                  and (last.get('store') or '').strip().lower() == (prev.get('store') or '').strip().lower())
+    if not same_place:
+        change = ('آخر قراية للسعر من %s، والقراية اللي قبلها كانت من مصدر تاني، فمفيش مقارنة بينهم.'
+                  % (last.get('store') or 'المتجر'))
+    elif last['price'] == prev['price']:
         change = 'السعر ما اتغيّرش عن القراية اللي قبلها.'
     else:
         change = 'آخر تغيير: %s من %s لـ%s جنيه في %s.' % (

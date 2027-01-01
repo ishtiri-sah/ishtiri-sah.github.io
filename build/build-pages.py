@@ -107,7 +107,7 @@ M = {
  'A17 5G': dict(
     scr='6.7 بوصة AMOLED، 90 هرتز', cam_s='50+5+2 ميجابكسل، سيلفي 13',
     name='سامسونج جالاكسي A17 5G، 8/256', price='23,850', price_n=23850,
-    url='https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/',
+    url='https://2b.com.eg/ar/samsung-galaxy-a17-5g-8gb-ram-256gb-blue.html',
     screen='6.7 بوصة Super AMOLED، FHD+ 1080×2340، 90 هرتز', hz='90 هرتز',
     battery='5000 مللي أمبير', video='18',
     cam='50 + 5 + 2 ميجابكسل، سيلفي 13 ميجابكسل', ois='نعم',
@@ -148,7 +148,7 @@ M = {
  ),
  'A18': dict(
     name='سامسونج جالاكسي A18، 4/128', price='14,240', price_n=14240,
-    url='https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/',
+    url='https://2b.com.eg/ar/samsung-galaxy-a18-4gb-ram-128gb-silver.html',
     screen='6.7 بوصة Super AMOLED، FHD+ 1080×2340', hz='',
     scr='6.7 بوصة AMOLED، FHD+', cam_s='50+5+2 ميجابكسل، سيلفي 13',
     battery='5000 مللي أمبير', video='مش معلن',

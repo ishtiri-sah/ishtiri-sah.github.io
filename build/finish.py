@@ -369,6 +369,7 @@ GATES = [
     ('hub model lists', ['build/link-orphans.py', '--apply']),
     ('offer price sync', ['build/sync-offer-price.py', '--apply']),
     ('page identity', ['build/check-page-identity.py']),
+    ('structured data identity', ['build/check-json-ld-identity.py']),
     ('hub crumbs', ['build/add-crumbs.py']),
     ('internal links', ['build/check-links.py']),
     # main, 23 Dec: zero pages unreachable from the home page and zero deeper than three
@@ -468,6 +469,7 @@ GATES = [
     # with a green build on top of them (main, 31 Dec). A gate that is not in the build is not a gate.
     ('price places', ['build/check-price-places.py']),
     # a number in a note block has to be the newest read of the product it names (main, 31 Dec)
+    ('plain note numbers', ['build/plain-note-numbers.py', '--apply']),
     ('note numbers', ['build/check-note-numbers.py']),
     # main, 31 Dec: a gate that is not in the build is not a gate. These nine were written and
     # left out; the audit on 31 Dec ran them and every one came back green, so they go in. The
@@ -595,6 +597,7 @@ GATES_OUT = {
 }
 
 WRITER_ORDER = [
+    'plain note numbers',
     'disclosure blocks',
     'hub read dates',
     'hub oldest read',

@@ -28,6 +28,9 @@ SRC = 'build/data/sponsors-stats.json'
 
 STYLE = ('<style>'
          '.kit{--ink:#0b3d2c;--green:#0b6e4f;--soft:#f2faf6;--line:#cfe3d8}'
+         '.kit-nw{white-space:nowrap}'
+         '.kit-chips{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px}'
+         '.kit-chip{display:inline-block;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;color:#41645a}'
          '.kit h2{margin:34px 0 10px;font-size:1.35rem}'
          '.kit h3{margin:22px 0 8px;font-size:1.08rem}'
          '.kit p{line-height:1.9}'
@@ -131,8 +134,14 @@ def main():
         '<p style="margin:0">موقع أسعار ومقارنات في مصر. الزائر بيدخل يدوّر على سعر منتج قبل ما يشتري، '
         'وكل سعر على الموقع مكتوب جنبه المتجر والتاريخ اللي اتقرأ فيه.</p>'
         '<p class="kit-big">٦٣ جلسة</p>'
-        '<p class="kit-cap">في آخر ٧ أيام (٢٥ – ٣١ ديسمبر ٢٠٢٦) · من Google Analytics · '
-        'ومنه: بحث عضوي ٢٢ · مباشر ٢٧ · سوشيال ١٢ · مساعد ذكاء اصطناعي ٢</p>'
+        '<p class="kit-cap">في آخر ٧ أيام (<span class="kit-nw">٢٥ – ٣١ ديسمبر ٢٠٢٦</span>) · '
+        'من Google Analytics · ومنه:</p>'
+        '<p class="kit-chips">'
+        '<span class="kit-chip">بحث عضوي <b>٢٢</b></span>'
+        '<span class="kit-chip">مباشر <b>٢٧</b></span>'
+        '<span class="kit-chip">سوشيال <b>١٢</b></span>'
+        '<span class="kit-chip">مساعد ذكاء اصطناعي <b>٢</b></span>'
+        '</p>'
         '<a class="kit-cta" href="../contact.html">اطلب عرض سعر</a>'
         '<a class="kit-cta ghost" href="#numbers">شوف الأرقام</a>'
         '</div>'
@@ -157,11 +166,11 @@ def main():
         'أول حاجة في التصميم. الصور تحت من الموقع الحقيقي، على الديسكتوب وعلى الموبايل.</p>' +
         fmt_block('سلوت «الأفضل»',
                   'أول صف في جدول صفحة القسم — متاح في ٤١ قسم',
-                  'صف الجدول بعرض عمود المحتوى كامل (حوالي ٩٠٠ بكسل على الديسكتوب، وعمود واحد على الموبايل)',
+                  'صف الجدول بعرض عمود المحتوى كامل (<span class=\'kit-nw\'>حوالي ٩٠٠ بكسل</span> على الديسكتوب، وعمود واحد على الموبايل)',
                   'slot-desktop.png', 'slot-mobile.png') +
         fmt_block('تنبيه خصم في بلوك السعر',
                   'بلوك السعر في صفحة المنتج، فوق زرار «شوف المنتج» وعلى طول تحت السعر',
-                  'سطر واحد داخل بلوك السعر (حوالي ٩٠٠ بكسل على الديسكتوب، بعرض الشاشة على الموبايل)',
+                  'سطر واحد داخل بلوك السعر (<span class=\'kit-nw\'>حوالي ٩٠٠ بكسل</span> على الديسكتوب، بعرض الشاشة على الموبايل)',
                   'alert-desktop.png', 'alert-mobile.png') +
         '<div class="kit-fmt"><h3>سطر في رسالة نزول الأسعار</h3>'
         '<p><b>المكان:</b> رسالة الإيميل اللي بتوصل للمشتركين لما سعر منتج ينزل · '
@@ -183,7 +192,7 @@ def main():
         '<li>تبعتلنا المادة (نص أو صورة) وإحنا نظبطها على شكل الصفحة.</li>'
         '<li>بننشر، وبنبعتلك اللينك والصور من الموقع بعد النشر.</li>'
         '</ol>'
-        '<p><b>المدة:</b> التنبيه داخل بلوك السعر وسطر الرسالة بيتنشروا خلال ٤٨ ساعة من الموافقة. '
+        '<p><b>المدة:</b> التنبيه داخل بلوك السعر وسطر الرسالة بيتنشروا خلال <span class=\'kit-nw\'>٤٨ ساعة</span> من الموافقة. '
         'المقال برعاية بياخد لحد ٣ أيام عمل لأنه بيتكتب ويتظبط على شكل المدونة.</p>'
         '<p><b>الأسعار:</b> مفيش rate card على الصفحة. اطلب عرض سعر وقوللنا الصيغة والمدة.</p>'
 

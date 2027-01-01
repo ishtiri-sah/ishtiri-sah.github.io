@@ -113,6 +113,15 @@ def collect():
         rest.append(rel)
     # main, 1 Jan 2027: the twelve articles moved from Blogger into /blog/ on the site's own
     # domain, so they are part of the site Google is offered, not a separate property.
+    # main, 1 Jan 2027: the page a sponsor reads.
+    for p in sorted(glob.glob(os.path.join(ROOT, 'sponsors', '*.html'))):
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if is_redirect(p) or is_noindex(p) or points_elsewhere(p):
+            continue
+        if rel == 'sponsors/index.html':
+            front.append(rel)
+        else:
+            rest.append(rel)
     for p in sorted(glob.glob(os.path.join(ROOT, 'blog', '*.html'))):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
         if is_redirect(p) or is_noindex(p) or points_elsewhere(p):

@@ -491,6 +491,8 @@ GATES = [
     # main, 1 Jan 2027: one product, one path — a second path for a product splits its signals.
     ('duplicate paths', ['build/check-duplicate-paths.py']),
     # main, 1 Jan 2027: one email signup on every page, inside the price box.
+    # main, 1 Jan 2027: the media kit a sponsor reads, numbers straight from the reports.
+    ('sponsors page', ['build/build-sponsors.py', '--apply']),
     ('subscribe block', ['build/subscribe-block.py', '--apply']),
     ('subscribe coverage', ['build/check-subscribe.py']),
     ('blog posts', ['build/build-blog.py', '--apply']),
@@ -702,6 +704,7 @@ WRITER_ORDER = [
     'localize product photos',
     'lengthen descriptions',
     'blog posts',
+    'sponsors page',
     'subscribe block',
     'orphan links',
     'sector nav',

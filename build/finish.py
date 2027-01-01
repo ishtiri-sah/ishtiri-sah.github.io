@@ -492,6 +492,12 @@ GATES = [
     ('duplicate paths', ['build/check-duplicate-paths.py']),
     # main, 1 Jan 2027: one email signup on every page, inside the price box.
     # main, 1 Jan 2027: the media kit a sponsor reads, numbers straight from the reports.
+    # main, 1 Jan 2027: a page under the floor is a broken build, and a read date the hub and
+    # the pages disagree about is a wrong claim on a public page.
+    ('read dates sync', ['build/sync-read-dates.py', '--apply']),
+    ('hub oldest from pages', ['build/hub-oldest-from-pages.py', '--apply']),
+    ('page size', ['build/check-page-size.py']),
+    ('read recency', ['build/check-read-recency.py']),
     ('sponsors page', ['build/build-sponsors.py', '--apply']),
     ('subscribe block', ['build/subscribe-block.py', '--apply']),
     ('subscribe coverage', ['build/check-subscribe.py']),
@@ -705,6 +711,8 @@ WRITER_ORDER = [
     'lengthen descriptions',
     'blog posts',
     'sponsors page',
+    'read dates sync',
+    'hub oldest from pages',
     'subscribe block',
     'orphan links',
     'sector nav',

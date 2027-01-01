@@ -479,6 +479,10 @@ GATES = [
     ('availability truth', ['build/check-availability-truth.py']),
     # Bing's own recommendation, 1 Jan 2027: descriptions on many pages were too short. The pass
     # appends a whole clause the page itself backs up; it never cuts one short.
+    # main, 1 Jan 2027: a page nothing links to is a page the crawl never reaches. 31 sitemap
+    # URLs had no inbound link at all; the writer lists each one from its nearest reachable index.
+    ('orphan links', ['build/link-orphans-fix.py', '--apply']),
+    ('orphan pages', ['build/check-orphan-pages.py']),
     ('lengthen descriptions', ['build/lengthen-descriptions.py', '--apply']),
     ('meta description length', ['build/check-meta-description-length.py']),
     ('empty pages', ['build/check-empty-pages.py']),
@@ -681,6 +685,7 @@ WRITER_ORDER = [
     'product schema late',
     'localize product photos',
     'lengthen descriptions',
+    'orphan links',
 ]
 # A writer whose job another writer now does is retired here, with the reason. Retiring is
 # not deleting: the script stays, the label leaves the phase, and the list says why.

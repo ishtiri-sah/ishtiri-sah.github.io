@@ -75,6 +75,11 @@ STEPS = [
     # main, 31 Dec: a hub row for an out-of-stock product kept a bare price at the top of the
     # table. The row says «غير متوفر» and the available rows come first.
     ('hub rows unavailable', ['build/mark-hub-unavailable.py', '--apply']),
+    # main, 2 Jan 2027: the gate demands a block on EVERY out-of-stock page, but the block was
+    # only written for pages unavailable 30 days or more — so a page that went out of stock
+    # today (kieslect-af900b-2b, from the 2 Jan reads) failed a gate nothing would fix.
+    # The writer runs here, right after the pages are marked, and before any price pass.
+    ('current alternatives', ['build/add-current-alternatives.py', '--apply']),
     ('home moved stubs', ['build/home-moved.py', '--apply']),
     # two URLs for one SKU: the loser is a noindex stub pointing at the page that stays
     ('merged pages', ['build/merge-pages.py', '--apply']),

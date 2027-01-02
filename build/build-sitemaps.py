@@ -202,7 +202,16 @@ def main():
     # them were still on disk and still named in robots.txt, so Google was offered stale copies of
     # the same URLs (lastmod 1 Jan) next to the current file. sitemap-all.xml is the only sitemap
     # this site offers now; nothing else may be left on disk to be found or submitted.
-    stale = ['sitemap.xml', 'sitemap-main.xml', 'sitemap-probe.xml', 'sitemap-test.xml'] + \
+    # main, 2 Jan 2027 (12:37): /sitemap.xml is back as a one-line index over sitemap-all.xml.
+    # It is not a second offer: an old link, a tool or a stale Search Console entry that asks for
+    # /sitemap.xml finds the one real file instead of a 404. Nothing else may be listed.
+    flat_lm = max((lm for _, lm in flat), default=datetime.date.today().isoformat())
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<sitemap><loc>%ssitemap-all.xml</loc><lastmod>%s</lastmod></sitemap>\n'
+        '</sitemapindex>\n' % (BASE, flat_lm))
+    stale = ['sitemap-main.xml', 'sitemap-probe.xml', 'sitemap-test.xml'] + \
             [os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'sitemap-2026*.xml'))]
     for name in stale:
         p = os.path.join(ROOT, name)

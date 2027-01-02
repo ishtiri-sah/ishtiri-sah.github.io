@@ -127,7 +127,6 @@ STEPS = [
     ('all-products page', ['build/build-all-products.py']),
     ('html sitemap', ['build/build-html-sitemap.py']),
     ('faq schema on indexes', ['build/add-faq-schema.py', '--apply']),
-    ('search index', ['build/build-search-index.py']),
     # the read line is added to the hub pages including all.html and sitemap.html, so it has to
     # come after those two are built or the rebuild wipes it
     # main, 23 Dec: a hub's «أقدم قراية» line is computed from the pages it reaches, so it is
@@ -149,7 +148,6 @@ STEPS = [
     # 3c. last text pass: the long dash is gone from every page before the sitemap is written
     ('dashes', ['build/normalize-dashes.py', '--apply']),
     # 4. the sitemap last, so its lastmod is the file's real mtime, then announce
-    ('sitemaps', ['build/build-sitemaps.py']),
     # the IndexNow ping is not a build step: the build runs before the push, so a page created
     # here is not live yet and would be dropped (main, 27 Dec). build/publish.sh pings after it.
     # «معدل تحديث s26» is asked in search and was only inside the spec table: say it in a line
@@ -188,6 +186,10 @@ STEPS = [
     # its own. Placed last of the writers: every earlier step that rewrites a page body drops
     # markup it does not know, and this block was lost 168 times before it moved here.
     ('unique notes', ['build/add-unique-notes.py', '--apply']),
+    # main, 2 Jan 2027: the search index is written from the sitemap now, so the sitemap is
+    # written first — and both go last, after every writer that can add a page or change a title.
+    ('sitemaps', ['build/build-sitemaps.py']),
+    ('search index', ['build/build-search-index.py']),
 ]
 GATES = [
     # a price in a title or a description needs its read date: this lived only in the steps,

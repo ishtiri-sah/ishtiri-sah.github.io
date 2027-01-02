@@ -17,11 +17,9 @@ import glob as _glob
 # main, 25 Dec: one sitemap only, and the gate must judge the pages Google is offered.
 # It used to read every sitemap-*.xml, including the internal children the index no longer
 # lists — so it judged (and failed) pages that are deliberately kept out of the offer.
-_children = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml', encoding='utf-8').read())
-loc = []
-for _c in _children:
-    _f = _c[len(BASE):] if _c.startswith(BASE) else _c
-    loc += re.findall(r'<loc>([^<]+)</loc>', open(_f, encoding='utf-8').read())
+# main, 2 Jan 2027: the site offers one sitemap file and no index. Read it directly — the rule
+# is unchanged: judge the pages Google is actually offered.
+loc = re.findall(r'<loc>([^<]+)</loc>', open('sitemap-all.xml', encoding='utf-8').read())
 loc = [u for u in loc if not u.endswith('.xml')]
 bad = []
 for url in loc:

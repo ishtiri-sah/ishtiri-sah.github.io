@@ -27,6 +27,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'search-index.json')
+BASE = 'https://ishtiri-sah.github.io/'
 
 # Brand spellings people actually type. The key is what our titles use; the values are
 # added to the searchable text so a different spelling still finds the page.
@@ -133,11 +134,37 @@ def aliases_for(text):
     return out
 
 
+def sitemap_pages():
+    """The pages the search index covers: exactly the ones the sitemap promises.
+
+    Main, 2 Jan 2027: the index held 1,584 entries against 1,595 sitemap URLs. The whole blog
+    section (index plus twelve categories) and the sponsors page were in the sitemap and could
+    not be found by the site's own search. The list used to be a set of folder globs, so every
+    new section was invisible until someone remembered to add its folder here. Reading the
+    sitemap instead means a page is searchable the day it is published, and the two files
+    cannot drift apart again.
+    """
+    path = os.path.join(ROOT, 'sitemap-all.xml')
+    if not os.path.exists(path):
+        raise SystemExit('sitemap-all.xml is missing: the sitemap is written before this step')
+    out = []
+    for url in re.findall(r'<loc>([^<]+)</loc>', open(path, encoding='utf-8').read()):
+        url = url.strip()
+        rel = url[len(BASE):] if url.startswith(BASE) else url
+        if rel in ('', '/'):
+            rel = 'index.html'
+        elif rel.endswith('/'):
+            rel += 'index.html'
+        if not rel.endswith('.html'):
+            continue
+        full = os.path.join(ROOT, rel)
+        if os.path.exists(full):
+            out.append(full)
+    return out
+
+
 def main():
-    pages = sorted(glob.glob(os.path.join(ROOT, '*.html')) +
-                   glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True) +
-                   glob.glob(os.path.join(ROOT, 'jumia', '**', '*.html'), recursive=True) +
-                   glob.glob(os.path.join(ROOT, 'amazon', '*.html')))
+    pages = sitemap_pages()
     entries, seen = [], set()
     for p in pages:
         if os.path.basename(p) == '404.html':

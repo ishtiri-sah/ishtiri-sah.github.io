@@ -43,21 +43,19 @@ def lastmods(path):
 
 def main():
     faults = []
+    # main, 2 Jan 2027: one sitemap file, no index. If an index ever comes back, it is held to
+    # the same rules; its absence is not a fault any more.
     index = os.path.join(ROOT, 'sitemap.xml')
-    if not os.path.exists(index):
-        print('no sitemap.xml index')
-        return 1
-    children = locs(index)
-    for c in children:
-        if not c.startswith(BASE):
-            faults.append('index: %s is not an absolute https URL on our domain' % c)
-            continue
-        f = os.path.join(ROOT, c[len(BASE):])
-        if not os.path.exists(f):
-            faults.append('index: %s does not exist' % c)
-    for lm in lastmods(index):
-        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', lm):
-            faults.append('index: lastmod «%s» is not YYYY-MM-DD' % lm)
+    if os.path.exists(index):
+        for c in locs(index):
+            if not c.startswith(BASE):
+                faults.append('index: %s is not an absolute https URL on our domain' % c)
+                continue
+            if not os.path.exists(os.path.join(ROOT, c[len(BASE):])):
+                faults.append('index: %s does not exist' % c)
+        for lm in lastmods(index):
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', lm):
+                faults.append('index: lastmod «%s» is not YYYY-MM-DD' % lm)
 
     # main, 23 Dec: sitemap-all.xml is a complete flat mirror of every other sitemap, submitted
     # by hand because Google could not read the index. Its whole point is to repeat the URLs, so
@@ -116,7 +114,7 @@ def main():
     for f in faults[:20]:
         print(f)
     print('%d URLs across %d sitemaps · %d faults%s'
-          % (total, len(children), len(faults),
+          % (total, 1, len(faults),
              ' · %d live non-200' % live_bad if '--live' in sys.argv else ''))
     if total == 0:
         print('no URL was read, so this run proves nothing')

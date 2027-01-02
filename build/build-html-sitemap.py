@@ -93,8 +93,7 @@ def main():
          '<span class="meta"><a href="index.html">الرئيسية</a> / خريطة الموقع</span>',
          "<h1>خريطة الموقع</h1>",
          f"<p>كل صفحات الموقع ({pages_mod.page_count()} صفحة) في قايمة واحدة. فيه كمان ملفات الخريطة "
-         'اللي بتقراها محركات البحث: <a href="sitemap.xml">sitemap.xml</a> و'
-         '<a href="sitemap-main.xml">sitemap-main.xml</a>.</p>']
+         'اللي بتقراها محركات البحث: <a href="sitemap-all.xml">sitemap-all.xml</a>.</p>']
     for label, pages in groups:
         h.append(f'<div class="sec-h"><h2>{label}</h2></div>')
         links = "".join(
@@ -102,7 +101,7 @@ def main():
             f'{bp.iso_models(html.escape(page_label(p)))}</a>' for p in pages)
         h.append(f'<div class="pstrip">{links}</div>')
     h.append('<div class="pstrip"><a href="prices/">كل الأسعار</a><a href="about.html">عن الموقع</a>'
-             '<a href="sitemap.xml">sitemap.xml</a></div>')
+             '<a href="sitemap-all.xml">sitemap-all.xml</a></div>')
     h.append("</div></div>")
     h.append(bp.footer(depth))
     h.append('<script>(function(){var t=document.getElementById("navtoggle");if(!t)return;document.addEventListener("click",function(e){if(!t.checked)return;if(!e.target.closest(".bar")){t.checked=false;}},true);window.addEventListener("pageshow",function(){t.checked=false;});})();</script>')

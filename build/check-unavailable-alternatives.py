@@ -51,9 +51,23 @@ def main():
             continue
         with_block += 1
         items = ITEM.findall(text)
-        if len(items) < 2:
-            faults.append('%s: the alternative block names %d priced product(s), needs 2'
-                          % (rel, len(items)))
+        # main, 2 Jan 2027: the rule is two alternatives when the section has two to give, and
+        # what it has when it does not — never a block that promises two and shows one. A section
+        # with a single available priced product (airfryers today) cannot name a second without
+        # reaching outside its own section, and a product from another section is not an alternative.
+        section = os.path.dirname(path)
+        available = 0
+        for sib in glob.glob(os.path.join(section, '*.html')):
+            if sib == path or sib.endswith('index.html'):
+                continue
+            stext = open(sib, encoding='utf-8').read()
+            if 'class="pnum"' not in stext or out_of_stock(stext):
+                continue
+            available += 1
+        need = 2 if available >= 2 else 1
+        if len(items) < need:
+            faults.append('%s: the alternative block names %d priced product(s), needs %d'
+                          % (rel, len(items), need))
     for f in faults[:20]:
         print('FAULT ' + f)
     print('unavailable alternatives: %d out-of-stock page(s) · %d with a block · %d fault(s)'

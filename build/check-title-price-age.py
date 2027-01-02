@@ -64,7 +64,12 @@ def main():
         # 9 of them because they were not price pages at all)
         if title and PRICE.search(title.group(1)):
             fresh = age is not None and age <= TITLE_DAYS
-            if not fresh and not DAY.search(title.group(1)):
+            # main, 2 Jan 2027: the read date belongs in the description, never in the title. So a
+            # title may carry a price when the date behind it is in the description of the same
+            # page — that is the same evidence, in the field the rule puts it in. A hub has no
+            # single read behind its «من … جنيه», so this is the only way it can pass honestly.
+            dated_in_desc = bool(desc and DAY.search(desc.group(1)))
+            if not fresh and not dated_in_desc and not DAY.search(title.group(1)):
                 faults += 1
                 print('  %s: title carries a price %s' % (
                     rel, 'from a %d-day-old read' % age if age is not None

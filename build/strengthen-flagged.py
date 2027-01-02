@@ -243,10 +243,20 @@ def main():
     # 3) prices/models/index.html — cheapest and dearest, with their dates
     page = 'prices/models/index.html'
     path = os.path.join(ROOT, page)
+    # main, 2 Jan 2027: this block sat on the models hub and named «مناديل مبللة» from the baby
+    # section at 36 جنيه — the cheapest page on the whole site, printed under a phones hub. The
+    # hub's own rows decide what belongs here: a page the hub does not link is not one of its
+    # models, however cheap it is.
+    hub_links = set()
+    _hub = open(path, encoding='utf-8').read()
+    for _m in re.finditer(r'href="\.\./([^"]+\.html)"', _hub):
+        hub_links.add('prices/' + _m.group(1))
     live = []
     for p, o in newest.items():
         key = p[len('prices/'):-len('.html')]
         if key in un or o.get('available') == 'out_of_stock':
+            continue
+        if hub_links and p not in hub_links:
             continue
         name = title_of(p)
         if name and shown_price(p) == int(o['price']):
@@ -256,8 +266,13 @@ def main():
         out = ''
         for price, name, p, d in items:
             y, m, dd = d.split('-')
-            out += ('<tr><td><a href="%s">%s</a></td><td><b>%s جنيه</b></td><td>%s</td></tr>'
-                    % (href(page, p), name, egp(price), DAY % (int(dd), list(M)[int(m) - 1], int(y))))
+            # main, 2 Jan 2027: a row without data-n is not a row to the hub gates, so the block
+            # sat there unchecked. It carries data-n now (and no data-p on purpose: the band gate
+            # must not count these rows twice).
+            out += ('<tr data-n="%s"><td><a href="%s">%s</a></td><td><b>%s جنيه</b></td>'
+                    '<td>%s</td></tr>'
+                    % (name.replace('"', '&quot;'), href(page, p), name, egp(price),
+                       DAY % (int(dd), list(M)[int(m) - 1], int(y))))
         return out
     html = ('<div class="sec-h"><h2>أرخص ٥ وأغلى ٥ بسعر مقروء</h2></div>'
             '<p>من <b>%s</b> صفحة سعر بسعر مقروء النهاردة أو قبله، وكل رقم جنبه تاريخ قرايته.</p>'

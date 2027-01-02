@@ -22,6 +22,12 @@ TITLE = re.compile(r'(<title>)(.*?)(</title>)', re.S)
 PAREN = re.compile(r'\s*[\(\[]\s*(?:مقروء[ة]?\s*)?' + DAY + r'\s*[\)\]]')
 BARE = re.compile(r'\s*[·—–-]\s*(?:مقروء[ة]?\s*)?' + DAY)
 ANY = re.compile(DAY)
+# main, 2 Jan 2027: the same rule covers a title that carries a content-update month instead of a
+# read date — «· محدّث ديسمبر 2026». One rule on the whole site: the date lives in the description,
+# never in the title. The month-year leaves the title and is written into the description if the
+# description does not already carry it.
+MONTHS = 'يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر'
+MONTHYEAR = re.compile(r'\s*[·—–-]\s*(?:محدّث|تحديث)\s*(?:' + MONTHS + r')\s*\d{4}')
 
 
 def stale(title, today):
@@ -43,7 +49,31 @@ def main():
             continue
         text = open(path, encoding='utf-8').read()
         m = TITLE.search(text)
-        if not m or not stale(m.group(2), today):
+        if not m:
+            continue
+        # main, 2 Jan 2027: the read date belongs in the description, never in the title — the
+        # title is what Google shows, and a parenthesised date pushes the price out of the
+        # snippet. So every title that carries a date loses it, not only a stale one. The price
+        # stays while its read is fresh; it leaves only when the read behind it is stale.
+        title_text = m.group(2)
+        is_stale = stale(title_text, today)
+        if MONTHYEAR.search(title_text) and not ANY.search(title_text):
+            new_title = re.sub(r'\s{2,}', ' ', MONTHYEAR.sub('', title_text)).strip()
+            if new_title == title_text:
+                continue
+            stamp = MONTHYEAR.search(title_text).group(0).lstrip(' ·—–-').strip()
+            new = text[:m.start(2)] + new_title + text[m.end(2):]
+            dm = re.search(r'<meta name="description" content="([^"]*)"', new)
+            if dm and stamp not in dm.group(1):
+                desc = dm.group(1)
+                if len(desc) + len(stamp) + 2 <= 160:
+                    new = new[:dm.start(1)] + stamp + ' — ' + desc + new[dm.end(1):]
+            changed += 1
+            print('%s: %s' % (rel, new_title))
+            if APPLY:
+                open(path, 'w', encoding='utf-8').write(new)
+            continue
+        if not ANY.search(title_text):
             continue
         new_title = PAREN.sub('', m.group(2))
         new_title = BARE.sub('', new_title)
@@ -56,6 +86,8 @@ def main():
             brand = new_title[bm.start():]
             new_title = new_title[:bm.start()].strip()
         for sep in (':', '·'):
+            if not is_stale:
+                break
             i = new_title.find(sep)
             if i > 0 and re.search(r'[\d٠-٩]', new_title[i:]):
                 new_title = new_title[:i].strip()
@@ -68,7 +100,7 @@ def main():
         print('%s: %s' % (rel, new_title))
         if APPLY:
             open(path, 'w', encoding='utf-8').write(new)
-    print('titles that lost an old read date: %d%s' % (changed, '' if APPLY else ' [dry]'))
+    print('titles that lost a read date: %d%s' % (changed, '' if APPLY else ' [dry]'))
 
 
 if __name__ == '__main__':

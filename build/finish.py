@@ -193,6 +193,12 @@ STEPS = [
     ('unique notes', ['build/add-unique-notes.py', '--apply']),
     # main, 2 Jan 2027: the search index is written from the sitemap now, so the sitemap is
     # written first — and both go last, after every writer that can add a page or change a title.
+    # main, 2 Jan 2027: a price read moves a product into another band, and every writer that
+    # runs after the old late pass put the row back under its old heading (Dell 3450 at 36,099
+    # sat under «أقل من 35 ألف»). The band pass runs here, after every writer, so the row a
+    # reader sees is under the band its current price belongs to.
+    ('hub bands final', ['build/fix-hub-bands.py', '--apply']),
+    ('card dates final', ['build/fix-card-dates.py', '--apply']),
     ('sitemaps', ['build/build-sitemaps.py']),
     ('search index', ['build/build-search-index.py']),
 ]

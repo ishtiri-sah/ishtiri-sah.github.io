@@ -61,21 +61,26 @@ def block(readings):
                 'هتلاقي هنا أقل سعر وأعلى سعر وآخر تغيير، وكل رقم جنبه تاريخه.</p>' % ar(first))
     lo = min(readings, key=lambda r: r['price'])
     hi = max(readings, key=lambda r: r['price'])
-    last, prev = readings[-1], readings[-2]
-    # main, 1 Jan: a price that moved between two stores is a change of source, not a change of
-    # price. Comparing them puts «نزل من 14,240 لـ13,949» on a page whose two numbers came from
-    # two different listings (samsung.com then 2b on A18), and the change-claim gate refuses it.
-    same_place = ((last.get('source') or '').strip().rstrip('/') == (prev.get('source') or '').strip().rstrip('/')
-                  and (last.get('store') or '').strip().lower() == (prev.get('store') or '').strip().lower())
-    if not same_place:
-        change = ('آخر قراية للسعر من %s، والقراية اللي قبلها كانت من مصدر تاني، فمفيش مقارنة بينهم.'
-                  % (last.get('store') or 'المتجر'))
+    # main, 2 Jan: a change claim is about one product on one store. Comparing the newest read
+    # with whatever came before it announced a 2B price against a samsung one (a17/a18) and an
+    # 87% one-step fall on canon-g3480 that no second read ever confirmed. So the previous
+    # reading must be the same store and the same product URL, and a step beyond the gate's floor
+    # is one unconfirmed read, not a price movement.
+    last = readings[-1]
+    same = [r for r in readings[:-1]
+            if (r.get('store') or '').strip().lower() == (last.get('store') or '').strip().lower()
+            and (r.get('source') or '').strip().rstrip('/') == (last.get('source') or '').strip().rstrip('/')]
+    prev = same[-1] if same else None
+    if prev is None:
+        change = 'مفيش قراية سابقة لنفس المتجر ونفس صفحة المنتج، فمفيش مقارنة سعر هنا.'
     elif last['price'] == prev['price']:
         change = 'السعر ما اتغيّرش عن القراية اللي قبلها.'
-    else:
+    elif 0.40 <= (last['price'] / prev['price']) <= 2.50:
         change = 'آخر تغيير: %s من %s لـ%s جنيه في %s.' % (
             'نزل' if last['price'] < prev['price'] else 'طلع', money(prev['price']),
             money(last['price']), ar(datetime.fromisoformat(last['read_at'])))
+    else:
+        change = 'القراية الأخيرة مختلفة عن اللي قبلها بفرق كبير، ومش منشور هنا كنزول أو طلوع لحد ما تأكده قراية تانية.'
     # the newest read leads: min and max are history, and with an unchanged price both carry the
     # first date, which made a page read this morning look four days old
     return ('<div class="sec-h"><h2>تاريخ السعر</h2></div>'

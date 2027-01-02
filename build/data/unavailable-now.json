@@ -2,6 +2,9 @@
 "accessories/el1145758blk": {
 "since": "2026-12-22"
 },
+"accessories/el1149465blk": {
+"since": "2027-01-02"
+},
 "air-conditioners/haier-1-5hp-inverter-2b": {
 "since": "2026-12-22"
 },
@@ -516,6 +519,10 @@
 "laptops/hp-15-fd0086-2b": {
 "note": "المتجر مش عارض النسخة دي وقت القراءة",
 "since": "2026-12-23"
+},
+"microwaves/midea-mm8p022-25-2b": {
+"note": "2B: غير متوفر بالمخزن وقت القراءة",
+"since": "2027-01-02"
 },
 "microwaves/toshiba-mw3em25-25-2b": {
 "since": "2026-12-22"

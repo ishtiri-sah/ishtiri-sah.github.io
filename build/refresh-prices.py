@@ -20,6 +20,14 @@ MONTHS = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5:
 PRICE = re.compile(r'class="pnum">([\d,]+) جنيه')
 URL = re.compile(r'href="(https://(?:2b\.com\.eg|www\.raneen\.com)/[^"]+)"')
 READ = re.compile(r'مقروء (\d{1,2}) (\w+) (\d{4})')
+# main, 2 Jan: the date moved and the clock stayed behind, so a page could print a read time
+# in the future and record-price refused the row. The clock is part of the read: write both.
+STAMP = re.compile(r'(مقروء\s+\d{1,2}\s+\w+\s+\d{4}\s+الساعة\s+)\d{1,2}:\d{2}(?::\d{2})?\s*(?:صباحاً|مساءً)')
+
+
+def stamp(t, day, clock):
+    t = re.sub(r'مقروء (\d{1,2}) (\w+) (\d{4})', 'مقروء %s' % day, t)
+    return STAMP.sub(lambda m: m.group(1) + clock, t)
 
 
 def sh(a):
@@ -100,7 +108,7 @@ def main():
             same += 1
             print('same    %-52s %s' % (r['page'], price))
             if a.apply:
-                t = re.sub(r'مقروء (\d{1,2}) (\w+) (\d{4})', 'مقروء %s' % day, r['text'])
+                t = stamp(r['text'], day, clock)
                 open(os.path.join(ROOT, r['page']), 'w', encoding='utf-8').write(t)
             continue
         changed += 1
@@ -109,7 +117,7 @@ def main():
             t = r['text']
             t = re.sub(r'class="pnum">[\d,]+ جنيه', 'class="pnum">%s جنيه' % '{:,}'.format(price), t, count=1)
             t = re.sub(r'"price":\s*"[\d.]+"', '"price": "%d"' % price, t, count=1)
-            t = re.sub(r'مقروء (\d{1,2}) (\w+) (\d{4})', 'مقروء %s' % day, t)
+            t = stamp(t, day, clock)
             open(os.path.join(ROOT, r['page']), 'w', encoding='utf-8').write(t)
     print('\n%d صفحة · %d اتغيّر · %d زي ما هو · %d مش مقروء%s'
           % (len(rows), changed, same, unread, '' if a.apply else ' (dry run)'))

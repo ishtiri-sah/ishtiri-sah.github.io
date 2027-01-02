@@ -100,8 +100,9 @@ def block(q, asin=None, colour=None):
     note = ('<p class="amz-colour">اللينك بيفتح على اللون %s.</p>' % colour) if colour else ''
     return (START + '<div class="amz"><div class="amz-h">متاح على أمازون مصر</div>' + note + LEAD + DISC +
             '<a href="%s" target="_blank" rel="sponsored nofollow noopener">%s</a></div>'
-            % (href, 'شوف الموديل ده على أمازون مصر' if asin
-               else 'شوف أسعار وبدائل على أمازون مصر') + END)
+            # main, 2 Jan: every link here is a `s?k=` search, ASIN or not, so it may never say
+            # «شوف الموديل ده» — that claims the click lands on the product page.
+            % (href, 'شوف أسعار وبدائل على أمازون مصر') + END)
 
 
 def place(t, b):
@@ -129,6 +130,7 @@ def tidy(t):
 
 def main():
     added = []
+    removed = []
     skipped = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'prices', '**', '*.html'), recursive=True)):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
@@ -136,6 +138,21 @@ def main():
             continue
         t = open(p, encoding='utf-8').read()
         if is_stub(t):
+            continue
+        # main, 2 Jan: an Amazon link may not sit beside a price of ours (check-amazon-price-pages).
+        # This pass kept adding a block to pages that already show a price, so every run turned
+        # one baseline fault into seventeen.
+        if re.search(r'class="pnum"', t):
+            # main, 2 Jan: no Amazon block on a page that shows a price of ours, no exceptions.
+            # This pass kept adding one to priced pages, so a single baseline fault became 17.
+            # On a priced page the block is removed, not kept.
+            m = re.search(re.escape(START) + '.*?' + re.escape(END), t, re.S)
+            if m:
+                t = tidy(t[:m.start()] + t[m.end():])
+                if APPLY:
+                    open(p, 'w', encoding='utf-8').write(t)
+                removed.append(rel)
+            skipped.append(rel)
             continue
         if STORE_LINK.search(t):
             skipped.append(rel)
@@ -159,6 +176,7 @@ def main():
         added.append(rel)
     for s in skipped[:10]:
         print('  skipped (real store product link, or no model name): ' + s)
+    print('amazon blocks removed from priced pages: %d' % len(removed))
     print('amazon on product pages: %d %s · %d pages skipped because they already link a shop '
           'we track' % (len(added), 'added' if APPLY else '[dry]', len(skipped)))
     return 0

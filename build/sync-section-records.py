@@ -50,12 +50,18 @@ def main():
                 continue
             price = int(m.group(1).replace(',', ''))
             d = newest.get(page) or {}
-            if int(r.get('price') or 0) == price:
-                continue
             stamp = (d.get('read_at') or '')[:19]
+            want = None
             if stamp:
                 dt = datetime.datetime.fromisoformat(stamp)
-                r['date'] = '%d %s %d' % (dt.day, M[dt.month], dt.year)
+                want = '%d %s %d' % (dt.day, M[dt.month], dt.year)
+            # main, 2 Jan: a read that leaves the price alone still moves the date. Skipping every
+            # unchanged price left the old date in the section record, sync-price-places wrote it
+            # back onto the page, and 105 pages printed a date older than their own newest read.
+            if int(r.get('price') or 0) == price and (want is None or r.get('date') == want):
+                continue
+            if stamp:
+                r['date'] = want
                 r['clock'] = '%d:%02d' % (dt.hour % 12 or 12, dt.minute)
                 r['half'] = 'صباحاً' if dt.hour < 12 else 'مساءً'
             print('%-52s %s -> %s' % (page, r.get('price'), price))

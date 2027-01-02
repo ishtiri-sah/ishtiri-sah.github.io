@@ -24,7 +24,7 @@ LINK = re.compile(r'href="(https://(?:2b\.com\.eg|www\.raneen\.com)/[^"]+)"')
 
 def page_reads():
     """newest read per page, and the page that carries each quoted product url."""
-    newest, by_url = {}, {}
+    newest, by_url, by_src = {}, {}, {}
     for line in open(os.path.join(ROOT, 'build', 'data', 'price-history.jsonl'), encoding='utf-8'):
         line = line.strip()
         if not line:
@@ -35,13 +35,16 @@ def page_reads():
             continue
         if ra > newest.get(page, ('', ''))[0]:
             newest[page] = (ra, o.get('source') or '')
-        if o.get('source'):
-            by_url.setdefault(o['source'].split('?')[0], page)
-    return newest, by_url
+        src = (o.get('source') or '').split('?')[0].rstrip('/')
+        if src:
+            by_url.setdefault(src, page)
+            if ra > by_src.get(src, ''):
+                by_src[src] = ra
+    return newest, by_url, by_src
 
 
 def main():
-    newest, by_url = page_reads()
+    newest, by_url, by_src = page_reads()
     changed_pages = 0
     for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
         s = open(path, encoding='utf-8').read()
@@ -64,7 +67,10 @@ def main():
             page = by_url.get(url)
             if not page or page not in newest:
                 return m.group(0)
-            ra = newest[page][0]
+            # main, 2 Jan: an article page logs a read per product. Taking the page's newest read
+            # put one product's date on another product's quote (c77: 28 Dec on a URL whose last
+            # read is 23 Dec). The date belongs to the URL that was read.
+            ra = by_src.get(url) or newest[page][0]
             dm = re.match(r'(\d{4})-(\d{2})-(\d{2})', ra)
             if not dm:
                 return m.group(0)

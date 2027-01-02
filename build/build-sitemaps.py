@@ -193,44 +193,22 @@ def main():
     # with a valid urlset. One 1,438-URL child is the only shape it has ever been offered, so
     # the site is served as several smaller children instead: a different request, a different
     # chance of getting through. 300 URLs each keeps every file small and quick to fetch.
-    CHUNK = 300
-    files = {'sitemap-main.xml': [(r, lastmod(os.path.join(ROOT, r))) for r in front]}
-    for i in range(0, len(rest), CHUNK):
-        name = 'sitemap-2026-%d.xml' % (i // CHUNK + 1)
-        files[name] = [(r, lastmod(os.path.join(ROOT, r))) for r in rest[i:i + CHUNK]]
-    # a child from an older run must not linger in the folder and get listed or checked
-    keep = set(files)
-    for old in glob.glob(os.path.join(ROOT, 'sitemap-2026*.xml')):
-        if os.path.basename(old) not in keep:
-            os.remove(old)
-    for name, rows in files.items():
-        open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(urlset(rows))
-    # main, 25 Dec: one sitemap only. Google has never read any of the shapes it was offered
-    # (four overlapping submissions, "Couldn't fetch", 0 discovered pages), and the product
-    # pages are "unknown to Google" with "No referring sitemaps detected". So the index now
-    # points at the flat sitemap-all.xml alone; the chunked children stay on disk for the HTML
-    # sitemap page and the live checks, but Google is offered exactly one file.
     flat = [(r, lastmod(os.path.join(ROOT, r))) for r in front] + \
            [(r, lastmod(os.path.join(ROOT, r))) for r in rest]
     assert len(flat) == len(set(r for r, _ in flat)), 'a URL may not appear twice in the flat sitemap'
     assert flat, 'refusing to write an empty sitemap'
     open(os.path.join(ROOT, 'sitemap-all.xml'), 'w', encoding='utf-8').write(urlset(flat))
-    # the index's lastmod is the newest lastmod inside what it lists, not the day we ran the
-    # build: a lastmod that is always today is a lastmod Google learns to ignore
-    # main, 28 Dec: four submissions, every one of them "Couldn't fetch", 36 of 1,524 pages
-    # indexed. The index is offered as several small children now (300 URLs each, under the
-    # 500 asked for) instead of one 202 KB file: a different request, and a failure in one
-    # child no longer hides the rest. sitemap-all.xml stays on disk for the live checks.
-    idx = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for name, rows in sorted(files.items()):
-        idx.append('<sitemap><loc>%s%s</loc><lastmod>%s</lastmod></sitemap>'
-                   % (BASE, name, max((lm for _, lm in rows), default=datetime.date.today().isoformat())))
-    idx.append('</sitemapindex>')
-    open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
-    print('main %d · %d children · total %d URLs'
-          % (len(files['sitemap-main.xml']), len(files),
-             sum(len(v) for v in files.values())))
+    # main, 2 Jan 2027: one file, named once. The chunked children and the index that pointed at
+    # them were still on disk and still named in robots.txt, so Google was offered stale copies of
+    # the same URLs (lastmod 1 Jan) next to the current file. sitemap-all.xml is the only sitemap
+    # this site offers now; nothing else may be left on disk to be found or submitted.
+    stale = ['sitemap.xml', 'sitemap-main.xml', 'sitemap-probe.xml', 'sitemap-test.xml'] + \
+            [os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'sitemap-2026*.xml'))]
+    for name in stale:
+        p = os.path.join(ROOT, name)
+        if os.path.exists(p):
+            os.remove(p)
+    print('sitemap-all.xml: %d URLs' % len(flat))
 
 
 if __name__ == '__main__':

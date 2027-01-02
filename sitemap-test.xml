@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Kept for the sitemap entry Search Console still holds at /sitemap-test.xml. The UI has no
-     delete control for a submitted sitemap, so this path answers with a valid, empty urlset
-     instead of a 404: Google reads it, finds nothing, and the property stops carrying an error.
-     It lists no URL on purpose and is not part of sitemap.xml. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-</urlset>

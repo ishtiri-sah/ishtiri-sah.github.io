@@ -27,7 +27,8 @@ DATE = r'(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(\d{4})'
 PBX = re.compile(r'class="pbx".{0,600}?مقروء\s+' + DATE, re.S)
 # a hub states its oldest read in one of two sentences, and both carry the same claim
 HUB = re.compile(r'أقدم قراية:\s*(?:<b>)?\s*' + DATE)
-LIMIT = 7
+LIMIT = 14
+TAIL = 100
 
 
 def d(m):
@@ -61,6 +62,14 @@ def main():
         section = rel.split('/')[1]
         if section not in oldest or when < oldest[section]:
             oldest[section] = when
+    # main, 2 Jan 2027: 14 days is the window, but no page may be forgotten for ever — the hundred
+    # oldest reads have to be inside the same window, so widening it later cannot hide a tail.
+    ages = sorted(((today - when).days, rel) for rel, when in [(r, d(PBX.search(loaded[r]))) for r in loaded if PBX.search(loaded[r])])
+    if len(ages) >= TAIL:
+        worst = ages[TAIL - 1][0]
+        if worst > LIMIT:
+            faults.append('%d of the oldest reads are outside the %d-day window (the %dth is %d days old)'
+                          % (TAIL, LIMIT, TAIL, worst))
     hubs = 0
     for section, when in sorted(oldest.items()):
         hub = 'prices/%s/index.html' % section
